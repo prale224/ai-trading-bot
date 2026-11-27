@@ -45,3 +45,13 @@ OpenJarvis can launch this bridge as a local stdio MCP server. Configure `[tools
 ## Tests
 
 Install development/test dependencies with `pip install -r requirements-dev.txt`, then run `python -m pytest -q`. The suite uses temporary SQLite files and does not fetch market data or submit orders.
+
+## BTC/EUR PAPER comparison
+
+Run the BTC/EUR comparison from the repository root with Python 3.10+:
+
+```sh
+python -m tools.btc_paper_100 2026-11-20T18:00Z
+```
+
+The command reads public Revolut X EEA hourly candles and prints four independent EUR 100 simulations alongside buy-and-hold. It validates 24 warm-up hours and uses completed candles only. Use `--weeks 4` for four continuous weeks, `--stress` for 0.10% execution slippage per side, or `--risk-stop 5` to simulate exiting at the next open after a EUR 5 drawdown at a close. Each invocation recomputes from the start. This standalone project command requires only the Python standard library and does not use the web dashboard's account database.
