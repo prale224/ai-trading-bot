@@ -54,4 +54,6 @@ Run the BTC/EUR comparison from the repository root with Python 3.10+:
 python -m tools.btc_paper_100 2026-11-20T18:00Z
 ```
 
-The command reads public Revolut X EEA hourly candles and prints four independent EUR 100 simulations alongside buy-and-hold. It validates 24 warm-up hours and uses completed candles only. Use `--weeks 4` for four continuous weeks, `--stress` for 0.10% execution slippage per side, or `--risk-stop 5` to simulate exiting at the next open after a EUR 5 drawdown at a close. Each invocation recomputes from the start. This standalone project command requires only the Python standard library and does not use the web dashboard's account database.
+The command reads public Revolut X EEA hourly candles and prints five independent EUR 100 simulations alongside buy-and-hold. It validates 24 warm-up hours and uses completed candles only. Use `--weeks 4` for four continuous weeks, `--stress` for 0.10% execution slippage per side, or `--risk-stop 5` to simulate exiting at the next open after a EUR 5 drawdown at a close. Each invocation recomputes from the start. This standalone project command requires only the Python standard library and does not use the web dashboard's account database.
+
+The confirmed breakout variant enters after two consecutive closes above the maximum of the 20 closes preceding both. It exits after one close below the preceding 20-close minimum. Each strategy has its own initial BTC position worth EUR 100.

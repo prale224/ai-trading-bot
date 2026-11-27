@@ -43,6 +43,11 @@ def candles(start, end):
 def target_btc(history, holding, rule, band):
     if rule == 'momentum':
         return history[-1] > history[-13]  # Promena za 12 završenih sati
+    if rule == 'confirmed_breakout':
+        # Dva zatvaranja iznad istog prethodnog raspona; izlaz bez čekanja potvrde.
+        if holding:
+            return history[-1] >= min(history[-21:-1])
+        return min(history[-2:]) > max(history[-22:-2])
     if rule == 'breakout':
         previous = history[-21:-1]
         if history[-1] > max(previous):
@@ -112,7 +117,9 @@ def main():
         rows.extend(candles(page, min(end, page+168*HOUR)))
     print('Završeni sati:', len(rows)-24)
     strategies = [('Osnovni','sma',D(0)), ('Filter','sma',D('.0025')),
-                  ('Momentum 12h','momentum',D(0)), ('Proboj 20h','breakout',D(0))]
+                  ('Momentum 12h','momentum',D(0)), ('Proboj 20h','breakout',D(0)),
+                  ('Potvrđeni proboj 20h','confirmed_breakout',D(0))]
+    print(f'Svaka strategija počinje sa zasebnih {CAPITAL} EUR u BTC.')
     for label, rule, band in strategies:
         v, hold, trades, fees, dd = simulate(rows, band, rule,
                                              D('.001') if args.stress else SLIP, args.risk_stop)
