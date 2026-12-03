@@ -6,6 +6,7 @@ on:
     paths:
       - 'tools/yarvis_forward_book.py'
       - '.github/workflows/yarvis-forward-book-check.yml'
+      - 'research/forward-books/requests/*.json'
 permissions:
   contents: read
 jobs:
@@ -20,3 +21,6 @@ jobs:
         run: python3 tools/yarvis_forward_book.py --self-test
       - name: Observe actual public EEA books (read only, no orders)
         run: python3 tools/yarvis_forward_book.py --capture "$RUNNER_TEMP/yarvis-book-smoke.json"
+      - name: Emit public books for scheduled research (no private account data)
+        run: |
+          python3 -c 'import json,sys; print("YARVIS_PUBLIC_TAPE="+json.dumps(json.load(open(sys.argv[1])),separators=(",",":")))' "$RUNNER_TEMP/yarvis-book-smoke.json"
