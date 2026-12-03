@@ -104,15 +104,39 @@ def okx_funding(start,end):
 
 
 def revx_bars(symbol,start,end):
-    rows={}
+    rows={}; reloaded=[]; aggregated=[]
+    def page(interval,a,b):
+        payload=fetch('https://revx.revolut.com','/api/1.0/public/candles/'+symbol,{'interval':interval,'since':a,'until':b-1,'region':'EEA'})
+        if payload['metadata']['region']!='EEA' or int(payload['metadata']['timestamp'])<b:raise ValueError('region or completion mismatch')
+        return payload['data']
+    def add(x):insert(rows,valid_bar(x['start'],x['open'],x['high'],x['low'],x['close'],x['volume']))
     for a in range(start,end,200*HOUR):
         b=min(a+200*HOUR,end)
-        payload=fetch('https://revx.revolut.com','/api/1.0/public/candles/'+symbol,{'interval':60,'since':a,'until':b-1,'region':'EEA'})
-        if payload['metadata']['region']!='EEA' or int(payload['metadata']['timestamp'])<b:raise ValueError('region or completion mismatch')
-        for x in payload['data']:
-            t=int(x['start'])
-            if a<=t<b:insert(rows,valid_bar(t,x['open'],x['high'],x['low'],x['close'],x['volume']))
-    return complete(rows,start,end)
+        for x in page(60,a,b):
+            if a<=int(x['start'])<b:add(x)
+    missing=[t for t in range(start,end,HOUR) if t not in rows]
+    if len(missing)>8:raise ValueError(f'{symbol}: {len(missing)} missing hours; first {utc(missing[0])}')
+    for t in missing:
+        # Retry exact hour rather than impute a price. If 60m candle remains missing,
+        # require all four genuine 15m source bars before OHLCV aggregation.
+        for x in page(60,t-HOUR,t+2*HOUR):
+            if int(x['start'])==t:add(x)
+        if t in rows:
+            reloaded.append(utc(t));continue
+        sub={}
+        for x in page(15,t,t+HOUR):
+            stamp=int(x['start']);o,h,l,c,v=map(float,(x['open'],x['high'],x['low'],x['close'],x['volume']))
+            if not t<=stamp<t+HOUR:continue
+            if (stamp-t)%900000 or not all(math.isfinite(a) for a in (o,h,l,c,v)) or not 0<l<=min(o,c)<=max(o,c)<=h or v<0:raise ValueError('invalid source 15m bar')
+            value=(stamp,o,h,l,c,v)
+            if stamp in sub and sub[stamp]!=value:raise ValueError('contradictory source 15m bar')
+            sub[stamp]=value
+        if set(sub)==set(range(t,t+HOUR,900000)):
+            bars=[sub[x] for x in sorted(sub)]
+            insert(rows,valid_bar(t,bars[0][1],max(x[2] for x in bars),min(x[3] for x in bars),bars[-1][4],sum(x[5] for x in bars)))
+            aggregated.append(utc(t))
+    still_missing=[utc(t) for t in range(start,end,HOUR) if t not in rows]
+    return rows, {'exact_refetch':reloaded,'actual_15m_aggregations':aggregated,'missing':still_missing}
 
 
 def simulate_perp(rows,marks,rates,start,end,cost,allow_short=True):
@@ -229,12 +253,18 @@ def outcome():
             'mark_hours':len(m),'funding_records':len(rates),'public_data_sha256':digest([bars,m,rates]),'blocks':blocks,'gate':gate(blocks)}
     except (ValueError,KeyError,IndexError,TypeError,ArithmeticError,OSError) as e:out['futures']={'status':'UNAVAILABLE','reason':str(e)[:240]}
     try:
-        tables={s:revx_bars(s,START-336*HOUR,END) for s in SPOT};blocks=[]
+        fetched={s:revx_bars(s,START-336*HOUR,END) for s in SPOT};blocks=[]
+        coverage={s:fetched[s][1] for s in SPOT}
         for a in range(START,END,BLOCK):
             b=a+BLOCK
-            blocks.append({'start_utc':utc(a),'end_utc':utc(b),'base':spot_daily(tables,a,b,FEES[0]),'stress':spot_daily(tables,a,b,FEES[1])})
-        out['spot']={'pairs':SPOT,'quote':'EUR','closed_eval_hours_per_pair':(END-START)//HOUR,'warmup_hours':336,
-            'public_data_sha256':digest(tables),'blocks':blocks,'gate':gate(blocks)}
+            try:
+                tables={s:complete(fetched[s][0],a-336*HOUR,b) for s in SPOT}
+                blocks.append({'start_utc':utc(a),'end_utc':utc(b),'base':spot_daily(tables,a,b,FEES[0]),'stress':spot_daily(tables,a,b,FEES[1])})
+            except ValueError as err:
+                blocks.append({'start_utc':utc(a),'end_utc':utc(b),'status':'UNAVAILABLE','reason':str(err)})
+        qualified=gate(blocks) if all('base' in b for b in blocks) else {'status':'INCOMPLETE_BLOCKED','reasons':['missing independent block'], 'live_enabled':False, 'prospective_evidence_required':True}
+        out['spot']={'pairs':SPOT,'quote':'EUR','planned_eval_hours_per_pair':(END-START)//HOUR,'warmup_hours':336,
+            'coverage':coverage,'public_data_sha256':digest({s:sorted(fetched[s][0].values()) for s in SPOT}),'blocks':blocks,'gate':qualified}
     except (ValueError,KeyError,IndexError,TypeError,ArithmeticError,OSError) as e:out['spot']={'status':'UNAVAILABLE','reason':str(e)[:240]}
     return out
 
