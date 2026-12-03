@@ -1,0 +1,22 @@
+name: YARVIS strategy qualification (PAPER)
+on:
+  push:
+    branches:
+      - 'paper/yarvis-filtered-ls-20261203'
+    paths:
+      - 'tools/yarvis_qualification.py'
+      - '.github/workflows/yarvis-qualification.yml'
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify deterministic controls
+        run: python3 tools/yarvis_qualification.py --self-test
+      - name: Evaluate locked historical periods over public data only
+        run: python3 tools/yarvis_qualification.py --output "$RUNNER_TEMP/strategy-qualification.json"
