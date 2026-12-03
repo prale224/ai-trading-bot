@@ -1,0 +1,123 @@
+{
+  "paper_only": true,
+  "period_end": "2026-12-02T00:00:00Z",
+  "rule": "6h BTC <=-3%, asset relative +5pp, 24h>=0, 1h>0, next-open, 6h max, stop-3% target+6%, stressed costs",
+  "results": {
+    "NEAR/EUR": {
+      "bars": 697,
+      "blocks": [
+        {
+          "base": {
+            "net_pct": 1.404,
+            "trades": 1,
+            "max_drawdown_pct": 0.681,
+            "wins": 1
+          },
+          "stress": {
+            "net_pct": 1.202,
+            "trades": 1,
+            "max_drawdown_pct": 0.88,
+            "wins": 1
+          }
+        },
+        {
+          "base": {
+            "net_pct": 0,
+            "trades": 0,
+            "max_drawdown_pct": 0,
+            "wins": 0
+          },
+          "stress": {
+            "net_pct": 0,
+            "trades": 0,
+            "max_drawdown_pct": 0,
+            "wins": 0
+          }
+        }
+      ],
+      "status": "NOT_QUALIFIED"
+    },
+    "ALGO/EUR": {
+      "bars": 697,
+      "blocks": [
+        {
+          "base": {
+            "net_pct": 0,
+            "trades": 0,
+            "max_drawdown_pct": 0,
+            "wins": 0
+          },
+          "stress": {
+            "net_pct": 0,
+            "trades": 0,
+            "max_drawdown_pct": 0,
+            "wins": 0
+          }
+        },
+        {
+          "base": {
+            "net_pct": 0,
+            "trades": 0,
+            "max_drawdown_pct": 0,
+            "wins": 0
+          },
+          "stress": {
+            "net_pct": 0,
+            "trades": 0,
+            "max_drawdown_pct": 0,
+            "wins": 0
+          }
+        }
+      ],
+      "status": "NOT_QUALIFIED"
+    },
+    "STRK/EUR": {
+      "bars": 697,
+      "blocks": [
+        {
+          "base": {
+            "net_pct": 0,
+            "trades": 0,
+            "max_drawdown_pct": 0,
+            "wins": 0
+          },
+          "stress": {
+            "net_pct": 0,
+            "trades": 0,
+            "max_drawdown_pct": 0,
+            "wins": 0
+          }
+        },
+        {
+          "base": {
+            "net_pct": 0,
+            "trades": 0,
+            "max_drawdown_pct": 0,
+            "wins": 0
+          },
+          "stress": {
+            "net_pct": 0,
+            "trades": 0,
+            "max_drawdown_pct": 0,
+            "wins": 0
+          }
+        }
+      ],
+      "status": "NOT_QUALIFIED"
+    }
+  },
+  "source": "Public Revolut X EEA closed hourly candles",
+  "hypothesis_frozen_before_test": true,
+  "periods": [
+    [
+      "2026-11-04T00:00:00Z",
+      "2026-11-18T00:00:00Z"
+    ],
+    [
+      "2026-11-18T00:00:00Z",
+      "2026-12-02T00:00:00Z"
+    ]
+  ],
+  "cost_model": "0.09% fee plus half spread measured 03 Dec and stress 0.1% extra each side; current spread is historical proxy; no actual execution",
+  "qualification": "positive stressed net and >=3 trades in each independent block; prospective still required"
+}
