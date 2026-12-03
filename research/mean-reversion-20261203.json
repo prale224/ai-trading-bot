@@ -1,0 +1,478 @@
+{
+  "paper_only": true,
+  "version": "fixed-mean-reversion-v1",
+  "spec": {
+    "prior_closed_hours": 48,
+    "entry_z": -2,
+    "range_limit": 0.01,
+    "exit_z": 0,
+    "holding_limit_hours": 24,
+    "previous_close_stop_signal_pct": -2,
+    "fee_per_side": 0.0009,
+    "stress_extra_per_side": 0.001,
+    "capital_quote_units": 10.0,
+    "periods": [
+      [
+        "2026-11-05T09:00:00+00:00",
+        "2026-11-19T09:00:00+00:00"
+      ],
+      [
+        "2026-11-19T09:00:00+00:00",
+        "2026-12-03T09:00:00+00:00"
+      ]
+    ]
+  },
+  "book_sha256": "a608c7ba6a6c81b6f32882f2abe6d7818d2b02b9df37d1ebaf39683a73e61ac6",
+  "limitations": [
+    "Static observed current spread proxy; historical spreads/depth unknown",
+    "No guaranteed fills; stop is next-open signal not guaranteed stop",
+    "No FX aggregation; paper only; no short/leverage",
+    "Historical test cannot establish future profitability"
+  ],
+  "results": {
+    "PEPE/EUR": {
+      "status": "REJECT_HISTORICAL",
+      "bars": 720,
+      "bars_sha256": "50f523da16249ab023e0554b86361b6d955892a1064182bda391eee4de9edf50",
+      "recovered": [],
+      "blocks": [
+        {
+          "start": "2026-11-05T09:00:00+00:00",
+          "end": "2026-11-19T09:00:00+00:00",
+          "base": {
+            "status": "COMPLETE",
+            "net_pct": 4.994892,
+            "gross_reference_pct": 6.537049,
+            "round_trips": 3,
+            "winner_count": 2,
+            "max_close_drawdown_pct": 5.468086,
+            "hold_net_pct": -22.25547,
+            "cash_pct": 0,
+            "exit_reasons": {
+              "mean": 2,
+              "stop_signal": 1
+            },
+            "blocked_entries": 0
+          },
+          "stress": {
+            "status": "COMPLETE",
+            "net_pct": 4.366812,
+            "gross_reference_pct": 6.532158,
+            "round_trips": 3,
+            "winner_count": 2,
+            "max_close_drawdown_pct": 5.656973,
+            "hold_net_pct": -22.410837,
+            "cash_pct": 0,
+            "exit_reasons": {
+              "mean": 2,
+              "stop_signal": 1
+            },
+            "blocked_entries": 0
+          }
+        },
+        {
+          "start": "2026-11-19T09:00:00+00:00",
+          "end": "2026-12-03T09:00:00+00:00",
+          "base": {
+            "status": "COMPLETE",
+            "net_pct": -5.112446,
+            "gross_reference_pct": -4.635217,
+            "round_trips": 1,
+            "winner_count": 0,
+            "max_close_drawdown_pct": 6.133581,
+            "hold_net_pct": -12.586385,
+            "cash_pct": 0,
+            "exit_reasons": {
+              "stop_signal": 1
+            },
+            "blocked_entries": 0
+          },
+          "stress": {
+            "status": "COMPLETE",
+            "net_pct": -5.302025,
+            "gross_reference_pct": -4.630581,
+            "round_trips": 1,
+            "winner_count": 0,
+            "max_close_drawdown_pct": 6.133574,
+            "hold_net_pct": -12.761009,
+            "cash_pct": 0,
+            "exit_reasons": {
+              "stop_signal": 1
+            },
+            "blocked_entries": 0
+          }
+        }
+      ]
+    },
+    "MON/USD": {
+      "status": "REJECT_HISTORICAL",
+      "bars": 720,
+      "bars_sha256": "c4bd5a175791a94e0936fc390b0f4d37ff1b2c1c823cc51bfb3fc2baf660b101",
+      "recovered": [],
+      "blocks": [
+        {
+          "start": "2026-11-05T09:00:00+00:00",
+          "end": "2026-11-19T09:00:00+00:00",
+          "base": {
+            "status": "COMPLETE",
+            "net_pct": 0.934048,
+            "gross_reference_pct": 2.246975,
+            "round_trips": 2,
+            "winner_count": 1,
+            "max_close_drawdown_pct": 2.70477,
+            "hold_net_pct": -24.791337,
+            "cash_pct": 0,
+            "exit_reasons": {
+              "time": 2
+            },
+            "blocked_entries": 0
+          },
+          "stress": {
+            "status": "COMPLETE",
+            "net_pct": 0.531117,
+            "gross_reference_pct": 2.245589,
+            "round_trips": 2,
+            "winner_count": 1,
+            "max_close_drawdown_pct": 2.899164,
+            "hold_net_pct": -24.941605,
+            "cash_pct": 0,
+            "exit_reasons": {
+              "time": 2
+            },
+            "blocked_entries": 0
+          }
+        },
+        {
+          "start": "2026-11-19T09:00:00+00:00",
+          "end": "2026-12-03T09:00:00+00:00",
+          "base": {
+            "status": "COMPLETE",
+            "net_pct": -7.391181,
+            "gross_reference_pct": -6.139258,
+            "round_trips": 2,
+            "winner_count": 0,
+            "max_close_drawdown_pct": 7.904264,
+            "hold_net_pct": -36.781403,
+            "cash_pct": 0,
+            "exit_reasons": {
+              "stop_signal": 2
+            },
+            "blocked_entries": 0
+          },
+          "stress": {
+            "status": "COMPLETE",
+            "net_pct": -7.760881,
+            "gross_reference_pct": -6.126013,
+            "round_trips": 2,
+            "winner_count": 0,
+            "max_close_drawdown_pct": 8.088277,
+            "hold_net_pct": -36.907714,
+            "cash_pct": 0,
+            "exit_reasons": {
+              "stop_signal": 2
+            },
+            "blocked_entries": 0
+          }
+        }
+      ]
+    },
+    "RARE/USD": {
+      "status": "REJECT_HISTORICAL",
+      "bars": 720,
+      "bars_sha256": "af1dcaec45de46f0b2fbb3bfc9717d12a88f2c051d1762e2765f61392d3df934",
+      "recovered": [],
+      "blocks": [
+        {
+          "start": "2026-11-05T09:00:00+00:00",
+          "end": "2026-11-19T09:00:00+00:00",
+          "base": {
+            "status": "COMPLETE",
+            "net_pct": -3.496397,
+            "gross_reference_pct": -2.183516,
+            "round_trips": 2,
+            "winner_count": 0,
+            "max_close_drawdown_pct": 5.820514,
+            "hold_net_pct": -11.536133,
+            "cash_pct": 0,
+            "exit_reasons": {
+              "time": 1,
+              "stop_signal": 1
+            },
+            "blocked_entries": 0
+          },
+          "stress": {
+            "status": "COMPLETE",
+            "net_pct": -3.881639,
+            "gross_reference_pct": -2.177972,
+            "round_trips": 2,
+            "winner_count": 0,
+            "max_close_drawdown_pct": 6.008683,
+            "hold_net_pct": -11.712884,
+            "cash_pct": 0,
+            "exit_reasons": {
+              "time": 1,
+              "stop_signal": 1
+            },
+            "blocked_entries": 0
+          }
+        },
+        {
+          "start": "2026-11-19T09:00:00+00:00",
+          "end": "2026-12-03T09:00:00+00:00",
+          "base": {
+            "status": "COMPLETE",
+            "net_pct": 5.231674,
+            "gross_reference_pct": 6.59723,
+            "round_trips": 2,
+            "winner_count": 2,
+            "max_close_drawdown_pct": 2.286196,
+            "hold_net_pct": -7.866015,
+            "cash_pct": 0,
+            "exit_reasons": {
+              "mean": 2
+            },
+            "blocked_entries": 0
+          },
+          "stress": {
+            "status": "COMPLETE",
+            "net_pct": 4.811586,
+            "gross_reference_pct": 6.583545,
+            "round_trips": 2,
+            "winner_count": 2,
+            "max_close_drawdown_pct": 2.286196,
+            "hold_net_pct": -8.050093,
+            "cash_pct": 0,
+            "exit_reasons": {
+              "mean": 2
+            },
+            "blocked_entries": 0
+          }
+        }
+      ]
+    },
+    "BTC/EUR": {
+      "status": "REJECT_HISTORICAL",
+      "bars": 720,
+      "bars_sha256": "424a64f55e31286e308d9224ea78264079ac36df1d626a73bc11940ea633f5a1",
+      "recovered": [],
+      "blocks": [
+        {
+          "start": "2026-11-05T09:00:00+00:00",
+          "end": "2026-11-19T09:00:00+00:00",
+          "base": {
+            "status": "COMPLETE",
+            "net_pct": 0.022831,
+            "gross_reference_pct": 1.30634,
+            "round_trips": 5,
+            "winner_count": 4,
+            "max_close_drawdown_pct": 3.387116,
+            "hold_net_pct": -19.176765,
+            "cash_pct": 0,
+            "exit_reasons": {
+              "time": 1,
+              "mean": 2,
+              "stop_signal": 1,
+              "period_end": 1
+            },
+            "blocked_entries": 0
+          },
+          "stress": {
+            "status": "COMPLETE",
+            "net_pct": -0.972428,
+            "gross_reference_pct": 1.29749,
+            "round_trips": 5,
+            "winner_count": 4,
+            "max_close_drawdown_pct": 4.156942,
+            "hold_net_pct": -19.338172,
+            "cash_pct": 0,
+            "exit_reasons": {
+              "time": 1,
+              "mean": 2,
+              "stop_signal": 1,
+              "period_end": 1
+            },
+            "blocked_entries": 0
+          }
+        },
+        {
+          "start": "2026-11-19T09:00:00+00:00",
+          "end": "2026-12-03T09:00:00+00:00",
+          "base": {
+            "status": "COMPLETE",
+            "net_pct": 1.522746,
+            "gross_reference_pct": 1.781983,
+            "round_trips": 1,
+            "winner_count": 1,
+            "max_close_drawdown_pct": 0.645645,
+            "hold_net_pct": -11.180122,
+            "cash_pct": 0,
+            "exit_reasons": {
+              "mean": 1
+            },
+            "blocked_entries": 0
+          },
+          "stress": {
+            "status": "COMPLETE",
+            "net_pct": 1.319881,
+            "gross_reference_pct": 1.780169,
+            "round_trips": 1,
+            "winner_count": 1,
+            "max_close_drawdown_pct": 0.844136,
+            "hold_net_pct": -11.357725,
+            "cash_pct": 0,
+            "exit_reasons": {
+              "mean": 1
+            },
+            "blocked_entries": 0
+          }
+        }
+      ]
+    },
+    "ETH/EUR": {
+      "status": "REJECT_HISTORICAL",
+      "bars": 720,
+      "bars_sha256": "425a5f7679e562557709c089f9b5ed5307c6adcf283449d081bc63b35aa5af0a",
+      "recovered": [],
+      "blocks": [
+        {
+          "start": "2026-11-05T09:00:00+00:00",
+          "end": "2026-11-19T09:00:00+00:00",
+          "base": {
+            "status": "COMPLETE",
+            "net_pct": -5.718142,
+            "gross_reference_pct": -4.614452,
+            "round_trips": 6,
+            "winner_count": 3,
+            "max_close_drawdown_pct": 10.091448,
+            "hold_net_pct": -23.881961,
+            "cash_pct": 0,
+            "exit_reasons": {
+              "stop_signal": 3,
+              "mean": 3
+            },
+            "blocked_entries": 0
+          },
+          "stress": {
+            "status": "COMPLETE",
+            "net_pct": -6.842768,
+            "gross_reference_pct": -4.631719,
+            "round_trips": 6,
+            "winner_count": 3,
+            "max_close_drawdown_pct": 10.629291,
+            "hold_net_pct": -24.034058,
+            "cash_pct": 0,
+            "exit_reasons": {
+              "stop_signal": 3,
+              "mean": 3
+            },
+            "blocked_entries": 0
+          }
+        },
+        {
+          "start": "2026-11-19T09:00:00+00:00",
+          "end": "2026-12-03T09:00:00+00:00",
+          "base": {
+            "status": "COMPLETE",
+            "net_pct": -5.424821,
+            "gross_reference_pct": -5.233176,
+            "round_trips": 1,
+            "winner_count": 0,
+            "max_close_drawdown_pct": 6.314006,
+            "hold_net_pct": -11.843171,
+            "cash_pct": 0,
+            "exit_reasons": {
+              "stop_signal": 1
+            },
+            "blocked_entries": 0
+          },
+          "stress": {
+            "status": "COMPLETE",
+            "net_pct": -5.613784,
+            "gross_reference_pct": -5.22795,
+            "round_trips": 1,
+            "winner_count": 0,
+            "max_close_drawdown_pct": 6.314008,
+            "hold_net_pct": -12.019308,
+            "cash_pct": 0,
+            "exit_reasons": {
+              "stop_signal": 1
+            },
+            "blocked_entries": 0
+          }
+        }
+      ]
+    },
+    "SOL/EUR": {
+      "status": "REJECT_HISTORICAL",
+      "bars": 720,
+      "bars_sha256": "d72758d4857730e48fdb927a2696a3010937dfd1fa2c1c44450ac451f2eb47b6",
+      "recovered": [],
+      "blocks": [
+        {
+          "start": "2026-11-05T09:00:00+00:00",
+          "end": "2026-11-19T09:00:00+00:00",
+          "base": {
+            "status": "COMPLETE",
+            "net_pct": -0.634848,
+            "gross_reference_pct": -0.279372,
+            "round_trips": 1,
+            "winner_count": 0,
+            "max_close_drawdown_pct": 3.006774,
+            "hold_net_pct": -21.350568,
+            "cash_pct": 0,
+            "exit_reasons": {
+              "time": 1
+            },
+            "blocked_entries": 0
+          },
+          "stress": {
+            "status": "COMPLETE",
+            "net_pct": -0.833379,
+            "gross_reference_pct": -0.279094,
+            "round_trips": 1,
+            "winner_count": 0,
+            "max_close_drawdown_pct": 3.006779,
+            "hold_net_pct": -21.507714,
+            "cash_pct": 0,
+            "exit_reasons": {
+              "time": 1
+            },
+            "blocked_entries": 0
+          }
+        },
+        {
+          "start": "2026-11-19T09:00:00+00:00",
+          "end": "2026-12-03T09:00:00+00:00",
+          "base": {
+            "status": "COMPLETE",
+            "net_pct": -10.824166,
+            "gross_reference_pct": -10.151498,
+            "round_trips": 2,
+            "winner_count": 0,
+            "max_close_drawdown_pct": 11.750945,
+            "hold_net_pct": -9.215016,
+            "cash_pct": 0,
+            "exit_reasons": {
+              "stop_signal": 2
+            },
+            "blocked_entries": 0
+          },
+          "stress": {
+            "status": "COMPLETE",
+            "net_pct": -11.180186,
+            "gross_reference_pct": -10.132311,
+            "round_trips": 2,
+            "winner_count": 0,
+            "max_close_drawdown_pct": 11.927298,
+            "hold_net_pct": -9.396405,
+            "cash_pct": 0,
+            "exit_reasons": {
+              "stop_signal": 2
+            },
+            "blocked_entries": 0
+          }
+        }
+      ]
+    }
+  }
+}
