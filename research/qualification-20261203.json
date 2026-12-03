@@ -1,0 +1,335 @@
+{
+  "version": "qualification-20261203-v1",
+  "paper_only": true,
+  "start_utc": "2026-09-10T07:00:00+00:00",
+  "end_exclusive_utc": "2026-11-05T07:00:00+00:00",
+  "block_days": 14,
+  "base_cost_each_leg": 0.0019,
+  "stress_cost_each_leg": 0.003,
+  "limitations": "Retrospective extra history, not a prospective guarantee, open-price model; actual trade eligibility, historical depth, account fee, lot steps and funding mark exactness not verified.",
+  "futures": {
+    "instrument": "MON-USDT-SWAP",
+    "quote": "USDT",
+    "closed_eval_hours": 1344,
+    "warmup_hours": 72,
+    "mark_hours": 1344,
+    "funding_records": 338,
+    "public_data_sha256": "220127ee9e223b7647d1cb8a79f8d85b695297a575cec0e2fbad255957c66971",
+    "blocks": [
+      {
+        "start_utc": "2026-09-10T07:00:00+00:00",
+        "end_utc": "2026-09-24T07:00:00+00:00",
+        "base": {
+          "net_pct": -10.016253,
+          "max_marked_drawdown_pct": 19.941355,
+          "adverse_intrabar_proxy_pct": 20.491161,
+          "fees_quote": 2.295515,
+          "actual_rate_funding_pnl_quote": -0.095597,
+          "closed_trades": 6,
+          "winning_trades": 2,
+          "long_pnl_quote": -4.558212,
+          "short_pnl_quote": -5.458041
+        },
+        "stress": {
+          "net_pct": -11.204508,
+          "max_marked_drawdown_pct": 20.475511,
+          "adverse_intrabar_proxy_pct": 21.021649,
+          "fees_quote": 3.601021,
+          "actual_rate_funding_pnl_quote": -0.094847,
+          "closed_trades": 6,
+          "winning_trades": 2,
+          "long_pnl_quote": -4.926844,
+          "short_pnl_quote": -6.277664
+        },
+        "long_cash": {
+          "net_pct": -4.968085,
+          "max_marked_drawdown_pct": 14.379681,
+          "adverse_intrabar_proxy_pct": 14.67355,
+          "fees_quote": 0.771609,
+          "actual_rate_funding_pnl_quote": -0.142676,
+          "closed_trades": 2,
+          "winning_trades": 1,
+          "long_pnl_quote": -4.968085,
+          "short_pnl_quote": 0
+        }
+      },
+      {
+        "start_utc": "2026-09-24T07:00:00+00:00",
+        "end_utc": "2026-10-08T07:00:00+00:00",
+        "base": {
+          "net_pct": -24.755921,
+          "max_marked_drawdown_pct": 40.299432,
+          "adverse_intrabar_proxy_pct": 41.418037,
+          "fees_quote": 2.249623,
+          "actual_rate_funding_pnl_quote": 0.082008,
+          "closed_trades": 7,
+          "winning_trades": 2,
+          "long_pnl_quote": -2.984396,
+          "short_pnl_quote": -21.771525
+        },
+        "stress": {
+          "net_pct": -25.94709,
+          "max_marked_drawdown_pct": 40.994568,
+          "adverse_intrabar_proxy_pct": 42.100149,
+          "fees_quote": 3.52615,
+          "actual_rate_funding_pnl_quote": 0.081303,
+          "closed_trades": 7,
+          "winning_trades": 2,
+          "long_pnl_quote": -3.453496,
+          "short_pnl_quote": -22.493594
+        },
+        "long_cash": {
+          "net_pct": -5.214529,
+          "max_marked_drawdown_pct": 18.016563,
+          "adverse_intrabar_proxy_pct": 18.094762,
+          "fees_quote": 1.146091,
+          "actual_rate_funding_pnl_quote": -0.005593,
+          "closed_trades": 3,
+          "winning_trades": 1,
+          "long_pnl_quote": -5.214529,
+          "short_pnl_quote": 0
+        }
+      },
+      {
+        "start_utc": "2026-10-08T07:00:00+00:00",
+        "end_utc": "2026-10-22T07:00:00+00:00",
+        "base": {
+          "net_pct": 7.915678,
+          "max_marked_drawdown_pct": 13.013175,
+          "adverse_intrabar_proxy_pct": 14.629952,
+          "fees_quote": 1.534001,
+          "actual_rate_funding_pnl_quote": -0.250061,
+          "closed_trades": 4,
+          "winning_trades": 2,
+          "long_pnl_quote": -6.033657,
+          "short_pnl_quote": 13.949336
+        },
+        "stress": {
+          "net_pct": 7.002503,
+          "max_marked_drawdown_pct": 13.060002,
+          "adverse_intrabar_proxy_pct": 14.629952,
+          "fees_quote": 2.411595,
+          "actual_rate_funding_pnl_quote": -0.249181,
+          "closed_trades": 4,
+          "winning_trades": 2,
+          "long_pnl_quote": -6.462981,
+          "short_pnl_quote": 13.465485
+        },
+        "long_cash": {
+          "net_pct": -5.543527,
+          "max_marked_drawdown_pct": 14.147113,
+          "adverse_intrabar_proxy_pct": 14.629952,
+          "fees_quote": 0.73895,
+          "actual_rate_funding_pnl_quote": 0.121606,
+          "closed_trades": 2,
+          "winning_trades": 0,
+          "long_pnl_quote": -5.543527,
+          "short_pnl_quote": 0
+        }
+      },
+      {
+        "start_utc": "2026-10-22T07:00:00+00:00",
+        "end_utc": "2026-11-05T07:00:00+00:00",
+        "base": {
+          "net_pct": -9.083799,
+          "max_marked_drawdown_pct": 19.546208,
+          "adverse_intrabar_proxy_pct": 20.656382,
+          "fees_quote": 2.429404,
+          "actual_rate_funding_pnl_quote": -0.027011,
+          "closed_trades": 7,
+          "winning_trades": 2,
+          "long_pnl_quote": -6.331838,
+          "short_pnl_quote": -2.751962
+        },
+        "stress": {
+          "net_pct": -10.476161,
+          "max_marked_drawdown_pct": 20.355576,
+          "adverse_intrabar_proxy_pct": 21.454582,
+          "fees_quote": 3.806957,
+          "actual_rate_funding_pnl_quote": -0.026973,
+          "closed_trades": 7,
+          "winning_trades": 2,
+          "long_pnl_quote": -6.901291,
+          "short_pnl_quote": -3.57487
+        },
+        "long_cash": {
+          "net_pct": -6.72863,
+          "max_marked_drawdown_pct": 7.410489,
+          "adverse_intrabar_proxy_pct": 8.389488,
+          "fees_quote": 1.091994,
+          "actual_rate_funding_pnl_quote": -0.027787,
+          "closed_trades": 3,
+          "winning_trades": 0,
+          "long_pnl_quote": -6.72863,
+          "short_pnl_quote": 0
+        }
+      }
+    ],
+    "gate": {
+      "status": "REJECT_HISTORICAL",
+      "reasons": [
+        "nonpositive base historical block",
+        "nonpositive stressed historical block",
+        "stressed marked drawdown above 15%"
+      ],
+      "live_enabled": false,
+      "prospective_evidence_required": true
+    }
+  },
+  "spot": {
+    "pairs": [
+      "BTC-EUR",
+      "ETH-EUR",
+      "SOL-EUR",
+      "PEPE-EUR"
+    ],
+    "quote": "EUR",
+    "planned_eval_hours_per_pair": 1344,
+    "warmup_hours": 336,
+    "coverage": {
+      "BTC-EUR": {
+        "exact_refetch": [],
+        "actual_15m_aggregations": [],
+        "missing": [
+          "2026-10-20T06:00:00+00:00"
+        ]
+      },
+      "ETH-EUR": {
+        "exact_refetch": [],
+        "actual_15m_aggregations": [],
+        "missing": [
+          "2026-10-20T06:00:00+00:00"
+        ]
+      },
+      "SOL-EUR": {
+        "exact_refetch": [],
+        "actual_15m_aggregations": [],
+        "missing": [
+          "2026-10-20T06:00:00+00:00",
+          "2026-10-20T07:00:00+00:00"
+        ]
+      },
+      "PEPE-EUR": {
+        "exact_refetch": [],
+        "actual_15m_aggregations": [],
+        "missing": [
+          "2026-10-20T06:00:00+00:00",
+          "2026-10-20T07:00:00+00:00"
+        ]
+      }
+    },
+    "public_data_sha256": "0bc2d5f6a9dfa8344095591bdc6c65e3bb80cb24071df769a0a7fa6cad974e11",
+    "blocks": [
+      {
+        "start_utc": "2026-09-10T07:00:00+00:00",
+        "end_utc": "2026-09-24T07:00:00+00:00",
+        "base": {
+          "net_pct": 10.469218,
+          "max_marked_drawdown_pct": 17.214189,
+          "closed_trades": 4,
+          "winning_trades": 1,
+          "fee_quote": 0.452947,
+          "hours_by_allocation": {
+            "BTC-EUR": 0,
+            "ETH-EUR": 96,
+            "SOL-EUR": 0,
+            "PEPE-EUR": 120,
+            "CASH": 120
+          },
+          "hold_net_pct": {
+            "BTC-EUR": 9.255573,
+            "ETH-EUR": 10.322231,
+            "SOL-EUR": 14.85829,
+            "PEPE-EUR": 29.130171
+          }
+        },
+        "stress": {
+          "net_pct": 9.501348,
+          "max_marked_drawdown_pct": 17.214189,
+          "closed_trades": 4,
+          "winning_trades": 1,
+          "fee_quote": 0.712034,
+          "hours_by_allocation": {
+            "BTC-EUR": 0,
+            "ETH-EUR": 96,
+            "SOL-EUR": 0,
+            "PEPE-EUR": 120,
+            "CASH": 120
+          },
+          "hold_net_pct": {
+            "BTC-EUR": 9.015473,
+            "ETH-EUR": 10.079787,
+            "SOL-EUR": 14.605878,
+            "PEPE-EUR": 28.846395
+          }
+        }
+      },
+      {
+        "start_utc": "2026-09-24T07:00:00+00:00",
+        "end_utc": "2026-10-08T07:00:00+00:00",
+        "base": {
+          "net_pct": -4.907144,
+          "max_marked_drawdown_pct": 8.267441,
+          "closed_trades": 4,
+          "winning_trades": 1,
+          "fee_quote": 0.444939,
+          "hours_by_allocation": {
+            "BTC-EUR": 120,
+            "ETH-EUR": 0,
+            "SOL-EUR": 120,
+            "PEPE-EUR": 72,
+            "CASH": 24
+          },
+          "hold_net_pct": {
+            "BTC-EUR": -0.179186,
+            "ETH-EUR": -3.13765,
+            "SOL-EUR": 1.686013,
+            "PEPE-EUR": -6.87348
+          }
+        },
+        "stress": {
+          "net_pct": -5.740295,
+          "max_marked_drawdown_pct": 8.870886,
+          "closed_trades": 4,
+          "winning_trades": 1,
+          "fee_quote": 0.699478,
+          "hours_by_allocation": {
+            "BTC-EUR": 120,
+            "ETH-EUR": 0,
+            "SOL-EUR": 120,
+            "PEPE-EUR": 72,
+            "CASH": 24
+          },
+          "hold_net_pct": {
+            "BTC-EUR": -0.398552,
+            "ETH-EUR": -3.350514,
+            "SOL-EUR": 1.462548,
+            "PEPE-EUR": -7.078134
+          }
+        }
+      },
+      {
+        "start_utc": "2026-10-08T07:00:00+00:00",
+        "end_utc": "2026-10-22T07:00:00+00:00",
+        "status": "UNAVAILABLE",
+        "reason": "missing 1 closed hours; first 2026-10-20T06:00:00+00:00"
+      },
+      {
+        "start_utc": "2026-10-22T07:00:00+00:00",
+        "end_utc": "2026-11-05T07:00:00+00:00",
+        "status": "UNAVAILABLE",
+        "reason": "missing 1 closed hours; first 2026-10-20T06:00:00+00:00"
+      }
+    ],
+    "gate": {
+      "status": "INCOMPLETE_BLOCKED",
+      "reasons": [
+        "missing independent block"
+      ],
+      "live_enabled": false,
+      "prospective_evidence_required": true
+    }
+  },
+  "verified_workflow_run": 47069458568,
+  "source_commit": "ae06d21769debb5a8f07fb7cadf2cfbfad9d2777"
+}
