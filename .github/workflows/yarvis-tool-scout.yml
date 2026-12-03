@@ -1,0 +1,125 @@
+name: YARVIS Tool Scout (read-only)
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/yarvis-tool-scout.yml'
+permissions:
+  contents: read
+concurrency:
+  group: yarvis-tool-scout
+  cancel-in-progress: true
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Scan public repository metadata
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        shell: python
+        run: |
+          """Metadata-only tool discovery. Never download, install, execute candidate code,
+          or access exchange/private data. Rank technical relevance, not profitability."""
+          import datetime as dt
+          import json
+          import os
+          import re
+          import sys
+          import time
+          import urllib.parse
+          import urllib.request
+          import urllib.error
+
+          KNOWN = {
+              "ccxt/ccxt": "exchange REST/WebSocket adapter",
+              "hummingbot/hummingbot": "market-making architecture",
+              "freqtrade/freqtrade": "strategy research and backtesting",
+              "nkaz001/hftbacktest": "tick replay / queue and latency models",
+              "TA-Lib/ta-lib-python": "independent indicators",
+              "nautechsystems/nautilus_trader": "event-driven market simulation",
+              "bmoscon/cryptofeed": "public market-data streams",
+          }
+          LICENSES = {"MIT","Apache-2.0","BSD-2-Clause","BSD-3-Clause","GPL-3.0","GPL-2.0","AGPL-3.0","MPL-2.0","LGPL-3.0"}
+          QUERIES = [
+              "market making orderbook stars:>50 archived:false",
+              "crypto trading backtesting language:Python stars:>100 archived:false",
+              "orderbook tick data crypto stars:>30 archived:false",
+              "topic:algorithmic-trading language:Python stars:>100 archived:false",
+          ]
+          NAME=re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
+          def request(path):
+              if not path.startswith("/"):raise ValueError("invalid path")
+              headers={"User-Agent":"YARVIS-Tool-Scout/1.0","Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"}
+              token=os.environ.get("GITHUB_TOKEN")
+              if token:headers["Authorization"]="Bearer "+token
+              req=urllib.request.Request("https://api.github.com"+path,headers=headers)
+              with urllib.request.urlopen(req,timeout=15) as r:
+                  return json.load(r)
+          def metadata(x,now):
+              name=x.get("full_name","")
+              if not NAME.fullmatch(name) or x.get("private") or x.get("archived") or x.get("disabled") or x.get("fork"):return None
+              license=(x.get("license") or {}).get("spdx_id")
+              stars=int(x.get("stargazers_count",0))
+              try:pushed=dt.datetime.fromisoformat(x["pushed_at"].replace("Z","+00:00"))
+              except (KeyError,ValueError,TypeError):return None
+              days=max(0,(now-pushed).days)
+              if days>180 or stars<30 or license not in LICENSES:return None
+              desc=str(x.get("description") or "").lower()
+              terms=sum(k in desc for k in ("market mak","backtest","order book","orderbook","market data","latency","trading","tick"))
+              # Rank only for engineering review. No profitability inference.
+              score=terms*10+min(30,stars//250)+max(0,20-days//7)
+              return {"repo":name,"url":"https://github.com/"+name,"license":license,"stars":stars,"days_since_push":days,"score":score,"status":"REVIEW_ONLY","known_purpose":KNOWN.get(name,"candidate")}
+          def scan():
+              now=dt.datetime.now(dt.timezone.utc); rows={}; errors=[]
+              for term in QUERIES:
+                  q=urllib.parse.urlencode({"q":term,"sort":"updated","order":"desc","per_page":20})
+                  try:
+                      data=request("/search/repositories?"+q)
+                      for x in data.get("items",[]):
+                          m=metadata(x,now)
+                          if m:rows[m["repo"]]=m
+                  except (urllib.error.URLError,ValueError,TimeoutError) as ex:errors.append({"query":term,"error":type(ex).__name__,"http_status":getattr(ex,"code",None)})
+                  time.sleep(.4)
+              releases={}
+              for name,purpose in KNOWN.items():
+                  try:
+                      m=metadata(request("/repos/"+name),now)
+                      if m:rows[name]=m
+                      try:
+                          rel=request("/repos/"+name+"/releases/latest")
+                          tag=str(rel.get("tag_name",""))
+                          if re.fullmatch(r"[A-Za-z0-9_.+/-]{1,100}",tag):
+                              releases[name]={"tag":tag,"published":rel.get("published_at"),"status":"REVIEW_ONLY"}
+                      except urllib.error.HTTPError as ex:
+                          if ex.code!=404:raise
+                  except (urllib.error.URLError,ValueError,TimeoutError) as ex:errors.append({"repo":name,"error":type(ex).__name__,"http_status":getattr(ex,"code",None)})
+                  time.sleep(.3)
+              ranked=sorted(rows.values(),key=lambda x:(-x["score"],x["repo"]))[:20]
+              report={"utc":now.isoformat(),"candidate_count":len(rows),"candidates":ranked,"official_project_releases":releases,"errors":errors,
+                  "execution":"METADATA_ONLY; no financial actions, no code execution, no spending"}
+              print(json.dumps(report,indent=2,ensure_ascii=True))
+              f=os.environ.get("GITHUB_STEP_SUMMARY")
+              if f:
+                  with open(f,"a",encoding="utf-8") as out:
+                      out.write("# YARVIS tool scout — "+now.isoformat()+"\n\n")
+                      out.write("Engineering candidates, not verified profitable strategies. No candidate code executed.\n\n")
+                      out.write("| Repository | License | Stars | Last push (days) | Status |\n|---|---:|---:|---:|---|\n")
+                      for r in ranked:out.write(f"| [{r['repo']}]({r['url']}) | {r['license']} | {r['stars']} | {r['days_since_push']} | REVIEW |\n")
+                      out.write(f"\nAPI errors: {len(errors)}. See job log for metadata and official release tags.\n")
+              if not rows:raise SystemExit("no usable candidate metadata")
+          def self_test():
+              now=dt.datetime(2026,12,3,tzinfo=dt.timezone.utc)
+              good={"full_name":"owner/project","description":"Market making backtest","license":{"spdx_id":"MIT"},"stargazers_count":120,"pushed_at":"2026-12-02T00:00:00Z"}
+              assert metadata(good,now)["status"]=="REVIEW_ONLY"
+              assert metadata(dict(good,private=True),now) is None
+              assert metadata(dict(good,fork=True),now) is None
+              assert metadata(dict(good,license=None),now) is None
+              assert metadata(dict(good,full_name="evil\n::error::"),now) is None
+              assert metadata(dict(good,pushed_at="2025-01-01T00:00:00Z"),now) is None
+              print("6 metadata tests passed")
+          if __name__=="__main__":
+              self_test()
+              scan()
