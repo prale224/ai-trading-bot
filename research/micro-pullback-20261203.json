@@ -1,0 +1,172 @@
+{
+  "paper_only": true,
+  "snapshot_utc": "2026-12-03T19:28:22.310000+00:00",
+  "end_utc": "2026-12-03T19:28:00+00:00",
+  "hypothesis": "dip >=0.4% from previous close t-4 to t-2; rebound >=0.1% t-2 to t-1; next open; net barriers +0.30% and -0.50%; max 5min; 0.09% taker both sides, current spread proxy, stress +0.10% each side",
+  "results": {
+    "DOT/EUR": {
+      "bars": 724,
+      "zero_volume": 507,
+      "spread_pct": 0.017,
+      "blocks": [
+        {
+          "baseline": {
+            "trades": 0,
+            "wins": 0,
+            "net_eur": 0.0,
+            "net_pct": 0.0,
+            "max_drawdown_pct": 0.0,
+            "exits": {}
+          },
+          "stress": {
+            "trades": 0,
+            "wins": 0,
+            "net_eur": 0.0,
+            "net_pct": 0.0,
+            "max_drawdown_pct": 0.0,
+            "exits": {}
+          }
+        },
+        {
+          "baseline": {
+            "trades": 0,
+            "wins": 0,
+            "net_eur": 0.0,
+            "net_pct": 0.0,
+            "max_drawdown_pct": 0.0,
+            "exits": {}
+          },
+          "stress": {
+            "trades": 0,
+            "wins": 0,
+            "net_eur": 0.0,
+            "net_pct": 0.0,
+            "max_drawdown_pct": 0.0,
+            "exits": {}
+          }
+        }
+      ],
+      "status": "NOT_QUALIFIED"
+    },
+    "ETH/EUR": {
+      "bars": 724,
+      "zero_volume": 7,
+      "spread_pct": 0.0235,
+      "blocks": [
+        {
+          "baseline": {
+            "trades": 9,
+            "wins": 4,
+            "net_eur": -0.1339,
+            "net_pct": -1.339,
+            "max_drawdown_pct": 1.731,
+            "exits": {
+              "stop": 4,
+              "target": 4,
+              "timeout": 1
+            }
+          },
+          "stress": {
+            "trades": 9,
+            "wins": 2,
+            "net_eur": -0.28541,
+            "net_pct": -2.854,
+            "max_drawdown_pct": 3.145,
+            "exits": {
+              "stop": 6,
+              "target": 1,
+              "timeout": 2
+            }
+          }
+        },
+        {
+          "baseline": {
+            "trades": 6,
+            "wins": 2,
+            "net_eur": -0.09387,
+            "net_pct": -0.939,
+            "max_drawdown_pct": 1.125,
+            "exits": {
+              "stop": 2,
+              "target": 2,
+              "timeout": 2
+            }
+          },
+          "stress": {
+            "trades": 6,
+            "wins": 2,
+            "net_eur": -0.1642,
+            "net_pct": -1.642,
+            "max_drawdown_pct": 1.642,
+            "exits": {
+              "gap_stop": 1,
+              "stop": 3,
+              "target": 1,
+              "timeout": 1
+            }
+          }
+        }
+      ],
+      "status": "NOT_QUALIFIED"
+    },
+    "SOL/EUR": {
+      "bars": 724,
+      "zero_volume": 13,
+      "spread_pct": 0.1216,
+      "blocks": [
+        {
+          "baseline": {
+            "trades": 13,
+            "wins": 3,
+            "net_eur": -0.41635,
+            "net_pct": -4.164,
+            "max_drawdown_pct": 5.05,
+            "exits": {
+              "gap_stop": 1,
+              "stop": 9,
+              "target": 2,
+              "timeout": 1
+            }
+          },
+          "stress": {
+            "trades": 13,
+            "wins": 0,
+            "net_eur": -0.63125,
+            "net_pct": -6.313,
+            "max_drawdown_pct": 6.313,
+            "exits": {
+              "gap_stop": 13
+            }
+          }
+        },
+        {
+          "baseline": {
+            "trades": 10,
+            "wins": 4,
+            "net_eur": -0.21227,
+            "net_pct": -2.123,
+            "max_drawdown_pct": 2.54,
+            "exits": {
+              "end": 1,
+              "gap_stop": 1,
+              "stop": 4,
+              "target": 2,
+              "timeout": 2
+            }
+          },
+          "stress": {
+            "trades": 10,
+            "wins": 0,
+            "net_eur": -0.48921,
+            "net_pct": -4.892,
+            "max_drawdown_pct": 4.892,
+            "exits": {
+              "gap_stop": 10
+            }
+          }
+        }
+      ],
+      "status": "NOT_QUALIFIED"
+    }
+  }
+}
