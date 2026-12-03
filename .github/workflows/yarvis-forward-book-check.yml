@@ -1,0 +1,22 @@
+name: YARVIS forward-book verification (PAPER)
+on:
+  push:
+    branches:
+      - 'paper/yarvis-filtered-ls-20261203'
+    paths:
+      - 'tools/yarvis_forward_book.py'
+      - '.github/workflows/yarvis-forward-book-check.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Deterministic checks
+        run: python3 tools/yarvis_forward_book.py --self-test
+      - name: Observe actual public EEA books (read only, no orders)
+        run: python3 tools/yarvis_forward_book.py --capture "$RUNNER_TEMP/yarvis-book-smoke.json"
