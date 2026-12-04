@@ -1,0 +1,20 @@
+name: Broad public universe trend research
+on:
+  push:
+    branches:
+      - 'paper/yarvis-filtered-ls-20261203'
+    paths:
+      - 'research/public-universe-trend-study.py'
+      - '.github/workflows/public-universe-trend-study.yml'
+permissions:
+  contents: read
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python3 research/public-universe-trend-study.py --selftest
+      - run: python3 research/public-universe-trend-study.py --output "$RUNNER_TEMP/universe-trend.json"
