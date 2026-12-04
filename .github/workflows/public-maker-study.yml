@@ -1,0 +1,17 @@
+name: Public maker execution lab
+on:
+  push:
+    branches: ['paper/yarvis-filtered-ls-20261203']
+    paths: ['research/public-maker-study.py', '.github/workflows/public-maker-study.yml', 'research/maker-lab-checkpoint-*.json']
+permissions:
+  contents: read
+jobs:
+  observe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python3 research/public-maker-study.py --selftest
+      - run: python3 research/public-maker-study.py
