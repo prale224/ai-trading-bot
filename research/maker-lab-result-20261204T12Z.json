@@ -1,0 +1,160 @@
+{
+  "run_id": 47330980037,
+  "run_url": "https://github.com/prale224/ai-trading-bot/actions/runs/47330980037",
+  "result": {
+    "instrument_results": {
+      "BTC-USD": {
+        "data_sha256": "bf90bcc514dfc7559524f935d65724cc9e332da3422e22e3dd1e79325d805abc",
+        "end_utc": "2026-12-04T12:05:53.139000+00:00",
+        "median_latency_ms": 121.81,
+        "median_spread_pct": 0.02041802,
+        "models": {
+          "queue_stress": {
+            "0.0": {
+              "actual_profit": null,
+              "closed_virtual_cycles": 0,
+              "estimated_passive_entries": 0,
+              "estimated_passive_exits": 0,
+              "expired_quotes": 1,
+              "final_inventory": 0,
+              "hypothetical_quote_attempts": 2,
+              "max_marked_drawdown_pct": 0,
+              "mean_observation_markout_pct": null,
+              "modeled_taker_liquidations": 0,
+              "net_pct": 0,
+              "winning_cycles": 0
+            },
+            "0.0005": {
+              "actual_profit": null,
+              "closed_virtual_cycles": 0,
+              "estimated_passive_entries": 0,
+              "estimated_passive_exits": 0,
+              "expired_quotes": 1,
+              "final_inventory": 0,
+              "hypothetical_quote_attempts": 2,
+              "max_marked_drawdown_pct": 0,
+              "mean_observation_markout_pct": null,
+              "modeled_taker_liquidations": 0,
+              "net_pct": 0,
+              "winning_cycles": 0
+            }
+          },
+          "strict_crossing": {
+            "0.0": {
+              "actual_profit": null,
+              "closed_virtual_cycles": 0,
+              "estimated_passive_entries": 0,
+              "estimated_passive_exits": 0,
+              "expired_quotes": 1,
+              "final_inventory": 0,
+              "hypothetical_quote_attempts": 2,
+              "max_marked_drawdown_pct": 0,
+              "mean_observation_markout_pct": null,
+              "modeled_taker_liquidations": 0,
+              "net_pct": 0,
+              "winning_cycles": 0
+            },
+            "0.0005": {
+              "actual_profit": null,
+              "closed_virtual_cycles": 0,
+              "estimated_passive_entries": 0,
+              "estimated_passive_exits": 0,
+              "expired_quotes": 1,
+              "final_inventory": 0,
+              "hypothetical_quote_attempts": 2,
+              "max_marked_drawdown_pct": 0,
+              "mean_observation_markout_pct": null,
+              "modeled_taker_liquidations": 0,
+              "net_pct": 0,
+              "winning_cycles": 0
+            }
+          }
+        },
+        "seconds": 35.6,
+        "start_utc": "2026-12-04T12:05:17.539000+00:00",
+        "status": "PAPER_EVALUATED",
+        "tape_pages": 1,
+        "trades": 5,
+        "valid_books": 32
+      },
+      "ETH-USD": {
+        "data_sha256": "df15af39835670a4641fbfdb808de9798c3c19ad66d64d17cc6d3d93f6fa0865",
+        "end_utc": "2026-12-04T12:06:32.084000+00:00",
+        "median_latency_ms": 114.785,
+        "median_spread_pct": 0.01883671,
+        "models": {
+          "queue_stress": {
+            "0.0": {
+              "actual_profit": null,
+              "closed_virtual_cycles": 0,
+              "estimated_passive_entries": 0,
+              "estimated_passive_exits": 0,
+              "expired_quotes": 1,
+              "final_inventory": 0,
+              "hypothetical_quote_attempts": 2,
+              "max_marked_drawdown_pct": 0,
+              "mean_observation_markout_pct": null,
+              "modeled_taker_liquidations": 0,
+              "net_pct": 0,
+              "winning_cycles": 0
+            },
+            "0.0005": {
+              "actual_profit": null,
+              "closed_virtual_cycles": 0,
+              "estimated_passive_entries": 0,
+              "estimated_passive_exits": 0,
+              "expired_quotes": 1,
+              "final_inventory": 0,
+              "hypothetical_quote_attempts": 2,
+              "max_marked_drawdown_pct": 0,
+              "mean_observation_markout_pct": null,
+              "modeled_taker_liquidations": 0,
+              "net_pct": 0,
+              "winning_cycles": 0
+            }
+          },
+          "strict_crossing": {
+            "0.0": {
+              "actual_profit": null,
+              "closed_virtual_cycles": 0,
+              "estimated_passive_entries": 0,
+              "estimated_passive_exits": 0,
+              "expired_quotes": 1,
+              "final_inventory": 0,
+              "hypothetical_quote_attempts": 2,
+              "max_marked_drawdown_pct": 0,
+              "mean_observation_markout_pct": null,
+              "modeled_taker_liquidations": 0,
+              "net_pct": 0,
+              "winning_cycles": 0
+            },
+            "0.0005": {
+              "actual_profit": null,
+              "closed_virtual_cycles": 0,
+              "estimated_passive_entries": 0,
+              "estimated_passive_exits": 0,
+              "expired_quotes": 1,
+              "final_inventory": 0,
+              "hypothetical_quote_attempts": 2,
+              "max_marked_drawdown_pct": 0,
+              "mean_observation_markout_pct": null,
+              "modeled_taker_liquidations": 0,
+              "net_pct": 0,
+              "winning_cycles": 0
+            }
+          }
+        },
+        "seconds": 35.687,
+        "start_utc": "2026-12-04T12:05:56.397000+00:00",
+        "status": "PAPER_EVALUATED",
+        "tape_pages": 1,
+        "trades": 1,
+        "valid_books": 32
+      }
+    },
+    "limits": "Public order book snapshots and later trade tape, not real fills. Queue stress requires crossing volume greater than displayed ahead and virtual quantity; conservative proxy, not exact queue. Fractional virtual sizes, no venue eligibility checked. End/timeout inventory liquidated with displayed depth and modeled fees. Short sample is not evidence of reliable future return.",
+    "paper_only": true,
+    "real_orders": 0,
+    "samples_target_per_market": 32
+  }
+}
