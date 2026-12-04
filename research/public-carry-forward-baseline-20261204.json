@@ -1,0 +1,121 @@
+{
+  "baseline": {
+    "BTC": {
+      "observed_ts": 1796380062717,
+      "perp": {
+        "ask": 51449.9,
+        "bid": 51449.8,
+        "ts": 1796380062717
+      },
+      "spot": {
+        "ask": 51464.2,
+        "bid": 51464.1,
+        "ts": 1796380062264
+      }
+    },
+    "ETH": {
+      "observed_ts": 1796380063302,
+      "perp": {
+        "ask": 1579.55,
+        "bid": 1579.54,
+        "ts": 1796380063302
+      },
+      "spot": {
+        "ask": 1580.22,
+        "bid": 1580.21,
+        "ts": 1796380062845
+      }
+    }
+  },
+  "limits": "Top-of-book quote proxy, fractional sizes, hypothetical fees, settled funding rate times hourly mark open; no execution, depth or liquidation assurance; no real funds. No account API.",
+  "observation": {
+    "BTC": {
+      "observed_ts": 1796380075565,
+      "perp": {
+        "ask": 51485.5,
+        "bid": 51485.4,
+        "ts": 1796380075459
+      },
+      "spot": {
+        "ask": 51516.5,
+        "bid": 51516.4,
+        "ts": 1796380075565
+      }
+    },
+    "ETH": {
+      "observed_ts": 1796380075940,
+      "perp": {
+        "ask": 1580.3,
+        "bid": 1580.29,
+        "ts": 1796380075515
+      },
+      "spot": {
+        "ask": 1581.14,
+        "bid": 1581.13,
+        "ts": 1796380075940
+      }
+    }
+  },
+  "observations": {
+    "BTC": {
+      "cost_cases": {
+        "0.001": {
+          "hypothetical_funding_pct": 0,
+          "mark_to_quote_price_pnl_pct": 0.01601679,
+          "modeled_round_trip_cost_pct": 0.19988553,
+          "net_if_closed_pct": -0.18386874,
+          "separate_collateral_proxy_pct": 99.86132
+        },
+        "0.0025": {
+          "hypothetical_funding_pct": 0,
+          "mark_to_quote_price_pnl_pct": 0.01599282,
+          "modeled_round_trip_cost_pct": 0.49896611,
+          "net_if_closed_pct": -0.48297329,
+          "separate_collateral_proxy_pct": 99.86132
+        },
+        "0.005": {
+          "hypothetical_funding_pct": 0,
+          "mark_to_quote_price_pnl_pct": 0.01595304,
+          "modeled_round_trip_cost_pct": 0.99544981,
+          "net_if_closed_pct": -0.97949677,
+          "separate_collateral_proxy_pct": 99.86132
+        }
+      },
+      "elapsed_seconds": 12.848,
+      "settled_count": 0,
+      "settlements": []
+    },
+    "ETH": {
+      "cost_cases": {
+        "0.001": {
+          "hypothetical_funding_pct": 0,
+          "mark_to_quote_price_pnl_pct": 0.00474245,
+          "modeled_round_trip_cost_pct": 0.199853,
+          "net_if_closed_pct": -0.19511055,
+          "separate_collateral_proxy_pct": 99.903816
+        },
+        "0.0025": {
+          "hypothetical_funding_pct": 0,
+          "mark_to_quote_price_pnl_pct": 0.00473536,
+          "modeled_round_trip_cost_pct": 0.49888492,
+          "net_if_closed_pct": -0.49414956,
+          "separate_collateral_proxy_pct": 99.903816
+        },
+        "0.005": {
+          "hypothetical_funding_pct": 0,
+          "mark_to_quote_price_pnl_pct": 0.00472358,
+          "modeled_round_trip_cost_pct": 0.99528782,
+          "net_if_closed_pct": -0.99056424,
+          "separate_collateral_proxy_pct": 99.903816
+        }
+      },
+      "elapsed_seconds": 12.638,
+      "settled_count": 0,
+      "settlements": []
+    }
+  },
+  "paper_only": true,
+  "virtual_units": 100,
+  "verified_run": 47316121557,
+  "source_commit": "8463354f1dec23ec39027d983672a5c8864d930e"
+}
