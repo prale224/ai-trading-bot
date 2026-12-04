@@ -1,0 +1,364 @@
+{
+  "research_only": true,
+  "actual_orders": 0,
+  "version": "public-session-reversal-v1",
+  "citation": "https://doi.org/10.3390/jrfm19090692",
+  "source": "Unauthenticated Coinbase Exchange public BTC/USD and ETH/USD OHLC, 1h",
+  "cost_per_side": [
+    0,
+    0.0002,
+    0.001,
+    0.0025
+  ],
+  "rules": "BTC 08 UTC long/cash reversal both sessions; ETH 05 UTC prior nighttime long and daytime long/cash reversal. Fixed published boundaries; no short, no personal data.",
+  "limitations": [
+    "Long/cash variant rather than exact original long-short. Source venue differs from paper's Kraken history.",
+    "Historical hypothetical opening-price executions, no historic bid/ask, depth, taxes or account fee verification. No current signal."
+  ],
+  "results": {
+    "BTC-USD": {
+      "hourly_count": 2941,
+      "data_sha256": "a307dc65df3926a247b3f7cfe6bda824b2acce41a05da4bc6560bca5a14c6afa",
+      "periods": [
+        {
+          "label": "holdout_A",
+          "from": "2026-08-01T08:00:00+00:00",
+          "to_exclusive": "2026-10-01T08:00:00+00:00",
+          "scenarios": {
+            "0": {
+              "net_pct": 10.736964,
+              "hold_net_pct": 32.354111,
+              "cash_pct": 0,
+              "max_adverse_drawdown_pct": 7.677458,
+              "position_changes": 66,
+              "closed_cycles": 33,
+              "wins": 22,
+              "cost_units": 0,
+              "long_sessions": 59,
+              "total_sessions": 122
+            },
+            "0.0002": {
+              "net_pct": 9.284841,
+              "hold_net_pct": 32.30118,
+              "cash_pct": 0,
+              "max_adverse_drawdown_pct": 8.303122,
+              "position_changes": 66,
+              "closed_cycles": 33,
+              "wins": 22,
+              "cost_units": 1.448099,
+              "long_sessions": 59,
+              "total_sessions": 122
+            },
+            "0.001": {
+              "net_pct": 3.664287,
+              "hold_net_pct": 32.089667,
+              "cash_pct": 0,
+              "max_adverse_drawdown_pct": 10.763663,
+              "position_changes": 66,
+              "closed_cycles": 33,
+              "wins": 19,
+              "cost_units": 7.049643,
+              "long_sessions": 59,
+              "total_sessions": 122
+            },
+            "0.0025": {
+              "net_pct": -6.106858,
+              "hold_net_pct": 31.693991,
+              "cash_pct": 0,
+              "max_adverse_drawdown_pct": 15.446916,
+              "position_changes": 66,
+              "closed_cycles": 33,
+              "wins": 15,
+              "cost_units": 16.773398,
+              "long_sessions": 59,
+              "total_sessions": 122
+            }
+          }
+        },
+        {
+          "label": "holdout_B",
+          "from": "2026-10-01T08:00:00+00:00",
+          "to_exclusive": "2026-12-01T08:00:00+00:00",
+          "scenarios": {
+            "0": {
+              "net_pct": -6.639023,
+              "hold_net_pct": -27.294954,
+              "cash_pct": 0,
+              "max_adverse_drawdown_pct": 21.370128,
+              "position_changes": 66,
+              "closed_cycles": 33,
+              "wins": 19,
+              "cost_units": 0,
+              "long_sessions": 65,
+              "total_sessions": 122
+            },
+            "0.0002": {
+              "net_pct": -7.86329,
+              "hold_net_pct": -27.32403,
+              "cash_pct": 0,
+              "max_adverse_drawdown_pct": 21.746648,
+              "position_changes": 66,
+              "closed_cycles": 33,
+              "wins": 19,
+              "cost_units": 1.326022,
+              "long_sessions": 65,
+              "total_sessions": 122
+            },
+            "0.001": {
+              "net_pct": -12.601909,
+              "hold_net_pct": -27.440219,
+              "cash_pct": 0,
+              "max_adverse_drawdown_pct": 23.591313,
+              "position_changes": 66,
+              "closed_cycles": 33,
+              "wins": 18,
+              "cost_units": 6.460808,
+              "long_sessions": 65,
+              "total_sessions": 122
+            },
+            "0.0025": {
+              "net_pct": -20.839842,
+              "hold_net_pct": -27.657573,
+              "cash_pct": 0,
+              "max_adverse_drawdown_pct": 27.89381,
+              "position_changes": 66,
+              "closed_cycles": 33,
+              "wins": 12,
+              "cost_units": 15.396689,
+              "long_sessions": 65,
+              "total_sessions": 122
+            }
+          }
+        },
+        {
+          "label": "full",
+          "from": "2026-08-01T08:00:00+00:00",
+          "to_exclusive": "2026-12-01T08:00:00+00:00",
+          "scenarios": {
+            "0": {
+              "net_pct": 3.385112,
+              "hold_net_pct": -3.757443,
+              "cash_pct": 0,
+              "max_adverse_drawdown_pct": 21.370128,
+              "position_changes": 132,
+              "closed_cycles": 66,
+              "wins": 41,
+              "cost_units": 0,
+              "long_sessions": 124,
+              "total_sessions": 244
+            },
+            "0.0002": {
+              "net_pct": 0.691458,
+              "hold_net_pct": -3.795933,
+              "cash_pct": 0,
+              "max_adverse_drawdown_pct": 22.733391,
+              "position_changes": 132,
+              "closed_cycles": 66,
+              "wins": 41,
+              "cost_units": 2.89724,
+              "long_sessions": 124,
+              "total_sessions": 244
+            },
+            "0.001": {
+              "net_pct": -9.399392,
+              "hold_net_pct": -3.949736,
+              "cash_pct": 0,
+              "max_adverse_drawdown_pct": 28.330745,
+              "position_changes": 132,
+              "closed_cycles": 66,
+              "wins": 37,
+              "cost_units": 13.747193,
+              "long_sessions": 124,
+              "total_sessions": 244
+            },
+            "0.0025": {
+              "net_pct": -25.67404,
+              "hold_net_pct": -4.237456,
+              "cash_pct": 0,
+              "max_adverse_drawdown_pct": 37.756046,
+              "position_changes": 132,
+              "closed_cycles": 66,
+              "wins": 27,
+              "cost_units": 31.229833,
+              "long_sessions": 124,
+              "total_sessions": 244
+            }
+          }
+        }
+      ]
+    },
+    "ETH-USD": {
+      "hourly_count": 2941,
+      "data_sha256": "3f2ae875485878fb3a0181b61620d440c228b020715bf212bfd0164d5a07fc3e",
+      "periods": [
+        {
+          "label": "holdout_A",
+          "from": "2026-08-01T05:00:00+00:00",
+          "to_exclusive": "2026-10-01T05:00:00+00:00",
+          "scenarios": {
+            "0": {
+              "net_pct": 25.989941,
+              "hold_net_pct": 44.842596,
+              "cash_pct": 0,
+              "max_adverse_drawdown_pct": 12.98247,
+              "position_changes": 64,
+              "closed_cycles": 32,
+              "wins": 25,
+              "cost_units": 0,
+              "long_sessions": 90,
+              "total_sessions": 122
+            },
+            "0.0002": {
+              "net_pct": 24.387547,
+              "hold_net_pct": 44.78467,
+              "cash_pct": 0,
+              "max_adverse_drawdown_pct": 13.329845,
+              "position_changes": 64,
+              "closed_cycles": 32,
+              "wins": 24,
+              "cost_units": 1.510011,
+              "long_sessions": 90,
+              "total_sessions": 122
+            },
+            "0.001": {
+              "net_pct": 18.179192,
+              "hold_net_pct": 44.5532,
+              "cash_pct": 0,
+              "max_adverse_drawdown_pct": 14.705533,
+              "position_changes": 64,
+              "closed_cycles": 32,
+              "wins": 21,
+              "cost_units": 7.35293,
+              "long_sessions": 90,
+              "total_sessions": 122
+            },
+            "0.0025": {
+              "net_pct": 7.36151,
+              "hold_net_pct": 44.120189,
+              "cash_pct": 0,
+              "max_adverse_drawdown_pct": 17.226373,
+              "position_changes": 64,
+              "closed_cycles": 32,
+              "wins": 18,
+              "cost_units": 17.50258,
+              "long_sessions": 90,
+              "total_sessions": 122
+            }
+          }
+        },
+        {
+          "label": "holdout_B",
+          "from": "2026-10-01T05:00:00+00:00",
+          "to_exclusive": "2026-12-01T05:00:00+00:00",
+          "scenarios": {
+            "0": {
+              "net_pct": -22.91087,
+              "hold_net_pct": -37.252822,
+              "cash_pct": 0,
+              "max_adverse_drawdown_pct": 35.555149,
+              "position_changes": 62,
+              "closed_cycles": 31,
+              "wins": 18,
+              "cost_units": 0,
+              "long_sessions": 91,
+              "total_sessions": 122
+            },
+            "0.0002": {
+              "net_pct": -23.860873,
+              "hold_net_pct": -37.277916,
+              "cash_pct": 0,
+              "max_adverse_drawdown_pct": 36.170859,
+              "position_changes": 62,
+              "closed_cycles": 31,
+              "wins": 18,
+              "cost_units": 1.098079,
+              "long_sessions": 91,
+              "total_sessions": 122
+            },
+            "0.001": {
+              "net_pct": -27.545247,
+              "hold_net_pct": -37.378191,
+              "cash_pct": 0,
+              "max_adverse_drawdown_pct": 38.575436,
+              "position_changes": 62,
+              "closed_cycles": 31,
+              "wins": 12,
+              "cost_units": 5.364372,
+              "long_sessions": 91,
+              "total_sessions": 122
+            },
+            "0.0025": {
+              "net_pct": -33.97972,
+              "hold_net_pct": -37.565776,
+              "cash_pct": 0,
+              "max_adverse_drawdown_pct": 42.842559,
+              "position_changes": 62,
+              "closed_cycles": 31,
+              "wins": 10,
+              "cost_units": 12.846434,
+              "long_sessions": 91,
+              "total_sessions": 122
+            }
+          }
+        },
+        {
+          "label": "full",
+          "from": "2026-08-01T05:00:00+00:00",
+          "to_exclusive": "2026-12-01T05:00:00+00:00",
+          "scenarios": {
+            "0": {
+              "net_pct": -2.851038,
+              "hold_net_pct": -9.092515,
+              "cash_pct": 0,
+              "max_adverse_drawdown_pct": 37.200433,
+              "position_changes": 126,
+              "closed_cycles": 63,
+              "wins": 43,
+              "cost_units": 0,
+              "long_sessions": 181,
+              "total_sessions": 244
+            },
+            "0.0002": {
+              "net_pct": -5.268603,
+              "hold_net_pct": -9.128871,
+              "cash_pct": 0,
+              "max_adverse_drawdown_pct": 38.320713,
+              "position_changes": 126,
+              "closed_cycles": 63,
+              "wins": 42,
+              "cost_units": 2.876233,
+              "long_sessions": 181,
+              "total_sessions": 244
+            },
+            "0.001": {
+              "net_pct": -14.352036,
+              "hold_net_pct": -9.274149,
+              "cash_pct": 0,
+              "max_adverse_drawdown_pct": 42.605519,
+              "position_changes": 126,
+              "closed_cycles": 63,
+              "wins": 33,
+              "cost_units": 13.694125,
+              "long_sessions": 181,
+              "total_sessions": 244
+            },
+            "0.0025": {
+              "net_pct": -29.101815,
+              "hold_net_pct": -9.545919,
+              "cash_pct": 0,
+              "max_adverse_drawdown_pct": 49.853551,
+              "position_changes": 126,
+              "closed_cycles": 63,
+              "wins": 28,
+              "cost_units": 31.29824,
+              "long_sessions": 181,
+              "total_sessions": 244
+            }
+          }
+        }
+      ]
+    }
+  },
+  "verified_run": 47295968318,
+  "locked_code_commit": "a5c45246b6d38b079a47b0cc7be2fb54f5f3333e"
+}
