@@ -1,0 +1,138 @@
+{
+  "errors": [],
+  "figures": {
+    "3": {
+      "distinct_directed_cycles": 86,
+      "fee_cases": {
+        "0.0": {
+          "best_delayed_pct": 0.24940367,
+          "best_same_snapshot_pct": 0.24940367,
+          "delayed_eligible": 203,
+          "delayed_evaluated": 203,
+          "delayed_positive": 189,
+          "observations": 3870,
+          "positive_same_snapshot": 224,
+          "snapshots_with_positive": 45
+        },
+        "0.0009": {
+          "best_delayed_pct": null,
+          "best_same_snapshot_pct": -0.02102619,
+          "delayed_eligible": 0,
+          "delayed_evaluated": 0,
+          "delayed_positive": 0,
+          "observations": 3870,
+          "positive_same_snapshot": 0,
+          "snapshots_with_positive": 0
+        },
+        "0.0019": {
+          "best_delayed_pct": null,
+          "best_same_snapshot_pct": -0.32093292,
+          "delayed_eligible": 0,
+          "delayed_evaluated": 0,
+          "delayed_positive": 0,
+          "observations": 3870,
+          "positive_same_snapshot": 0,
+          "snapshots_with_positive": 0
+        }
+      }
+    },
+    "4": {
+      "distinct_directed_cycles": 4422,
+      "fee_cases": {
+        "0.0": {
+          "best_delayed_pct": 0.18171028,
+          "best_same_snapshot_pct": 0.18171028,
+          "delayed_eligible": 191,
+          "delayed_evaluated": 191,
+          "delayed_positive": 128,
+          "observations": 198990,
+          "positive_same_snapshot": 211,
+          "snapshots_with_positive": 45
+        },
+        "0.0009": {
+          "best_delayed_pct": null,
+          "best_same_snapshot_pct": -0.17845729,
+          "delayed_eligible": 0,
+          "delayed_evaluated": 0,
+          "delayed_positive": 0,
+          "observations": 198990,
+          "positive_same_snapshot": 0,
+          "snapshots_with_positive": 0
+        },
+        "0.0019": {
+          "best_delayed_pct": null,
+          "best_same_snapshot_pct": -0.57750353,
+          "delayed_eligible": 0,
+          "delayed_evaluated": 0,
+          "delayed_positive": 0,
+          "observations": 198990,
+          "positive_same_snapshot": 0,
+          "snapshots_with_positive": 0
+        }
+      }
+    }
+  },
+  "first_utc": "2026-12-04T10:34:45.244000+00:00",
+  "last_utc": "2026-12-04T10:35:56.620000+00:00",
+  "limits": "Public quote snapshot, not depth or fills. Frozen graph; XRP excluded. Immediate cycle assumes each bid/ask is available. Delayed test uses later observed snapshots, one leg per sampling interval, imperfect proxy. Cost 0 optimistic bound, 0.09% taker assumption, 0.19% stress each leg. Sample is brief and not proof of future profit or trade compatibility.",
+  "max_active_pairs": 399,
+  "max_invalid_quotes": 0,
+  "median_request_ms": 428.53,
+  "min_active_pairs": 399,
+  "min_xrp_excluded": 3,
+  "paper_only": true,
+  "real_orders": 0,
+  "seconds_observed": 71.376,
+  "snapshot_hashes": [
+    "d2de3ee9c70cbbb5dca34d5c33b428b142f0277ca75463413ec9ea94d9748b5a",
+    "9c8320fe26f1901ab9e8f1cd43f8f2e88b431fd21efa894dd2aa7378504d7552",
+    "b722c9dbc2abdbace392ef0d71b1c77312683f56808557c84a9bbde290e91e43",
+    "d96c4eb8b4a53776432e258265248d2f99b77402b9a9f9c6feb1692faa815dd9",
+    "60c19f82f7213e2ed759d52da754cb0e185109bf964971f393f66a4a3ac70d32",
+    "8b52dae7262cd3a2d79ae8ccde3ff0d82f49b94693d316a2b96c567bc20d592d",
+    "021a00a53261e3d7f06c30fa7a9179437dcead5dc583cbef89ea2be149f17df1",
+    "367a20f36e0a2170404729311ff990b76b2e1f4d96c2ce7d103f770d3a23dd19",
+    "a2dae851b4f3fc73c51e296c1d215c57d5f6a5c3cc2225ed16da413adcb50cf7",
+    "4c53985495a5369175ba125e1d4c63f1f4afdd76cbbf749c71d5475977f9272c",
+    "d4efdce285e56b6e620772d68f76c81640808674a18ed28aec2f0de1de0cd937",
+    "9273201790bf764a2fa530c45d66fb8c71ed7adb692cdc59b2ababde6a09e6a7",
+    "a54170207639449242a0b9dbfb52b3d36d035b9bf82a170e2fb7a87cdd78d9d1",
+    "b9d04275ebe015e2f1d66b99d8ccaf79b7e5a5aa7c908e82184fcecb96c5bde1",
+    "d441c9b7d31883a32952a6ad24dd6dd77d7c43b308207fb7410a8e961f3e5eb4",
+    "195076148005a77bcdf2f1ac7d3dae44f9eda8bc717bd646a7f415c24cd1f8da",
+    "e9723778c672937a3f81139f73c1579653b3b242fc0edc3fdab28255bb4a5c51",
+    "9acaf08080cefa13f8cbe2e5de9a89eae073d7efde7e64a09e223a4282c83ec6",
+    "f2828dff10f07c86a0501f44882be6889fc1516db33df1541762e47216823a18",
+    "4c4bff5bffc35764191034cc9f9221066acfa8ab62495a0609274fbabfada72e",
+    "0d078e3e7f2c985b9326de8a730ba27bdd7dc8ce7b45493391f97b31e7fcec8d",
+    "7c206b086261f3b596d81522ff600323419c58470b8f2ea6706287ffc9f04e95",
+    "8a02c6d2076f29f7c2fb70d8807e115c5338edd8ac0960f98915f8f61cd94565",
+    "02e70f3dda83b3e7bfe9d56ce6dd6bb6c2fcfdc2e3809f2b1e452ecab8d33ca1",
+    "1a4c7e15b8dc71a2ae080f882622e8bfc6ca9d36c82933af0ffe47ade300a855",
+    "0b19f9ad5035bd50c704dff9c7dfd0bfe3ee6d66257cc94ed1712074ad2f114f",
+    "c39b341a5bba3d7e0d9bd726ca96f68ce3297725a2d4cde29e0e06abab625686",
+    "fad54dccf75f9b3e61838cca0752545d08ec71543b6f9bb7c3217fffbd9898ae",
+    "4a3d04d171f3186beddacb39a7fa55f355de85f5ae3e4d7b6b1829b74339e088",
+    "cff250d1b377a22c1c923c2df4d5dd90c37aba0064982a21450e6f1d2ff352f4",
+    "0b6c5b0c9208232f1b0f0a87fb6682a76e42a38d7d22c403d64f28d06c067438",
+    "10c11b688c8d2ed1193123d4f811f1bf7486e44bcfbc296687991fff59f167c0",
+    "a2dfd036de6bddd9e2bd7375d796a90dd6a26d3d66b22acd4772c19736c006cc",
+    "07cd832aabc049b6fef792725c06143d04404b595eb2203f593202c234d3a822",
+    "c59e6c33aa5527b3ce5d4c0d4caa0a889117b3a3b510ade87de3fab8a315d75b",
+    "ce972338227697e643c45ee79e234a73a85412e34e4385771b4fe17b0af29fac",
+    "247bcd192adc29ee517c7b809064409bee43371c51daa833c3c2aa42f77e03aa",
+    "a7896455aa7ad0b9f6ea7a8cf0b67751215ee10ac7a9b07ab8d9b2e84331d36d",
+    "809cfb2f766639cc752855336b1413239e4b4e6f61ca70ab08f5d8b49c3211ec",
+    "59d7cbc0650afec125b8cda54b352863a237b1f91843b2c77dfede73744688dd",
+    "c09b1ad13fbdcd46ca7f124fab977c69332be3cc2cda11ce7b89705f794d8dc2",
+    "5bea3c85b4b9616dc158e0a3be1d94ec515270af9bddc2fd22fd4ea09ec5aeb1",
+    "89b1df8b52ad3e93d2e456477f772a7a7adfa2f1aa2baa64b7c23aa12275f5b3",
+    "6a0fac5f7044bf9ed966a6653de96545e8cd1664cacdda4faa2e4b49226744a1",
+    "2fcaa71cb8e686f2f6ad5e7689ae7a13524a28a352e0a3d97c245bc8a7f60e24"
+  ],
+  "snapshots_requested": 45,
+  "snapshots_valid": 45,
+  "source": "Anonymous Revolut X public EEA tickers and active pair configuration",
+  "verified_run": 47317218040,
+  "source_commit": "5d6630b113d712e6e36d295b2018ace9727246e6"
+}
