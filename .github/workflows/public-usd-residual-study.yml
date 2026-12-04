@@ -1,0 +1,20 @@
+name: Residual USD public market research
+on:
+  push:
+    branches:
+      - 'paper/yarvis-filtered-ls-20261203'
+    paths:
+      - 'research/public-usd-residual-study.py'
+      - '.github/workflows/public-usd-residual-study.yml'
+permissions:
+  contents: read
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python3 research/public-usd-residual-study.py --selftest
+      - run: python3 research/public-usd-residual-study.py --output "$RUNNER_TEMP/residual.json"
