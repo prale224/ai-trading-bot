@@ -1,0 +1,902 @@
+{
+  "paper_only": true,
+  "real_orders": 0,
+  "version": "public-expanded-usd-donchian-v1",
+  "snapshot_utc": "2026-12-04T08:44:41.392000+00:00",
+  "universe": {
+    "total_tickers": 402,
+    "valid_active_except_xrp": 399,
+    "quotes": {
+      "USD": 317,
+      "EUR": 60,
+      "USDC": 22
+    },
+    "eligible_before_dedup": {
+      "USD": 29,
+      "USDC": 1
+    },
+    "selected": [
+      "NEAR/USD",
+      "STRK/USD",
+      "ALGO/USD",
+      "ENA/USD",
+      "LINK/USD",
+      "AAVE/USD",
+      "WLD/USD",
+      "PUMP/USD",
+      "QNT/USD",
+      "INJ/USD",
+      "POND/USD",
+      "UNI/USD",
+      "APT/USD",
+      "HBAR/USD",
+      "ONDO/USD",
+      "BCH/USD",
+      "FET/USD",
+      "JUP/USD",
+      "DOT/USD",
+      "TRX/USD",
+      "SHIB/USD",
+      "DASH/USD",
+      "ARB/USD",
+      "ATOM/USD"
+    ],
+    "caps": {
+      "USD": 24,
+      "USDC": 8
+    },
+    "not_selected_previous_eur_bases": [
+      "ADA",
+      "AVAX",
+      "BNB",
+      "BTC",
+      "DOGE",
+      "ETH",
+      "HYPE",
+      "ICP",
+      "LTC",
+      "PEPE",
+      "RARE",
+      "SOL",
+      "SUI",
+      "XLM"
+    ]
+  },
+  "spec": {
+    "windows_days": [
+      5,
+      20,
+      60
+    ],
+    "modeled_costs_per_side": [
+      0.0025,
+      0.005
+    ],
+    "periods": [
+      [
+        "2026-06-19T00:00:00+00:00",
+        "2026-08-14T00:00:00+00:00"
+      ],
+      [
+        "2026-08-14T00:00:00+00:00",
+        "2026-10-09T00:00:00+00:00"
+      ],
+      [
+        "2026-10-09T00:00:00+00:00",
+        "2026-12-04T00:00:00+00:00"
+      ]
+    ],
+    "filter": "min 25k quote units 24h, spread <=0.35%, current liquidity, no XRP/stable base, distinct base"
+  },
+  "results": {
+    "NEAR/USD": {
+      "source_4h_bars": 1368,
+      "daily_bars": 228,
+      "daily_sha256": "405c50e81f6589ad8b66550a176225d855e14d3c0a6c5f4fd502f0f986a83913",
+      "periods": [
+        {
+          "status": "COMPLETE",
+          "base_net_pct": -2.800309,
+          "stress_net_pct": -3.77143,
+          "hold_stress_pct": -27.410227,
+          "stress_closed_cycles": 6,
+          "stress_drawdown_pct": 7.623
+        },
+        {
+          "status": "COMPLETE",
+          "base_net_pct": 114.092957,
+          "stress_net_pct": 111.801311,
+          "hold_stress_pct": 169.696752,
+          "stress_closed_cycles": 7,
+          "stress_drawdown_pct": 22.473709
+        },
+        {
+          "status": "COMPLETE",
+          "base_net_pct": -25.72921,
+          "stress_net_pct": -26.572754,
+          "hold_stress_pct": -22.717009,
+          "stress_closed_cycles": 7,
+          "stress_drawdown_pct": 29.885181
+        }
+      ]
+    },
+    "STRK/USD": {
+      "source_4h_bars": 1368,
+      "daily_bars": 228,
+      "daily_sha256": "892745312ba715d7bb4bed7ee43118eeef002e618d1730a99378f712476789bd",
+      "periods": [
+        {
+          "status": "COMPLETE",
+          "base_net_pct": -8.318807,
+          "stress_net_pct": -9.14994,
+          "hold_stress_pct": -36.134819,
+          "stress_closed_cycles": 6,
+          "stress_drawdown_pct": 9.691161
+        },
+        {
+          "status": "COMPLETE",
+          "base_net_pct": 18.925277,
+          "stress_net_pct": 16.634844,
+          "hold_stress_pct": 139.514219,
+          "stress_closed_cycles": 11,
+          "stress_drawdown_pct": 23.849792
+        },
+        {
+          "status": "COMPLETE",
+          "base_net_pct": 0.736552,
+          "stress_net_pct": 0.052553,
+          "hold_stress_pct": -38.523987,
+          "stress_closed_cycles": 4,
+          "stress_drawdown_pct": 40.076398
+        }
+      ]
+    },
+    "ALGO/USD": {
+      "source_4h_bars": 1368,
+      "daily_bars": 228,
+      "daily_sha256": "5843c89c0a0e9275e8672399c6106a2b328a9d3b6bddc69ed0ca1d3a34969aab",
+      "periods": [
+        {
+          "status": "COMPLETE",
+          "base_net_pct": -6.190805,
+          "stress_net_pct": -7.087033,
+          "hold_stress_pct": -19.085864,
+          "stress_closed_cycles": 6,
+          "stress_drawdown_pct": 7.412058
+        },
+        {
+          "status": "COMPLETE",
+          "base_net_pct": -4.746199,
+          "stress_net_pct": -6.705,
+          "hold_stress_pct": 47.414649,
+          "stress_closed_cycles": 12,
+          "stress_drawdown_pct": 21.768274
+        },
+        {
+          "status": "COMPLETE",
+          "base_net_pct": -5.97206,
+          "stress_net_pct": -6.379423,
+          "hold_stress_pct": -20.472189,
+          "stress_closed_cycles": 3,
+          "stress_drawdown_pct": 7.352112
+        }
+      ]
+    },
+    "ENA/USD": {
+      "source_4h_bars": 1368,
+      "daily_bars": 228,
+      "daily_sha256": "9bafc8dd1c873c55f91aaa6beade4439f22a3e74b94c1c656a3ead8de009f245",
+      "periods": [
+        {
+          "status": "COMPLETE",
+          "base_net_pct": -7.102607,
+          "stress_net_pct": -8.132589,
+          "hold_stress_pct": -10.750232,
+          "stress_closed_cycles": 7,
+          "stress_drawdown_pct": 8.648854
+        },
+        {
+          "status": "COMPLETE",
+          "base_net_pct": 88.598448,
+          "stress_net_pct": 86.141827,
+          "hold_stress_pct": 137.727062,
+          "stress_closed_cycles": 8,
+          "stress_drawdown_pct": 25.376038
+        },
+        {
+          "status": "COMPLETE",
+          "base_net_pct": -12.656454,
+          "stress_net_pct": -13.166975,
+          "hold_stress_pct": -51.000928,
+          "stress_closed_cycles": 5,
+          "stress_drawdown_pct": 15.219129
+        }
+      ]
+    },
+    "LINK/USD": {
+      "source_4h_bars": 1368,
+      "daily_bars": 228,
+      "daily_sha256": "c4561e260ee77bc3caa34a06a0e39b19cf9f9aa1ff543704c03dd35fc30a66b3",
+      "periods": [
+        {
+          "status": "COMPLETE",
+          "base_net_pct": -2.899492,
+          "stress_net_pct": -4.138332,
+          "hold_stress_pct": 9.920274,
+          "stress_closed_cycles": 8,
+          "stress_drawdown_pct": 6.598099
+        },
+        {
+          "status": "COMPLETE",
+          "base_net_pct": 32.760602,
+          "stress_net_pct": 31.035262,
+          "hold_stress_pct": 41.574216,
+          "stress_closed_cycles": 8,
+          "stress_drawdown_pct": 14.588553
+        },
+        {
+          "status": "COMPLETE",
+          "base_net_pct": -6.75116,
+          "stress_net_pct": -7.27753,
+          "hold_stress_pct": -33.076939,
+          "stress_closed_cycles": 4,
+          "stress_drawdown_pct": 8.960036
+        }
+      ]
+    },
+    "AAVE/USD": {
+      "source_4h_bars": 1368,
+      "daily_bars": 228,
+      "daily_sha256": "501b047961e4187942d98dbc3d88aa256ee850b7fdfec2139e09249879cf8c6e",
+      "periods": [
+        {
+          "status": "COMPLETE",
+          "base_net_pct": -6.069478,
+          "stress_net_pct": -7.600074,
+          "hold_stress_pct": 16.353359,
+          "stress_closed_cycles": 10,
+          "stress_drawdown_pct": 16.57194
+        },
+        {
+          "status": "COMPLETE",
+          "base_net_pct": 44.443999,
+          "stress_net_pct": 42.253287,
+          "hold_stress_pct": 87.115572,
+          "stress_closed_cycles": 9,
+          "stress_drawdown_pct": 16.534236
+        },
+        {
+          "status": "COMPLETE",
+          "base_net_pct": -7.329016,
+          "stress_net_pct": -7.843943,
+          "hold_stress_pct": -44.504817,
+          "stress_closed_cycles": 4,
+          "stress_drawdown_pct": 10.040516
+        }
+      ]
+    },
+    "WLD/USD": {
+      "source_4h_bars": 1368,
+      "daily_bars": 228,
+      "daily_sha256": "b36e20410ef1e689742b41f4520a593b8bd418487ef22d4bd5921ffe2d239612",
+      "periods": [
+        {
+          "status": "COMPLETE",
+          "base_net_pct": -9.042787,
+          "stress_net_pct": -9.642532,
+          "hold_stress_pct": -47.622679,
+          "stress_closed_cycles": 5,
+          "stress_drawdown_pct": 10.810731
+        },
+        {
+          "status": "COMPLETE",
+          "base_net_pct": -13.821406,
+          "stress_net_pct": -15.658688,
+          "hold_stress_pct": 39.821287,
+          "stress_closed_cycles": 13,
+          "stress_drawdown_pct": 24.714372
+        },
+        {
+          "status": "COMPLETE",
+          "base_net_pct": -8.209244,
+          "stress_net_pct": -8.829569,
+          "hold_stress_pct": -51.577455,
+          "stress_closed_cycles": 5,
+          "stress_drawdown_pct": 9.128692
+        }
+      ]
+    },
+    "PUMP/USD": {
+      "source_4h_bars": 1368,
+      "daily_bars": 228,
+      "daily_sha256": "65254c931d9f21fc1713edbb1b6718be864d0bea39b4fda637f4d5132e32e71f",
+      "periods": [
+        {
+          "status": "COMPLETE",
+          "base_net_pct": 47.533807,
+          "stress_net_pct": 45.560654,
+          "hold_stress_pct": 98.007224,
+          "stress_closed_cycles": 8,
+          "stress_drawdown_pct": 14.756484
+        },
+        {
+          "status": "COMPLETE",
+          "base_net_pct": 33.701063,
+          "stress_net_pct": 31.757837,
+          "hold_stress_pct": 88.171945,
+          "stress_closed_cycles": 11,
+          "stress_drawdown_pct": 35.457299
+        },
+        {
+          "status": "COMPLETE",
+          "base_net_pct": -8.652542,
+          "stress_net_pct": -9.141261,
+          "hold_stress_pct": -53.393246,
+          "stress_closed_cycles": 4,
+          "stress_drawdown_pct": 11.934725
+        }
+      ]
+    },
+    "QNT/USD": {
+      "source_4h_bars": 1368,
+      "daily_bars": 228,
+      "daily_sha256": "845afd3c65f9278a8855d69ea255df86708be67e4fc2494d63c54bd49f78c773",
+      "periods": [
+        {
+          "status": "COMPLETE",
+          "base_net_pct": -3.987973,
+          "stress_net_pct": -4.712523,
+          "hold_stress_pct": -16.360552,
+          "stress_closed_cycles": 5,
+          "stress_drawdown_pct": 4.78928
+        },
+        {
+          "status": "COMPLETE",
+          "base_net_pct": 212.769103,
+          "stress_net_pct": 206.840274,
+          "hold_stress_pct": 295.148938,
+          "stress_closed_cycles": 11,
+          "stress_drawdown_pct": 32.300699
+        },
+        {
+          "status": "COMPLETE",
+          "base_net_pct": -10.91395,
+          "stress_net_pct": -11.467494,
+          "hold_stress_pct": -42.872384,
+          "stress_closed_cycles": 5,
+          "stress_drawdown_pct": 12.939926
+        }
+      ]
+    },
+    "INJ/USD": {
+      "source_4h_bars": 1368,
+      "daily_bars": 228,
+      "daily_sha256": "7e24e06261a21111e3b9937cdec706fdeada3abbad6e759e068091661d368447",
+      "periods": [
+        {
+          "status": "COMPLETE",
+          "base_net_pct": -7.332173,
+          "stress_net_pct": -8.399183,
+          "hold_stress_pct": -15.220089,
+          "stress_closed_cycles": 8,
+          "stress_drawdown_pct": 9.09713
+        },
+        {
+          "status": "COMPLETE",
+          "base_net_pct": -2.778088,
+          "stress_net_pct": -4.446235,
+          "hold_stress_pct": 44.821907,
+          "stress_closed_cycles": 10,
+          "stress_drawdown_pct": 24.10336
+        },
+        {
+          "status": "COMPLETE",
+          "base_net_pct": -7.528645,
+          "stress_net_pct": -8.517797,
+          "hold_stress_pct": -7.635513,
+          "stress_closed_cycles": 6,
+          "stress_drawdown_pct": 17.114064
+        }
+      ]
+    },
+    "POND/USD": {
+      "source_4h_bars": 1368,
+      "daily_bars": 228,
+      "daily_sha256": "814de9e033e2d900a2be0360bdf97bd166f456efabe089eb91cc2306caae5327",
+      "periods": [
+        {
+          "status": "COMPLETE",
+          "base_net_pct": -12.212137,
+          "stress_net_pct": -12.63037,
+          "hold_stress_pct": -54.924564,
+          "stress_closed_cycles": 4,
+          "stress_drawdown_pct": 12.84817
+        },
+        {
+          "status": "COMPLETE",
+          "base_net_pct": 3.132774,
+          "stress_net_pct": 1.083221,
+          "hold_stress_pct": 132.144907,
+          "stress_closed_cycles": 11,
+          "stress_drawdown_pct": 25.525244
+        },
+        {
+          "status": "COMPLETE",
+          "base_net_pct": -9.867044,
+          "stress_net_pct": -10.216417,
+          "hold_stress_pct": -48.84453,
+          "stress_closed_cycles": 3,
+          "stress_drawdown_pct": 11.587062
+        }
+      ]
+    },
+    "UNI/USD": {
+      "source_4h_bars": 1368,
+      "daily_bars": 228,
+      "daily_sha256": "4aeefd9b784383963425994a34e57d6b3d7f0a489224bcfb2a826c399f34bdae",
+      "periods": [
+        {
+          "status": "COMPLETE",
+          "base_net_pct": 4.319971,
+          "stress_net_pct": 3.143058,
+          "hold_stress_pct": 7.369897,
+          "stress_closed_cycles": 7,
+          "stress_drawdown_pct": 15.353115
+        },
+        {
+          "status": "COMPLETE",
+          "base_net_pct": 83.267856,
+          "stress_net_pct": 81.31589,
+          "hold_stress_pct": 102.451678,
+          "stress_closed_cycles": 6,
+          "stress_drawdown_pct": 23.43007
+        },
+        {
+          "status": "COMPLETE",
+          "base_net_pct": -11.404013,
+          "stress_net_pct": -12.060166,
+          "hold_stress_pct": -36.806076,
+          "stress_closed_cycles": 5,
+          "stress_drawdown_pct": 12.814651
+        }
+      ]
+    },
+    "APT/USD": {
+      "source_4h_bars": 1368,
+      "daily_bars": 228,
+      "daily_sha256": "c0c8102605b11402b1e6f47f431671cd6526792987893d53c86537c232384b03",
+      "periods": [
+        {
+          "status": "COMPLETE",
+          "base_net_pct": -2.206776,
+          "stress_net_pct": -2.975304,
+          "hold_stress_pct": -13.434389,
+          "stress_closed_cycles": 5,
+          "stress_drawdown_pct": 5.648343
+        },
+        {
+          "status": "COMPLETE",
+          "base_net_pct": -3.847903,
+          "stress_net_pct": -5.372552,
+          "hold_stress_pct": 30.215755,
+          "stress_closed_cycles": 9,
+          "stress_drawdown_pct": 19.332317
+        },
+        {
+          "status": "COMPLETE",
+          "base_net_pct": -21.232524,
+          "stress_net_pct": -21.975751,
+          "hold_stress_pct": -49.220982,
+          "stress_closed_cycles": 6,
+          "stress_drawdown_pct": 23.635952
+        }
+      ]
+    },
+    "HBAR/USD": {
+      "source_4h_bars": 1368,
+      "daily_bars": 228,
+      "daily_sha256": "c52f30cdef0e5eab21b887b3f0a9f3689f64f394828cd1576179a2f134aab669",
+      "periods": [
+        {
+          "status": "COMPLETE",
+          "base_net_pct": 0.154488,
+          "stress_net_pct": -0.344088,
+          "hold_stress_pct": -19.136755,
+          "stress_closed_cycles": 3,
+          "stress_drawdown_pct": 2.298991
+        },
+        {
+          "status": "COMPLETE",
+          "base_net_pct": 23.548933,
+          "stress_net_pct": 21.825421,
+          "hold_stress_pct": 36.746652,
+          "stress_closed_cycles": 8,
+          "stress_drawdown_pct": 21.641021
+        },
+        {
+          "status": "COMPLETE",
+          "base_net_pct": -7.060938,
+          "stress_net_pct": -7.581174,
+          "hold_stress_pct": -45.24909,
+          "stress_closed_cycles": 4,
+          "stress_drawdown_pct": 8.314576
+        }
+      ]
+    },
+    "ONDO/USD": {
+      "source_4h_bars": 1368,
+      "daily_bars": 228,
+      "daily_sha256": "240defc60f5f464eff79dca286f1baa0d472182eee380d6a1dce22cd5c042f71",
+      "periods": [
+        {
+          "status": "COMPLETE",
+          "base_net_pct": -9.048299,
+          "stress_net_pct": -10.060783,
+          "hold_stress_pct": -9.360499,
+          "stress_closed_cycles": 7,
+          "stress_drawdown_pct": 12.704408
+        },
+        {
+          "status": "COMPLETE",
+          "base_net_pct": 4.190833,
+          "stress_net_pct": 2.708765,
+          "hold_stress_pct": 39.162907,
+          "stress_closed_cycles": 9,
+          "stress_drawdown_pct": 20.358442
+        },
+        {
+          "status": "COMPLETE",
+          "base_net_pct": -8.87097,
+          "stress_net_pct": -9.474956,
+          "hold_stress_pct": -43.744304,
+          "stress_closed_cycles": 5,
+          "stress_drawdown_pct": 11.560848
+        }
+      ]
+    },
+    "BCH/USD": {
+      "source_4h_bars": 1368,
+      "daily_bars": 228,
+      "daily_sha256": "920874212bc878dcc06ec0c611c97c2e58a7374a0ebfe14a2a5282734db4b933",
+      "periods": [
+        {
+          "status": "COMPLETE",
+          "base_net_pct": -1.557226,
+          "stress_net_pct": -2.551498,
+          "hold_stress_pct": 2.382186,
+          "stress_closed_cycles": 6,
+          "stress_drawdown_pct": 10.687917
+        },
+        {
+          "status": "COMPLETE",
+          "base_net_pct": 13.045754,
+          "stress_net_pct": 11.115245,
+          "hold_stress_pct": 29.988415,
+          "stress_closed_cycles": 9,
+          "stress_drawdown_pct": 16.03056
+        },
+        {
+          "status": "COMPLETE",
+          "base_net_pct": -5.885799,
+          "stress_net_pct": -6.487689,
+          "hold_stress_pct": -23.904962,
+          "stress_closed_cycles": 4,
+          "stress_drawdown_pct": 9.281224
+        }
+      ]
+    },
+    "FET/USD": {
+      "source_4h_bars": 1368,
+      "daily_bars": 228,
+      "daily_sha256": "31eb719e7480971b647d0bbe2e491a85ae03982b1131f551334a221a9c41730e",
+      "periods": [
+        {
+          "status": "COMPLETE",
+          "base_net_pct": -7.182293,
+          "stress_net_pct": -7.827974,
+          "hold_stress_pct": -31.990503,
+          "stress_closed_cycles": 5,
+          "stress_drawdown_pct": 8.42154
+        },
+        {
+          "status": "COMPLETE",
+          "base_net_pct": 18.573573,
+          "stress_net_pct": 16.671517,
+          "hold_stress_pct": 57.809699,
+          "stress_closed_cycles": 9,
+          "stress_drawdown_pct": 20.743332
+        },
+        {
+          "status": "COMPLETE",
+          "base_net_pct": -13.672481,
+          "stress_net_pct": -14.157916,
+          "hold_stress_pct": -46.034736,
+          "stress_closed_cycles": 5,
+          "stress_drawdown_pct": 14.827382
+        }
+      ]
+    },
+    "JUP/USD": {
+      "source_4h_bars": 1368,
+      "daily_bars": 228,
+      "daily_sha256": "8a9e3ee1a3ad0e6806b84169d67ba5cdfbf9c72a5084b89a5f656504ee4c81db",
+      "periods": [
+        {
+          "status": "COMPLETE",
+          "base_net_pct": -2.927739,
+          "stress_net_pct": -3.987425,
+          "hold_stress_pct": -13.763323,
+          "stress_closed_cycles": 7,
+          "stress_drawdown_pct": 13.371903
+        },
+        {
+          "status": "COMPLETE",
+          "base_net_pct": 16.985199,
+          "stress_net_pct": 15.206317,
+          "hold_stress_pct": 94.985121,
+          "stress_closed_cycles": 9,
+          "stress_drawdown_pct": 20.260318
+        },
+        {
+          "status": "COMPLETE",
+          "base_net_pct": -23.663233,
+          "stress_net_pct": -24.569144,
+          "hold_stress_pct": -30.107202,
+          "stress_closed_cycles": 8,
+          "stress_drawdown_pct": 25.229099
+        }
+      ]
+    },
+    "DOT/USD": {
+      "source_4h_bars": 1368,
+      "daily_bars": 228,
+      "daily_sha256": "9be70e8238a4caaee47ef77cba0d3e14c9bf1fd0f0b67b2ae2b33d3f50db1387",
+      "periods": [
+        {
+          "status": "COMPLETE",
+          "base_net_pct": 1.14664,
+          "stress_net_pct": 0.633293,
+          "hold_stress_pct": -21.493539,
+          "stress_closed_cycles": 3,
+          "stress_drawdown_pct": 3.651598
+        },
+        {
+          "status": "COMPLETE",
+          "base_net_pct": -12.018072,
+          "stress_net_pct": -13.689413,
+          "hold_stress_pct": 39.640484,
+          "stress_closed_cycles": 11,
+          "stress_drawdown_pct": 31.384842
+        },
+        {
+          "status": "COMPLETE",
+          "base_net_pct": -5.681784,
+          "stress_net_pct": -6.093468,
+          "hold_stress_pct": -41.587974,
+          "stress_closed_cycles": 3,
+          "stress_drawdown_pct": 6.88878
+        }
+      ]
+    },
+    "TRX/USD": {
+      "source_4h_bars": 1368,
+      "daily_bars": 228,
+      "daily_sha256": "ccd105b565d446dab1de7ed2616b4a3acee0531d0f80f0461b09d990f05ad029",
+      "periods": [
+        {
+          "status": "COMPLETE",
+          "base_net_pct": -2.138615,
+          "stress_net_pct": -3.598227,
+          "hold_stress_pct": 3.281461,
+          "stress_closed_cycles": 9,
+          "stress_drawdown_pct": 4.679065
+        },
+        {
+          "status": "COMPLETE",
+          "base_net_pct": -2.98545,
+          "stress_net_pct": -4.278975,
+          "hold_stress_pct": -1.480764,
+          "stress_closed_cycles": 8,
+          "stress_drawdown_pct": 5.956727
+        },
+        {
+          "status": "COMPLETE",
+          "base_net_pct": -7.324322,
+          "stress_net_pct": -8.230455,
+          "hold_stress_pct": -15.865267,
+          "stress_closed_cycles": 6,
+          "stress_drawdown_pct": 8.370646
+        }
+      ]
+    },
+    "SHIB/USD": {
+      "source_4h_bars": 1368,
+      "daily_bars": 228,
+      "daily_sha256": "9ade623bc9887dbdaba5b5156308b27d744923dcce377436e94a6bfa5f3cc2ab",
+      "periods": [
+        {
+          "status": "COMPLETE",
+          "base_net_pct": -6.601906,
+          "stress_net_pct": -7.467107,
+          "hold_stress_pct": -7.484496,
+          "stress_closed_cycles": 6,
+          "stress_drawdown_pct": 10.096353
+        },
+        {
+          "status": "COMPLETE",
+          "base_net_pct": -14.0106,
+          "stress_net_pct": -15.396482,
+          "hold_stress_pct": 17.699093,
+          "stress_closed_cycles": 9,
+          "stress_drawdown_pct": 21.3138
+        },
+        {
+          "status": "COMPLETE",
+          "base_net_pct": -8.794111,
+          "stress_net_pct": -9.519365,
+          "hold_stress_pct": -34.414584,
+          "stress_closed_cycles": 6,
+          "stress_drawdown_pct": 9.977921
+        }
+      ]
+    },
+    "DASH/USD": {
+      "source_4h_bars": 1368,
+      "daily_bars": 228,
+      "daily_sha256": "301de343230657c3b7fc9fd6dbdcd8c50b637d391773685afac90995284a81da",
+      "periods": [
+        {
+          "status": "COMPLETE",
+          "base_net_pct": -3.804462,
+          "stress_net_pct": -4.533543,
+          "hold_stress_pct": -15.145396,
+          "stress_closed_cycles": 5,
+          "stress_drawdown_pct": 5.488225
+        },
+        {
+          "status": "COMPLETE",
+          "base_net_pct": 20.427569,
+          "stress_net_pct": 18.359303,
+          "hold_stress_pct": 65.342787,
+          "stress_closed_cycles": 10,
+          "stress_drawdown_pct": 41.827886
+        },
+        {
+          "status": "COMPLETE",
+          "base_net_pct": -14.178244,
+          "stress_net_pct": -14.908793,
+          "hold_stress_pct": -36.931889,
+          "stress_closed_cycles": 6,
+          "stress_drawdown_pct": 16.273776
+        }
+      ]
+    },
+    "ARB/USD": {
+      "source_4h_bars": 1368,
+      "daily_bars": 228,
+      "daily_sha256": "d06c9442cc5fa8a35f96ac63ba0a5928c09c1a4bbbb4e92814387b050f4eeb99",
+      "periods": [
+        {
+          "status": "COMPLETE",
+          "base_net_pct": -5.722234,
+          "stress_net_pct": -6.46243,
+          "hold_stress_pct": -12.717771,
+          "stress_closed_cycles": 5,
+          "stress_drawdown_pct": 10.944797
+        },
+        {
+          "status": "COMPLETE",
+          "base_net_pct": 46.549723,
+          "stress_net_pct": 43.923494,
+          "hold_stress_pct": 126.974172,
+          "stress_closed_cycles": 10,
+          "stress_drawdown_pct": 26.469319
+        },
+        {
+          "status": "COMPLETE",
+          "base_net_pct": -9.033608,
+          "stress_net_pct": -9.751783,
+          "hold_stress_pct": -31.436045,
+          "stress_closed_cycles": 6,
+          "stress_drawdown_pct": 11.999523
+        }
+      ]
+    },
+    "ATOM/USD": {
+      "source_4h_bars": 1368,
+      "daily_bars": 228,
+      "daily_sha256": "131373427291d39aea961804c17f9d9795dc81e43889242ecf78958dba4bed0b",
+      "periods": [
+        {
+          "status": "COMPLETE",
+          "base_net_pct": 1.372562,
+          "stress_net_pct": 0.867819,
+          "hold_stress_pct": -17.854845,
+          "stress_closed_cycles": 3,
+          "stress_drawdown_pct": 2.488648
+        },
+        {
+          "status": "COMPLETE",
+          "base_net_pct": -10.713728,
+          "stress_net_pct": -12.359477,
+          "hold_stress_pct": 16.21521,
+          "stress_closed_cycles": 11,
+          "stress_drawdown_pct": 25.371196
+        },
+        {
+          "status": "COMPLETE",
+          "base_net_pct": -19.900641,
+          "stress_net_pct": -20.767754,
+          "hold_stress_pct": -37.486776,
+          "stress_closed_cycles": 7,
+          "stress_drawdown_pct": 21.549663
+        }
+      ]
+    }
+  },
+  "aggregates": {
+    "USD": [
+      {
+        "selected": 24,
+        "complete": 24,
+        "positive": 4,
+        "mean_net_pct": -3.119482,
+        "mean_hold_pct": -10.524006,
+        "closed_cycles": 144
+      },
+      {
+        "selected": 24,
+        "complete": 24,
+        "positive": 16,
+        "mean_net_pct": 27.531958,
+        "mean_hold_pct": 78.287611,
+        "closed_cycles": 229
+      },
+      {
+        "selected": 24,
+        "complete": 24,
+        "positive": 1,
+        "mean_net_pct": -11.455793,
+        "mean_hold_pct": -36.97537,
+        "closed_cycles": 121
+      }
+    ],
+    "USDC": [
+      {
+        "selected": 0,
+        "complete": 0,
+        "positive": 0,
+        "mean_net_pct": null,
+        "mean_hold_pct": null,
+        "closed_cycles": 0
+      },
+      {
+        "selected": 0,
+        "complete": 0,
+        "positive": 0,
+        "mean_net_pct": null,
+        "mean_hold_pct": null,
+        "closed_cycles": 0
+      },
+      {
+        "selected": 0,
+        "complete": 0,
+        "positive": 0,
+        "mean_net_pct": null,
+        "mean_hold_pct": null,
+        "closed_cycles": 0
+      }
+    ]
+  },
+  "positive_all_three": [],
+  "positive_recent_two": [
+    "STRK/USD"
+  ],
+  "complete_all_three": 24,
+  "limitations": [
+    "Present-day liquidity selects surviving markets retrospectively. Multiple comparisons; positive history does not qualify financial decisions.",
+    "No actual execution, user holdings, account-specific costs, or trading connection. USD and USDC kept separate. No borrowing."
+  ],
+  "verified_run": 47300168016,
+  "code_commit": "0a7eb9d868694e496f88132e9d05c3981abfadb9"
+}
