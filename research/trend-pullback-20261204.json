@@ -1,0 +1,473 @@
+{
+  "version": "trend-pullback-reclaim-v1",
+  "paper_only": true,
+  "actual_orders": 0,
+  "actual_pnl_eur": null,
+  "spec": {
+    "pairs": [
+      "BTC/EUR",
+      "ETH/EUR",
+      "SOL/EUR",
+      "PEPE/EUR"
+    ],
+    "virtual_eur_per_pair": 10,
+    "warmup_hours": 168,
+    "train_blocks": 2,
+    "holdout_blocks": 2,
+    "start": "2026-10-09T00:00:00+00:00",
+    "end": "2026-12-04T00:00:00+00:00",
+    "block_days": 14,
+    "cost_per_side": [
+      0.0019,
+      0.003
+    ],
+    "trend": "SMA72>SMA168 and prior close>SMA168",
+    "dip_range_pct": [
+      -4,
+      -1
+    ],
+    "reclaim": "close above preceding bar high, both bars traded",
+    "exit": "previous close -1% or +3%, 24h or trend lost, next-open; final bar liquidation mark"
+  },
+  "limitations": [
+    "Historical OHLC opens are hypothetical, not executable quotes; current pair sizes only; historical spread/depth unknown.",
+    "All-in cost assumptions, not actual verified account fees. No actual assets, orders, or leverage.",
+    "No tuning, last two separate blocks are historical holdout, not future proof."
+  ],
+  "results": {
+    "BTC/EUR": {
+      "bars": 1511,
+      "bars_sha256": "63d8db72d90770dedceb43dd7acfdb6b02fdf878395ca315a2f3b8d521e0fb84",
+      "recovered": 0,
+      "blocks": [
+        {
+          "role": "discovery",
+          "start": "2026-10-09T00:00:00+00:00",
+          "end": "2026-10-23T00:00:00+00:00",
+          "base": {
+            "status": "INCOMPLETE",
+            "missing": 1,
+            "first_missing": "2026-10-20T06:00:00+00:00"
+          },
+          "stress": {
+            "status": "INCOMPLETE",
+            "missing": 1,
+            "first_missing": "2026-10-20T06:00:00+00:00"
+          }
+        },
+        {
+          "role": "discovery",
+          "start": "2026-10-23T00:00:00+00:00",
+          "end": "2026-11-06T00:00:00+00:00",
+          "base": {
+            "status": "INCOMPLETE",
+            "missing": 1,
+            "first_missing": "2026-10-20T06:00:00+00:00"
+          },
+          "stress": {
+            "status": "INCOMPLETE",
+            "missing": 1,
+            "first_missing": "2026-10-20T06:00:00+00:00"
+          }
+        },
+        {
+          "role": "holdout",
+          "start": "2026-11-06T00:00:00+00:00",
+          "end": "2026-11-20T00:00:00+00:00",
+          "base": {
+            "status": "COMPLETE",
+            "net_pct": 0,
+            "closed_trades": 0,
+            "wins": 0,
+            "max_adverse_drawdown_pct": 0,
+            "modeled_cost_quote": 0,
+            "hold_net_pct": -16.929877,
+            "cash_benchmark_pct": 0,
+            "unpriced_attempts": 0,
+            "size_rejections": 0,
+            "exit_reasons": {}
+          },
+          "stress": {
+            "status": "COMPLETE",
+            "net_pct": 0,
+            "closed_trades": 0,
+            "wins": 0,
+            "max_adverse_drawdown_pct": 0,
+            "modeled_cost_quote": 0,
+            "hold_net_pct": -17.112618,
+            "cash_benchmark_pct": 0,
+            "unpriced_attempts": 0,
+            "size_rejections": 0,
+            "exit_reasons": {}
+          }
+        },
+        {
+          "role": "holdout",
+          "start": "2026-11-20T00:00:00+00:00",
+          "end": "2026-12-04T00:00:00+00:00",
+          "base": {
+            "status": "COMPLETE",
+            "net_pct": -3.371209,
+            "closed_trades": 3,
+            "wins": 0,
+            "max_adverse_drawdown_pct": 3.659891,
+            "modeled_cost_quote": 0.112127,
+            "hold_net_pct": -13.85985,
+            "cash_benchmark_pct": 0,
+            "unpriced_attempts": 0,
+            "size_rejections": 0,
+            "exit_reasons": {
+              "trend_lost": 2,
+              "stop_signal": 1
+            }
+          },
+          "stress": {
+            "status": "COMPLETE",
+            "net_pct": -4.006896,
+            "closed_trades": 3,
+            "wins": 0,
+            "max_adverse_drawdown_pct": 4.293683,
+            "modeled_cost_quote": 0.176466,
+            "hold_net_pct": -14.048661,
+            "cash_benchmark_pct": 0,
+            "unpriced_attempts": 0,
+            "size_rejections": 0,
+            "exit_reasons": {
+              "trend_lost": 2,
+              "stop_signal": 1
+            }
+          }
+        }
+      ],
+      "status": "INCOMPLETE_BLOCKED"
+    },
+    "ETH/EUR": {
+      "bars": 1511,
+      "bars_sha256": "d22769ea9f17b46e5b83ef25f8f18d50340b1b7a16bfe0b3527f7e54228ebd2b",
+      "recovered": 0,
+      "blocks": [
+        {
+          "role": "discovery",
+          "start": "2026-10-09T00:00:00+00:00",
+          "end": "2026-10-23T00:00:00+00:00",
+          "base": {
+            "status": "INCOMPLETE",
+            "missing": 1,
+            "first_missing": "2026-10-20T06:00:00+00:00"
+          },
+          "stress": {
+            "status": "INCOMPLETE",
+            "missing": 1,
+            "first_missing": "2026-10-20T06:00:00+00:00"
+          }
+        },
+        {
+          "role": "discovery",
+          "start": "2026-10-23T00:00:00+00:00",
+          "end": "2026-11-06T00:00:00+00:00",
+          "base": {
+            "status": "INCOMPLETE",
+            "missing": 1,
+            "first_missing": "2026-10-20T06:00:00+00:00"
+          },
+          "stress": {
+            "status": "INCOMPLETE",
+            "missing": 1,
+            "first_missing": "2026-10-20T06:00:00+00:00"
+          }
+        },
+        {
+          "role": "holdout",
+          "start": "2026-11-06T00:00:00+00:00",
+          "end": "2026-11-20T00:00:00+00:00",
+          "base": {
+            "status": "COMPLETE",
+            "net_pct": 0,
+            "closed_trades": 0,
+            "wins": 0,
+            "max_adverse_drawdown_pct": 0,
+            "modeled_cost_quote": 0,
+            "hold_net_pct": -19.921892,
+            "cash_benchmark_pct": 0,
+            "unpriced_attempts": 0,
+            "size_rejections": 0,
+            "exit_reasons": {}
+          },
+          "stress": {
+            "status": "COMPLETE",
+            "net_pct": 0,
+            "closed_trades": 0,
+            "wins": 0,
+            "max_adverse_drawdown_pct": 0,
+            "modeled_cost_quote": 0,
+            "hold_net_pct": -20.097858,
+            "cash_benchmark_pct": 0,
+            "unpriced_attempts": 0,
+            "size_rejections": 0,
+            "exit_reasons": {}
+          }
+        },
+        {
+          "role": "holdout",
+          "start": "2026-11-20T00:00:00+00:00",
+          "end": "2026-12-04T00:00:00+00:00",
+          "base": {
+            "status": "COMPLETE",
+            "net_pct": -2.926754,
+            "closed_trades": 2,
+            "wins": 0,
+            "max_adverse_drawdown_pct": 2.926754,
+            "modeled_cost_quote": 0.074896,
+            "hold_net_pct": -7.230268,
+            "cash_benchmark_pct": 0,
+            "unpriced_attempts": 0,
+            "size_rejections": 0,
+            "exit_reasons": {
+              "stop_signal": 2
+            }
+          },
+          "stress": {
+            "status": "COMPLETE",
+            "net_pct": -3.352942,
+            "closed_trades": 2,
+            "wins": 0,
+            "max_adverse_drawdown_pct": 3.352942,
+            "modeled_cost_quote": 0.117999,
+            "hold_net_pct": -7.434146,
+            "cash_benchmark_pct": 0,
+            "unpriced_attempts": 0,
+            "size_rejections": 0,
+            "exit_reasons": {
+              "stop_signal": 2
+            }
+          }
+        }
+      ],
+      "status": "INCOMPLETE_BLOCKED"
+    },
+    "SOL/EUR": {
+      "bars": 1510,
+      "bars_sha256": "71429e604651d2e541d0fbba20411e66f6f3d8cbe3ce27c995778c9e86538f64",
+      "recovered": 0,
+      "blocks": [
+        {
+          "role": "discovery",
+          "start": "2026-10-09T00:00:00+00:00",
+          "end": "2026-10-23T00:00:00+00:00",
+          "base": {
+            "status": "INCOMPLETE",
+            "missing": 2,
+            "first_missing": "2026-10-20T06:00:00+00:00"
+          },
+          "stress": {
+            "status": "INCOMPLETE",
+            "missing": 2,
+            "first_missing": "2026-10-20T06:00:00+00:00"
+          }
+        },
+        {
+          "role": "discovery",
+          "start": "2026-10-23T00:00:00+00:00",
+          "end": "2026-11-06T00:00:00+00:00",
+          "base": {
+            "status": "INCOMPLETE",
+            "missing": 2,
+            "first_missing": "2026-10-20T06:00:00+00:00"
+          },
+          "stress": {
+            "status": "INCOMPLETE",
+            "missing": 2,
+            "first_missing": "2026-10-20T06:00:00+00:00"
+          }
+        },
+        {
+          "role": "holdout",
+          "start": "2026-11-06T00:00:00+00:00",
+          "end": "2026-11-20T00:00:00+00:00",
+          "base": {
+            "status": "COMPLETE",
+            "net_pct": 0,
+            "closed_trades": 0,
+            "wins": 0,
+            "max_adverse_drawdown_pct": 0,
+            "modeled_cost_quote": 0,
+            "hold_net_pct": -16.49816,
+            "cash_benchmark_pct": 0,
+            "unpriced_attempts": 0,
+            "size_rejections": 0,
+            "exit_reasons": {}
+          },
+          "stress": {
+            "status": "COMPLETE",
+            "net_pct": 0,
+            "closed_trades": 0,
+            "wins": 0,
+            "max_adverse_drawdown_pct": 0,
+            "modeled_cost_quote": 0,
+            "hold_net_pct": -16.681613,
+            "cash_benchmark_pct": 0,
+            "unpriced_attempts": 0,
+            "size_rejections": 0,
+            "exit_reasons": {}
+          }
+        },
+        {
+          "role": "holdout",
+          "start": "2026-11-20T00:00:00+00:00",
+          "end": "2026-12-04T00:00:00+00:00",
+          "base": {
+            "status": "COMPLETE",
+            "net_pct": -3.506731,
+            "closed_trades": 7,
+            "wins": 1,
+            "max_adverse_drawdown_pct": 5.067646,
+            "modeled_cost_quote": 0.259222,
+            "hold_net_pct": -5.164109,
+            "cash_benchmark_pct": 0,
+            "unpriced_attempts": 0,
+            "size_rejections": 0,
+            "exit_reasons": {
+              "stop_signal": 2,
+              "trend_lost": 4,
+              "target_signal": 1
+            }
+          },
+          "stress": {
+            "status": "COMPLETE",
+            "net_pct": -4.981356,
+            "closed_trades": 7,
+            "wins": 1,
+            "max_adverse_drawdown_pct": 5.899382,
+            "modeled_cost_quote": 0.40617,
+            "hold_net_pct": -5.372491,
+            "cash_benchmark_pct": 0,
+            "unpriced_attempts": 0,
+            "size_rejections": 0,
+            "exit_reasons": {
+              "stop_signal": 2,
+              "trend_lost": 4,
+              "target_signal": 1
+            }
+          }
+        }
+      ],
+      "status": "INCOMPLETE_BLOCKED"
+    },
+    "PEPE/EUR": {
+      "bars": 1510,
+      "bars_sha256": "969117db8be81fa6a22996cc343ed4af5875c4cbb7ca95f2b67470079574cdc9",
+      "recovered": 0,
+      "blocks": [
+        {
+          "role": "discovery",
+          "start": "2026-10-09T00:00:00+00:00",
+          "end": "2026-10-23T00:00:00+00:00",
+          "base": {
+            "status": "INCOMPLETE",
+            "missing": 2,
+            "first_missing": "2026-10-20T06:00:00+00:00"
+          },
+          "stress": {
+            "status": "INCOMPLETE",
+            "missing": 2,
+            "first_missing": "2026-10-20T06:00:00+00:00"
+          }
+        },
+        {
+          "role": "discovery",
+          "start": "2026-10-23T00:00:00+00:00",
+          "end": "2026-11-06T00:00:00+00:00",
+          "base": {
+            "status": "INCOMPLETE",
+            "missing": 2,
+            "first_missing": "2026-10-20T06:00:00+00:00"
+          },
+          "stress": {
+            "status": "INCOMPLETE",
+            "missing": 2,
+            "first_missing": "2026-10-20T06:00:00+00:00"
+          }
+        },
+        {
+          "role": "holdout",
+          "start": "2026-11-06T00:00:00+00:00",
+          "end": "2026-11-20T00:00:00+00:00",
+          "base": {
+            "status": "COMPLETE",
+            "net_pct": 2.328595,
+            "closed_trades": 7,
+            "wins": 3,
+            "max_adverse_drawdown_pct": 6.374757,
+            "modeled_cost_quote": 0.2647,
+            "hold_net_pct": -21.137963,
+            "cash_benchmark_pct": 0,
+            "unpriced_attempts": 0,
+            "size_rejections": 0,
+            "exit_reasons": {
+              "stop_signal": 4,
+              "target_signal": 3
+            }
+          },
+          "stress": {
+            "status": "COMPLETE",
+            "net_pct": 0.764797,
+            "closed_trades": 7,
+            "wins": 3,
+            "max_adverse_drawdown_pct": 6.990644,
+            "modeled_cost_quote": 0.414709,
+            "hold_net_pct": -21.311218,
+            "cash_benchmark_pct": 0,
+            "unpriced_attempts": 0,
+            "size_rejections": 0,
+            "exit_reasons": {
+              "stop_signal": 4,
+              "target_signal": 3
+            }
+          }
+        },
+        {
+          "role": "holdout",
+          "start": "2026-11-20T00:00:00+00:00",
+          "end": "2026-12-04T00:00:00+00:00",
+          "base": {
+            "status": "COMPLETE",
+            "net_pct": -1.786716,
+            "closed_trades": 4,
+            "wins": 1,
+            "max_adverse_drawdown_pct": 4.47795,
+            "modeled_cost_quote": 0.151279,
+            "hold_net_pct": -9.624357,
+            "cash_benchmark_pct": 0,
+            "unpriced_attempts": 0,
+            "size_rejections": 0,
+            "exit_reasons": {
+              "stop_signal": 2,
+              "target_signal": 1,
+              "trend_lost": 1
+            }
+          },
+          "stress": {
+            "status": "COMPLETE",
+            "net_pct": -2.647207,
+            "closed_trades": 4,
+            "wins": 1,
+            "max_adverse_drawdown_pct": 4.687872,
+            "modeled_cost_quote": 0.237814,
+            "hold_net_pct": -9.822963,
+            "cash_benchmark_pct": 0,
+            "unpriced_attempts": 0,
+            "size_rejections": 0,
+            "exit_reasons": {
+              "stop_signal": 2,
+              "target_signal": 1,
+              "trend_lost": 1
+            }
+          }
+        }
+      ],
+      "status": "INCOMPLETE_BLOCKED"
+    }
+  },
+  "verified_workflow_run": 47290638360,
+  "locked_code_commit": "589832c9afa0451fdd0c13a4b804dd4227c580c5"
+}
