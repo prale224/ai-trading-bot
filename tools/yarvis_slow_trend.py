@@ -39,7 +39,8 @@ def insert(rows,x,a,b,ms):
     t=int(x["start"])
     if not a<=t<b:return
     o,h,l,c,v=map(float,(x["open"],x["high"],x["low"],x["close"],x["volume"]))
-    if t%ms or not all(math.isfinite(y) for y in (o,h,l,c,v)) or not 0<l<=min(o,c)<=max(o,c)<=h or v<0:raise ValueError("invalid candle")
+    if t%ms:raise ValueError("unaligned candle interval "+str(ms//60000)+"m (offset "+str(t%ms)+"ms)")
+    if not all(math.isfinite(y) for y in (o,h,l,c,v)) or not 0<l<=min(o,c)<=max(o,c)<=h or v<0:raise ValueError("invalid OHLCV bounds")
     k=(t,o,h,l,c,v)
     if t in rows and rows[t]!=k:raise ValueError("conflicting candle")
     rows[t]=k
@@ -74,7 +75,11 @@ def daily(pair,a,b):
             if e.code!=400:raise
             detail[str(interval)]="HTTP_400_UNSUPPORTED"
             continue
-    raise ValueError("no usable candle interval")
+        except ValueError as e:
+            if interval==60:raise
+            detail[str(interval)]=str(e)[:100]
+            continue
+    raise ValueError("no usable candle interval: "+str(detail))
 
 def cfg(raw,pair):
     c=raw[pair]
