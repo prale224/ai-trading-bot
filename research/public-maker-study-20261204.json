@@ -1,0 +1,158 @@
+{
+  "instrument_results": {
+    "BTC-USD": {
+      "data_sha256": "cf2ddd042bbea272f4e166bed2e3e9a76a581a61c6601e0b43142abc23bc2a38",
+      "end_utc": "2026-12-04T11:03:03.185000+00:00",
+      "median_latency_ms": 189.685,
+      "median_spread_pct": 0.02517796,
+      "models": {
+        "queue_stress": {
+          "0.0": {
+            "actual_profit": null,
+            "closed_virtual_cycles": 0,
+            "estimated_passive_entries": 0,
+            "estimated_passive_exits": 0,
+            "expired_quotes": 2,
+            "final_inventory": 0,
+            "hypothetical_quote_attempts": 3,
+            "max_marked_drawdown_pct": 0,
+            "mean_observation_markout_pct": null,
+            "modeled_taker_liquidations": 0,
+            "net_pct": 0,
+            "winning_cycles": 0
+          },
+          "0.0005": {
+            "actual_profit": null,
+            "closed_virtual_cycles": 0,
+            "estimated_passive_entries": 0,
+            "estimated_passive_exits": 0,
+            "expired_quotes": 2,
+            "final_inventory": 0,
+            "hypothetical_quote_attempts": 3,
+            "max_marked_drawdown_pct": 0,
+            "mean_observation_markout_pct": null,
+            "modeled_taker_liquidations": 0,
+            "net_pct": 0,
+            "winning_cycles": 0
+          }
+        },
+        "strict_crossing": {
+          "0.0": {
+            "actual_profit": null,
+            "closed_virtual_cycles": 0,
+            "estimated_passive_entries": 0,
+            "estimated_passive_exits": 0,
+            "expired_quotes": 2,
+            "final_inventory": 0,
+            "hypothetical_quote_attempts": 3,
+            "max_marked_drawdown_pct": 0,
+            "mean_observation_markout_pct": null,
+            "modeled_taker_liquidations": 0,
+            "net_pct": 0,
+            "winning_cycles": 0
+          },
+          "0.0005": {
+            "actual_profit": null,
+            "closed_virtual_cycles": 0,
+            "estimated_passive_entries": 0,
+            "estimated_passive_exits": 0,
+            "expired_quotes": 2,
+            "final_inventory": 0,
+            "hypothetical_quote_attempts": 3,
+            "max_marked_drawdown_pct": 0,
+            "mean_observation_markout_pct": null,
+            "modeled_taker_liquidations": 0,
+            "net_pct": 0,
+            "winning_cycles": 0
+          }
+        }
+      },
+      "seconds": 35.607,
+      "start_utc": "2026-12-04T11:02:27.578000+00:00",
+      "status": "PAPER_EVALUATED",
+      "tape_pages": 1,
+      "trades": 1,
+      "valid_books": 32
+    },
+    "ETH-USD": {
+      "data_sha256": "b87ec503156939209a8a55480b06feccde67f5a2814f68f4311ec4c4c0757b05",
+      "end_utc": "2026-12-04T11:03:42.162000+00:00",
+      "median_latency_ms": 176.535,
+      "median_spread_pct": 0.01981527,
+      "models": {
+        "queue_stress": {
+          "0.0": {
+            "actual_profit": null,
+            "closed_virtual_cycles": 0,
+            "estimated_passive_entries": 0,
+            "estimated_passive_exits": 0,
+            "expired_quotes": 0,
+            "final_inventory": 0,
+            "hypothetical_quote_attempts": 0,
+            "max_marked_drawdown_pct": 0,
+            "mean_observation_markout_pct": null,
+            "modeled_taker_liquidations": 0,
+            "net_pct": 0,
+            "winning_cycles": 0
+          },
+          "0.0005": {
+            "actual_profit": null,
+            "closed_virtual_cycles": 0,
+            "estimated_passive_entries": 0,
+            "estimated_passive_exits": 0,
+            "expired_quotes": 0,
+            "final_inventory": 0,
+            "hypothetical_quote_attempts": 0,
+            "max_marked_drawdown_pct": 0,
+            "mean_observation_markout_pct": null,
+            "modeled_taker_liquidations": 0,
+            "net_pct": 0,
+            "winning_cycles": 0
+          }
+        },
+        "strict_crossing": {
+          "0.0": {
+            "actual_profit": null,
+            "closed_virtual_cycles": 0,
+            "estimated_passive_entries": 0,
+            "estimated_passive_exits": 0,
+            "expired_quotes": 0,
+            "final_inventory": 0,
+            "hypothetical_quote_attempts": 0,
+            "max_marked_drawdown_pct": 0,
+            "mean_observation_markout_pct": null,
+            "modeled_taker_liquidations": 0,
+            "net_pct": 0,
+            "winning_cycles": 0
+          },
+          "0.0005": {
+            "actual_profit": null,
+            "closed_virtual_cycles": 0,
+            "estimated_passive_entries": 0,
+            "estimated_passive_exits": 0,
+            "expired_quotes": 0,
+            "final_inventory": 0,
+            "hypothetical_quote_attempts": 0,
+            "max_marked_drawdown_pct": 0,
+            "mean_observation_markout_pct": null,
+            "modeled_taker_liquidations": 0,
+            "net_pct": 0,
+            "winning_cycles": 0
+          }
+        }
+      },
+      "seconds": 35.647,
+      "start_utc": "2026-12-04T11:03:06.515000+00:00",
+      "status": "PAPER_EVALUATED",
+      "tape_pages": 1,
+      "trades": 4,
+      "valid_books": 32
+    }
+  },
+  "limits": "Public order book snapshots and later trade tape, not real fills. Queue stress requires crossing volume greater than displayed ahead and virtual quantity; conservative proxy, not exact queue. Fractional virtual sizes, no venue eligibility checked. End/timeout inventory liquidated with displayed depth and modeled fees. Short sample is not evidence of reliable future return.",
+  "paper_only": true,
+  "real_orders": 0,
+  "samples_target_per_market": 32,
+  "verified_run": 47321491444,
+  "source_commit": "33e52ee6674b8aa8aaea20932d6213b537c2b14f"
+}
