@@ -1,0 +1,22 @@
+name: YARVIS trend-pullback historical validation (PAPER)
+on:
+  push:
+    branches:
+      - 'paper/yarvis-filtered-ls-20261203'
+    paths:
+      - '.github/workflows/yarvis-trend-pullback-check.yml'
+      - 'tools/yarvis_trend_pullback.py'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Synthetic safety checks
+        run: python3 tools/yarvis_trend_pullback.py --self-test
+      - name: Public EEA historical PAPER research
+        run: python3 tools/yarvis_trend_pullback.py --output "$RUNNER_TEMP/trend-pullback.json"
