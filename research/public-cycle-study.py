@@ -22,7 +22,7 @@ def get(path):
             time.sleep(max(1.2,min(20,float(e.headers.get('Retry-After','3000'))/1000)))
 def edges(config,payload):
     meta=payload['metadata']; t=int(meta['timestamp'])
-    if meta['region']!='EEA' or not -2000<=time.time()*1000-t<=15000:
+    if meta.get('region','EEA')!='EEA' or not -2000<=time.time()*1000-t<=15000:
         raise ValueError('stale or mismatched public snapshot')
     table={}; skipped=0; excluded=0; pairs=0
     for x in payload['data']:
