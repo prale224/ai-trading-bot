@@ -1,0 +1,541 @@
+{
+  "version": "slow-28d-5d-v1",
+  "paper_only": true,
+  "real_orders": 0,
+  "actual_pnl_eur": null,
+  "mode": "historical",
+  "spec": {
+    "start": "2026-06-19T00:00:00+00:00",
+    "end": "2026-12-04T00:00:00+00:00",
+    "warmup_days": 28,
+    "review_days": 5,
+    "capital_eur_each": 10,
+    "entry": "positive prior 28-day close trend and close above mean",
+    "cost_per_side": [
+      0.0019,
+      0.003
+    ],
+    "pairs": [
+      "BTC/EUR",
+      "ETH/EUR",
+      "SOL/EUR",
+      "PEPE/EUR"
+    ],
+    "notes": "No future prices or use of live capital; modeled 0.19/0.30% all-in costs per side; no guaranteed fills. Independent sleeves, not actual portfolio."
+  },
+  "results": {
+    "BTC/EUR": {
+      "complete_daily_bars": 196,
+      "bars_sha256": "e478ba2bc878015a2851a474046b27085bcc91943889b77075bfe58b176d2756",
+      "source_interval_min": 240,
+      "valid_source_bars": 1176,
+      "missing_days": 0,
+      "attempts": {
+        "1440": "unaligned candle interval 1440m (offset 82800000ms)"
+      },
+      "blocks": [
+        {
+          "start": "2026-06-19T00:00:00+00:00",
+          "end": "2026-08-14T00:00:00+00:00",
+          "base": {
+            "status": "COMPLETE",
+            "net_pct": -4.012132,
+            "cash_eur": 9.59878681,
+            "open_virtual_units": 0,
+            "closed_trades": 2,
+            "winning_trades": 0,
+            "max_adverse_drawdown_pct": 7.473166,
+            "modeled_cost_eur": 0.07494429,
+            "days_long": 20,
+            "days_cash": 36,
+            "hold_net_pct": -0.183251,
+            "unpriced_attempts": 0,
+            "size_rejections": 0,
+            "position_changes": 4
+          },
+          "stress": {
+            "status": "COMPLETE",
+            "net_pct": -4.433458,
+            "cash_eur": 9.55665419,
+            "open_virtual_units": 0,
+            "closed_trades": 2,
+            "winning_trades": 0,
+            "max_adverse_drawdown_pct": 7.676376,
+            "modeled_cost_eur": 0.11807336,
+            "days_long": 20,
+            "days_cash": 36,
+            "hold_net_pct": -0.402597,
+            "unpriced_attempts": 0,
+            "size_rejections": 0,
+            "position_changes": 4
+          }
+        },
+        {
+          "start": "2026-08-14T00:00:00+00:00",
+          "end": "2026-10-09T00:00:00+00:00",
+          "base": {
+            "status": "COMPLETE",
+            "net_pct": -3.993412,
+            "cash_eur": 9.60065883,
+            "open_virtual_units": 0,
+            "closed_trades": 2,
+            "winning_trades": 0,
+            "max_adverse_drawdown_pct": 9.799773,
+            "modeled_cost_eur": 0.07509657,
+            "days_long": 41,
+            "days_cash": 15,
+            "hold_net_pct": 31.931056,
+            "unpriced_attempts": 0,
+            "size_rejections": 0,
+            "position_changes": 4
+          },
+          "stress": {
+            "status": "COMPLETE",
+            "net_pct": -4.41505,
+            "cash_eur": 9.55849502,
+            "open_virtual_units": 0,
+            "closed_trades": 2,
+            "winning_trades": 0,
+            "max_adverse_drawdown_pct": 9.9983,
+            "modeled_cost_eur": 0.11831855,
+            "days_long": 41,
+            "days_cash": 15,
+            "hold_net_pct": 31.640958,
+            "unpriced_attempts": 0,
+            "size_rejections": 0,
+            "position_changes": 4
+          }
+        },
+        {
+          "start": "2026-10-09T00:00:00+00:00",
+          "end": "2026-12-04T00:00:00+00:00",
+          "base": {
+            "status": "COMPLETE",
+            "net_pct": -0.037094,
+            "cash_eur": 9.99629055,
+            "open_virtual_units": 0,
+            "closed_trades": 1,
+            "winning_trades": 0,
+            "max_adverse_drawdown_pct": 4.867328,
+            "modeled_cost_eur": 0.03799048,
+            "days_long": 10,
+            "days_cash": 46,
+            "hold_net_pct": -33.223864,
+            "unpriced_attempts": 0,
+            "size_rejections": 0,
+            "position_changes": 2
+          },
+          "stress": {
+            "status": "COMPLETE",
+            "net_pct": -0.256758,
+            "cash_eur": 9.9743242,
+            "open_virtual_units": 0,
+            "closed_trades": 1,
+            "winning_trades": 0,
+            "max_adverse_drawdown_pct": 4.867336,
+            "modeled_cost_eur": 0.0599193,
+            "days_long": 10,
+            "days_cash": 46,
+            "hold_net_pct": -33.370662,
+            "unpriced_attempts": 0,
+            "size_rejections": 0,
+            "position_changes": 2
+          }
+        }
+      ]
+    },
+    "ETH/EUR": {
+      "complete_daily_bars": 196,
+      "bars_sha256": "c7750dc9212d34606c422007b127a02528dd77bfc1a7a55306ca785bf5aeb638",
+      "source_interval_min": 240,
+      "valid_source_bars": 1176,
+      "missing_days": 0,
+      "attempts": {
+        "1440": "unaligned candle interval 1440m (offset 82800000ms)"
+      },
+      "blocks": [
+        {
+          "start": "2026-06-19T00:00:00+00:00",
+          "end": "2026-08-14T00:00:00+00:00",
+          "base": {
+            "status": "COMPLETE",
+            "net_pct": 5.624311,
+            "cash_eur": 10.56243111,
+            "open_virtual_units": 0,
+            "closed_trades": 1,
+            "winning_trades": 1,
+            "max_adverse_drawdown_pct": 7.868398,
+            "modeled_cost_eur": 0.03907077,
+            "days_long": 40,
+            "days_cash": 16,
+            "hold_net_pct": 9.039501,
+            "unpriced_attempts": 0,
+            "size_rejections": 0,
+            "position_changes": 2
+          },
+          "stress": {
+            "status": "COMPLETE",
+            "net_pct": 5.39219,
+            "cash_eur": 10.53921899,
+            "open_virtual_units": 0,
+            "closed_trades": 1,
+            "winning_trades": 1,
+            "max_adverse_drawdown_pct": 7.868395,
+            "modeled_cost_eur": 0.06162302,
+            "days_long": 40,
+            "days_cash": 16,
+            "hold_net_pct": 8.799873,
+            "unpriced_attempts": 0,
+            "size_rejections": 0,
+            "position_changes": 2
+          }
+        },
+        {
+          "start": "2026-08-14T00:00:00+00:00",
+          "end": "2026-10-09T00:00:00+00:00",
+          "base": {
+            "status": "COMPLETE",
+            "net_pct": -4.111741,
+            "cash_eur": 9.58882593,
+            "open_virtual_units": 0,
+            "closed_trades": 2,
+            "winning_trades": 1,
+            "max_adverse_drawdown_pct": 8.089816,
+            "modeled_cost_eur": 0.07549021,
+            "days_long": 40,
+            "days_cash": 16,
+            "hold_net_pct": 34.382209,
+            "unpriced_attempts": 0,
+            "size_rejections": 0,
+            "position_changes": 4
+          },
+          "stress": {
+            "status": "COMPLETE",
+            "net_pct": -4.53272,
+            "cash_eur": 9.54672795,
+            "open_virtual_units": 0,
+            "closed_trades": 2,
+            "winning_trades": 1,
+            "max_adverse_drawdown_pct": 8.291792,
+            "modeled_cost_eur": 0.11893481,
+            "days_long": 40,
+            "days_cash": 16,
+            "hold_net_pct": 34.08688,
+            "unpriced_attempts": 0,
+            "size_rejections": 0,
+            "position_changes": 4
+          }
+        },
+        {
+          "start": "2026-10-09T00:00:00+00:00",
+          "end": "2026-12-04T00:00:00+00:00",
+          "base": {
+            "status": "COMPLETE",
+            "net_pct": 0,
+            "cash_eur": 10,
+            "open_virtual_units": 0,
+            "closed_trades": 0,
+            "winning_trades": 0,
+            "max_adverse_drawdown_pct": 0,
+            "modeled_cost_eur": 0,
+            "days_long": 0,
+            "days_cash": 56,
+            "hold_net_pct": -32.673479,
+            "unpriced_attempts": 0,
+            "size_rejections": 0,
+            "position_changes": 0
+          },
+          "stress": {
+            "status": "COMPLETE",
+            "net_pct": 0,
+            "cash_eur": 10,
+            "open_virtual_units": 0,
+            "closed_trades": 0,
+            "winning_trades": 0,
+            "max_adverse_drawdown_pct": 0,
+            "modeled_cost_eur": 0,
+            "days_long": 0,
+            "days_cash": 56,
+            "hold_net_pct": -32.82145,
+            "unpriced_attempts": 0,
+            "size_rejections": 0,
+            "position_changes": 0
+          }
+        }
+      ]
+    },
+    "SOL/EUR": {
+      "complete_daily_bars": 196,
+      "bars_sha256": "d07563a1bdf439e5dc65c8dec6be5439b09d80105e24fc7dc97902b036281a3a",
+      "source_interval_min": 240,
+      "valid_source_bars": 1176,
+      "missing_days": 0,
+      "attempts": {
+        "1440": "unaligned candle interval 1440m (offset 82800000ms)"
+      },
+      "blocks": [
+        {
+          "start": "2026-06-19T00:00:00+00:00",
+          "end": "2026-08-14T00:00:00+00:00",
+          "base": {
+            "status": "COMPLETE",
+            "net_pct": -8.63088,
+            "cash_eur": 9.13691203,
+            "open_virtual_units": 0,
+            "closed_trades": 1,
+            "winning_trades": 0,
+            "max_adverse_drawdown_pct": 11.227761,
+            "modeled_cost_eur": 0.03635688,
+            "days_long": 15,
+            "days_cash": 41,
+            "hold_net_pct": 8.195904,
+            "unpriced_attempts": 0,
+            "size_rejections": 0,
+            "position_changes": 2
+          },
+          "stress": {
+            "status": "COMPLETE",
+            "net_pct": -8.831677,
+            "cash_eur": 9.1168323,
+            "open_virtual_units": 0,
+            "closed_trades": 1,
+            "winning_trades": 0,
+            "max_adverse_drawdown_pct": 11.422853,
+            "modeled_cost_eur": 0.05734268,
+            "days_long": 15,
+            "days_cash": 41,
+            "hold_net_pct": 7.958134,
+            "unpriced_attempts": 0,
+            "size_rejections": 0,
+            "position_changes": 2
+          }
+        },
+        {
+          "start": "2026-08-14T00:00:00+00:00",
+          "end": "2026-10-09T00:00:00+00:00",
+          "base": {
+            "status": "COMPLETE",
+            "net_pct": 19.462332,
+            "cash_eur": 11.94623316,
+            "open_virtual_units": 0,
+            "closed_trades": 2,
+            "winning_trades": 2,
+            "max_adverse_drawdown_pct": 12.759307,
+            "modeled_cost_eur": 0.07982847,
+            "days_long": 51,
+            "days_cash": 5,
+            "hold_net_pct": 47.273816,
+            "unpriced_attempts": 0,
+            "size_rejections": 0,
+            "position_changes": 4
+          },
+          "stress": {
+            "status": "COMPLETE",
+            "net_pct": 18.937763,
+            "cash_eur": 11.89377635,
+            "open_virtual_units": 0,
+            "closed_trades": 2,
+            "winning_trades": 2,
+            "max_adverse_drawdown_pct": 12.759263,
+            "modeled_cost_eur": 0.12576154,
+            "days_long": 51,
+            "days_cash": 5,
+            "hold_net_pct": 46.950074,
+            "unpriced_attempts": 0,
+            "size_rejections": 0,
+            "position_changes": 4
+          }
+        },
+        {
+          "start": "2026-10-09T00:00:00+00:00",
+          "end": "2026-12-04T00:00:00+00:00",
+          "base": {
+            "status": "COMPLETE",
+            "net_pct": 0,
+            "cash_eur": 10,
+            "open_virtual_units": 0,
+            "closed_trades": 0,
+            "winning_trades": 0,
+            "max_adverse_drawdown_pct": 0,
+            "modeled_cost_eur": 0,
+            "days_long": 0,
+            "days_cash": 56,
+            "hold_net_pct": -35.194573,
+            "unpriced_attempts": 0,
+            "size_rejections": 0,
+            "position_changes": 0
+          },
+          "stress": {
+            "status": "COMPLETE",
+            "net_pct": 0,
+            "cash_eur": 10,
+            "open_virtual_units": 0,
+            "closed_trades": 0,
+            "winning_trades": 0,
+            "max_adverse_drawdown_pct": 0,
+            "modeled_cost_eur": 0,
+            "days_long": 0,
+            "days_cash": 56,
+            "hold_net_pct": -35.337058,
+            "unpriced_attempts": 0,
+            "size_rejections": 0,
+            "position_changes": 0
+          }
+        }
+      ]
+    },
+    "PEPE/EUR": {
+      "complete_daily_bars": 196,
+      "bars_sha256": "2429f841029bedbecf18be514f63089f37b60413ec989723008e7fd121991b52",
+      "source_interval_min": 240,
+      "valid_source_bars": 1176,
+      "missing_days": 0,
+      "attempts": {
+        "1440": "unaligned candle interval 1440m (offset 82800000ms)"
+      },
+      "blocks": [
+        {
+          "start": "2026-06-19T00:00:00+00:00",
+          "end": "2026-08-14T00:00:00+00:00",
+          "base": {
+            "status": "COMPLETE",
+            "net_pct": -7.257366,
+            "cash_eur": 9.27426337,
+            "open_virtual_units": 0,
+            "closed_trades": 2,
+            "winning_trades": 0,
+            "max_adverse_drawdown_pct": 11.866257,
+            "modeled_cost_eur": 0.07219144,
+            "days_long": 20,
+            "days_cash": 36,
+            "hold_net_pct": -6.628377,
+            "unpriced_attempts": 0,
+            "size_rejections": 0,
+            "position_changes": 4
+          },
+          "stress": {
+            "status": "COMPLETE",
+            "net_pct": -7.664549,
+            "cash_eur": 9.23354513,
+            "open_virtual_units": 0,
+            "closed_trades": 2,
+            "winning_trades": 0,
+            "max_adverse_drawdown_pct": 12.253209,
+            "modeled_cost_eur": 0.11373888,
+            "days_long": 20,
+            "days_cash": 36,
+            "hold_net_pct": -6.833565,
+            "unpriced_attempts": 0,
+            "size_rejections": 0,
+            "position_changes": 4
+          }
+        },
+        {
+          "start": "2026-08-14T00:00:00+00:00",
+          "end": "2026-10-09T00:00:00+00:00",
+          "base": {
+            "status": "COMPLETE",
+            "net_pct": -34.562134,
+            "cash_eur": 6.54378662,
+            "open_virtual_units": 0,
+            "closed_trades": 2,
+            "winning_trades": 0,
+            "max_adverse_drawdown_pct": 37.704725,
+            "modeled_cost_eur": 0.06330918,
+            "days_long": 36,
+            "days_cash": 20,
+            "hold_net_pct": 45.878953,
+            "unpriced_attempts": 0,
+            "size_rejections": 0,
+            "position_changes": 4
+          },
+          "stress": {
+            "status": "COMPLETE",
+            "net_pct": -34.849469,
+            "cash_eur": 6.51505314,
+            "open_virtual_units": 0,
+            "closed_trades": 2,
+            "winning_trades": 0,
+            "max_adverse_drawdown_pct": 37.978265,
+            "modeled_cost_eur": 0.09975402,
+            "days_long": 36,
+            "days_cash": 20,
+            "hold_net_pct": 45.558396,
+            "unpriced_attempts": 0,
+            "size_rejections": 0,
+            "position_changes": 4
+          }
+        },
+        {
+          "start": "2026-10-09T00:00:00+00:00",
+          "end": "2026-12-04T00:00:00+00:00",
+          "base": {
+            "status": "COMPLETE",
+            "net_pct": -5.140509,
+            "cash_eur": 9.48594914,
+            "open_virtual_units": 0,
+            "closed_trades": 2,
+            "winning_trades": 0,
+            "max_adverse_drawdown_pct": 19.08906,
+            "modeled_cost_eur": 0.07307816,
+            "days_long": 25,
+            "days_cash": 31,
+            "hold_net_pct": -10.406502,
+            "unpriced_attempts": 0,
+            "size_rejections": 0,
+            "position_changes": 4
+          },
+          "stress": {
+            "status": "COMPLETE",
+            "net_pct": -5.556959,
+            "cash_eur": 9.44430414,
+            "open_virtual_units": 0,
+            "closed_trades": 2,
+            "winning_trades": 0,
+            "max_adverse_drawdown_pct": 19.089087,
+            "modeled_cost_eur": 0.11513498,
+            "days_long": 25,
+            "days_cash": 31,
+            "hold_net_pct": -10.603396,
+            "unpriced_attempts": 0,
+            "size_rejections": 0,
+            "position_changes": 4
+          }
+        }
+      ]
+    }
+  },
+  "aggregates": [
+    {
+      "role": "reference",
+      "start": "2026-06-19T00:00:00+00:00",
+      "end": "2026-08-14T00:00:00+00:00",
+      "complete": true,
+      "equal_sleeve_stress_net_pct": -3.884374,
+      "equal_sleeve_hold_pct": 2.380461,
+      "total_closed_trades": 6
+    },
+    {
+      "role": "holdout",
+      "start": "2026-08-14T00:00:00+00:00",
+      "end": "2026-10-09T00:00:00+00:00",
+      "complete": true,
+      "equal_sleeve_stress_net_pct": -6.214869,
+      "equal_sleeve_hold_pct": 39.559077,
+      "total_closed_trades": 8
+    },
+    {
+      "role": "holdout",
+      "start": "2026-10-09T00:00:00+00:00",
+      "end": "2026-12-04T00:00:00+00:00",
+      "complete": true,
+      "equal_sleeve_stress_net_pct": -1.453429,
+      "equal_sleeve_hold_pct": -28.033141,
+      "total_closed_trades": 3
+    }
+  ],
+  "gate": "REJECT_HOLDOUT",
+  "verified_workflow_run": 47291400132,
+  "locked_strategy_commit": "4d4a3aa22fc42879c6717b1e593201c43ca54691",
+  "data_compatibility_commit": "c65c21ab3353bc4e11d11e643cd5f9ae83d42173"
+}
