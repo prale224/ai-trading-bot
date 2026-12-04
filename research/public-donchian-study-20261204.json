@@ -1,0 +1,239 @@
+{
+  "source": "Kraken public BTC/USD daily OHLC, no auth",
+  "paper_reference": "SFI Working Paper 25-80; SSRN 5209907",
+  "paper_only": true,
+  "real_orders": 0,
+  "data_days": 455,
+  "data_sha256": "c5d009070ac3cc5b1ee3b47f0c5df362565ff14aa01a635d152e4e1b60387743",
+  "windows": [
+    5,
+    20,
+    60
+  ],
+  "model": "equal-weight independent long/cash sleeves, close signals next-open execution, ratcheting midpoint, no volatility sizing",
+  "cost_assumptions_per_side": [
+    0.0025,
+    0.005
+  ],
+  "periods": [
+    {
+      "label": "post_publication_1",
+      "from": "2025-11-01",
+      "to_exclusive": "2026-05-01",
+      "base": {
+        "net_pct": -17.048588,
+        "max_adverse_drawdown_pct": 19.224975,
+        "hold_net_pct": -30.688713,
+        "cash_pct": 0,
+        "closed_cycles": 27,
+        "sleeves": {
+          "5": {
+            "net_pct": -29.360188,
+            "entries": 20,
+            "closed_cycles": 20,
+            "wins": 4,
+            "marked_dd_pct": 30.388984,
+            "modeled_cost": 8.198149
+          },
+          "20": {
+            "net_pct": -13.36291,
+            "entries": 5,
+            "closed_cycles": 5,
+            "wins": 1,
+            "marked_dd_pct": 22.969571,
+            "modeled_cost": 2.267024
+          },
+          "60": {
+            "net_pct": -8.422667,
+            "entries": 2,
+            "closed_cycles": 2,
+            "wins": 1,
+            "marked_dd_pct": 11.633568,
+            "modeled_cost": 0.932143
+          }
+        }
+      },
+      "stress": {
+        "net_pct": -20.306152,
+        "max_adverse_drawdown_pct": 21.914494,
+        "hold_net_pct": -31.034409,
+        "cash_pct": 0,
+        "closed_cycles": 27,
+        "sleeves": {
+          "5": {
+            "net_pct": -36.082548,
+            "entries": 20,
+            "closed_cycles": 20,
+            "wins": 4,
+            "marked_dd_pct": 36.821309,
+            "modeled_cost": 15.645689
+          },
+          "20": {
+            "net_pct": -15.502018,
+            "entries": 5,
+            "closed_cycles": 5,
+            "wins": 1,
+            "marked_dd_pct": 24.494898,
+            "modeled_cost": 4.480019
+          },
+          "60": {
+            "net_pct": -9.33389,
+            "entries": 2,
+            "closed_cycles": 2,
+            "wins": 1,
+            "marked_dd_pct": 12.512841,
+            "modeled_cost": 1.855115
+          }
+        }
+      }
+    },
+    {
+      "label": "post_publication_2",
+      "from": "2026-05-01",
+      "to_exclusive": "2026-12-01",
+      "base": {
+        "net_pct": -0.69556,
+        "max_adverse_drawdown_pct": 11.603685,
+        "hold_net_pct": -22.370854,
+        "cash_pct": 0,
+        "closed_cycles": 24,
+        "sleeves": {
+          "5": {
+            "net_pct": -11.762099,
+            "entries": 18,
+            "closed_cycles": 18,
+            "wins": 5,
+            "marked_dd_pct": 24.416687,
+            "modeled_cost": 9.038845
+          },
+          "20": {
+            "net_pct": 1.383598,
+            "entries": 4,
+            "closed_cycles": 4,
+            "wins": 1,
+            "marked_dd_pct": 13.078381,
+            "modeled_cost": 2.029049
+          },
+          "60": {
+            "net_pct": 8.29182,
+            "entries": 2,
+            "closed_cycles": 2,
+            "wins": 1,
+            "marked_dd_pct": 11.806727,
+            "modeled_cost": 0.985762
+          }
+        }
+      },
+      "stress": {
+        "net_pct": -4.255472,
+        "max_adverse_drawdown_pct": 12.722395,
+        "hold_net_pct": -22.758037,
+        "cash_pct": 0,
+        "closed_cycles": 24,
+        "sleeves": {
+          "5": {
+            "net_pct": -19.356737,
+            "entries": 18,
+            "closed_cycles": 18,
+            "wins": 5,
+            "marked_dd_pct": 27.742591,
+            "modeled_cost": 17.286439
+          },
+          "20": {
+            "net_pct": -0.623961,
+            "entries": 4,
+            "closed_cycles": 4,
+            "wins": 1,
+            "marked_dd_pct": 13.51191,
+            "modeled_cost": 4.017313
+          },
+          "60": {
+            "net_pct": 7.214283,
+            "entries": 2,
+            "closed_cycles": 2,
+            "wins": 1,
+            "marked_dd_pct": 11.978363,
+            "modeled_cost": 1.961612
+          }
+        }
+      }
+    },
+    {
+      "label": "full",
+      "from": "2025-11-01",
+      "to_exclusive": "2026-12-01",
+      "base": {
+        "net_pct": -14.648259,
+        "max_adverse_drawdown_pct": 20.708285,
+        "hold_net_pct": -45.924608,
+        "cash_pct": 0,
+        "closed_cycles": 49,
+        "sleeves": {
+          "5": {
+            "net_pct": -37.668913,
+            "entries": 38,
+            "closed_cycles": 38,
+            "wins": 9,
+            "marked_dd_pct": 38.39075,
+            "modeled_cost": 14.583172
+          },
+          "20": {
+            "net_pct": -9.008998,
+            "entries": 8,
+            "closed_cycles": 8,
+            "wins": 2,
+            "marked_dd_pct": 22.969571,
+            "modeled_cost": 3.647131
+          },
+          "60": {
+            "net_pct": 2.733134,
+            "entries": 3,
+            "closed_cycles": 3,
+            "wins": 1,
+            "marked_dd_pct": 13.034354,
+            "modeled_cost": 1.401213
+          }
+        }
+      },
+      "stress": {
+        "net_pct": -19.942708,
+        "max_adverse_drawdown_pct": 24.527739,
+        "hold_net_pct": -46.194314,
+        "cash_pct": 0,
+        "closed_cycles": 49,
+        "sleeves": {
+          "5": {
+            "net_pct": -48.454881,
+            "entries": 38,
+            "closed_cycles": 38,
+            "wins": 9,
+            "marked_dd_pct": 49.051809,
+            "modeled_cost": 26.69474
+          },
+          "20": {
+            "net_pct": -12.576857,
+            "entries": 8,
+            "closed_cycles": 8,
+            "wins": 2,
+            "marked_dd_pct": 24.494898,
+            "modeled_cost": 7.151848
+          },
+          "60": {
+            "net_pct": 1.203615,
+            "entries": 3,
+            "closed_cycles": 3,
+            "wins": 1,
+            "marked_dd_pct": 14.067252,
+            "modeled_cost": 2.781526
+          }
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Not exact paper replication. No account-specific fees or historical depth. All fills hypothetical.",
+    "One venue/pair; post-publication retrospective sample, not prospective or guaranteed. No current signal generated."
+  ],
+  "verified_run": 47292128583,
+  "code_commit": "6edce8a52c2381c8f22c17e7537a81a110dc0882"
+}
