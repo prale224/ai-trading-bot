@@ -1,0 +1,269 @@
+{
+  "block_days": 28,
+  "capital_quote": 100,
+  "cost_each_leg_each_side": [
+    0.001,
+    0.0025,
+    0.005
+  ],
+  "end_exclusive_utc": "2026-12-04T00:00:00+00:00",
+  "historical_simulation_only": true,
+  "instruments": {
+    "BTC": {
+      "blocks": [
+        {
+          "cost_cases": {
+            "0.001": {
+              "basis_pnl_quote": 0.007112,
+              "funding_quote": 0.206197,
+              "funding_settlements": 83,
+              "margin_proxy_breached": false,
+              "marked_drawdown_pct": 0.206079,
+              "minimum_margin_proxy_pct": 75.402217,
+              "modeled_cost_quote": 0.20656,
+              "net_pct": 0.006749,
+              "spot_change_pct": 6.772255
+            },
+            "0.0025": {
+              "basis_pnl_quote": 0.007101,
+              "funding_quote": 0.205889,
+              "funding_settlements": 83,
+              "margin_proxy_breached": false,
+              "marked_drawdown_pct": 0.505934,
+              "minimum_margin_proxy_pct": 75.402217,
+              "modeled_cost_quote": 0.515628,
+              "net_pct": -0.302638,
+              "spot_change_pct": 6.772255
+            },
+            "0.005": {
+              "basis_pnl_quote": 0.007083,
+              "funding_quote": 0.205377,
+              "funding_settlements": 83,
+              "margin_proxy_breached": false,
+              "marked_drawdown_pct": 1.01001,
+              "minimum_margin_proxy_pct": 75.402217,
+              "modeled_cost_quote": 1.02869,
+              "net_pct": -0.81623,
+              "spot_change_pct": 6.772255
+            }
+          },
+          "end_exclusive": "2026-10-09T00:00:00+00:00",
+          "start": "2026-09-11T00:00:00+00:00"
+        },
+        {
+          "cost_cases": {
+            "0.001": {
+              "basis_pnl_quote": -0.004461,
+              "funding_quote": 0.262395,
+              "funding_settlements": 83,
+              "margin_proxy_breached": false,
+              "marked_drawdown_pct": 0.211751,
+              "minimum_margin_proxy_pct": 92.713564,
+              "modeled_cost_quote": 0.192871,
+              "net_pct": 0.065063,
+              "spot_change_pct": -6.938225
+            },
+            "0.0025": {
+              "basis_pnl_quote": -0.004454,
+              "funding_quote": 0.262003,
+              "funding_settlements": 83,
+              "margin_proxy_breached": false,
+              "marked_drawdown_pct": 0.514777,
+              "minimum_margin_proxy_pct": 92.713564,
+              "modeled_cost_quote": 0.481457,
+              "net_pct": -0.223909,
+              "spot_change_pct": -6.938225
+            },
+            "0.005": {
+              "basis_pnl_quote": -0.004443,
+              "funding_quote": 0.261351,
+              "funding_settlements": 83,
+              "margin_proxy_breached": false,
+              "marked_drawdown_pct": 1.017811,
+              "minimum_margin_proxy_pct": 92.713564,
+              "modeled_cost_quote": 0.960519,
+              "net_pct": -0.703611,
+              "spot_change_pct": -6.938225
+            }
+          },
+          "end_exclusive": "2026-11-06T00:00:00+00:00",
+          "start": "2026-10-09T00:00:00+00:00"
+        },
+        {
+          "cost_cases": {
+            "0.001": {
+              "basis_pnl_quote": -0.012017,
+              "funding_quote": 0.116764,
+              "funding_settlements": 83,
+              "margin_proxy_breached": false,
+              "marked_drawdown_pct": 0.206817,
+              "minimum_margin_proxy_pct": 99.130418,
+              "modeled_cost_quote": 0.169291,
+              "net_pct": -0.064544,
+              "spot_change_pct": -30.544348
+            },
+            "0.0025": {
+              "basis_pnl_quote": -0.011999,
+              "funding_quote": 0.116589,
+              "funding_settlements": 83,
+              "margin_proxy_breached": false,
+              "marked_drawdown_pct": 0.505948,
+              "minimum_margin_proxy_pct": 99.130418,
+              "modeled_cost_quote": 0.422594,
+              "net_pct": -0.318003,
+              "spot_change_pct": -30.544348
+            },
+            "0.005": {
+              "basis_pnl_quote": -0.011969,
+              "funding_quote": 0.116299,
+              "funding_settlements": 83,
+              "margin_proxy_breached": false,
+              "marked_drawdown_pct": 1.002517,
+              "minimum_margin_proxy_pct": 99.130418,
+              "modeled_cost_quote": 0.843085,
+              "net_pct": -0.738755,
+              "spot_change_pct": -30.544348
+            }
+          },
+          "end_exclusive": "2026-12-04T00:00:00+00:00",
+          "start": "2026-11-06T00:00:00+00:00"
+        }
+      ],
+      "funding_record_count": 253,
+      "hours": 2016,
+      "sha256": "be6a0ad46fa3bc4f16a81f3c618ed10582fb0acbcf4f877c02757f6aa75604a7",
+      "status": "FAILED_STRESS_SCREEN"
+    },
+    "ETH": {
+      "blocks": [
+        {
+          "cost_cases": {
+            "0.001": {
+              "basis_pnl_quote": 0.004098,
+              "funding_quote": 0.183882,
+              "funding_settlements": 83,
+              "margin_proxy_breached": false,
+              "marked_drawdown_pct": 0.216184,
+              "minimum_margin_proxy_pct": 73.838662,
+              "modeled_cost_quote": 0.201297,
+              "net_pct": -0.013318,
+              "spot_change_pct": 1.502288
+            },
+            "0.0025": {
+              "basis_pnl_quote": 0.004092,
+              "funding_quote": 0.183607,
+              "funding_settlements": 83,
+              "margin_proxy_breached": false,
+              "marked_drawdown_pct": 0.526896,
+              "minimum_margin_proxy_pct": 73.838662,
+              "modeled_cost_quote": 0.50249,
+              "net_pct": -0.314792,
+              "spot_change_pct": 1.502288
+            },
+            "0.005": {
+              "basis_pnl_quote": 0.004082,
+              "funding_quote": 0.18315,
+              "funding_settlements": 83,
+              "margin_proxy_breached": false,
+              "marked_drawdown_pct": 1.042687,
+              "minimum_margin_proxy_pct": 73.838662,
+              "modeled_cost_quote": 1.00248,
+              "net_pct": -0.815249,
+              "spot_change_pct": 1.502288
+            }
+          },
+          "end_exclusive": "2026-10-09T00:00:00+00:00",
+          "start": "2026-09-11T00:00:00+00:00"
+        },
+        {
+          "cost_cases": {
+            "0.001": {
+              "basis_pnl_quote": -0.007671,
+              "funding_quote": 0.156834,
+              "funding_settlements": 83,
+              "margin_proxy_breached": false,
+              "marked_drawdown_pct": 0.223063,
+              "minimum_margin_proxy_pct": 91.855136,
+              "modeled_cost_quote": 0.190237,
+              "net_pct": -0.041074,
+              "spot_change_pct": -9.578182
+            },
+            "0.0025": {
+              "basis_pnl_quote": -0.00766,
+              "funding_quote": 0.1566,
+              "funding_settlements": 83,
+              "margin_proxy_breached": false,
+              "marked_drawdown_pct": 0.527384,
+              "minimum_margin_proxy_pct": 91.855136,
+              "modeled_cost_quote": 0.47488,
+              "net_pct": -0.32594,
+              "spot_change_pct": -9.578182
+            },
+            "0.005": {
+              "basis_pnl_quote": -0.007641,
+              "funding_quote": 0.15621,
+              "funding_settlements": 83,
+              "margin_proxy_breached": false,
+              "marked_drawdown_pct": 1.032566,
+              "minimum_margin_proxy_pct": 91.855136,
+              "modeled_cost_quote": 0.947398,
+              "net_pct": -0.798828,
+              "spot_change_pct": -9.578182
+            }
+          },
+          "end_exclusive": "2026-11-06T00:00:00+00:00",
+          "start": "2026-10-09T00:00:00+00:00"
+        },
+        {
+          "cost_cases": {
+            "0.001": {
+              "basis_pnl_quote": -0.009599,
+              "funding_quote": 0.020456,
+              "funding_settlements": 83,
+              "margin_proxy_breached": false,
+              "marked_drawdown_pct": 0.219843,
+              "minimum_margin_proxy_pct": 98.647666,
+              "modeled_cost_quote": 0.171969,
+              "net_pct": -0.161112,
+              "spot_change_pct": -27.861726
+            },
+            "0.0025": {
+              "basis_pnl_quote": -0.009585,
+              "funding_quote": 0.020425,
+              "funding_settlements": 83,
+              "margin_proxy_breached": false,
+              "marked_drawdown_pct": 0.505327,
+              "minimum_margin_proxy_pct": 98.647666,
+              "modeled_cost_quote": 0.429279,
+              "net_pct": -0.418438,
+              "spot_change_pct": -27.861726
+            },
+            "0.005": {
+              "basis_pnl_quote": -0.009561,
+              "funding_quote": 0.020375,
+              "funding_settlements": 83,
+              "margin_proxy_breached": false,
+              "marked_drawdown_pct": 1.002137,
+              "minimum_margin_proxy_pct": 98.647666,
+              "modeled_cost_quote": 0.856422,
+              "net_pct": -0.845608,
+              "spot_change_pct": -27.861726
+            }
+          },
+          "end_exclusive": "2026-12-04T00:00:00+00:00",
+          "start": "2026-11-06T00:00:00+00:00"
+        }
+      ],
+      "funding_record_count": 253,
+      "hours": 2016,
+      "sha256": "d0c348b75f74bba99c8129800c940125f79dc0548ab9b5ccd476a3e66bf01084",
+      "status": "FAILED_STRESS_SCREEN"
+    }
+  },
+  "limitations": "Fixed-date hypothetical hold, prices are hourly open/close proxies, realized funding times mark-open proxy, no execution or account data; margin proxy is not actual exchange liquidation check. Positive historical blocks are not proof of future returns.",
+  "start_utc": "2026-09-11T00:00:00+00:00",
+  "version": "public-carry-study-20261204",
+  "verified_workflow_run": 47312110708,
+  "source_commit": "bc4393616b5f8bc235a07e4d4506d903a51a6fc1",
+  "source": "OKX public history-candles, history-mark-price-candles, funding-rate-history"
+}
