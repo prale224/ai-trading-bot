@@ -1,0 +1,186 @@
+{
+  "cost_per_side": [
+    0.0009,
+    0.0014,
+    0.0019
+  ],
+  "end_utc": "2026-12-04T00:00:00+00:00",
+  "holding_seconds": 60,
+  "instrument_results": {
+    "BTC-USD": {
+      "bars": 7200,
+      "holdouts": [
+        {
+          "fee_cases": {
+            "0.0009": {
+              "evaluated_virtual_cycles": 0,
+              "ex_post_profitable_eligible_minutes": 10,
+              "mean_actual_net_pct_evaluable_candidates": null,
+              "net_pct_compounded_if_all_evaluable": 0,
+              "predicted_profitable_minutes": 0,
+              "unpriced_candidates_due_to_zero_volume": 0,
+              "winning_virtual_cycles": 0
+            },
+            "0.0014": {
+              "evaluated_virtual_cycles": 0,
+              "ex_post_profitable_eligible_minutes": 4,
+              "mean_actual_net_pct_evaluable_candidates": null,
+              "net_pct_compounded_if_all_evaluable": 0,
+              "predicted_profitable_minutes": 0,
+              "unpriced_candidates_due_to_zero_volume": 0,
+              "winning_virtual_cycles": 0
+            },
+            "0.0019": {
+              "evaluated_virtual_cycles": 0,
+              "ex_post_profitable_eligible_minutes": 1,
+              "mean_actual_net_pct_evaluable_candidates": null,
+              "net_pct_compounded_if_all_evaluable": 0,
+              "predicted_profitable_minutes": 0,
+              "unpriced_candidates_due_to_zero_volume": 0,
+              "winning_virtual_cycles": 0
+            }
+          },
+          "max_forecast_gross_pct": 0.01230398,
+          "missing_windows": 0,
+          "positive_volume_both_ends": 1151,
+          "start_utc": "2026-12-02T00:00:00+00:00",
+          "valid_windows": 1439,
+          "zero_volume_windows": 288
+        },
+        {
+          "fee_cases": {
+            "0.0009": {
+              "evaluated_virtual_cycles": 0,
+              "ex_post_profitable_eligible_minutes": 165,
+              "mean_actual_net_pct_evaluable_candidates": null,
+              "net_pct_compounded_if_all_evaluable": 0,
+              "predicted_profitable_minutes": 0,
+              "unpriced_candidates_due_to_zero_volume": 0,
+              "winning_virtual_cycles": 0
+            },
+            "0.0014": {
+              "evaluated_virtual_cycles": 0,
+              "ex_post_profitable_eligible_minutes": 87,
+              "mean_actual_net_pct_evaluable_candidates": null,
+              "net_pct_compounded_if_all_evaluable": 0,
+              "predicted_profitable_minutes": 0,
+              "unpriced_candidates_due_to_zero_volume": 0,
+              "winning_virtual_cycles": 0
+            },
+            "0.0019": {
+              "evaluated_virtual_cycles": 0,
+              "ex_post_profitable_eligible_minutes": 47,
+              "mean_actual_net_pct_evaluable_candidates": null,
+              "net_pct_compounded_if_all_evaluable": 0,
+              "predicted_profitable_minutes": 0,
+              "unpriced_candidates_due_to_zero_volume": 0,
+              "winning_virtual_cycles": 0
+            }
+          },
+          "max_forecast_gross_pct": 0.03026516,
+          "missing_windows": 0,
+          "positive_volume_both_ends": 1256,
+          "start_utc": "2026-12-03T00:00:00+00:00",
+          "valid_windows": 1439,
+          "zero_volume_windows": 183
+        }
+      ],
+      "sha256": "07fe57b81ff33eaf268a87daff47ca3ccc8ce27be87ff858149a422932c9501a",
+      "status": "HISTORICAL_EVALUATED",
+      "train_missing": 7,
+      "train_windows": 4312,
+      "train_zero_volume": 856
+    },
+    "ETH-USD": {
+      "bars": 7200,
+      "holdouts": [
+        {
+          "fee_cases": {
+            "0.0009": {
+              "evaluated_virtual_cycles": 0,
+              "ex_post_profitable_eligible_minutes": 13,
+              "mean_actual_net_pct_evaluable_candidates": null,
+              "net_pct_compounded_if_all_evaluable": 0,
+              "predicted_profitable_minutes": 0,
+              "unpriced_candidates_due_to_zero_volume": 0,
+              "winning_virtual_cycles": 0
+            },
+            "0.0014": {
+              "evaluated_virtual_cycles": 0,
+              "ex_post_profitable_eligible_minutes": 5,
+              "mean_actual_net_pct_evaluable_candidates": null,
+              "net_pct_compounded_if_all_evaluable": 0,
+              "predicted_profitable_minutes": 0,
+              "unpriced_candidates_due_to_zero_volume": 0,
+              "winning_virtual_cycles": 0
+            },
+            "0.0019": {
+              "evaluated_virtual_cycles": 0,
+              "ex_post_profitable_eligible_minutes": 3,
+              "mean_actual_net_pct_evaluable_candidates": null,
+              "net_pct_compounded_if_all_evaluable": 0,
+              "predicted_profitable_minutes": 0,
+              "unpriced_candidates_due_to_zero_volume": 0,
+              "winning_virtual_cycles": 0
+            }
+          },
+          "max_forecast_gross_pct": 0.0290066,
+          "missing_windows": 0,
+          "positive_volume_both_ends": 793,
+          "start_utc": "2026-12-02T00:00:00+00:00",
+          "valid_windows": 1439,
+          "zero_volume_windows": 646
+        },
+        {
+          "fee_cases": {
+            "0.0009": {
+              "evaluated_virtual_cycles": 0,
+              "ex_post_profitable_eligible_minutes": 142,
+              "mean_actual_net_pct_evaluable_candidates": null,
+              "net_pct_compounded_if_all_evaluable": 0,
+              "predicted_profitable_minutes": 0,
+              "unpriced_candidates_due_to_zero_volume": 0,
+              "winning_virtual_cycles": 0
+            },
+            "0.0014": {
+              "evaluated_virtual_cycles": 0,
+              "ex_post_profitable_eligible_minutes": 62,
+              "mean_actual_net_pct_evaluable_candidates": null,
+              "net_pct_compounded_if_all_evaluable": 0,
+              "predicted_profitable_minutes": 0,
+              "unpriced_candidates_due_to_zero_volume": 0,
+              "winning_virtual_cycles": 0
+            },
+            "0.0019": {
+              "evaluated_virtual_cycles": 0,
+              "ex_post_profitable_eligible_minutes": 34,
+              "mean_actual_net_pct_evaluable_candidates": null,
+              "net_pct_compounded_if_all_evaluable": 0,
+              "predicted_profitable_minutes": 0,
+              "unpriced_candidates_due_to_zero_volume": 0,
+              "winning_virtual_cycles": 0
+            }
+          },
+          "max_forecast_gross_pct": 0.05478409,
+          "missing_windows": 0,
+          "positive_volume_both_ends": 1143,
+          "start_utc": "2026-12-03T00:00:00+00:00",
+          "valid_windows": 1439,
+          "zero_volume_windows": 296
+        }
+      ],
+      "sha256": "b6c3f3bee3f1987b4187d9790f0a257d926d9b1461cf42797834a1a338951fab",
+      "status": "HISTORICAL_EVALUATED",
+      "train_missing": 7,
+      "train_windows": 4312,
+      "train_zero_volume": 1795
+    }
+  },
+  "limitations": "Historical OHLCV proxies, not live quotes or fills. One-minute delay after feature availability; one-minute open-to-open hold. Model locked before fetching. Positive volume is necessary but not sufficient for fill; no zero fill/imputation. Two fixed time holdouts, no user-specific candidate or predictions. No guarantees.",
+  "paper_only": true,
+  "real_orders": 0,
+  "start_utc": "2026-11-29T00:00:00+00:00",
+  "train_end_utc": "2026-12-02T00:00:00+00:00",
+  "verified_run": 47327186448,
+  "source_commit": "a08f77835feb0af8f7df3e8cb7eae1e3255dcc5c"
+}
