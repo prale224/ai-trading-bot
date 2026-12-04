@@ -1,0 +1,2158 @@
+{
+  "paper_only": true,
+  "real_orders": 0,
+  "version": "public-broad-donchian-v1",
+  "ticker_snapshot_utc": "2026-12-04T08:39:26.864000+00:00",
+  "source": "Revolut X public EEA market data, anonymous",
+  "universe": {
+    "ticker_count": 402,
+    "valid_active_pairs_excl_xrp": 399,
+    "excluded_xrp_pairs": 3,
+    "invalid_records": 0,
+    "quote_currency_counts": {
+      "USD": 317,
+      "EUR": 60,
+      "USDC": 22
+    },
+    "eligible_eur_pairs": 13,
+    "historical_selected": [
+      "BTC/EUR",
+      "ETH/EUR",
+      "SOL/EUR",
+      "SUI/EUR",
+      "DOGE/EUR",
+      "HYPE/EUR",
+      "PEPE/EUR",
+      "ADA/EUR",
+      "ICP/EUR",
+      "AVAX/EUR",
+      "XLM/EUR",
+      "LTC/EUR",
+      "BNB/EUR"
+    ],
+    "screen": {
+      "minimum_24h_eur_quote_volume": 25000,
+      "max_spread_pct": 0.35000000000000003,
+      "cap": 20,
+      "criterion": "current liquidity only; no historical-return selection"
+    }
+  },
+  "spec": {
+    "windows_days": [
+      5,
+      20,
+      60
+    ],
+    "cost_per_side": [
+      0.0025,
+      0.005
+    ],
+    "blocks": [
+      [
+        "2026-08-14T00:00:00+00:00",
+        "2026-10-09T00:00:00+00:00"
+      ],
+      [
+        "2026-10-09T00:00:00+00:00",
+        "2026-12-04T00:00:00+00:00"
+      ]
+    ],
+    "note": "Fixed current-liquidity universe; selection/survivorship bias, not prospective evidence; no live signals."
+  },
+  "results": {
+    "BTC/EUR": {
+      "source_4h_bars": 1032,
+      "daily_bars": 172,
+      "daily_sha256": "7a30c8da36149b190d69d78d7c0bdf7ecfae54008163a7bb6631370e08d9753f",
+      "periods": [
+        {
+          "label": "block_1",
+          "status": "COMPLETE",
+          "base": {
+            "net_pct": 16.412541,
+            "max_adverse_drawdown_pct": 6.787481,
+            "hold_net_pct": 31.773427,
+            "cash_pct": 0,
+            "closed_cycles": 9,
+            "sleeves": {
+              "5": {
+                "net_pct": 13.289693,
+                "entries": 6,
+                "closed_cycles": 6,
+                "wins": 2,
+                "marked_dd_pct": 10.260429,
+                "modeled_cost": 3.440713
+              },
+              "20": {
+                "net_pct": 13.840134,
+                "entries": 2,
+                "closed_cycles": 2,
+                "wins": 2,
+                "marked_dd_pct": 6.948013,
+                "modeled_cost": 1.087616
+              },
+              "60": {
+                "net_pct": 22.107796,
+                "entries": 1,
+                "closed_cycles": 1,
+                "wins": 1,
+                "marked_dd_pct": 7.149091,
+                "modeled_cost": 0.555411
+              }
+            }
+          },
+          "stress": {
+            "net_pct": 14.715863,
+            "max_adverse_drawdown_pct": 7.099121,
+            "hold_net_pct": 31.116195,
+            "cash_pct": 0,
+            "closed_cycles": 9,
+            "sleeves": {
+              "5": {
+                "net_pct": 9.941428,
+                "entries": 6,
+                "closed_cycles": 6,
+                "wins": 2,
+                "marked_dd_pct": 11.596497,
+                "modeled_cost": 6.778863
+              },
+              "20": {
+                "net_pct": 12.707389,
+                "entries": 2,
+                "closed_cycles": 2,
+                "wins": 2,
+                "marked_dd_pct": 7.412118,
+                "modeled_cost": 2.164239
+              },
+              "60": {
+                "net_pct": 21.498772,
+                "entries": 1,
+                "closed_cycles": 1,
+                "wins": 1,
+                "marked_dd_pct": 7.149091,
+                "modeled_cost": 1.108059
+              }
+            }
+          }
+        },
+        {
+          "label": "block_2",
+          "status": "COMPLETE",
+          "base": {
+            "net_pct": -5.326839,
+            "max_adverse_drawdown_pct": 5.380207,
+            "hold_net_pct": -33.306214,
+            "cash_pct": 0,
+            "closed_cycles": 5,
+            "sleeves": {
+              "5": {
+                "net_pct": -15.980518,
+                "entries": 5,
+                "closed_cycles": 5,
+                "wins": 0,
+                "marked_dd_pct": 16.140622,
+                "modeled_cost": 2.305406
+              },
+              "20": {
+                "net_pct": 0,
+                "entries": 0,
+                "closed_cycles": 0,
+                "wins": 0,
+                "marked_dd_pct": 0,
+                "modeled_cost": 0
+              },
+              "60": {
+                "net_pct": 0,
+                "entries": 0,
+                "closed_cycles": 0,
+                "wins": 0,
+                "marked_dd_pct": 0,
+                "modeled_cost": 0
+              }
+            }
+          },
+          "stress": {
+            "net_pct": -6.018332,
+            "max_adverse_drawdown_pct": 6.070382,
+            "hold_net_pct": -33.638855,
+            "cash_pct": 0,
+            "closed_cycles": 5,
+            "sleeves": {
+              "5": {
+                "net_pct": -18.054996,
+                "entries": 5,
+                "closed_cycles": 5,
+                "wins": 0,
+                "marked_dd_pct": 18.211147,
+                "modeled_cost": 4.555497
+              },
+              "20": {
+                "net_pct": 0,
+                "entries": 0,
+                "closed_cycles": 0,
+                "wins": 0,
+                "marked_dd_pct": 0,
+                "modeled_cost": 0
+              },
+              "60": {
+                "net_pct": 0,
+                "entries": 0,
+                "closed_cycles": 0,
+                "wins": 0,
+                "marked_dd_pct": 0,
+                "modeled_cost": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ETH/EUR": {
+      "source_4h_bars": 1032,
+      "daily_bars": 172,
+      "daily_sha256": "ab0f73e51a31421cafee68eb006996ba4261aee011c456b1689e8b643ae83315",
+      "periods": [
+        {
+          "label": "block_1",
+          "status": "COMPLETE",
+          "base": {
+            "net_pct": 12.734754,
+            "max_adverse_drawdown_pct": 8.846245,
+            "hold_net_pct": 34.22108,
+            "cash_pct": 0,
+            "closed_cycles": 10,
+            "sleeves": {
+              "5": {
+                "net_pct": 24.727098,
+                "entries": 6,
+                "closed_cycles": 6,
+                "wins": 2,
+                "marked_dd_pct": 7.525462,
+                "modeled_cost": 3.70896
+              },
+              "20": {
+                "net_pct": -0.264122,
+                "entries": 3,
+                "closed_cycles": 3,
+                "wins": 1,
+                "marked_dd_pct": 13.132657,
+                "modeled_cost": 1.557797
+              },
+              "60": {
+                "net_pct": 13.741287,
+                "entries": 1,
+                "closed_cycles": 1,
+                "wins": 1,
+                "marked_dd_pct": 11.461322,
+                "modeled_cost": 0.534442
+              }
+            }
+          },
+          "stress": {
+            "net_pct": 10.821925,
+            "max_adverse_drawdown_pct": 9.201234,
+            "hold_net_pct": 33.551639,
+            "cash_pct": 0,
+            "closed_cycles": 10,
+            "sleeves": {
+              "5": {
+                "net_pct": 21.040802,
+                "entries": 6,
+                "closed_cycles": 6,
+                "wins": 2,
+                "marked_dd_pct": 8.902249,
+                "modeled_cost": 7.306237
+              },
+              "20": {
+                "net_pct": -1.749017,
+                "entries": 3,
+                "closed_cycles": 3,
+                "wins": 1,
+                "marked_dd_pct": 13.997014,
+                "modeled_cost": 3.0925
+              },
+              "60": {
+                "net_pct": 13.173991,
+                "entries": 1,
+                "closed_cycles": 1,
+                "wins": 1,
+                "marked_dd_pct": 11.461322,
+                "modeled_cost": 1.066226
+              }
+            }
+          }
+        },
+        {
+          "label": "block_2",
+          "status": "COMPLETE",
+          "base": {
+            "net_pct": -5.991351,
+            "max_adverse_drawdown_pct": 8.417718,
+            "hold_net_pct": -32.754263,
+            "cash_pct": 0,
+            "closed_cycles": 4,
+            "sleeves": {
+              "5": {
+                "net_pct": -17.974052,
+                "entries": 4,
+                "closed_cycles": 4,
+                "wins": 0,
+                "marked_dd_pct": 25.17832,
+                "modeled_cost": 1.824172
+              },
+              "20": {
+                "net_pct": 0,
+                "entries": 0,
+                "closed_cycles": 0,
+                "wins": 0,
+                "marked_dd_pct": 0,
+                "modeled_cost": 0
+              },
+              "60": {
+                "net_pct": 0,
+                "entries": 0,
+                "closed_cycles": 0,
+                "wins": 0,
+                "marked_dd_pct": 0,
+                "modeled_cost": 0
+              }
+            }
+          },
+          "stress": {
+            "net_pct": -6.532766,
+            "max_adverse_drawdown_pct": 8.777487,
+            "hold_net_pct": -33.089657,
+            "cash_pct": 0,
+            "closed_cycles": 4,
+            "sleeves": {
+              "5": {
+                "net_pct": -19.598298,
+                "entries": 4,
+                "closed_cycles": 4,
+                "wins": 0,
+                "marked_dd_pct": 26.33246,
+                "modeled_cost": 3.613416
+              },
+              "20": {
+                "net_pct": 0,
+                "entries": 0,
+                "closed_cycles": 0,
+                "wins": 0,
+                "marked_dd_pct": 0,
+                "modeled_cost": 0
+              },
+              "60": {
+                "net_pct": 0,
+                "entries": 0,
+                "closed_cycles": 0,
+                "wins": 0,
+                "marked_dd_pct": 0,
+                "modeled_cost": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "SOL/EUR": {
+      "source_4h_bars": 1032,
+      "daily_bars": 172,
+      "daily_sha256": "652c524a957ec27e64e33db64ae64dddb0bfce083b1194c5f9b8d66d251d7cc7",
+      "periods": [
+        {
+          "label": "block_1",
+          "status": "COMPLETE",
+          "base": {
+            "net_pct": 26.549258,
+            "max_adverse_drawdown_pct": 13.108413,
+            "hold_net_pct": 47.097248,
+            "cash_pct": 0,
+            "closed_cycles": 9,
+            "sleeves": {
+              "5": {
+                "net_pct": 20.874048,
+                "entries": 6,
+                "closed_cycles": 6,
+                "wins": 2,
+                "marked_dd_pct": 21.597546,
+                "modeled_cost": 3.657652
+              },
+              "20": {
+                "net_pct": 25.758994,
+                "entries": 2,
+                "closed_cycles": 2,
+                "wins": 1,
+                "marked_dd_pct": 14.032349,
+                "modeled_cost": 1.199625
+              },
+              "60": {
+                "net_pct": 33.014732,
+                "entries": 1,
+                "closed_cycles": 1,
+                "wins": 1,
+                "marked_dd_pct": 12.759339,
+                "modeled_cost": 0.582747
+              }
+            }
+          },
+          "stress": {
+            "net_pct": 24.720197,
+            "max_adverse_drawdown_pct": 13.52613,
+            "hold_net_pct": 46.363586,
+            "cash_pct": 0,
+            "closed_cycles": 9,
+            "sleeves": {
+              "5": {
+                "net_pct": 17.301629,
+                "entries": 6,
+                "closed_cycles": 6,
+                "wins": 2,
+                "marked_dd_pct": 23.150041,
+                "modeled_cost": 7.206762
+              },
+              "20": {
+                "net_pct": 24.507653,
+                "entries": 2,
+                "closed_cycles": 2,
+                "wins": 1,
+                "marked_dd_pct": 14.461121,
+                "modeled_cost": 2.386994
+              },
+              "60": {
+                "net_pct": 32.351309,
+                "entries": 1,
+                "closed_cycles": 1,
+                "wins": 1,
+                "marked_dd_pct": 12.759339,
+                "modeled_cost": 1.162594
+              }
+            }
+          }
+        },
+        {
+          "label": "block_2",
+          "status": "COMPLETE",
+          "base": {
+            "net_pct": -4.313639,
+            "max_adverse_drawdown_pct": 4.35292,
+            "hold_net_pct": -35.272531,
+            "cash_pct": 0,
+            "closed_cycles": 3,
+            "sleeves": {
+              "5": {
+                "net_pct": -12.940918,
+                "entries": 3,
+                "closed_cycles": 3,
+                "wins": 0,
+                "marked_dd_pct": 13.058759,
+                "modeled_cost": 1.399718
+              },
+              "20": {
+                "net_pct": 0,
+                "entries": 0,
+                "closed_cycles": 0,
+                "wins": 0,
+                "marked_dd_pct": 0,
+                "modeled_cost": 0
+              },
+              "60": {
+                "net_pct": 0,
+                "entries": 0,
+                "closed_cycles": 0,
+                "wins": 0,
+                "marked_dd_pct": 0,
+                "modeled_cost": 0
+              }
+            }
+          },
+          "stress": {
+            "net_pct": -4.745693,
+            "max_adverse_drawdown_pct": 4.784388,
+            "hold_net_pct": -35.595365,
+            "cash_pct": 0,
+            "closed_cycles": 3,
+            "sleeves": {
+              "5": {
+                "net_pct": -14.237078,
+                "entries": 3,
+                "closed_cycles": 3,
+                "wins": 0,
+                "marked_dd_pct": 14.353165,
+                "modeled_cost": 2.779068
+              },
+              "20": {
+                "net_pct": 0,
+                "entries": 0,
+                "closed_cycles": 0,
+                "wins": 0,
+                "marked_dd_pct": 0,
+                "modeled_cost": 0
+              },
+              "60": {
+                "net_pct": 0,
+                "entries": 0,
+                "closed_cycles": 0,
+                "wins": 0,
+                "marked_dd_pct": 0,
+                "modeled_cost": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "SUI/EUR": {
+      "source_4h_bars": 1032,
+      "daily_bars": 172,
+      "daily_sha256": "4bfa12c559377ec164dbe0e94c19e476fcf182c81d73854f96ccc59607386464",
+      "periods": [
+        {
+          "label": "block_1",
+          "status": "COMPLETE",
+          "base": {
+            "net_pct": 36.685625,
+            "max_adverse_drawdown_pct": 15.370295,
+            "hold_net_pct": 54.323698,
+            "cash_pct": 0,
+            "closed_cycles": 8,
+            "sleeves": {
+              "5": {
+                "net_pct": 63.877801,
+                "entries": 4,
+                "closed_cycles": 4,
+                "wins": 2,
+                "marked_dd_pct": 16.404973,
+                "modeled_cost": 2.541247
+              },
+              "20": {
+                "net_pct": 37.03809,
+                "entries": 2,
+                "closed_cycles": 2,
+                "wins": 2,
+                "marked_dd_pct": 19.802965,
+                "modeled_cost": 1.122591
+              },
+              "60": {
+                "net_pct": 9.140984,
+                "entries": 2,
+                "closed_cycles": 2,
+                "wins": 1,
+                "marked_dd_pct": 19.802965,
+                "modeled_cost": 0.966115
+              }
+            }
+          },
+          "stress": {
+            "net_pct": 34.787424,
+            "max_adverse_drawdown_pct": 15.556477,
+            "hold_net_pct": 53.553994,
+            "cash_pct": 0,
+            "closed_cycles": 8,
+            "sleeves": {
+              "5": {
+                "net_pct": 60.632756,
+                "entries": 4,
+                "closed_cycles": 4,
+                "wins": 2,
+                "marked_dd_pct": 16.821911,
+                "modeled_cost": 5.026772
+              },
+              "20": {
+                "net_pct": 35.674518,
+                "entries": 2,
+                "closed_cycles": 2,
+                "wins": 2,
+                "marked_dd_pct": 19.802965,
+                "modeled_cost": 2.233551
+              },
+              "60": {
+                "net_pct": 8.054997,
+                "entries": 2,
+                "closed_cycles": 2,
+                "wins": 1,
+                "marked_dd_pct": 19.802965,
+                "modeled_cost": 1.922502
+              }
+            }
+          }
+        },
+        {
+          "label": "block_2",
+          "status": "COMPLETE",
+          "base": {
+            "net_pct": -10.248932,
+            "max_adverse_drawdown_pct": 10.34393,
+            "hold_net_pct": -35.649,
+            "cash_pct": 0,
+            "closed_cycles": 5,
+            "sleeves": {
+              "5": {
+                "net_pct": -30.746796,
+                "entries": 5,
+                "closed_cycles": 5,
+                "wins": 0,
+                "marked_dd_pct": 31.031789,
+                "modeled_cost": 2.045653
+              },
+              "20": {
+                "net_pct": 0,
+                "entries": 0,
+                "closed_cycles": 0,
+                "wins": 0,
+                "marked_dd_pct": 0,
+                "modeled_cost": 0
+              },
+              "60": {
+                "net_pct": 0,
+                "entries": 0,
+                "closed_cycles": 0,
+                "wins": 0,
+                "marked_dd_pct": 0,
+                "modeled_cost": 0
+              }
+            }
+          },
+          "stress": {
+            "net_pct": -10.818896,
+            "max_adverse_drawdown_pct": 10.911548,
+            "hold_net_pct": -35.969956,
+            "cash_pct": 0,
+            "closed_cycles": 5,
+            "sleeves": {
+              "5": {
+                "net_pct": -32.456689,
+                "entries": 5,
+                "closed_cycles": 5,
+                "wins": 0,
+                "marked_dd_pct": 32.734645,
+                "modeled_cost": 4.043823
+              },
+              "20": {
+                "net_pct": 0,
+                "entries": 0,
+                "closed_cycles": 0,
+                "wins": 0,
+                "marked_dd_pct": 0,
+                "modeled_cost": 0
+              },
+              "60": {
+                "net_pct": 0,
+                "entries": 0,
+                "closed_cycles": 0,
+                "wins": 0,
+                "marked_dd_pct": 0,
+                "modeled_cost": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "DOGE/EUR": {
+      "source_4h_bars": 1032,
+      "daily_bars": 172,
+      "daily_sha256": "6c5965e0250a06ceceb36a7194ef97be011dc2a725cef55c0be429e2f3f78f32",
+      "periods": [
+        {
+          "label": "block_1",
+          "status": "COMPLETE",
+          "base": {
+            "net_pct": -3.850501,
+            "max_adverse_drawdown_pct": 19.109949,
+            "hold_net_pct": 22.527276,
+            "cash_pct": 0,
+            "closed_cycles": 8,
+            "sleeves": {
+              "5": {
+                "net_pct": 14.879482,
+                "entries": 4,
+                "closed_cycles": 4,
+                "wins": 2,
+                "marked_dd_pct": 13.86706,
+                "modeled_cost": 2.250554
+              },
+              "20": {
+                "net_pct": -1.913906,
+                "entries": 2,
+                "closed_cycles": 2,
+                "wins": 1,
+                "marked_dd_pct": 23.452184,
+                "modeled_cost": 1.068678
+              },
+              "60": {
+                "net_pct": -24.517079,
+                "entries": 2,
+                "closed_cycles": 2,
+                "wins": 0,
+                "marked_dd_pct": 28.237714,
+                "modeled_cost": 0.879876
+              }
+            }
+          },
+          "stress": {
+            "net_pct": -5.184456,
+            "max_adverse_drawdown_pct": 19.838841,
+            "hold_net_pct": 21.916159,
+            "cash_pct": 0,
+            "closed_cycles": 8,
+            "sleeves": {
+              "5": {
+                "net_pct": 12.604683,
+                "entries": 4,
+                "closed_cycles": 4,
+                "wins": 2,
+                "marked_dd_pct": 14.72411,
+                "modeled_cost": 4.455662
+              },
+              "20": {
+                "net_pct": -2.889893,
+                "entries": 2,
+                "closed_cycles": 2,
+                "wins": 1,
+                "marked_dd_pct": 23.833973,
+                "modeled_cost": 2.126747
+              },
+              "60": {
+                "net_pct": -25.268158,
+                "entries": 2,
+                "closed_cycles": 2,
+                "wins": 0,
+                "marked_dd_pct": 28.595635,
+                "modeled_cost": 1.751302
+              }
+            }
+          }
+        },
+        {
+          "label": "block_2",
+          "status": "COMPLETE",
+          "base": {
+            "net_pct": -6.006655,
+            "max_adverse_drawdown_pct": 7.970499,
+            "hold_net_pct": -30.476693,
+            "cash_pct": 0,
+            "closed_cycles": 4,
+            "sleeves": {
+              "5": {
+                "net_pct": -18.019965,
+                "entries": 4,
+                "closed_cycles": 4,
+                "wins": 0,
+                "marked_dd_pct": 23.911496,
+                "modeled_cost": 1.802139
+              },
+              "20": {
+                "net_pct": 0,
+                "entries": 0,
+                "closed_cycles": 0,
+                "wins": 0,
+                "marked_dd_pct": 0,
+                "modeled_cost": 0
+              },
+              "60": {
+                "net_pct": 0,
+                "entries": 0,
+                "closed_cycles": 0,
+                "wins": 0,
+                "marked_dd_pct": 0,
+                "modeled_cost": 0
+              }
+            }
+          },
+          "stress": {
+            "net_pct": -6.547767,
+            "max_adverse_drawdown_pct": 8.472724,
+            "hold_net_pct": -30.823447,
+            "cash_pct": 0,
+            "closed_cycles": 4,
+            "sleeves": {
+              "5": {
+                "net_pct": -19.643302,
+                "entries": 4,
+                "closed_cycles": 4,
+                "wins": 0,
+                "marked_dd_pct": 25.418171,
+                "modeled_cost": 3.569802
+              },
+              "20": {
+                "net_pct": 0,
+                "entries": 0,
+                "closed_cycles": 0,
+                "wins": 0,
+                "marked_dd_pct": 0,
+                "modeled_cost": 0
+              },
+              "60": {
+                "net_pct": 0,
+                "entries": 0,
+                "closed_cycles": 0,
+                "wins": 0,
+                "marked_dd_pct": 0,
+                "modeled_cost": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "HYPE/EUR": {
+      "source_4h_bars": 1032,
+      "daily_bars": 172,
+      "daily_sha256": "17d5025a4cc8c5b9f1fcb83426b0583791d6feea0e5490174672958f29fcb5d9",
+      "periods": [
+        {
+          "label": "block_1",
+          "status": "COMPLETE",
+          "base": {
+            "net_pct": 26.006776,
+            "max_adverse_drawdown_pct": 11.749758,
+            "hold_net_pct": 49.835084,
+            "cash_pct": 0,
+            "closed_cycles": 8,
+            "sleeves": {
+              "5": {
+                "net_pct": 37.595238,
+                "entries": 5,
+                "closed_cycles": 5,
+                "wins": 2,
+                "marked_dd_pct": 14.067181,
+                "modeled_cost": 3.305768
+              },
+              "20": {
+                "net_pct": 22.231167,
+                "entries": 2,
+                "closed_cycles": 2,
+                "wins": 1,
+                "marked_dd_pct": 17.52756,
+                "modeled_cost": 1.210043
+              },
+              "60": {
+                "net_pct": 18.193923,
+                "entries": 1,
+                "closed_cycles": 1,
+                "wins": 1,
+                "marked_dd_pct": 14.32104,
+                "modeled_cost": 0.545602
+              }
+            }
+          },
+          "stress": {
+            "net_pct": 24.272433,
+            "max_adverse_drawdown_pct": 11.904761,
+            "hold_net_pct": 49.087768,
+            "cash_pct": 0,
+            "closed_cycles": 8,
+            "sleeves": {
+              "5": {
+                "net_pct": 34.197951,
+                "entries": 5,
+                "closed_cycles": 5,
+                "wins": 2,
+                "marked_dd_pct": 14.922239,
+                "modeled_cost": 6.527794
+              },
+              "20": {
+                "net_pct": 21.014929,
+                "entries": 2,
+                "closed_cycles": 2,
+                "wins": 1,
+                "marked_dd_pct": 17.938899,
+                "modeled_cost": 2.40777
+              },
+              "60": {
+                "net_pct": 17.60442,
+                "entries": 1,
+                "closed_cycles": 1,
+                "wins": 1,
+                "marked_dd_pct": 14.32104,
+                "modeled_cost": 1.088489
+              }
+            }
+          }
+        },
+        {
+          "label": "block_2",
+          "status": "COMPLETE",
+          "base": {
+            "net_pct": -4.824185,
+            "max_adverse_drawdown_pct": 8.556728,
+            "hold_net_pct": -20.016107,
+            "cash_pct": 0,
+            "closed_cycles": 4,
+            "sleeves": {
+              "5": {
+                "net_pct": 0.021956,
+                "entries": 3,
+                "closed_cycles": 3,
+                "wins": 1,
+                "marked_dd_pct": 10.170944,
+                "modeled_cost": 1.488542
+              },
+              "20": {
+                "net_pct": -14.494512,
+                "entries": 1,
+                "closed_cycles": 1,
+                "wins": 0,
+                "marked_dd_pct": 15.737194,
+                "modeled_cost": 0.463676
+              },
+              "60": {
+                "net_pct": 0,
+                "entries": 0,
+                "closed_cycles": 0,
+                "wins": 0,
+                "marked_dd_pct": 0,
+                "modeled_cost": 0
+              }
+            }
+          },
+          "stress": {
+            "net_pct": -5.462726,
+            "max_adverse_drawdown_pct": 8.6975,
+            "hold_net_pct": -20.415034,
+            "cash_pct": 0,
+            "closed_cycles": 4,
+            "sleeves": {
+              "5": {
+                "net_pct": -1.467198,
+                "entries": 3,
+                "closed_cycles": 3,
+                "wins": 1,
+                "marked_dd_pct": 10.618975,
+                "modeled_cost": 2.954742
+              },
+              "20": {
+                "net_pct": -14.920979,
+                "entries": 1,
+                "closed_cycles": 1,
+                "wins": 0,
+                "marked_dd_pct": 15.737194,
+                "modeled_cost": 0.925045
+              },
+              "60": {
+                "net_pct": 0,
+                "entries": 0,
+                "closed_cycles": 0,
+                "wins": 0,
+                "marked_dd_pct": 0,
+                "modeled_cost": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "PEPE/EUR": {
+      "source_4h_bars": 1032,
+      "daily_bars": 172,
+      "daily_sha256": "824c2685179a22ddc0a868baf1cdf1f09c916b4f5ae161481b6da7e1b0522c16",
+      "periods": [
+        {
+          "label": "block_1",
+          "status": "COMPLETE",
+          "base": {
+            "net_pct": 19.719662,
+            "max_adverse_drawdown_pct": 19.008051,
+            "hold_net_pct": 45.704055,
+            "cash_pct": 0,
+            "closed_cycles": 9,
+            "sleeves": {
+              "5": {
+                "net_pct": 44.974401,
+                "entries": 5,
+                "closed_cycles": 5,
+                "wins": 2,
+                "marked_dd_pct": 20.749274,
+                "modeled_cost": 3.274503
+              },
+              "20": {
+                "net_pct": 18.753789,
+                "entries": 2,
+                "closed_cycles": 2,
+                "wins": 2,
+                "marked_dd_pct": 19.44336,
+                "modeled_cost": 1.089197
+              },
+              "60": {
+                "net_pct": -4.569205,
+                "entries": 2,
+                "closed_cycles": 2,
+                "wins": 1,
+                "marked_dd_pct": 28.910948,
+                "modeled_cost": 0.993789
+              }
+            }
+          },
+          "stress": {
+            "net_pct": 17.8161,
+            "max_adverse_drawdown_pct": 19.430079,
+            "hold_net_pct": 44.977343,
+            "cash_pct": 0,
+            "closed_cycles": 9,
+            "sleeves": {
+              "5": {
+                "net_pct": 41.394918,
+                "entries": 5,
+                "closed_cycles": 5,
+                "wins": 2,
+                "marked_dd_pct": 21.929181,
+                "modeled_cost": 6.464511
+              },
+              "20": {
+                "net_pct": 17.572152,
+                "entries": 2,
+                "closed_cycles": 2,
+                "wins": 2,
+                "marked_dd_pct": 19.44336,
+                "modeled_cost": 2.167322
+              },
+              "60": {
+                "net_pct": -5.518771,
+                "entries": 2,
+                "closed_cycles": 2,
+                "wins": 1,
+                "marked_dd_pct": 29.265511,
+                "modeled_cost": 1.977747
+              }
+            }
+          }
+        },
+        {
+          "label": "block_2",
+          "status": "COMPLETE",
+          "base": {
+            "net_pct": -14.861434,
+            "max_adverse_drawdown_pct": 21.100953,
+            "hold_net_pct": -10.513972,
+            "cash_pct": 0,
+            "closed_cycles": 8,
+            "sleeves": {
+              "5": {
+                "net_pct": -21.691877,
+                "entries": 6,
+                "closed_cycles": 6,
+                "wins": 1,
+                "marked_dd_pct": 24.923147,
+                "modeled_cost": 2.679007
+              },
+              "20": {
+                "net_pct": -0.103624,
+                "entries": 1,
+                "closed_cycles": 1,
+                "wins": 0,
+                "marked_dd_pct": 15.386854,
+                "modeled_cost": 0.499743
+              },
+              "60": {
+                "net_pct": -22.7888,
+                "entries": 1,
+                "closed_cycles": 1,
+                "wins": 0,
+                "marked_dd_pct": 30.087723,
+                "modeled_cost": 0.442888
+              }
+            }
+          },
+          "stress": {
+            "net_pct": -15.927343,
+            "max_adverse_drawdown_pct": 21.33344,
+            "hold_net_pct": -10.960292,
+            "cash_pct": 0,
+            "closed_cycles": 8,
+            "sleeves": {
+              "5": {
+                "net_pct": -24.006265,
+                "entries": 6,
+                "closed_cycles": 6,
+                "wins": 1,
+                "marked_dd_pct": 26.040912,
+                "modeled_cost": 5.28146
+              },
+              "20": {
+                "net_pct": -0.601867,
+                "entries": 1,
+                "closed_cycles": 1,
+                "wins": 0,
+                "marked_dd_pct": 15.386854,
+                "modeled_cost": 0.997001
+              },
+              "60": {
+                "net_pct": -23.173898,
+                "entries": 1,
+                "closed_cycles": 1,
+                "wins": 0,
+                "marked_dd_pct": 30.087723,
+                "modeled_cost": 0.883573
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ADA/EUR": {
+      "source_4h_bars": 1032,
+      "daily_bars": 172,
+      "daily_sha256": "2b428c31ddf6106ae1aad93d8bbc448917123fe7411ac78cf91f1237ed396600",
+      "periods": [
+        {
+          "label": "block_1",
+          "status": "COMPLETE",
+          "base": {
+            "net_pct": 0.380208,
+            "max_adverse_drawdown_pct": 17.23022,
+            "hold_net_pct": 30.328629,
+            "cash_pct": 0,
+            "closed_cycles": 8,
+            "sleeves": {
+              "5": {
+                "net_pct": 7.492204,
+                "entries": 5,
+                "closed_cycles": 5,
+                "wins": 2,
+                "marked_dd_pct": 21.527289,
+                "modeled_cost": 2.6455
+              },
+              "20": {
+                "net_pct": -11.280996,
+                "entries": 2,
+                "closed_cycles": 2,
+                "wins": 1,
+                "marked_dd_pct": 18.493192,
+                "modeled_cost": 0.892809
+              },
+              "60": {
+                "net_pct": 4.929417,
+                "entries": 1,
+                "closed_cycles": 1,
+                "wins": 1,
+                "marked_dd_pct": 17.317903,
+                "modeled_cost": 0.512358
+              }
+            }
+          },
+          "stress": {
+            "net_pct": -0.973178,
+            "max_adverse_drawdown_pct": 17.787744,
+            "hold_net_pct": 29.678603,
+            "cash_pct": 0,
+            "closed_cycles": 8,
+            "sleeves": {
+              "5": {
+                "net_pct": 4.838173,
+                "entries": 5,
+                "closed_cycles": 5,
+                "wins": 2,
+                "marked_dd_pct": 22.695612,
+                "modeled_cost": 5.225401
+              },
+              "20": {
+                "net_pct": -12.163778,
+                "entries": 2,
+                "closed_cycles": 2,
+                "wins": 1,
+                "marked_dd_pct": 19.30421,
+                "modeled_cost": 1.776873
+              },
+              "60": {
+                "net_pct": 4.406072,
+                "entries": 1,
+                "closed_cycles": 1,
+                "wins": 1,
+                "marked_dd_pct": 17.319348,
+                "modeled_cost": 1.022166
+              }
+            }
+          }
+        },
+        {
+          "label": "block_2",
+          "status": "COMPLETE",
+          "base": {
+            "net_pct": -5.87941,
+            "max_adverse_drawdown_pct": 5.970619,
+            "hold_net_pct": -37.231982,
+            "cash_pct": 0,
+            "closed_cycles": 3,
+            "sleeves": {
+              "5": {
+                "net_pct": -17.638231,
+                "entries": 3,
+                "closed_cycles": 3,
+                "wins": 0,
+                "marked_dd_pct": 17.911858,
+                "modeled_cost": 1.352468
+              },
+              "20": {
+                "net_pct": 0,
+                "entries": 0,
+                "closed_cycles": 0,
+                "wins": 0,
+                "marked_dd_pct": 0,
+                "modeled_cost": 0
+              },
+              "60": {
+                "net_pct": 0,
+                "entries": 0,
+                "closed_cycles": 0,
+                "wins": 0,
+                "marked_dd_pct": 0,
+                "modeled_cost": 0
+              }
+            }
+          },
+          "stress": {
+            "net_pct": -6.288152,
+            "max_adverse_drawdown_pct": 6.378003,
+            "hold_net_pct": -37.545043,
+            "cash_pct": 0,
+            "closed_cycles": 3,
+            "sleeves": {
+              "5": {
+                "net_pct": -18.864455,
+                "entries": 3,
+                "closed_cycles": 3,
+                "wins": 0,
+                "marked_dd_pct": 19.134009,
+                "modeled_cost": 2.685419
+              },
+              "20": {
+                "net_pct": 0,
+                "entries": 0,
+                "closed_cycles": 0,
+                "wins": 0,
+                "marked_dd_pct": 0,
+                "modeled_cost": 0
+              },
+              "60": {
+                "net_pct": 0,
+                "entries": 0,
+                "closed_cycles": 0,
+                "wins": 0,
+                "marked_dd_pct": 0,
+                "modeled_cost": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ICP/EUR": {
+      "source_4h_bars": 1032,
+      "daily_bars": 172,
+      "daily_sha256": "764c6284147135ba5aee020189f8ab89daf1c4c7101d7b88e89ae7a8c8d709f1",
+      "periods": [
+        {
+          "label": "block_1",
+          "status": "COMPLETE",
+          "base": {
+            "net_pct": 5.804485,
+            "max_adverse_drawdown_pct": 17.49854,
+            "hold_net_pct": 36.817514,
+            "cash_pct": 0,
+            "closed_cycles": 10,
+            "sleeves": {
+              "5": {
+                "net_pct": 18.922028,
+                "entries": 6,
+                "closed_cycles": 6,
+                "wins": 3,
+                "marked_dd_pct": 19.71392,
+                "modeled_cost": 2.927709
+              },
+              "20": {
+                "net_pct": 2.027333,
+                "entries": 2,
+                "closed_cycles": 2,
+                "wins": 1,
+                "marked_dd_pct": 22.091883,
+                "modeled_cost": 1.027949
+              },
+              "60": {
+                "net_pct": -3.535905,
+                "entries": 2,
+                "closed_cycles": 2,
+                "wins": 0,
+                "marked_dd_pct": 22.091883,
+                "modeled_cost": 0.985496
+              }
+            }
+          },
+          "stress": {
+            "net_pct": 3.974559,
+            "max_adverse_drawdown_pct": 17.973636,
+            "hold_net_pct": 36.135124,
+            "cash_pct": 0,
+            "closed_cycles": 10,
+            "sleeves": {
+              "5": {
+                "net_pct": 15.407301,
+                "entries": 6,
+                "closed_cycles": 6,
+                "wins": 3,
+                "marked_dd_pct": 20.909242,
+                "modeled_cost": 5.767535
+              },
+              "20": {
+                "net_pct": 1.012129,
+                "entries": 2,
+                "closed_cycles": 2,
+                "wins": 1,
+                "marked_dd_pct": 22.480457,
+                "modeled_cost": 2.045644
+              },
+              "60": {
+                "net_pct": -4.495753,
+                "entries": 2,
+                "closed_cycles": 2,
+                "wins": 0,
+                "marked_dd_pct": 22.480457,
+                "modeled_cost": 1.961229
+              }
+            }
+          }
+        },
+        {
+          "label": "block_2",
+          "status": "COMPLETE",
+          "base": {
+            "net_pct": -12.94433,
+            "max_adverse_drawdown_pct": 13.837641,
+            "hold_net_pct": -33.756694,
+            "cash_pct": 0,
+            "closed_cycles": 5,
+            "sleeves": {
+              "5": {
+                "net_pct": -38.832989,
+                "entries": 5,
+                "closed_cycles": 5,
+                "wins": 0,
+                "marked_dd_pct": 41.512923,
+                "modeled_cost": 1.943366
+              },
+              "20": {
+                "net_pct": 0,
+                "entries": 0,
+                "closed_cycles": 0,
+                "wins": 0,
+                "marked_dd_pct": 0,
+                "modeled_cost": 0
+              },
+              "60": {
+                "net_pct": 0,
+                "entries": 0,
+                "closed_cycles": 0,
+                "wins": 0,
+                "marked_dd_pct": 0,
+                "modeled_cost": 0
+              }
+            }
+          },
+          "stress": {
+            "net_pct": -13.447743,
+            "max_adverse_drawdown_pct": 14.318998,
+            "hold_net_pct": -34.087088,
+            "cash_pct": 0,
+            "closed_cycles": 5,
+            "sleeves": {
+              "5": {
+                "net_pct": -40.34323,
+                "entries": 5,
+                "closed_cycles": 5,
+                "wins": 0,
+                "marked_dd_pct": 42.956995,
+                "modeled_cost": 3.842557
+              },
+              "20": {
+                "net_pct": 0,
+                "entries": 0,
+                "closed_cycles": 0,
+                "wins": 0,
+                "marked_dd_pct": 0,
+                "modeled_cost": 0
+              },
+              "60": {
+                "net_pct": 0,
+                "entries": 0,
+                "closed_cycles": 0,
+                "wins": 0,
+                "marked_dd_pct": 0,
+                "modeled_cost": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "AVAX/EUR": {
+      "source_4h_bars": 1032,
+      "daily_bars": 172,
+      "daily_sha256": "cac54420bbff3b129e7bcc769afab8c2804f6f3e990ee2ab063a97edbc2a7a54",
+      "periods": [
+        {
+          "label": "block_1",
+          "status": "COMPLETE",
+          "base": {
+            "net_pct": 37.336289,
+            "max_adverse_drawdown_pct": 12.028071,
+            "hold_net_pct": 59.757053,
+            "cash_pct": 0,
+            "closed_cycles": 10,
+            "sleeves": {
+              "5": {
+                "net_pct": 31.740155,
+                "entries": 7,
+                "closed_cycles": 7,
+                "wins": 2,
+                "marked_dd_pct": 15.936346,
+                "modeled_cost": 3.917641
+              },
+              "20": {
+                "net_pct": 37.076212,
+                "entries": 2,
+                "closed_cycles": 2,
+                "wins": 2,
+                "marked_dd_pct": 15.523256,
+                "modeled_cost": 1.140838
+              },
+              "60": {
+                "net_pct": 43.1925,
+                "entries": 1,
+                "closed_cycles": 1,
+                "wins": 1,
+                "marked_dd_pct": 15.523256,
+                "modeled_cost": 0.608255
+              }
+            }
+          },
+          "stress": {
+            "net_pct": 35.133172,
+            "max_adverse_drawdown_pct": 12.095277,
+            "hold_net_pct": 58.96025,
+            "cash_pct": 0,
+            "closed_cycles": 10,
+            "sleeves": {
+              "5": {
+                "net_pct": 27.208942,
+                "entries": 7,
+                "closed_cycles": 7,
+                "wins": 2,
+                "marked_dd_pct": 16.355621,
+                "modeled_cost": 7.691194
+              },
+              "20": {
+                "net_pct": 35.712261,
+                "entries": 2,
+                "closed_cycles": 2,
+                "wins": 2,
+                "marked_dd_pct": 15.523256,
+                "modeled_cost": 2.269862
+              },
+              "60": {
+                "net_pct": 42.478314,
+                "entries": 1,
+                "closed_cycles": 1,
+                "wins": 1,
+                "marked_dd_pct": 15.523256,
+                "modeled_cost": 1.213484
+              }
+            }
+          }
+        },
+        {
+          "label": "block_2",
+          "status": "COMPLETE",
+          "base": {
+            "net_pct": -8.081015,
+            "max_adverse_drawdown_pct": 8.492099,
+            "hold_net_pct": -35.989009,
+            "cash_pct": 0,
+            "closed_cycles": 2,
+            "sleeves": {
+              "5": {
+                "net_pct": -24.243044,
+                "entries": 2,
+                "closed_cycles": 2,
+                "wins": 0,
+                "marked_dd_pct": 25.476297,
+                "modeled_cost": 0.893824
+              },
+              "20": {
+                "net_pct": 0,
+                "entries": 0,
+                "closed_cycles": 0,
+                "wins": 0,
+                "marked_dd_pct": 0,
+                "modeled_cost": 0
+              },
+              "60": {
+                "net_pct": 0,
+                "entries": 0,
+                "closed_cycles": 0,
+                "wins": 0,
+                "marked_dd_pct": 0,
+                "modeled_cost": 0
+              }
+            }
+          },
+          "stress": {
+            "net_pct": -8.332283,
+            "max_adverse_drawdown_pct": 8.739277,
+            "hold_net_pct": -36.308269,
+            "cash_pct": 0,
+            "closed_cycles": 2,
+            "sleeves": {
+              "5": {
+                "net_pct": -24.996849,
+                "entries": 2,
+                "closed_cycles": 2,
+                "wins": 0,
+                "marked_dd_pct": 26.217831,
+                "modeled_cost": 1.779056
+              },
+              "20": {
+                "net_pct": 0,
+                "entries": 0,
+                "closed_cycles": 0,
+                "wins": 0,
+                "marked_dd_pct": 0,
+                "modeled_cost": 0
+              },
+              "60": {
+                "net_pct": 0,
+                "entries": 0,
+                "closed_cycles": 0,
+                "wins": 0,
+                "marked_dd_pct": 0,
+                "modeled_cost": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "XLM/EUR": {
+      "source_4h_bars": 1032,
+      "daily_bars": 172,
+      "daily_sha256": "fff6977ca6f7a365d0b292a6fd38c47f6e48305b3a22b2443027f2e7652972ca",
+      "periods": [
+        {
+          "label": "block_1",
+          "status": "COMPLETE",
+          "base": {
+            "net_pct": -3.085466,
+            "max_adverse_drawdown_pct": 14.049522,
+            "hold_net_pct": 23.282058,
+            "cash_pct": 0,
+            "closed_cycles": 9,
+            "sleeves": {
+              "5": {
+                "net_pct": -2.199741,
+                "entries": 6,
+                "closed_cycles": 6,
+                "wins": 3,
+                "marked_dd_pct": 24.797237,
+                "modeled_cost": 2.980862
+              },
+              "20": {
+                "net_pct": 2.461087,
+                "entries": 2,
+                "closed_cycles": 2,
+                "wins": 1,
+                "marked_dd_pct": 15.28656,
+                "modeled_cost": 0.99032
+              },
+              "60": {
+                "net_pct": -9.517744,
+                "entries": 1,
+                "closed_cycles": 1,
+                "wins": 0,
+                "marked_dd_pct": 19.250251,
+                "modeled_cost": 0.476149
+              }
+            }
+          },
+          "stress": {
+            "net_pct": -4.539227,
+            "max_adverse_drawdown_pct": 14.703712,
+            "hold_net_pct": 22.667177,
+            "cash_pct": 0,
+            "closed_cycles": 9,
+            "sleeves": {
+              "5": {
+                "net_pct": -5.090217,
+                "entries": 6,
+                "closed_cycles": 6,
+                "wins": 3,
+                "marked_dd_pct": 26.286373,
+                "modeled_cost": 5.875006
+              },
+              "20": {
+                "net_pct": 1.441567,
+                "entries": 2,
+                "closed_cycles": 2,
+                "wins": 1,
+                "marked_dd_pct": 15.709077,
+                "modeled_cost": 1.970754
+              },
+              "60": {
+                "net_pct": -9.969032,
+                "entries": 1,
+                "closed_cycles": 1,
+                "wins": 0,
+                "marked_dd_pct": 19.250251,
+                "modeled_cost": 0.949929
+              }
+            }
+          }
+        },
+        {
+          "label": "block_2",
+          "status": "COMPLETE",
+          "base": {
+            "net_pct": -7.961806,
+            "max_adverse_drawdown_pct": 8.694659,
+            "hold_net_pct": -36.982873,
+            "cash_pct": 0,
+            "closed_cycles": 4,
+            "sleeves": {
+              "5": {
+                "net_pct": -23.885419,
+                "entries": 4,
+                "closed_cycles": 4,
+                "wins": 0,
+                "marked_dd_pct": 26.083976,
+                "modeled_cost": 1.779125
+              },
+              "20": {
+                "net_pct": 0,
+                "entries": 0,
+                "closed_cycles": 0,
+                "wins": 0,
+                "marked_dd_pct": 0,
+                "modeled_cost": 0
+              },
+              "60": {
+                "net_pct": 0,
+                "entries": 0,
+                "closed_cycles": 0,
+                "wins": 0,
+                "marked_dd_pct": 0,
+                "modeled_cost": 0
+              }
+            }
+          },
+          "stress": {
+            "net_pct": -8.464203,
+            "max_adverse_drawdown_pct": 9.182544,
+            "hold_net_pct": -37.297177,
+            "cash_pct": 0,
+            "closed_cycles": 4,
+            "sleeves": {
+              "5": {
+                "net_pct": -25.39261,
+                "entries": 4,
+                "closed_cycles": 4,
+                "wins": 0,
+                "marked_dd_pct": 27.547633,
+                "modeled_cost": 3.524306
+              },
+              "20": {
+                "net_pct": 0,
+                "entries": 0,
+                "closed_cycles": 0,
+                "wins": 0,
+                "marked_dd_pct": 0,
+                "modeled_cost": 0
+              },
+              "60": {
+                "net_pct": 0,
+                "entries": 0,
+                "closed_cycles": 0,
+                "wins": 0,
+                "marked_dd_pct": 0,
+                "modeled_cost": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "LTC/EUR": {
+      "source_4h_bars": 1032,
+      "daily_bars": 172,
+      "daily_sha256": "de626031a17fe30c7cbeb4e7fb60fc0c9a72b1f883d57603ec9a89da14524e70",
+      "periods": [
+        {
+          "label": "block_1",
+          "status": "COMPLETE",
+          "base": {
+            "net_pct": 14.516809,
+            "max_adverse_drawdown_pct": 12.89235,
+            "hold_net_pct": 44.007816,
+            "cash_pct": 0,
+            "closed_cycles": 10,
+            "sleeves": {
+              "5": {
+                "net_pct": 29.69729,
+                "entries": 5,
+                "closed_cycles": 5,
+                "wins": 3,
+                "marked_dd_pct": 10.718305,
+                "modeled_cost": 2.849876
+              },
+              "20": {
+                "net_pct": 6.540815,
+                "entries": 3,
+                "closed_cycles": 3,
+                "wins": 2,
+                "marked_dd_pct": 17.691726,
+                "modeled_cost": 1.51112
+              },
+              "60": {
+                "net_pct": 7.312322,
+                "entries": 2,
+                "closed_cycles": 2,
+                "wins": 1,
+                "marked_dd_pct": 16.957181,
+                "modeled_cost": 0.970134
+              }
+            }
+          },
+          "stress": {
+            "net_pct": 12.564715,
+            "max_adverse_drawdown_pct": 13.619039,
+            "hold_net_pct": 43.289564,
+            "cash_pct": 0,
+            "closed_cycles": 10,
+            "sleeves": {
+              "5": {
+                "net_pct": 26.495007,
+                "entries": 5,
+                "closed_cycles": 5,
+                "wins": 3,
+                "marked_dd_pct": 11.43545,
+                "modeled_cost": 5.625896
+              },
+              "20": {
+                "net_pct": 4.954606,
+                "entries": 3,
+                "closed_cycles": 3,
+                "wins": 2,
+                "marked_dd_pct": 18.510719,
+                "modeled_cost": 2.999707
+              },
+              "60": {
+                "net_pct": 6.244531,
+                "entries": 2,
+                "closed_cycles": 2,
+                "wins": 1,
+                "marked_dd_pct": 17.783482,
+                "modeled_cost": 1.930523
+              }
+            }
+          }
+        },
+        {
+          "label": "block_2",
+          "status": "COMPLETE",
+          "base": {
+            "net_pct": -2.912874,
+            "max_adverse_drawdown_pct": 3.36533,
+            "hold_net_pct": -34.229309,
+            "cash_pct": 0,
+            "closed_cycles": 3,
+            "sleeves": {
+              "5": {
+                "net_pct": -8.738621,
+                "entries": 3,
+                "closed_cycles": 3,
+                "wins": 1,
+                "marked_dd_pct": 10.095991,
+                "modeled_cost": 1.405744
+              },
+              "20": {
+                "net_pct": 0,
+                "entries": 0,
+                "closed_cycles": 0,
+                "wins": 0,
+                "marked_dd_pct": 0,
+                "modeled_cost": 0
+              },
+              "60": {
+                "net_pct": 0,
+                "entries": 0,
+                "closed_cycles": 0,
+                "wins": 0,
+                "marked_dd_pct": 0,
+                "modeled_cost": 0
+              }
+            }
+          },
+          "stress": {
+            "net_pct": -3.365782,
+            "max_adverse_drawdown_pct": 3.778162,
+            "hold_net_pct": -34.557347,
+            "cash_pct": 0,
+            "closed_cycles": 3,
+            "sleeves": {
+              "5": {
+                "net_pct": -10.097345,
+                "entries": 3,
+                "closed_cycles": 3,
+                "wins": 1,
+                "marked_dd_pct": 11.334485,
+                "modeled_cost": 2.79086
+              },
+              "20": {
+                "net_pct": 0,
+                "entries": 0,
+                "closed_cycles": 0,
+                "wins": 0,
+                "marked_dd_pct": 0,
+                "modeled_cost": 0
+              },
+              "60": {
+                "net_pct": 0,
+                "entries": 0,
+                "closed_cycles": 0,
+                "wins": 0,
+                "marked_dd_pct": 0,
+                "modeled_cost": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "BNB/EUR": {
+      "source_4h_bars": 1032,
+      "daily_bars": 172,
+      "daily_sha256": "12cedb0e374f31994e0653109ad2de430072ad620f1edd1959c466756107f49c",
+      "periods": [
+        {
+          "label": "block_1",
+          "status": "COMPLETE",
+          "base": {
+            "net_pct": 15.511626,
+            "max_adverse_drawdown_pct": 7.438498,
+            "hold_net_pct": 23.307703,
+            "cash_pct": 0,
+            "closed_cycles": 8,
+            "sleeves": {
+              "5": {
+                "net_pct": 13.877542,
+                "entries": 5,
+                "closed_cycles": 5,
+                "wins": 3,
+                "marked_dd_pct": 7.461511,
+                "modeled_cost": 2.781909
+              },
+              "20": {
+                "net_pct": 11.231338,
+                "entries": 2,
+                "closed_cycles": 2,
+                "wins": 1,
+                "marked_dd_pct": 11.168389,
+                "modeled_cost": 1.093166
+              },
+              "60": {
+                "net_pct": 21.425998,
+                "entries": 1,
+                "closed_cycles": 1,
+                "wins": 1,
+                "marked_dd_pct": 9.438771,
+                "modeled_cost": 0.553702
+              }
+            }
+          },
+          "stress": {
+            "net_pct": 14.003594,
+            "max_adverse_drawdown_pct": 7.544073,
+            "hold_net_pct": 22.692694,
+            "cash_pct": 0,
+            "closed_cycles": 8,
+            "sleeves": {
+              "5": {
+                "net_pct": 11.065855,
+                "entries": 5,
+                "closed_cycles": 5,
+                "wins": 3,
+                "marked_dd_pct": 8.381907,
+                "modeled_cost": 5.493838
+              },
+              "20": {
+                "net_pct": 10.124552,
+                "entries": 2,
+                "closed_cycles": 2,
+                "wins": 1,
+                "marked_dd_pct": 11.611445,
+                "modeled_cost": 2.175315
+              },
+              "60": {
+                "net_pct": 20.820374,
+                "entries": 1,
+                "closed_cycles": 1,
+                "wins": 1,
+                "marked_dd_pct": 9.438771,
+                "modeled_cost": 1.10465
+              }
+            }
+          }
+        },
+        {
+          "label": "block_2",
+          "status": "COMPLETE",
+          "base": {
+            "net_pct": -7.806973,
+            "max_adverse_drawdown_pct": 10.033055,
+            "hold_net_pct": -27.206818,
+            "cash_pct": 0,
+            "closed_cycles": 4,
+            "sleeves": {
+              "5": {
+                "net_pct": -14.49935,
+                "entries": 3,
+                "closed_cycles": 3,
+                "wins": 0,
+                "marked_dd_pct": 20.763439,
+                "modeled_cost": 1.39277
+              },
+              "20": {
+                "net_pct": -8.921568,
+                "entries": 1,
+                "closed_cycles": 1,
+                "wins": 0,
+                "marked_dd_pct": 12.240581,
+                "modeled_cost": 0.477643
+              },
+              "60": {
+                "net_pct": 0,
+                "entries": 0,
+                "closed_cycles": 0,
+                "wins": 0,
+                "marked_dd_pct": 0,
+                "modeled_cost": 0
+              }
+            }
+          },
+          "stress": {
+            "net_pct": -8.382712,
+            "max_adverse_drawdown_pct": 10.433083,
+            "hold_net_pct": -27.569881,
+            "cash_pct": 0,
+            "closed_cycles": 4,
+            "sleeves": {
+              "5": {
+                "net_pct": -15.772307,
+                "entries": 3,
+                "closed_cycles": 3,
+                "wins": 0,
+                "marked_dd_pct": 21.551868,
+                "modeled_cost": 2.765242
+              },
+              "20": {
+                "net_pct": -9.37583,
+                "entries": 1,
+                "closed_cycles": 1,
+                "wins": 0,
+                "marked_dd_pct": 12.678289,
+                "modeled_cost": 0.95291
+              },
+              "60": {
+                "net_pct": 0,
+                "entries": 0,
+                "closed_cycles": 0,
+                "wins": 0,
+                "marked_dd_pct": 0,
+                "modeled_cost": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "RARE/USD": {
+      "source_4h_bars": 1032,
+      "daily_bars": 172,
+      "daily_sha256": "3aba7344246a5ea3dff481fee9039fc25ab7517eefa96f50741f3b766c0d9228",
+      "periods": [
+        {
+          "label": "block_1",
+          "status": "COMPLETE",
+          "base": {
+            "net_pct": 8.731276,
+            "max_adverse_drawdown_pct": 26.236264,
+            "hold_net_pct": 36.719271,
+            "cash_pct": 0,
+            "closed_cycles": 8,
+            "sleeves": {
+              "5": {
+                "net_pct": -3.195473,
+                "entries": 6,
+                "closed_cycles": 6,
+                "wins": 3,
+                "marked_dd_pct": 26.236264,
+                "modeled_cost": 2.82765
+              },
+              "20": {
+                "net_pct": 28.353489,
+                "entries": 1,
+                "closed_cycles": 1,
+                "wins": 1,
+                "marked_dd_pct": 26.236264,
+                "modeled_cost": 0.571065
+              },
+              "60": {
+                "net_pct": 1.035813,
+                "entries": 1,
+                "closed_cycles": 1,
+                "wins": 1,
+                "marked_dd_pct": 26.236264,
+                "modeled_cost": 0.502599
+              }
+            }
+          },
+          "stress": {
+            "net_pct": 7.396227,
+            "max_adverse_drawdown_pct": 26.236264,
+            "hold_net_pct": 36.03737,
+            "cash_pct": 0,
+            "closed_cycles": 8,
+            "sleeves": {
+              "5": {
+                "net_pct": -6.05652,
+                "entries": 6,
+                "closed_cycles": 6,
+                "wins": 3,
+                "marked_dd_pct": 26.236264,
+                "modeled_cost": 5.572826
+              },
+              "20": {
+                "net_pct": 27.713314,
+                "entries": 1,
+                "closed_cycles": 1,
+                "wins": 1,
+                "marked_dd_pct": 26.236264,
+                "modeled_cost": 1.139288
+              },
+              "60": {
+                "net_pct": 0.531887,
+                "entries": 1,
+                "closed_cycles": 1,
+                "wins": 1,
+                "marked_dd_pct": 26.236264,
+                "modeled_cost": 1.002698
+              }
+            }
+          }
+        },
+        {
+          "label": "block_2",
+          "status": "COMPLETE",
+          "base": {
+            "net_pct": -14.226979,
+            "max_adverse_drawdown_pct": 16.658913,
+            "hold_net_pct": -33.297312,
+            "cash_pct": 0,
+            "closed_cycles": 5,
+            "sleeves": {
+              "5": {
+                "net_pct": -21.552061,
+                "entries": 4,
+                "closed_cycles": 4,
+                "wins": 0,
+                "marked_dd_pct": 28.847863,
+                "modeled_cost": 1.707593
+              },
+              "20": {
+                "net_pct": -21.128877,
+                "entries": 1,
+                "closed_cycles": 1,
+                "wins": 0,
+                "marked_dd_pct": 25.584692,
+                "modeled_cost": 0.447049
+              },
+              "60": {
+                "net_pct": 0,
+                "entries": 0,
+                "closed_cycles": 0,
+                "wins": 0,
+                "marked_dd_pct": 0,
+                "modeled_cost": 0
+              }
+            }
+          },
+          "stress": {
+            "net_pct": -14.875903,
+            "max_adverse_drawdown_pct": 17.259681,
+            "hold_net_pct": -33.629998,
+            "cash_pct": 0,
+            "closed_cycles": 5,
+            "sleeves": {
+              "5": {
+                "net_pct": -23.105456,
+                "entries": 4,
+                "closed_cycles": 4,
+                "wins": 0,
+                "marked_dd_pct": 30.25679,
+                "modeled_cost": 3.382436
+              },
+              "20": {
+                "net_pct": -21.522254,
+                "entries": 1,
+                "closed_cycles": 1,
+                "wins": 0,
+                "marked_dd_pct": 25.584692,
+                "modeled_cost": 0.891873
+              },
+              "60": {
+                "net_pct": 0,
+                "entries": 0,
+                "closed_cycles": 0,
+                "wins": 0,
+                "marked_dd_pct": 0,
+                "modeled_cost": 0
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "rare_public_observation": {
+    "symbol": "RARE/USD",
+    "base": "RARE",
+    "quote": "USD",
+    "quote_volume_24h": 100239.3,
+    "spread": 0.0039729837107667625,
+    "bid": 0.01256,
+    "ask": 0.01261,
+    "low_24h": 0.00985,
+    "high_24h": 0.01267
+  },
+  "aggregates": [
+    {
+      "block": 1,
+      "selected": 13,
+      "complete": 13,
+      "mean_net_pct": 14.008702,
+      "mean_hold_pct": 37.999238,
+      "positive": 10,
+      "closed_cycles": 116
+    },
+    {
+      "block": 2,
+      "selected": 13,
+      "complete": 13,
+      "mean_net_pct": -8.025723,
+      "mean_hold_pct": -31.373647,
+      "positive": 0,
+      "closed_cycles": 54
+    }
+  ],
+  "positive_both_count": 0,
+  "historical_positive_both_symbols": [],
+  "limitation": "Positive in two blocks does not prove future return; multiple comparisons, current-universe survivorship and hypothetical fills.",
+  "verified_run": 47299414959,
+  "code_commit": "8ae7261ef094cabbe5d16db82a8256a859dd1499"
+}
