@@ -1,0 +1,70 @@
+{
+  "duration_seconds": 88.669,
+  "errors": [],
+  "limits": "Same currency public reference vs target quotes, no execution/depth information. Public ticker timestamp and last-trade timestamp are imperfect synchronization proxies. Top-of-book paper entries use later sample, fees modeled, fixed short sample and rule, correlation not causation or profit.",
+  "median_target_request_ms": 199.10000000000002,
+  "paper_only": true,
+  "real_orders": 0,
+  "requested": 72,
+  "results": {
+    "BTC-USD": {
+      "aligned_1step_return_correlation": 0.378564,
+      "correct_upward_target_move": 0,
+      "fee_cases": {
+        "0.0": {
+          "mean_cycle_pct": null,
+          "net_pct_compounded": 0,
+          "positive_cycles": 0
+        },
+        "0.0009": {
+          "mean_cycle_pct": null,
+          "net_pct_compounded": 0,
+          "positive_cycles": 0
+        },
+        "0.0019": {
+          "mean_cycle_pct": null,
+          "net_pct_compounded": 0,
+          "positive_cycles": 0
+        }
+      },
+      "hypothetical_paper_cycles": 0,
+      "nonoverlapping_windows": 7,
+      "positive_reference_shocks": 0,
+      "qualifying_windows": 0,
+      "reference_leads_1step_correlation": 0.110049,
+      "target_leads_1step_correlation": 0.612976
+    },
+    "ETH-USD": {
+      "aligned_1step_return_correlation": 0.515919,
+      "correct_upward_target_move": 0,
+      "fee_cases": {
+        "0.0": {
+          "mean_cycle_pct": null,
+          "net_pct_compounded": 0,
+          "positive_cycles": 0
+        },
+        "0.0009": {
+          "mean_cycle_pct": null,
+          "net_pct_compounded": 0,
+          "positive_cycles": 0
+        },
+        "0.0019": {
+          "mean_cycle_pct": null,
+          "net_pct_compounded": 0,
+          "positive_cycles": 0
+        }
+      },
+      "hypothetical_paper_cycles": 0,
+      "nonoverlapping_windows": 7,
+      "positive_reference_shocks": 0,
+      "qualifying_windows": 0,
+      "reference_leads_1step_correlation": 0.10222,
+      "target_leads_1step_correlation": 0.535455
+    }
+  },
+  "sha256": "f9245f3a71b0be863fb08cf600caf35d5c78dd465e838cdccf621d1f3af4652c",
+  "start_utc": "2026-12-04T11:11:37.867000+00:00",
+  "valid_snapshots": 72,
+  "verified_run": 47322931299,
+  "source_commit": "45d6c4d0e7600d997543c393306a9a6d1b53643b"
+}
