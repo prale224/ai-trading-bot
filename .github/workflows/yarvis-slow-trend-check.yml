@@ -1,0 +1,22 @@
+name: YARVIS slow trend validation (PAPER)
+on:
+  push:
+    branches:
+      - 'paper/yarvis-filtered-ls-20261203'
+    paths:
+      - '.github/workflows/yarvis-slow-trend-check.yml'
+      - 'tools/yarvis_slow_trend.py'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Synthetic checks
+        run: python3 tools/yarvis_slow_trend.py --self-test
+      - name: Historical public EEA daily data
+        run: python3 tools/yarvis_slow_trend.py --output "$RUNNER_TEMP/yarvis-slow-trend.json"
