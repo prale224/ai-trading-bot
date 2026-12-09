@@ -63,17 +63,15 @@ def register_readonly(app, require_token):
     def probe():
         try:
             fetch_balances()
-            app.logger.warning("REVOLUT_X_READ_ONLY: AUTHENTICATED")
+            print("REVOLUT_X_READ_ONLY: AUTHENTICATED", flush=True)
         except ReadError as exc:
-            app.logger.warning("REVOLUT_X_READ_ONLY: %s", str(exc))
+            print("REVOLUT_X_READ_ONLY: " + str(exc), flush=True)
         except Exception:
-            app.logger.warning("REVOLUT_X_READ_ONLY: UNEXPECTED_ERROR")
+            print("REVOLUT_X_READ_ONLY: UNEXPECTED_ERROR", flush=True)
 
     @app.before_request
     def revolut_probe_once():
         nonlocal started
-        if not (os.environ.get("REVOLUT_X_API_KEY") and os.environ.get("REVOLUT_X_PRIVATE_KEY")):
-            return
         with lock:
             if not started:
                 started = True
