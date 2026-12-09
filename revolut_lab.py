@@ -169,11 +169,19 @@ def register_lab(app, require_token, get, ReadError):
     def get_book(symbol):
         raw = get("/api/1.0/order-book/"+symbol,{"limit":20})
         book = raw.get("data",{}) if isinstance(raw,dict) else {}
+        if not isinstance(book,dict):
+            raise ValueError("UNEXPECTED_BOOK_SCHEMA")
+        stamp = number(raw.get("metadata",{}).get("timestamp"))
+        age = int(time.time()*1000)-stamp if stamp is not None else None
+        if age is None or age < -5000 or age > 120000:
+            raise ValueError("STALE_OR_MISSING_BOOK_TIMESTAMP")
         bids, asks = book.get("bids",[]),book.get("asks",[])
         def levels(v):
             out = []
             for item in v:
-                p,q = number(item.get("price")),number(item.get("quantity"))
+                if not isinstance(item, dict):
+                    continue
+                p,q = number(item.get("price", item.get("p"))),number(item.get("quantity", item.get("q")))
                 if p is not None and q is not None and p>0 and q>0:
                     out.append((p,q))
             return out
