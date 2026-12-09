@@ -770,6 +770,10 @@ def ensure_monitor_started():
     start_monitor()
 
 
+from revolut_readonly import register_readonly
+register_readonly(app, require_paper_token)
+
+
 if __name__ == "__main__":
     start_monitor()
     app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 10000)), use_reloader=False)
