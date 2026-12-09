@@ -119,7 +119,7 @@ def register_archive(app):
         token=os.getenv("YARVIS_ARCHIVE_TOKEN","")
         supplied=request.headers.get("Authorization","")
         return os.getenv("YARVIS_ARCHIVE_ROLE")=="receiver" and len(token)>=40 and hmac.compare_digest(supplied.encode(),"Bearer ".encode()+token.encode())
-    @app.post("/revolut-x/archive/ingest")
+    @app.post("/revolut-x/archive/ingest", endpoint="yarvis_archive_ingest")
     def ingest():
         if not allowed():
             return jsonify(ok=False,reason="AUTH_REQUIRED"),401
@@ -133,7 +133,7 @@ def register_archive(app):
             return jsonify(ok=False,reason="INVALID_RECORD"),422
         except Exception:
             return jsonify(ok=False,reason="ARCHIVE_UNAVAILABLE"),503
-    @app.get("/revolut-x/archive/status")
+    @app.get("/revolut-x/archive/status", endpoint="yarvis_archive_status")
     def status():
         if not allowed():
             return jsonify(ok=False,reason="AUTH_REQUIRED"),401
