@@ -3,7 +3,7 @@ import math
 import hmac
 import os
 from yarvis_archive import register_archive, publish, relay
-from yarvis_research import shortlist, assess, self_test as research_self_test
+from yarvis_research import shortlist, assess, self_test as research_self_test, INTERVAL_DAYS, STABLE, PROTECTED
 import re
 import threading
 import time
@@ -54,7 +54,7 @@ def scan(payload):
         raise ValueError("NO_VALID_TICKERS")
     return result
 
-def normalize_candles(payload, end):
+def normalize_candles(payload, end, interval_ms=INTERVAL, start=None):
     valid = {}
     for c in rows(payload):
         if not isinstance(c, dict):
@@ -63,17 +63,19 @@ def normalize_candles(payload, end):
         op, hi, lo, cl, vo = [number(c.get(k)) for k in ("open","high","low","close","volume")]
         if None in (ts,op,hi,lo,cl,vo) or min(op,hi,lo,cl) <= 0 or vo < 0:
             continue
-        if ts + INTERVAL > end or hi < max(op,cl) or lo > min(op,cl):
+        if ts + interval_ms > end or (start is not None and ts < start) or hi < max(op,cl) or lo > min(op,cl) or lo>hi:
             continue
         valid[int(ts)] = (int(ts),op,hi,lo,cl,vo)
     candles = [valid[k] for k in sorted(valid)]
     if len(candles) < 120:
         raise ValueError("INSUFFICIENT_CLOSED_CANDLES")
-    if any(b[0]-a[0] != INTERVAL for a,b in zip(candles,candles[1:])):
+    if any(b[0]-a[0] != interval_ms for a,b in zip(candles,candles[1:])):
         raise ValueError("CANDLE_GAPS_NO_BACKTEST")
+    if start is not None and (candles[0][0]!=start or candles[-1][0]+interval_ms!=end):
+        raise ValueError("INCOMPLETE_REQUESTED_HISTORY")
     return candles
 
-def backtest(candles, strategy):
+def backtest(candles, strategy, cost=COST):
     """Fixed rules, next candle open fills, long only, no compounding across segments."""
     cash, qty, entry_cash, trades, wins = 100.0, 0.0, 0.0, 0, 0
     peak, max_dd = 100.0, 0.0
@@ -92,23 +94,30 @@ def backtest(candles, strategy):
             buy, sell = p > past_hi, p < past_lo
         elif strategy == "mean_reversion":
             buy, sell = p < mean*0.99, p >= mean
+        elif strategy == "recovery":
+            # Fixed recovery rule: drawdown, local breakout and elevated traded volume.
+            prev_peak=max(c[2] for c in candles[i-20:i-3])
+            recent_low=min(c[3] for c in candles[i-5:i])
+            prior_volume=sorted(c[5] for c in candles[i-20:i])[10]
+            buy=(recent_low<=prev_peak*0.95 and p>max(c[2] for c in candles[i-3:i]) and prior_volume>0 and candles[i][5]>=1.5*prior_volume and fast>sum(closes[i-5:i])/5)
+            sell=p<fast or p>=entry_price*1.04
         else:
             raise ValueError("UNKNOWN_STRATEGY")
         fill = candles[i+1][1]
         if qty:
             if sell or p <= entry_price*0.98 or i-entry_index >= 48:
-                cash = qty*fill*(1-COST)
+                cash = qty*fill*(1-cost)
                 trades += 1
                 wins += int(cash > entry_cash)
                 qty = 0.0
         elif buy and candles[i][5] > 0:
             entry_cash, entry_price, entry_index = cash, fill, i+1
-            qty, cash = cash/(fill*(1+COST)), 0.0
-        equity = cash + qty*fill*(1-COST)
+            qty, cash = cash/(fill*(1+cost)), 0.0
+        equity = cash + qty*fill*(1-cost)
         peak = max(peak,equity)
         max_dd = max(max_dd, (peak-equity)/peak)
     if qty:
-        cash = qty*candles[-1][4]*(1-COST)
+        cash = qty*candles[-1][4]*(1-cost)
         trades += 1
         wins += int(cash > entry_cash)
         max_dd = max(max_dd, (peak-cash)/peak)
@@ -124,6 +133,13 @@ def compare(candles):
                "holdout":backtest(candles[cut:],s)}
             for s in ("trend","breakout","mean_reversion")}
 
+def compare_v2(candles,cost):
+    a,b=int(len(candles)*0.5),int(len(candles)*0.75)
+    segments={"development":candles[:a],"validation":candles[a:b],"holdout":candles[b:]}
+    if min(map(len,segments.values()))<120:
+        raise ValueError("INSUFFICIENT_HOLDOUT")
+    return {s:{k:backtest(v,s,cost) for k,v in segments.items()} for s in ("trend","breakout","mean_reversion","recovery")}
+
 def self_test():
     sample = {"data":[{"symbol":"BTC/USD","bid":"99","ask":"101","last_price":"100","price_change_24h":"5","volume_24h":"10"}]}
     assert scan(sample)[0]["spread_bps"] == 200
@@ -132,6 +148,10 @@ def self_test():
         assert s["holdout"]["trades"] == 0 and s["holdout"]["net_return_pct"] == 0
     rising = [(i*INTERVAL,100+i,100+i,100+i,100+i,1) for i in range(200)]
     assert compare(rising)["trend"]["holdout"]["trades"] > 0
+    flat_long=[(i*INTERVAL,100,100,100,100,1) for i in range(600)]
+    assert all(r["trades"]==0 for p in compare_v2(flat_long,COST).values() for r in p.values())
+    rising_long=[(i*INTERVAL,100+i,100+i,100+i,100+i,1) for i in range(600)]
+    assert compare_v2(rising_long,0.003)["trend"]["holdout"]["net_return_pct"]<compare_v2(rising_long,COST)["trend"]["holdout"]["net_return_pct"]
 
 def register_lab(app, require_token, get, ReadError):
     register_archive(app)
@@ -218,6 +238,30 @@ def register_lab(app, require_token, get, ReadError):
                 "note":"No real orders; next open fills, closed 5-min bars, fixed 60/40 split; costs are assumptions, not account-specific quotes. Short sample is not evidence of future profitability.",
                 "results":compare(candles)}
 
+    def get_test_v2(symbol, minutes, spread_bps):
+        if symbol.split("-")[0] in STABLE|PROTECTED or minutes not in INTERVAL_DAYS:
+            raise ValueError("EXCLUDED_ASSET_OR_INTERVAL")
+        interval_ms=minutes*60000
+        days=INTERVAL_DAYS[minutes]
+        end=int(time.time()*1000)//interval_ms*interval_ms
+        start=end-days*86400000
+        raw_rows=[]
+        # Bounded batches, no assuming that a truncated response is complete.
+        for a in range(start,end,720*interval_ms):
+            b=min(end,a+720*interval_ms)
+            payload=get("/api/1.0/candles/"+symbol,{"interval":minutes,"since":a,"until":b})
+            raw_rows.extend(rows(payload))
+            time.sleep(0.15)
+        candles=normalize_candles({"data":raw_rows},end,interval_ms,start)
+        half_spread=max(HALF_SPREAD,spread_bps/20000)
+        cost=FEE+half_spread+SLIPPAGE
+        previous=candles[-21:-1]
+        prev_vol=sorted(c[5] for c in previous)[10]
+        recent_peak=max(c[2] for c in candles[-21:-3])
+        recent_low=min(c[3] for c in candles[-6:-1])
+        features={"last_closed_candle_ms":candles[-1][0],"volume_ratio_vs_previous_20_median":round(candles[-1][5]/prev_vol,3) if prev_vol>0 else None,"recent_drawdown_pct":round((1-recent_low/recent_peak)*100,3),"rebound_from_recent_low_pct":round((candles[-1][4]/recent_low-1)*100,3)}
+        return {"version":2,"mode":"SIMULATION_ONLY","symbol":symbol,"interval_minutes":minutes,"requested_days":days,"candles":len(candles),"start_ms":start,"end_ms":end,"assumed_cost_pct_each_side":cost*100,"assumed_fee_pct_each_side":FEE*100,"assumed_half_spread_pct":half_spread*100,"assumed_slippage_pct":SLIPPAGE*100,"features":features,"note":"Three chronological segments 50/25/25, fixed rules, next-open execution, costs estimated from current spread, no actual orders; current candidate selection creates historical selection bias; no proof of future profitability.","results":compare_v2(candles,cost)}
+
     def export_balances():
         raw = get("/api/1.0/balances")
         values = raw.get("data") if isinstance(raw,dict) else raw
@@ -270,27 +314,33 @@ def register_lab(app, require_token, get, ReadError):
                 if book["data"]["spread_bps"]>20 or min(book["data"]["bid_notional_top20"],book["data"]["ask_notional_top20"])<1000:
                     report["tests"].append({"symbol":symbol,"status":"BOOK_FILTERED"})
                     continue
-                r=attempt(lambda:get_test(symbol))
-                if not r.get("ok"):
-                    report["tests"].append({"symbol":symbol,"status":r["reason"]})
-                    continue
-                result=r["data"]
-                report["tests"].append({"symbol":symbol,"status":"SIMULATED","assessment":assess(result),"book_spread_bps":book["data"]["spread_bps"],"result":result,"archive":publish("test",result)})
-                time.sleep(1)
+                for minutes in INTERVAL_DAYS:
+                    r=attempt(lambda:get_test_v2(symbol,minutes,book["data"]["spread_bps"]))
+                    if not r.get("ok"):
+                        report["tests"].append({"symbol":symbol,"interval_minutes":minutes,"status":r["reason"]})
+                        continue
+                    result=r["data"]
+                    report["tests"].append({"symbol":symbol,"interval_minutes":minutes,"status":"SIMULATED","assessment":assess(result),"book_spread_bps":book["data"]["spread_bps"],"result":result,"archive":publish("test",result)})
+                    time.sleep(0.5)
             report["status"]="COMPLETE"
             report["finished_ms"]=int(time.time()*1000)
             with research_lock:
                 research_state=report
             count=sum(t["status"]=="SIMULATED" for t in report["tests"])
             saved=sum(t.get("archive",{}).get("ok",False) for t in report["tests"])
-            print("YARVIS_RESEARCH_V1: PASS candidates="+str(len(report["candidates"]))+" simulated="+str(count)+" archived="+str(saved),flush=True)
+            report["summary"]={"simulated_timeframes":count,"archived_timeframes":saved,"forward_validation_candidates":sum(v=="FURTHER_FORWARD_VALIDATION_ONLY" for t in report["tests"] for v in t.get("assessment",{}).values()),"failed_or_filtered":len(report["tests"])-count}
+            print("YARVIS_RESEARCH_V2: "+("PASS" if count and saved==count else "PARTIAL_OR_EMPTY")+" candidates="+str(len(report["candidates"]))+" simulated="+str(count)+" archived="+str(saved)+" further_validation="+str(report["summary"]["forward_validation_candidates"]),flush=True)
+            import json
+            print("YARVIS_RESEARCH_V2: PUBLIC_SUMMARY "+json.dumps({"summary":report["summary"],"tests":[{"symbol":t["symbol"],"interval_minutes":t.get("interval_minutes"),"status":t["status"],"assessment":t.get("assessment")} for t in report["tests"]]},separators=(",",":")),flush=True)
         except Exception:
             with research_lock:
                 research_state={"mode":"RESEARCH_ONLY","status":"CYCLE_FAILED","finished_ms":int(time.time()*1000)}
-            print("YARVIS_RESEARCH_V1: FAIL",flush=True)
+            print("YARVIS_RESEARCH_V2: FAIL",flush=True)
 
     def research_worker():
         while True:
+            with research_lock:
+                research_state["status"]="RUNNING"
             research_cycle()
             time.sleep(3600)
 
@@ -374,9 +424,9 @@ def register_lab(app, require_token, get, ReadError):
 
 HTML = """<!doctype html><html lang="sr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>YARVIS Revolut X Lab</title><style>
 *{box-sizing:border-box}body{font:15px system-ui,sans-serif;background:#10151d;color:#eef2f6;margin:0;padding:16px;max-width:1000px;margin:auto}h1{font-size:23px;margin:6px 0}h2{font-size:17px}p{color:#bac5d2;line-height:1.5}section{border:1px solid #354354;border-radius:12px;padding:14px;margin:12px 0;background:#19222d}input,button,select{font:inherit;border:1px solid #46566a;border-radius:8px;padding:10px;background:#111b26;color:#fff;max-width:100%}input{width:100%;margin:6px 0}button{background:#245d80;cursor:pointer;margin:4px}button:disabled{opacity:.5}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:7px;border-bottom:1px solid #354354}th{color:#a6bfd8}.scroll{overflow-x:auto}.tag{color:#7ee0b1;font-weight:bold}small{color:#bac5d2}</style></head><body>
-<h1>YARVIS Revolut X Lab V1</h1><p class="tag">READ ONLY · PAPER TEST · NEMA STVARNIH NALOGA</p>
+<h1>YARVIS Revolut X Lab V2</h1><p class="tag">READ ONLY · PAPER TEST · NEMA STVARNIH NALOGA</p>
 <section><h2>Zaštićeni pristup</h2><p>Unesi postojeći PAPER_API_TOKEN iz Render Environment, ne Revolut ključ. Token se ne čuva u browseru niti ide u URL.</p><input id="token" type="password" autocomplete="off" placeholder="PAPER_API_TOKEN"><button id="clear">Zaključaj</button></section>
-<section><h2>Portfolio i tržište</h2><button data-kind="portfolio">Očitaj portfolio i naloge</button><button data-kind="markets">Skeniraj sve parove</button><button data-kind="archive">Status trajne arhive</button><button data-kind="research">Automatski skener i paper testovi</button><h2>Knjiga naloga i test strategija</h2><input id="symbol" value="BTC-USD" maxlength="41" placeholder="BTC-USD"><button data-kind="book">Knjiga naloga</button><button data-kind="test">Test 3 strategije</button><p><small>XRP/XPR su isključeni iz testa. Rezultati su simulacija, ne signal za trgovanje.</small></p></section>
+<section><h2>Portfolio i tržište</h2><button data-kind="portfolio">Očitaj portfolio i naloge</button><button data-kind="markets">Skeniraj sve parove</button><button data-kind="archive">Status trajne arhive</button><button data-kind="research">Automatski skener V2 i paper testovi</button><h2>Knjiga naloga i test strategija</h2><input id="symbol" value="BTC-USD" maxlength="41" placeholder="BTC-USD"><button data-kind="book">Knjiga naloga</button><button data-kind="test">Test 3 strategije</button><p><small>XRP/XPR su isključeni iz testa. Rezultati su simulacija, ne signal za trgovanje.</small></p></section>
 <section><h2 id="status">Rezultat</h2><button id="backup" disabled>Sačuvaj rezultat na telefon (JSON)</button><div class="scroll" id="output"></div></section>
 <script>
 const token=document.getElementById("token"), output=document.getElementById("output"), status=document.getElementById("status");
@@ -385,5 +435,5 @@ backup.onclick=()=>{if(!lastResult)return;const url=URL.createObjectURL(new Blob
 function table(data,keys){const t=document.createElement("table"),h=t.createTHead().insertRow();keys.forEach(k=>{const th=document.createElement("th");th.textContent=k;h.append(th)});const b=t.createTBody();data.forEach(r=>{const row=b.insertRow();keys.forEach(k=>{const c=row.insertCell();c.textContent=r[k]??"—"})});output.append(t)}
 function pre(data){const el=document.createElement("pre");el.textContent=JSON.stringify(data,null,2);output.append(el)}
 document.getElementById("clear").onclick=()=>{generation++;token.value="";lastResult=null;lastKind="";backup.disabled=true;output.replaceChildren();status.textContent="Zaključano"};
-for(const btn of document.querySelectorAll("[data-kind]"))btn.onclick=async()=>{if(!token.value.trim()){status.textContent="Prvo unesi pristupni token";return}const id=++generation;const k=btn.dataset.kind;lastResult=null;lastKind="";backup.disabled=true;status.textContent="Učitavanje…";output.replaceChildren();btn.disabled=true;try{const url="/revolut-x/lab/data?"+new URLSearchParams({kind:k,symbol:document.getElementById("symbol").value});const res=await fetch(url,{headers:{Authorization:"Bearer "+token.value.trim()},cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer"});const data=await res.json();if(id!==generation)return;if(!res.ok||!data.ok){status.textContent="Greška: "+(data.reason||res.status);return}status.textContent="Rezultat · "+new Date().toLocaleString();const d=data.data;lastResult=d;lastKind=k;backup.disabled=false;if(k==="markets"){const p=document.createElement("p");p.textContent="Broj parova: "+d.count+" · Vreme izvora: "+new Date(d.as_of_ms).toLocaleString();output.append(p);table(d.tickers,["symbol","bid","ask","spread_bps","change_24h_pct","quote_volume_24h","volume_estimated","excluded_from_strategy"])}else if(k==="research"){const p=document.createElement("p");p.textContent="Status: "+d.status+" · Kandidata: "+(d.candidates?.length??0);output.append(p);if(d.candidates)table(d.candidates,["symbol","spread_bps","quote_volume_24h","volume_estimated","change_24h_pct"]);pre(d)}else if(k==="portfolio"){const b=d.balances;if(b.ok&&Array.isArray(b.data))table(b.data,["currency","available","reserved","staked","total"]);else pre(b);pre({active_orders:d.active_orders,historical_orders_last_30d_first_page:d.historical_orders_last_30d_first_page,note:d.note,as_of_ms:d.as_of_ms})}else if(k==="test"){const list=Object.entries(d.results).flatMap(([s,v])=>Object.entries(v).map(([period,r])=>({strategy:s,period,...r})));table(list,["strategy","period","trades","net_return_pct","win_rate_pct","max_drawdown_pct"]);pre({...d,results:undefined})}else pre(d)}catch(e){if(id===generation)status.textContent="Mrežna greška ili server nije dostupan"}finally{btn.disabled=false}};
+for(const btn of document.querySelectorAll("[data-kind]"))btn.onclick=async()=>{if(!token.value.trim()){status.textContent="Prvo unesi pristupni token";return}const id=++generation;const k=btn.dataset.kind;lastResult=null;lastKind="";backup.disabled=true;status.textContent="Učitavanje…";output.replaceChildren();btn.disabled=true;try{const url="/revolut-x/lab/data?"+new URLSearchParams({kind:k,symbol:document.getElementById("symbol").value});const res=await fetch(url,{headers:{Authorization:"Bearer "+token.value.trim()},cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer"});const data=await res.json();if(id!==generation)return;if(!res.ok||!data.ok){status.textContent="Greška: "+(data.reason||res.status);return}status.textContent="Rezultat · "+new Date().toLocaleString();const d=data.data;lastResult=d;lastKind=k;backup.disabled=false;if(k==="markets"){const p=document.createElement("p");p.textContent="Broj parova: "+d.count+" · Vreme izvora: "+new Date(d.as_of_ms).toLocaleString();output.append(p);table(d.tickers,["symbol","bid","ask","spread_bps","change_24h_pct","quote_volume_24h","volume_estimated","excluded_from_strategy"])}else if(k==="research"){const p=document.createElement("p");p.textContent="Status: "+d.status+" · Kandidata: "+(d.candidates?.length??0);output.append(p);if(d.candidates)table(d.candidates,["symbol","selection_reason","change_24h_pct","spread_bps","quote_volume_24h"]);if(d.tests){const rows=d.tests.flatMap(t=>t.result?Object.entries(t.result.results).map(([strategy,r])=>({symbol:t.symbol,minutes:t.interval_minutes,strategy,development:r.development.net_return_pct,validation:r.validation?.net_return_pct,holdout:r.holdout.net_return_pct,assessment:t.assessment[strategy]})):[{symbol:t.symbol,minutes:t.interval_minutes,assessment:t.status}]);table(rows,["symbol","minutes","strategy","development","validation","holdout","assessment"])}pre(d)}else if(k==="portfolio"){const b=d.balances;if(b.ok&&Array.isArray(b.data))table(b.data,["currency","available","reserved","staked","total"]);else pre(b);pre({active_orders:d.active_orders,historical_orders_last_30d_first_page:d.historical_orders_last_30d_first_page,note:d.note,as_of_ms:d.as_of_ms})}else if(k==="test"){const list=Object.entries(d.results).flatMap(([s,v])=>Object.entries(v).map(([period,r])=>({strategy:s,period,...r})));table(list,["strategy","period","trades","net_return_pct","win_rate_pct","max_drawdown_pct"]);pre({...d,results:undefined})}else pre(d)}catch(e){if(id===generation)status.textContent="Mrežna greška ili server nije dostupan"}finally{btn.disabled=false}};
 </script></body></html>"""
