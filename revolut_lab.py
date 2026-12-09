@@ -1,0 +1,282 @@
+"""YARVIS Revolut X Lab V1: strictly read-only; offline-style paper backtests."""
+import math
+import re
+import threading
+import time
+from flask import jsonify, request, Response
+
+INTERVAL = 300000
+FEE = 0.0009
+HALF_SPREAD = 0.0005
+SLIPPAGE = 0.0005
+COST = FEE + HALF_SPREAD + SLIPPAGE
+
+def number(x):
+    try:
+        n = float(x)
+        return n if math.isfinite(n) else None
+    except (ValueError, TypeError, OverflowError):
+        return None
+
+def rows(payload):
+    value = payload.get("data") if isinstance(payload, dict) else payload
+    if not isinstance(value, list):
+        raise ValueError("UNEXPECTED_DATA_SCHEMA")
+    return value
+
+def scan(payload):
+    result = []
+    for item in rows(payload):
+        if not isinstance(item, dict):
+            continue
+        bid, ask = number(item.get("bid")), number(item.get("ask"))
+        last, change = number(item.get("last_price")), number(item.get("price_change_24h"))
+        if bid is None or ask is None or not 0 < bid <= ask:
+            continue
+        symbol = str(item.get("symbol", "")).replace("/", "-").upper()
+        if not re.fullmatch(r"[A-Z0-9]{1,20}-[A-Z0-9]{1,20}", symbol):
+            continue
+        mid = (bid + ask) / 2
+        old = last - change if last is not None and change is not None else None
+        vol = number(item.get("quote_volume_24h"))
+        base_vol = number(item.get("volume_24h"))
+        result.append({"symbol": symbol, "bid": bid, "ask": ask, "mid": mid,
+                       "spread_bps": round(10000 * (ask-bid) / mid, 2),
+                       "change_24h_pct": round(100 * change / old, 3) if old and old > 0 else None,
+                       "quote_volume_24h": vol if vol is not None else base_vol * mid if base_vol is not None else None,
+                       "volume_estimated": vol is None,
+                       "excluded_from_strategy": symbol.split("-")[0] in {"XRP","XPR"}})
+    if not result:
+        raise ValueError("NO_VALID_TICKERS")
+    return result
+
+def normalize_candles(payload, end):
+    valid = {}
+    for c in rows(payload):
+        if not isinstance(c, dict):
+            continue
+        ts = number(c.get("start"))
+        op, hi, lo, cl, vo = [number(c.get(k)) for k in ("open","high","low","close","volume")]
+        if None in (ts,op,hi,lo,cl,vo) or min(op,hi,lo,cl) <= 0 or vo < 0:
+            continue
+        if ts + INTERVAL > end or hi < max(op,cl) or lo > min(op,cl):
+            continue
+        valid[int(ts)] = (int(ts),op,hi,lo,cl,vo)
+    candles = [valid[k] for k in sorted(valid)]
+    if len(candles) < 120:
+        raise ValueError("INSUFFICIENT_CLOSED_CANDLES")
+    if any(b[0]-a[0] != INTERVAL for a,b in zip(candles,candles[1:])):
+        raise ValueError("CANDLE_GAPS_NO_BACKTEST")
+    return candles
+
+def backtest(candles, strategy):
+    """Fixed rules, next candle open fills, long only, no compounding across segments."""
+    cash, qty, entry_cash, trades, wins = 100.0, 0.0, 0.0, 0, 0
+    peak, max_dd = 100.0, 0.0
+    entry_price, entry_index = 0.0, 0
+    closes = [c[4] for c in candles]
+    for i in range(25, len(candles)-1):
+        p = closes[i]
+        mean = sum(closes[i-19:i+1])/20
+        fast = sum(closes[i-4:i+1])/5
+        slow = sum(closes[i-19:i+1])/20
+        past_hi = max(c[2] for c in candles[i-20:i])
+        past_lo = min(c[3] for c in candles[i-10:i])
+        if strategy == "trend":
+            buy, sell = fast > slow and p > slow, fast < slow
+        elif strategy == "breakout":
+            buy, sell = p > past_hi, p < past_lo
+        elif strategy == "mean_reversion":
+            buy, sell = p < mean*0.99, p >= mean
+        else:
+            raise ValueError("UNKNOWN_STRATEGY")
+        fill = candles[i+1][1]
+        if qty:
+            if sell or p <= entry_price*0.98 or i-entry_index >= 48:
+                cash = qty*fill*(1-COST)
+                trades += 1
+                wins += int(cash > entry_cash)
+                qty = 0.0
+        elif buy and candles[i][5] > 0:
+            entry_cash, entry_price, entry_index = cash, fill, i+1
+            qty, cash = cash/(fill*(1+COST)), 0.0
+        equity = cash + qty*fill*(1-COST)
+        peak = max(peak,equity)
+        max_dd = max(max_dd, (peak-equity)/peak)
+    if qty:
+        cash = qty*candles[-1][4]*(1-COST)
+        trades += 1
+        wins += int(cash > entry_cash)
+        max_dd = max(max_dd, (peak-cash)/peak)
+    return {"net_return_pct":round(cash-100,3), "trades":trades,
+            "win_rate_pct":round(wins*100/trades,2) if trades else None,
+            "max_drawdown_pct":round(max_dd*100,3)}
+
+def compare(candles):
+    cut = int(len(candles)*0.6)
+    if min(cut,len(candles)-cut) < 50:
+        raise ValueError("INSUFFICIENT_HOLDOUT")
+    return {s:{"development":backtest(candles[:cut],s),
+               "holdout":backtest(candles[cut:],s)}
+            for s in ("trend","breakout","mean_reversion")}
+
+def self_test():
+    sample = {"data":[{"symbol":"BTC/USD","bid":"99","ask":"101","last_price":"100","price_change_24h":"5","volume_24h":"10"}]}
+    assert scan(sample)[0]["spread_bps"] == 200
+    flat = [(i*INTERVAL,100,100,100,100,1) for i in range(200)]
+    for s in compare(flat).values():
+        assert s["holdout"]["trades"] == 0 and s["holdout"]["net_return_pct"] == 0
+    rising = [(i*INTERVAL,100+i,100+i,100+i,100+i,1) for i in range(200)]
+    assert compare(rising)["trend"]["holdout"]["trades"] > 0
+
+def register_lab(app, require_token, get, ReadError):
+    lock = threading.Lock()
+    started = False
+    def clean_symbol(value):
+        s = value.upper().replace("/","-")
+        if not re.fullmatch(r"[A-Z0-9]{1,20}-[A-Z0-9]{1,20}", s):
+            raise ValueError("INVALID_SYMBOL")
+        return s
+
+    def attempt(fn):
+        try:
+            return {"ok": True,"data":fn()}
+        except ReadError as exc:
+            return {"ok":False,"reason":str(exc)}
+        except (ValueError,TypeError,KeyError):
+            return {"ok":False,"reason":"DATA_VALIDATION_FAILED"}
+        except Exception:
+            return {"ok":False,"reason":"UNEXPECTED_ERROR"}
+
+    def get_portfolio():
+        now = int(time.time()*1000)
+        return {
+            "balances":attempt(lambda:get("/api/1.0/balances")),
+            "active_orders":attempt(lambda:get("/api/1.0/orders/active",{"limit":100})),
+            "historical_orders_last_30d_first_page":attempt(lambda:get("/api/1.0/orders/historical",{"start_date":now-30*86400000,"end_date":now,"limit":100})),
+            "as_of_ms":now,"mode":"READ_ONLY",
+            "note":"First order pages only. Account scope is the configured Revolut X key, not ordinary Revolut or CFD. No cost basis or P&L inferred."
+        }
+
+    def get_markets():
+        raw = get("/api/1.0/tickers")
+        stamp = number(raw.get("metadata",{}).get("timestamp")) if isinstance(raw,dict) else None
+        age = int(time.time()*1000)-stamp if stamp is not None else None
+        if age is None or age < -5000 or age > 120000:
+            raise ValueError("STALE_OR_MISSING_MARKET_TIMESTAMP")
+        return {"as_of_ms":int(stamp),"count":len(scan(raw)),"tickers":scan(raw)}
+
+    def get_book(symbol):
+        raw = get("/api/1.0/order-book/"+symbol,{"limit":20})
+        book = raw.get("data",{}) if isinstance(raw,dict) else {}
+        bids, asks = book.get("bids",[]),book.get("asks",[])
+        def levels(v):
+            out = []
+            for item in v:
+                p,q = number(item.get("price")),number(item.get("quantity"))
+                if p is not None and q is not None and p>0 and q>0:
+                    out.append((p,q))
+            return out
+        b,a = levels(bids),levels(asks)
+        if not b or not a:
+            raise ValueError("EMPTY_BOOK")
+        best_bid,best_ask = max(x[0] for x in b),min(x[0] for x in a)
+        if best_ask < best_bid:
+            raise ValueError("CROSSED_BOOK")
+        bid_depth,ask_depth = sum(p*q for p,q in b),sum(p*q for p,q in a)
+        return {"symbol":symbol,"best_bid":best_bid,"best_ask":best_ask,
+                "spread_bps":round(10000*(best_ask-best_bid)/((best_ask+best_bid)/2),3),
+                "bid_notional_top20":bid_depth,"ask_notional_top20":ask_depth,
+                "bid_share":round(bid_depth/(bid_depth+ask_depth),4),
+                "metadata":raw.get("metadata",{})}
+
+    def get_test(symbol):
+        if symbol.split("-")[0] in {"XRP","XPR"}:
+            raise ValueError("PROTECTED_ASSET")
+        end = int(time.time()*1000)//INTERVAL*INTERVAL
+        payload = get("/api/1.0/candles/"+symbol,{"interval":5,"since":end-3*86400000,"until":end})
+        candles = normalize_candles(payload,end)
+        return {"mode":"SIMULATION_ONLY","symbol":symbol,"candles":len(candles),
+                "start_ms":candles[0][0],"end_ms":candles[-1][0]+INTERVAL,
+                "assumed_cost_pct_each_side":COST*100,"assumed_fee_pct_each_side":FEE*100,
+                "assumed_half_spread_pct":HALF_SPREAD*100,"assumed_slippage_pct":SLIPPAGE*100,
+                "note":"No real orders; next open fills, closed 5-min bars, fixed 60/40 split; costs are assumptions, not account-specific quotes. Short sample is not evidence of future profitability.",
+                "results":compare(candles)}
+
+    def startup():
+        try:
+            self_test()
+            print("YARVIS_LAB_V1: SELF_TEST_PASS",flush=True)
+        except Exception:
+            print("YARVIS_LAB_V1: SELF_TEST_FAIL",flush=True)
+            return
+        for name,fn in [("BALANCES",lambda:get("/api/1.0/balances")),
+                        ("ACTIVE_ORDERS",lambda:get("/api/1.0/orders/active",{"limit":1})),
+                        ("HISTORY",lambda:get("/api/1.0/orders/historical",{"start_date":int(time.time()*1000)-7*86400000,"end_date":int(time.time()*1000),"limit":1})),
+                        ("MARKETS",get_markets),("BOOK",lambda:get_book("BTC-USD")),
+                        ("BACKTEST",lambda:get_test("BTC-USD"))]:
+            r=attempt(fn)
+            if r["ok"]:
+                print("YARVIS_LAB_V1: "+name+"_PASS",flush=True)
+                if name=="MARKETS":
+                    print("YARVIS_LAB_V1: PUBLIC_MARKET_COUNT "+str(r["data"]["count"]),flush=True)
+                if name=="BACKTEST":
+                    import json
+                    print("YARVIS_LAB_V1: PUBLIC_PAPER_TEST "+json.dumps(r["data"],separators=(",",":")),flush=True)
+            else:
+                print("YARVIS_LAB_V1: "+name+"_FAIL "+r["reason"],flush=True)
+
+    @app.before_request
+    def lab_probe():
+        nonlocal started
+        with lock:
+            if not started:
+                started = True
+                threading.Thread(target=startup,daemon=True,name="yarvis-lab-probe").start()
+
+    @app.get("/revolut-x/lab")
+    def lab_page():
+        response=Response(HTML, mimetype="text/html")
+        response.headers["Content-Security-Policy"]="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
+        response.headers["Referrer-Policy"]="no-referrer"
+        response.headers["X-Content-Type-Options"]="nosniff"
+        return response
+
+    @app.get("/revolut-x/lab/data")
+    def lab_data():
+        if not require_token():
+            return jsonify({"ok":False,"reason":"AUTH_REQUIRED"}),401
+        kind=request.args.get("kind","portfolio")
+        try:
+            if kind=="portfolio":
+                result=get_portfolio()
+            elif kind=="markets":
+                result=get_markets()
+            elif kind=="book":
+                result=get_book(clean_symbol(request.args.get("symbol","BTC-USD")))
+            elif kind=="test":
+                result=get_test(clean_symbol(request.args.get("symbol","BTC-USD")))
+            else:
+                return jsonify({"ok":False,"reason":"UNKNOWN_QUERY"}),400
+            return jsonify({"ok":True,"data":result})
+        except ReadError as exc:
+            return jsonify({"ok":False,"reason":str(exc)}),503
+        except ValueError as exc:
+            return jsonify({"ok":False,"reason":str(exc) if re.fullmatch(r"[A-Z_]{1,60}",str(exc)) else "DATA_VALIDATION_FAILED"}),422
+        except Exception:
+            return jsonify({"ok":False,"reason":"UNEXPECTED_ERROR"}),503
+
+HTML = """<!doctype html><html lang="sr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>YARVIS Revolut X Lab</title><style>
+*{box-sizing:border-box}body{font:15px system-ui,sans-serif;background:#10151d;color:#eef2f6;margin:0;padding:16px;max-width:1000px;margin:auto}h1{font-size:23px;margin:6px 0}h2{font-size:17px}p{color:#bac5d2;line-height:1.5}section{border:1px solid #354354;border-radius:12px;padding:14px;margin:12px 0;background:#19222d}input,button,select{font:inherit;border:1px solid #46566a;border-radius:8px;padding:10px;background:#111b26;color:#fff;max-width:100%}input{width:100%;margin:6px 0}button{background:#245d80;cursor:pointer;margin:4px}button:disabled{opacity:.5}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:7px;border-bottom:1px solid #354354}th{color:#a6bfd8}.scroll{overflow-x:auto}.tag{color:#7ee0b1;font-weight:bold}small{color:#bac5d2}</style></head><body>
+<h1>YARVIS Revolut X Lab V1</h1><p class="tag">READ ONLY · PAPER TEST · NEMA STVARNIH NALOGA</p>
+<section><h2>Zaštićeni pristup</h2><p>Unesi postojeći PAPER_API_TOKEN iz Render Environment, ne Revolut ključ. Token se ne čuva u browseru niti ide u URL.</p><input id="token" type="password" autocomplete="off" placeholder="PAPER_API_TOKEN"><button id="clear">Zaključaj</button></section>
+<section><h2>Portfolio i tržište</h2><button data-kind="portfolio">Očitaj portfolio i naloge</button><button data-kind="markets">Skeniraj sve parove</button><h2>Knjiga naloga i test strategija</h2><input id="symbol" value="BTC-USD" maxlength="41" placeholder="BTC-USD"><button data-kind="book">Knjiga naloga</button><button data-kind="test">Test 3 strategije</button><p><small>XRP/XPR su isključeni iz testa. Rezultati su simulacija, ne signal za trgovanje.</small></p></section>
+<section><h2 id="status">Rezultat</h2><div class="scroll" id="output"></div></section>
+<script>
+const token=document.getElementById("token"), output=document.getElementById("output"), status=document.getElementById("status");
+let generation=0;
+function table(data,keys){const t=document.createElement("table"),h=t.createTHead().insertRow();keys.forEach(k=>{const th=document.createElement("th");th.textContent=k;h.append(th)});const b=t.createTBody();data.forEach(r=>{const row=b.insertRow();keys.forEach(k=>{const c=row.insertCell();c.textContent=r[k]??"—"})});output.append(t)}
+function pre(data){const el=document.createElement("pre");el.textContent=JSON.stringify(data,null,2);output.append(el)}
+document.getElementById("clear").onclick=()=>{generation++;token.value="";output.replaceChildren();status.textContent="Zaključano"};
+for(const btn of document.querySelectorAll("[data-kind]"))btn.onclick=async()=>{if(!token.value.trim()){status.textContent="Prvo unesi pristupni token";return}const id=++generation;const k=btn.dataset.kind;status.textContent="Učitavanje…";output.replaceChildren();btn.disabled=true;try{const url="/revolut-x/lab/data?"+new URLSearchParams({kind:k,symbol:document.getElementById("symbol").value});const res=await fetch(url,{headers:{Authorization:"Bearer "+token.value.trim()},cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer"});const data=await res.json();if(id!==generation)return;if(!res.ok||!data.ok){status.textContent="Greška: "+(data.reason||res.status);return}status.textContent="Rezultat · "+new Date().toLocaleString();const d=data.data;if(k==="markets"){const p=document.createElement("p");p.textContent="Broj parova: "+d.count+" · Vreme izvora: "+new Date(d.as_of_ms).toLocaleString();output.append(p);table(d.tickers,["symbol","bid","ask","spread_bps","change_24h_pct","quote_volume_24h","volume_estimated","excluded_from_strategy"])}else if(k==="portfolio"){const b=d.balances;if(b.ok&&Array.isArray(b.data))table(b.data,["currency","available","reserved","staked","total"]);else pre(b);pre({active_orders:d.active_orders,historical_orders_last_30d_first_page:d.historical_orders_last_30d_first_page,note:d.note,as_of_ms:d.as_of_ms})}else if(k==="test"){const list=Object.entries(d.results).flatMap(([s,v])=>Object.entries(v).map(([period,r])=>({strategy:s,period,...r})));table(list,["strategy","period","trades","net_return_pct","win_rate_pct","max_drawdown_pct"]);pre({...d,results:undefined})}else pre(d)}catch(e){if(id===generation)status.textContent="Mrežna greška ili server nije dostupan"}finally{btn.disabled=false}};
+</script></body></html>"""
