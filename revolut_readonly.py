@@ -4,6 +4,8 @@ import json
 import os
 import threading
 import time
+from urllib.parse import urlencode
+import re
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 
@@ -20,7 +22,10 @@ class _NoRedirect(HTTPRedirectHandler):
 class ReadError(Exception):
     pass
 
-def fetch_balances():
+def signed_get(path, params=None):
+    if path not in {PATH, "/api/1.0/tickers", "/api/1.0/configuration/pairs", "/api/1.0/orders/active", "/api/1.0/orders/historical"} and not re.fullmatch(r"/api/1.0/(candles|order-book)/[A-Z0-9]{1,20}-[A-Z0-9]{1,20}", path):
+        raise ReadError("READ_ONLY_PATH_REQUIRED")
+    query = urlencode(params or {})
     api_key = os.environ.get("REVOLUT_X_API_KEY", "").strip()
     pem = os.environ.get("REVOLUT_X_PRIVATE_KEY", "").strip().replace("\\n", "\n")
     if not api_key or not pem:
@@ -32,11 +37,11 @@ def fetch_balances():
         if not isinstance(private_key, Ed25519PrivateKey):
             raise ValueError()
         timestamp = str(time.time_ns() // 1_000_000)
-        message = (timestamp + "GET" + PATH).encode("utf-8")
+        message = (timestamp + "GET" + path + query).encode("utf-8")
         signature = base64.b64encode(private_key.sign(message)).decode("ascii")
     except (ValueError, TypeError, UnicodeError):
         raise ReadError("INVALID_ED25519_PRIVATE_KEY") from None
-    req = Request(BASE + PATH, method="GET", headers={
+    req = Request(BASE + path + ("?" + query if query else ""), method="GET", headers={
         "X-Revx-API-Key": api_key,
         "X-Revx-Timestamp": timestamp,
         "X-Revx-Signature": signature,
@@ -55,8 +60,14 @@ def fetch_balances():
     except (ValueError, UnicodeError):
         raise ReadError("INVALID_RESPONSE") from None
 
+def fetch_balances():
+    return signed_get(PATH)
+
+
 def register_readonly(app, require_token):
     from flask import jsonify
+    from revolut_lab import register_lab
+    register_lab(app, require_token, signed_get, ReadError)
     lock = threading.Lock()
     started = False
 
