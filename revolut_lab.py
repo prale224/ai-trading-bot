@@ -1,5 +1,8 @@
 """YARVIS Revolut X Lab V1: strictly read-only; offline-style paper backtests."""
 import math
+import hmac
+import os
+from yarvis_archive import register_archive, publish, relay
 import re
 import threading
 import time
@@ -130,6 +133,7 @@ def self_test():
     assert compare(rising)["trend"]["holdout"]["trades"] > 0
 
 def register_lab(app, require_token, get, ReadError):
+    register_archive(app)
     lock = threading.Lock()
     started = False
     def clean_symbol(value):
@@ -211,6 +215,41 @@ def register_lab(app, require_token, get, ReadError):
                 "note":"No real orders; next open fills, closed 5-min bars, fixed 60/40 split; costs are assumptions, not account-specific quotes. Short sample is not evidence of future profitability.",
                 "results":compare(candles)}
 
+    def export_balances():
+        raw = get("/api/1.0/balances")
+        values = raw.get("data") if isinstance(raw,dict) else raw
+        if not isinstance(values,list):
+            raise ValueError("UNEXPECTED_BALANCE_SCHEMA")
+        result=[]
+        for row in values:
+            if not isinstance(row,dict):
+                continue
+            currency=str(row.get("currency","")).upper()
+            if not re.fullmatch(r"[A-Z0-9]{1,20}",currency):
+                continue
+            item={"currency":currency}
+            for k in ("available","reserved","staked","total"):
+                v=str(row.get(k,""))
+                if re.fullmatch(r"-?\d{1,40}(\.\d{1,30})?",v):
+                    item[k]=v
+            result.append(item)
+        if values and not result:
+            raise ValueError("NO_VALID_BALANCES")
+        return {"mode":"READ_ONLY","as_of_ms":int(time.time()*1000),"balances":result,"scope":"Configured Revolut X account only"}
+
+    @app.get("/revolut-x/export/balances")
+    def balance_export():
+        secret=os.getenv("YARVIS_EXPORT_TOKEN","")
+        supplied=request.headers.get("Authorization","")
+        if len(secret)<40 or not hmac.compare_digest(supplied.encode(),("Bearer "+secret).encode()):
+            return jsonify(ok=False,reason="AUTH_REQUIRED"),401
+        try:
+            return jsonify(ok=True,data=export_balances())
+        except ReadError as exc:
+            return jsonify(ok=False,reason=str(exc)),503
+        except Exception:
+            return jsonify(ok=False,reason="EXPORT_FAILED"),503
+
     def startup():
         try:
             self_test()
@@ -226,6 +265,9 @@ def register_lab(app, require_token, get, ReadError):
             r=attempt(fn)
             if r["ok"]:
                 print("YARVIS_LAB_V1: "+name+"_PASS",flush=True)
+                if name in {"MARKETS","BACKTEST"}:
+                    saved=publish("markets" if name=="MARKETS" else "test",r["data"])
+                    print("YARVIS_ARCHIVE_V1: "+name+("_PASS" if saved.get("ok") else "_FAIL"),flush=True)
                 if name=="MARKETS":
                     print("YARVIS_LAB_V1: PUBLIC_MARKET_COUNT "+str(r["data"]["count"]),flush=True)
                 if name=="BACKTEST":
@@ -237,6 +279,8 @@ def register_lab(app, require_token, get, ReadError):
     @app.before_request
     def lab_probe():
         nonlocal started
+        if os.getenv("YARVIS_ARCHIVE_ROLE")=="receiver":
+            return
         with lock:
             if not started:
                 started = True
@@ -260,10 +304,14 @@ def register_lab(app, require_token, get, ReadError):
                 result=get_portfolio()
             elif kind=="markets":
                 result=get_markets()
+                result["archive"]=publish("markets",result)
             elif kind=="book":
                 result=get_book(clean_symbol(request.args.get("symbol","BTC-USD")))
             elif kind=="test":
                 result=get_test(clean_symbol(request.args.get("symbol","BTC-USD")))
+                result["archive"]=publish("test",result)
+            elif kind=="archive":
+                result=relay("/status")
             else:
                 return jsonify({"ok":False,"reason":"UNKNOWN_QUERY"}),400
             return jsonify({"ok":True,"data":result})
@@ -278,13 +326,14 @@ HTML = """<!doctype html><html lang="sr"><head><meta charset="utf-8"><meta name=
 *{box-sizing:border-box}body{font:15px system-ui,sans-serif;background:#10151d;color:#eef2f6;margin:0;padding:16px;max-width:1000px;margin:auto}h1{font-size:23px;margin:6px 0}h2{font-size:17px}p{color:#bac5d2;line-height:1.5}section{border:1px solid #354354;border-radius:12px;padding:14px;margin:12px 0;background:#19222d}input,button,select{font:inherit;border:1px solid #46566a;border-radius:8px;padding:10px;background:#111b26;color:#fff;max-width:100%}input{width:100%;margin:6px 0}button{background:#245d80;cursor:pointer;margin:4px}button:disabled{opacity:.5}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:7px;border-bottom:1px solid #354354}th{color:#a6bfd8}.scroll{overflow-x:auto}.tag{color:#7ee0b1;font-weight:bold}small{color:#bac5d2}</style></head><body>
 <h1>YARVIS Revolut X Lab V1</h1><p class="tag">READ ONLY · PAPER TEST · NEMA STVARNIH NALOGA</p>
 <section><h2>Zaštićeni pristup</h2><p>Unesi postojeći PAPER_API_TOKEN iz Render Environment, ne Revolut ključ. Token se ne čuva u browseru niti ide u URL.</p><input id="token" type="password" autocomplete="off" placeholder="PAPER_API_TOKEN"><button id="clear">Zaključaj</button></section>
-<section><h2>Portfolio i tržište</h2><button data-kind="portfolio">Očitaj portfolio i naloge</button><button data-kind="markets">Skeniraj sve parove</button><h2>Knjiga naloga i test strategija</h2><input id="symbol" value="BTC-USD" maxlength="41" placeholder="BTC-USD"><button data-kind="book">Knjiga naloga</button><button data-kind="test">Test 3 strategije</button><p><small>XRP/XPR su isključeni iz testa. Rezultati su simulacija, ne signal za trgovanje.</small></p></section>
-<section><h2 id="status">Rezultat</h2><div class="scroll" id="output"></div></section>
+<section><h2>Portfolio i tržište</h2><button data-kind="portfolio">Očitaj portfolio i naloge</button><button data-kind="markets">Skeniraj sve parove</button><button data-kind="archive">Status trajne arhive</button><h2>Knjiga naloga i test strategija</h2><input id="symbol" value="BTC-USD" maxlength="41" placeholder="BTC-USD"><button data-kind="book">Knjiga naloga</button><button data-kind="test">Test 3 strategije</button><p><small>XRP/XPR su isključeni iz testa. Rezultati su simulacija, ne signal za trgovanje.</small></p></section>
+<section><h2 id="status">Rezultat</h2><button id="backup" disabled>Sačuvaj rezultat na telefon (JSON)</button><div class="scroll" id="output"></div></section>
 <script>
 const token=document.getElementById("token"), output=document.getElementById("output"), status=document.getElementById("status");
-let generation=0;
+let generation=0,lastResult=null,lastKind="";const backup=document.getElementById("backup");
+backup.onclick=()=>{if(!lastResult)return;const url=URL.createObjectURL(new Blob([JSON.stringify({kind:lastKind,downloaded_at:new Date().toISOString(),data:lastResult},null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="YARVIS-"+lastKind+"-"+new Date().toISOString().replace(/[:.]/g,"-")+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 function table(data,keys){const t=document.createElement("table"),h=t.createTHead().insertRow();keys.forEach(k=>{const th=document.createElement("th");th.textContent=k;h.append(th)});const b=t.createTBody();data.forEach(r=>{const row=b.insertRow();keys.forEach(k=>{const c=row.insertCell();c.textContent=r[k]??"—"})});output.append(t)}
 function pre(data){const el=document.createElement("pre");el.textContent=JSON.stringify(data,null,2);output.append(el)}
-document.getElementById("clear").onclick=()=>{generation++;token.value="";output.replaceChildren();status.textContent="Zaključano"};
-for(const btn of document.querySelectorAll("[data-kind]"))btn.onclick=async()=>{if(!token.value.trim()){status.textContent="Prvo unesi pristupni token";return}const id=++generation;const k=btn.dataset.kind;status.textContent="Učitavanje…";output.replaceChildren();btn.disabled=true;try{const url="/revolut-x/lab/data?"+new URLSearchParams({kind:k,symbol:document.getElementById("symbol").value});const res=await fetch(url,{headers:{Authorization:"Bearer "+token.value.trim()},cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer"});const data=await res.json();if(id!==generation)return;if(!res.ok||!data.ok){status.textContent="Greška: "+(data.reason||res.status);return}status.textContent="Rezultat · "+new Date().toLocaleString();const d=data.data;if(k==="markets"){const p=document.createElement("p");p.textContent="Broj parova: "+d.count+" · Vreme izvora: "+new Date(d.as_of_ms).toLocaleString();output.append(p);table(d.tickers,["symbol","bid","ask","spread_bps","change_24h_pct","quote_volume_24h","volume_estimated","excluded_from_strategy"])}else if(k==="portfolio"){const b=d.balances;if(b.ok&&Array.isArray(b.data))table(b.data,["currency","available","reserved","staked","total"]);else pre(b);pre({active_orders:d.active_orders,historical_orders_last_30d_first_page:d.historical_orders_last_30d_first_page,note:d.note,as_of_ms:d.as_of_ms})}else if(k==="test"){const list=Object.entries(d.results).flatMap(([s,v])=>Object.entries(v).map(([period,r])=>({strategy:s,period,...r})));table(list,["strategy","period","trades","net_return_pct","win_rate_pct","max_drawdown_pct"]);pre({...d,results:undefined})}else pre(d)}catch(e){if(id===generation)status.textContent="Mrežna greška ili server nije dostupan"}finally{btn.disabled=false}};
+document.getElementById("clear").onclick=()=>{generation++;token.value="";lastResult=null;lastKind="";backup.disabled=true;output.replaceChildren();status.textContent="Zaključano"};
+for(const btn of document.querySelectorAll("[data-kind]"))btn.onclick=async()=>{if(!token.value.trim()){status.textContent="Prvo unesi pristupni token";return}const id=++generation;const k=btn.dataset.kind;lastResult=null;lastKind="";backup.disabled=true;status.textContent="Učitavanje…";output.replaceChildren();btn.disabled=true;try{const url="/revolut-x/lab/data?"+new URLSearchParams({kind:k,symbol:document.getElementById("symbol").value});const res=await fetch(url,{headers:{Authorization:"Bearer "+token.value.trim()},cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer"});const data=await res.json();if(id!==generation)return;if(!res.ok||!data.ok){status.textContent="Greška: "+(data.reason||res.status);return}status.textContent="Rezultat · "+new Date().toLocaleString();const d=data.data;lastResult=d;lastKind=k;backup.disabled=false;if(k==="markets"){const p=document.createElement("p");p.textContent="Broj parova: "+d.count+" · Vreme izvora: "+new Date(d.as_of_ms).toLocaleString();output.append(p);table(d.tickers,["symbol","bid","ask","spread_bps","change_24h_pct","quote_volume_24h","volume_estimated","excluded_from_strategy"])}else if(k==="portfolio"){const b=d.balances;if(b.ok&&Array.isArray(b.data))table(b.data,["currency","available","reserved","staked","total"]);else pre(b);pre({active_orders:d.active_orders,historical_orders_last_30d_first_page:d.historical_orders_last_30d_first_page,note:d.note,as_of_ms:d.as_of_ms})}else if(k==="test"){const list=Object.entries(d.results).flatMap(([s,v])=>Object.entries(v).map(([period,r])=>({strategy:s,period,...r})));table(list,["strategy","period","trades","net_return_pct","win_rate_pct","max_drawdown_pct"]);pre({...d,results:undefined})}else pre(d)}catch(e){if(id===generation)status.textContent="Mrežna greška ili server nije dostupan"}finally{btn.disabled=false}};
 </script></body></html>"""
