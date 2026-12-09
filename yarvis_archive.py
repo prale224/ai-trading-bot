@@ -1,0 +1,143 @@
+"""Separate, bounded archive for public market snapshots and paper tests.
+Never accepts account balances, orders, credentials, or live trading commands.
+"""
+import gzip
+import hmac
+import json
+import math
+import os
+import re
+import sqlite3
+import time
+from pathlib import Path
+from urllib.request import Request, build_opener, HTTPRedirectHandler
+from flask import jsonify, request
+
+ARCHIVE_URL = "https://paper-trading-bot-jzgh.onrender.com/revolut-x/archive"
+MAX_BYTES = 500_000
+MAX_ROWS = 1500
+PAIR = re.compile(r"[A-Z0-9]{1,20}-[A-Z0-9]{1,20}\Z")
+KINDS = {"markets", "test"}
+
+def finite(v):
+    if type(v) not in (int,float) or not math.isfinite(v):
+        return None
+    return v
+
+def clean(kind, data):
+    if not isinstance(data,dict):
+        raise ValueError("INVALID_RECORD")
+    if kind == "markets":
+        stamp = data.get("as_of_ms")
+        if type(stamp) is not int or stamp <= 0 or stamp > int(time.time()*1000)+60000:
+            raise ValueError("INVALID_TIMESTAMP")
+        items = []
+        for t in data.get("tickers",[])[:2000]:
+            if not isinstance(t,dict) or not PAIR.fullmatch(str(t.get("symbol",""))):
+                continue
+            row = {k:finite(t.get(k)) for k in ("bid","ask","mid","spread_bps","change_24h_pct","quote_volume_24h")}
+            row.update(symbol=t["symbol"],volume_estimated=bool(t.get("volume_estimated")),excluded_from_strategy=bool(t.get("excluded_from_strategy")))
+            if row["bid"] and row["ask"] and 0 < row["bid"] <= row["ask"]:
+                items.append(row)
+        if not items:
+            raise ValueError("EMPTY_SNAPSHOT")
+        return {"as_of_ms":stamp,"count":len(items),"tickers":items}
+    if kind == "test":
+        symbol = str(data.get("symbol",""))
+        if not PAIR.fullmatch(symbol) or symbol.split("-")[0] in {"XRP","XPR"} or data.get("mode") != "SIMULATION_ONLY":
+            raise ValueError("INVALID_PAPER_TEST")
+        result = {k:finite(data.get(k)) for k in ("start_ms","end_ms","candles","assumed_cost_pct_each_side","assumed_fee_pct_each_side","assumed_half_spread_pct","assumed_slippage_pct")}
+        if not result["end_ms"] or not result["start_ms"] or result["end_ms"] <= result["start_ms"] or result["end_ms"] > int(time.time()*1000)+60000:
+            raise ValueError("INVALID_TEST_PERIOD")
+        result.update(mode="SIMULATION_ONLY",symbol=symbol,results={})
+        for name in ("trend","breakout","mean_reversion"):
+            source=data["results"][name]
+            result["results"][name]={p:{k:finite(source[p].get(k)) for k in ("net_return_pct","trades","win_rate_pct","max_drawdown_pct")} for p in ("development","holdout")}
+        return result
+    raise ValueError("INVALID_KIND")
+
+def archive_db():
+    root=Path("/var/data")
+    if os.getenv("YARVIS_ARCHIVE_ROLE")!="receiver" or not root.is_dir():
+        raise RuntimeError("PERSISTENT_DISK_REQUIRED")
+    db=sqlite3.connect(root/"yarvis_lab_archive_v1.sqlite3",timeout=8)
+    db.execute("PRAGMA journal_mode=WAL")
+    db.execute("CREATE TABLE IF NOT EXISTS archive (id TEXT PRIMARY KEY,kind TEXT NOT NULL,ts INTEGER NOT NULL,payload BLOB NOT NULL)")
+    return db
+
+def store_record(kind,data):
+    data=clean(kind,data)
+    ts=int(data["as_of_ms"] if kind=="markets" else data["end_ms"])
+    key="markets:"+str(ts//3600000) if kind=="markets" else "test:"+data["symbol"]+":"+str(ts)
+    compressed=gzip.compress(json.dumps(data,separators=(",",":"),allow_nan=False).encode(),mtime=0)
+    if len(compressed)>100000:
+        raise ValueError("RECORD_TOO_LARGE")
+    with archive_db() as db:
+        db.execute("INSERT OR REPLACE INTO archive(id,kind,ts,payload) VALUES(?,?,?,?)",(key,kind,ts,compressed))
+        db.execute("DELETE FROM archive WHERE ts < ?",(int(time.time()*1000)-90*86400000,))
+        db.execute("DELETE FROM archive WHERE id IN (SELECT id FROM archive ORDER BY ts DESC LIMIT -1 OFFSET ?)",(MAX_ROWS,))
+    db.close()
+    return {"ok":True}
+
+def archive_status():
+    with archive_db() as db:
+        counts={kind:{"records":count,"latest_ms":latest} for kind,count,latest in db.execute("SELECT kind,COUNT(*),MAX(ts) FROM archive GROUP BY kind")}
+        size=db.execute("PRAGMA page_count").fetchone()[0]*db.execute("PRAGMA page_size").fetchone()[0]
+    db.close()
+    return {"ok":True,"storage":"persistent_sqlite","counts":counts,"database_bytes":size,"retention_days":90,"max_records":MAX_ROWS}
+
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self,*args,**kwargs):
+        return None
+
+def relay(path, payload=None):
+    token=os.getenv("YARVIS_ARCHIVE_TOKEN","")
+    if os.getenv("YARVIS_ARCHIVE_ROLE")!="sender" or len(token)<40:
+        return {"ok":False,"reason":"ARCHIVE_NOT_CONFIGURED"}
+    headers={"Authorization":"Bearer "+token,"Content-Type":"application/json"}
+    data=json.dumps(payload,separators=(",",":"),allow_nan=False).encode() if payload is not None else None
+    if data is not None and len(data)>MAX_BYTES:
+        return {"ok":False,"reason":"RECORD_TOO_LARGE"}
+    try:
+        req=Request(ARCHIVE_URL+path,data=data,headers=headers,method="POST" if data is not None else "GET")
+        with build_opener(NoRedirect()).open(req,timeout=8) as response:
+            result=json.loads(response.read(65536))
+        return result if isinstance(result,dict) else {"ok":False,"reason":"INVALID_ARCHIVE_RESPONSE"}
+    except Exception:
+        return {"ok":False,"reason":"ARCHIVE_UNAVAILABLE"}
+
+def publish(kind,data):
+    if os.getenv("YARVIS_ARCHIVE_ROLE")!="sender":
+        return {"ok":False,"reason":"ARCHIVE_NOT_CONFIGURED"}
+    try:
+        return relay("/ingest",{"kind":kind,"data":clean(kind,data)})
+    except Exception:
+        return {"ok":False,"reason":"ARCHIVE_VALIDATION_FAILED"}
+
+def register_archive(app):
+    def allowed():
+        token=os.getenv("YARVIS_ARCHIVE_TOKEN","")
+        supplied=request.headers.get("Authorization","")
+        return os.getenv("YARVIS_ARCHIVE_ROLE")=="receiver" and len(token)>=40 and hmac.compare_digest(supplied.encode(),"Bearer ".encode()+token.encode())
+    @app.post("/revolut-x/archive/ingest")
+    def ingest():
+        if not allowed():
+            return jsonify(ok=False,reason="AUTH_REQUIRED"),401
+        request.max_content_length=MAX_BYTES
+        value=request.get_json(silent=True)
+        if not isinstance(value,dict):
+            return jsonify(ok=False,reason="INVALID_REQUEST"),400
+        try:
+            return jsonify(store_record(value.get("kind"),value.get("data")))
+        except (ValueError,TypeError,KeyError):
+            return jsonify(ok=False,reason="INVALID_RECORD"),422
+        except Exception:
+            return jsonify(ok=False,reason="ARCHIVE_UNAVAILABLE"),503
+    @app.get("/revolut-x/archive/status")
+    def status():
+        if not allowed():
+            return jsonify(ok=False,reason="AUTH_REQUIRED"),401
+        try:
+            return jsonify(archive_status())
+        except Exception:
+            return jsonify(ok=False,reason="ARCHIVE_UNAVAILABLE"),503
