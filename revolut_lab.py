@@ -253,7 +253,10 @@ class EarlyMomentumHunter:
             base=e["symbol"].split("-")[0]
             self.last_signal[base]=max(self.last_signal.get(base,0),e["signal_ms"])
         self.last_stamp=0
+        source=checkpoint["samples"][-1].get("source") if checkpoint["samples"] else None
         for market in checkpoint["samples"]:
+            if market.get("source")!=source:
+                continue
             stamp=market["as_of_ms"]
             if self.last_stamp and stamp-self.last_stamp>150000:
                 self.history.clear()
