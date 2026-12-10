@@ -18,6 +18,7 @@ def pct(a,b):
     return a/b-1
 
 def screen(history):
+    history=list(history)
     if len(history)<16 or history[-1][0]-history[0][0]<900000:
         return "WARMUP",{},0
     stamp,now=history[-1]
