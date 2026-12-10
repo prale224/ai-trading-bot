@@ -227,12 +227,110 @@ def self_test():
     rising_long=[(i*INTERVAL,100+i,100+i,100+i,100+i,1) for i in range(600)]
     assert compare_v2(rising_long,0.003)["trend"]["holdout"]["net_return_pct"]<compare_v2(rising_long,COST)["trend"]["holdout"]["net_return_pct"]
 
+class EarlyMomentumHunter:
+    """Minute ticker snapshots and forward-only, hypothetical bid/ask observations."""
+    def __init__(self):
+        from collections import deque
+        self.history=deque(maxlen=32)
+        self.events=[]
+        self.last_signal={}
+        self.last_stamp=0
+        self.status="WARMUP"
+        self.latest=[]
+        self.coverage=0
+        self.error=None
+
+    def observe(self,market):
+        stamp=market["as_of_ms"]
+        if stamp<=self.last_stamp:
+            return
+        if self.last_stamp and stamp-self.last_stamp>150000:
+            self.history.clear()
+        self.last_stamp=stamp
+        current={}
+        for r in market["tickers"]:
+            base,_,quote=r["symbol"].partition("-")
+            if base not in STABLE|PROTECTED and not r.get("excluded_from_strategy") and quote in {"EUR","USD"}:
+                current[r["symbol"]]=r
+        self.coverage=len(current)
+        # Observe signals only from future snapshots; missing intervals are explicit.
+        for e in self.events:
+            age=stamp-e["signal_ms"]
+            if e.get("complete"):
+                continue
+            r=current.get(e["symbol"])
+            if not r or age>86400000+150000:
+                if age>86400000+150000:
+                    e.update(complete=True,coverage_gap=True)
+                continue
+            if stamp-e["last_observed_ms"]>150000:
+                e["coverage_gap"]=True
+            e["last_observed_ms"]=stamp
+            net=100*(r["bid"]*(1-FEE-SLIPPAGE)/(e["entry_ask"]*(1+FEE+SLIPPAGE))-1)
+            e["max_observed_net_pct"]=round(max(e["max_observed_net_pct"],net),3)
+            e["min_observed_net_pct"]=round(min(e["min_observed_net_pct"],net),3)
+            for name,target in (("tp3",3),("tp5",5),("tp10",10)):
+                if name not in e["exits"] and (net>=target or net<=-2):
+                    e["exits"][name]={"net_pct":round(net,3),"at_ms":stamp,"reason":"TARGET" if net>=target else "STOP"}
+            for minutes in (60,240,1440):
+                k=str(minutes)
+                if k not in e["horizons"] and age>=minutes*60000:
+                    e["horizons"][k]={"net_pct":round(net,3),"at_ms":stamp} if age<=minutes*60000+150000 else {"status":"MISSING"}
+            if age>=86400000:
+                e["complete"]=True
+        self.history.append((stamp,current))
+        older=[(t,m) for t,m in self.history if 900000<=stamp-t<=1020000]
+        self.latest=[]
+        self.error=None
+        if not older or len(self.history)<12:
+            self.status="WARMUP"
+            return
+        t,old=older[-1]
+        window=[m for s,m in self.history if t<=s<stamp]
+        eligible=[]
+        for symbol,r in current.items():
+            base,quote=symbol.split("-")
+            if base=="BTC" or symbol not in old or "BTC-"+quote not in old or "BTC-"+quote not in current:
+                continue
+            vol,spread=number(r.get("quote_volume_24h")),number(r.get("spread_bps"))
+            if vol is None or spread is None or r.get("volume_estimated") or vol<100000 or not 0<=spread<=100:
+                continue
+            prior=[m[symbol]["mid"] for m in window if symbol in m]
+            if len(prior)<12:
+                continue
+            change=100*(r["mid"]/old[symbol]["mid"]-1)
+            btc=100*(current["BTC-"+quote]["mid"]/old["BTC-"+quote]["mid"]-1)
+            if change>=2 and change-btc>=2 and r["mid"]>max(prior):
+                eligible.append({"symbol":symbol,"change_15m_pct":round(change,3),"relative_to_btc_pct_points":round(change-btc,3),"spread_bps":spread,"quote_volume_24h":vol,"entry_ask":r["ask"],"volume_confirmation":"NOT_MEASURED"})
+        used=set()
+        for row in sorted(eligible,key=lambda x:(-x["relative_to_btc_pct_points"],x["spread_bps"])):
+            base=row["symbol"].split("-")[0]
+            if base in used:
+                continue
+            used.add(base)
+            self.latest.append(row)
+            if stamp-self.last_signal.get(base,0)<3600000 or len(self.events)>=500:
+                continue
+            if sum(e["signal_ms"]==stamp for e in self.events)>=5:
+                continue
+            self.last_signal[base]=stamp
+            self.events.append(dict(row,signal_ms=stamp,last_observed_ms=stamp,max_observed_net_pct=0.0,min_observed_net_pct=0.0,coverage_gap=False,complete=False,exits={},horizons={}))
+        self.status="OBSERVING"
+
+    def report(self):
+        import copy
+        # Do not claim a positive edge: these are forward observations, not live fills.
+        complete=[e for e in self.events if e["complete"] and not e["coverage_gap"]]
+        return copy.deepcopy({"version":1,"mode":"RESEARCH_ONLY","status":self.status,"as_of_ms":self.last_stamp,"error":self.error,"market_pairs_observed":self.coverage,"samples":len(self.history),"candidates":self.latest,"events":self.events,"summary":{"events":len(self.events),"complete_without_detected_gaps":len(complete),"observed_10pct_net_peak":sum(e["max_observed_net_pct"]>=10 for e in complete)},"note":"Minute sampled ticker quotes, EUR/USD pairs only; deduplicated base assets. No volume acceleration or book depth confirmation yet. Hypothetical entry at ask and exit at bid, assumed fees/slippage; no actual orders. 24h forward tracking; gaps invalidate complete cohort. In-memory only; restart or free sleep can interrupt observations. Max 500 signals per process; no further recording once full."})
+
 def register_lab(app, require_token, get, ReadError):
     register_archive(app)
     lock = threading.Lock()
     started = False
     research_lock = threading.Lock()
     research_state = {"mode":"RESEARCH_ONLY","status":"NOT_RUN"}
+    momentum_lock=threading.Lock()
+    momentum=EarlyMomentumHunter()
     def clean_symbol(value):
         s = value.upper().replace("/","-")
         if not re.fullmatch(r"[A-Z0-9]{1,20}-[A-Z0-9]{1,20}", s):
@@ -432,6 +530,22 @@ def register_lab(app, require_token, get, ReadError):
             research_cycle()
             time.sleep(3600)
 
+    def momentum_worker():
+        while True:
+            started_at=time.monotonic()
+            result=attempt(get_markets)
+            with momentum_lock:
+                try:
+                    if result["ok"]:
+                        momentum.observe(result["data"])
+                    else:
+                        momentum.error=result["reason"]
+                        momentum.status="DATA_UNAVAILABLE"
+                except Exception:
+                    momentum.error="OBSERVATION_FAILED"
+                    momentum.status="DATA_UNAVAILABLE"
+            time.sleep(max(5,60-(time.monotonic()-started_at)))
+
     def startup():
         try:
             self_test()
@@ -459,6 +573,7 @@ def register_lab(app, require_token, get, ReadError):
                 print("YARVIS_LAB_V1: "+name+"_FAIL "+r["reason"],flush=True)
         if os.getenv("YARVIS_ARCHIVE_ROLE")=="sender":
             threading.Thread(target=research_worker,daemon=True,name="yarvis-research").start()
+            threading.Thread(target=momentum_worker,daemon=True,name="yarvis-early-momentum").start()
 
     @app.before_request
     def lab_probe():
@@ -496,6 +611,9 @@ def register_lab(app, require_token, get, ReadError):
                 result["archive"]=publish("test",result)
             elif kind=="archive":
                 result=relay("/status")
+            elif kind=="momentum":
+                with momentum_lock:
+                    result=momentum.report()
             elif kind=="research":
                 with research_lock:
                     result=dict(research_state)
@@ -514,7 +632,7 @@ HTML = """<!doctype html><html lang="sr"><head><meta charset="utf-8"><meta name=
 *{box-sizing:border-box}body{font:15px system-ui,sans-serif;background:#10151d;color:#eef2f6;margin:0;padding:16px;max-width:1000px;margin:auto}h1{font-size:23px;margin:6px 0}h2{font-size:17px}p{color:#bac5d2;line-height:1.5}section{border:1px solid #354354;border-radius:12px;padding:14px;margin:12px 0;background:#19222d}input,button,select{font:inherit;border:1px solid #46566a;border-radius:8px;padding:10px;background:#111b26;color:#fff;max-width:100%}input{width:100%;margin:6px 0}button{background:#245d80;cursor:pointer;margin:4px}button:disabled{opacity:.5}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:7px;border-bottom:1px solid #354354}th{color:#a6bfd8}.scroll{overflow-x:auto}.tag{color:#7ee0b1;font-weight:bold}small{color:#bac5d2}</style></head><body>
 <h1>YARVIS Revolut X Lab V2</h1><p class="tag">READ ONLY · PAPER TEST · NEMA STVARNIH NALOGA</p>
 <section><h2>Zaštićeni pristup</h2><p>Unesi postojeći PAPER_API_TOKEN iz Render Environment, ne Revolut ključ. Token se ne čuva u browseru niti ide u URL.</p><input id="token" type="password" autocomplete="off" placeholder="PAPER_API_TOKEN"><button id="clear">Zaključaj</button></section>
-<section><h2>Portfolio i tržište</h2><button data-kind="portfolio">Očitaj portfolio i naloge</button><button data-kind="markets">Skeniraj sve parove</button><button data-kind="archive">Status trajne arhive</button><button data-kind="research">Automatski skener V3 i paper testovi</button><h2>Knjiga naloga i test strategija</h2><input id="symbol" value="BTC-USD" maxlength="41" placeholder="BTC-USD"><button data-kind="book">Knjiga naloga</button><button data-kind="test">Test 3 strategije</button><p><small>XRP/XPR su isključeni iz testa. Rezultati su simulacija, ne signal za trgovanje.</small></p></section>
+<section><h2>Portfolio i tržište</h2><button data-kind="portfolio">Očitaj portfolio i naloge</button><button data-kind="markets">Skeniraj sve parove</button><button data-kind="archive">Status trajne arhive</button><button data-kind="research">Automatski skener V3 i paper testovi</button><button data-kind="momentum">Early Momentum Hunter</button><h2>Knjiga naloga i test strategija</h2><input id="symbol" value="BTC-USD" maxlength="41" placeholder="BTC-USD"><button data-kind="book">Knjiga naloga</button><button data-kind="test">Test 3 strategije</button><p><small>XRP/XPR su isključeni iz testa. Rezultati su simulacija, ne signal za trgovanje.</small></p></section>
 <section><h2 id="status">Rezultat</h2><button id="backup" disabled>Sačuvaj rezultat na telefon (JSON)</button><div class="scroll" id="output"></div></section>
 <script>
 const token=document.getElementById("token"), output=document.getElementById("output"), status=document.getElementById("status");
