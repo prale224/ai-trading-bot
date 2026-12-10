@@ -314,7 +314,8 @@ class EarlyMomentumHunter:
             if sum(e["signal_ms"]==stamp for e in self.events)>=5:
                 continue
             self.last_signal[base]=stamp
-            self.events.append(dict(row,signal_ms=stamp,last_observed_ms=stamp,max_observed_net_pct=0.0,min_observed_net_pct=0.0,coverage_gap=False,complete=False,exits={},horizons={}))
+            initial=100*(current[row["symbol"]]["bid"]*(1-FEE-SLIPPAGE)/(row["entry_ask"]*(1+FEE+SLIPPAGE))-1)
+            self.events.append(dict(row,signal_ms=stamp,last_observed_ms=stamp,max_observed_net_pct=round(initial,3),min_observed_net_pct=round(initial,3),coverage_gap=False,complete=False,exits={},horizons={}))
         self.status="OBSERVING"
 
     def report(self):
@@ -322,6 +323,20 @@ class EarlyMomentumHunter:
         # Do not claim a positive edge: these are forward observations, not live fills.
         complete=[e for e in self.events if e["complete"] and not e["coverage_gap"]]
         return copy.deepcopy({"version":1,"mode":"RESEARCH_ONLY","status":self.status,"as_of_ms":self.last_stamp,"error":self.error,"market_pairs_observed":self.coverage,"samples":len(self.history),"candidates":self.latest,"events":self.events,"summary":{"events":len(self.events),"complete_without_detected_gaps":len(complete),"observed_10pct_net_peak":sum(e["max_observed_net_pct"]>=10 for e in complete)},"note":"Minute sampled ticker quotes, EUR/USD pairs only; deduplicated base assets. No volume acceleration or book depth confirmation yet. Hypothetical entry at ask and exit at bid, assumed fees/slippage; no actual orders. 24h forward tracking; gaps invalidate complete cohort. In-memory only; restart or free sleep can interrupt observations. Max 500 signals per process; no further recording once full."})
+
+def momentum_self_test():
+    hunter=EarlyMomentumHunter()
+    def market(i,price):
+        def row(symbol,p):
+            return {"symbol":symbol,"mid":p,"bid":p*.999,"ask":p*1.001,"spread_bps":20,"quote_volume_24h":200000,"volume_estimated":False}
+        return {"as_of_ms":100000000+i*60000,"tickers":[row("BTC-USD",100),row("ABC-USD",price),row("XRP-USD",price)]}
+    for i in range(16):
+        hunter.observe(market(i,100 if i<15 else 103))
+    assert hunter.status=="OBSERVING" and len(hunter.events)==1 and hunter.events[0]["symbol"]=="ABC-USD"
+    hunter.observe(market(16,109))
+    assert hunter.events[0]["exits"]["tp3"]["reason"]=="TARGET"
+    hunter.observe(market(20,110))
+    assert hunter.events[0]["coverage_gap"] and hunter.status=="WARMUP"
 
 def register_lab(app, require_token, get, ReadError):
     register_archive(app)
@@ -573,7 +588,14 @@ def register_lab(app, require_token, get, ReadError):
                 print("YARVIS_LAB_V1: "+name+"_FAIL "+r["reason"],flush=True)
         if os.getenv("YARVIS_ARCHIVE_ROLE")=="sender":
             threading.Thread(target=research_worker,daemon=True,name="yarvis-research").start()
-            threading.Thread(target=momentum_worker,daemon=True,name="yarvis-early-momentum").start()
+            try:
+                momentum_self_test()
+                print("YARVIS_EARLY_MOMENTUM: SELF_TEST_PASS",flush=True)
+                threading.Thread(target=momentum_worker,daemon=True,name="yarvis-early-momentum").start()
+            except Exception:
+                with momentum_lock:
+                    momentum.status="SELF_TEST_FAILED"
+                print("YARVIS_EARLY_MOMENTUM: SELF_TEST_FAIL",flush=True)
 
     @app.before_request
     def lab_probe():
