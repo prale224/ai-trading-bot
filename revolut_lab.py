@@ -239,6 +239,37 @@ class EarlyMomentumHunter:
         self.latest=[]
         self.coverage=0
         self.error=None
+        self.archive_status="NOT_RESTORED"
+        self.saved_samples=0
+        self.restored_samples=0
+
+    def restore(self,checkpoint):
+        if not checkpoint.get("ok"):
+            raise ValueError("ARCHIVE_RESTORE_FAILED")
+        self.history.clear()
+        self.events=checkpoint["events"]
+        self.last_signal={}
+        for e in self.events:
+            base=e["symbol"].split("-")[0]
+            self.last_signal[base]=max(self.last_signal.get(base,0),e["signal_ms"])
+        self.last_stamp=0
+        for market in checkpoint["samples"]:
+            stamp=market["as_of_ms"]
+            if self.last_stamp and stamp-self.last_stamp>150000:
+                self.history.clear()
+            current={}
+            for r in market["tickers"]:
+                base,_,quote=r["symbol"].partition("-")
+                if base not in STABLE|PROTECTED and not r.get("excluded_from_strategy") and quote in {"EUR","USD"}:
+                    current[r["symbol"]]=r
+            self.history.append((stamp,current))
+            self.last_stamp=stamp
+            self.coverage=len(current)
+        if self.last_stamp!=checkpoint["as_of_ms"]:
+            raise ValueError("CHECKPOINT_MISMATCH")
+        self.saved_samples=checkpoint["saved_samples"]
+        self.restored_samples=len(self.history)
+        self.archive_status="RESTORED"
 
     def observe(self,market):
         stamp=market["as_of_ms"]
@@ -322,7 +353,7 @@ class EarlyMomentumHunter:
         import copy
         # Do not claim a positive edge: these are forward observations, not live fills.
         complete=[e for e in self.events if e["complete"] and not e["coverage_gap"]]
-        return copy.deepcopy({"version":1,"mode":"RESEARCH_ONLY","status":self.status,"as_of_ms":self.last_stamp,"error":self.error,"market_pairs_observed":self.coverage,"samples":len(self.history),"candidates":self.latest,"events":self.events,"summary":{"events":len(self.events),"complete_without_detected_gaps":len(complete),"observed_10pct_net_peak":sum(e["max_observed_net_pct"]>=10 for e in complete)},"note":"Minute sampled ticker quotes, EUR/USD pairs only; deduplicated base assets. No volume acceleration or book depth confirmation yet. Hypothetical entry at ask and exit at bid, assumed fees/slippage; no actual orders. 24h forward tracking; gaps invalidate complete cohort. In-memory only; restart or free sleep can interrupt observations. Max 500 signals per process; no further recording once full."})
+        return copy.deepcopy({"version":2,"mode":"RESEARCH_ONLY","status":self.status,"archive_status":self.archive_status,"saved_samples":self.saved_samples,"restored_samples":self.restored_samples,"as_of_ms":self.last_stamp,"error":self.error,"market_pairs_observed":self.coverage,"samples":len(self.history),"candidates":self.latest,"events":self.events,"summary":{"events":len(self.events),"complete_without_detected_gaps":len(complete),"observed_10pct_net_peak":sum(e["max_observed_net_pct"]>=10 for e in complete)},"note":"Minute sampled ticker quotes, EUR/USD pairs only; deduplicated base assets. No volume acceleration or book depth confirmation yet. Hypothetical entry at ask and exit at bid, assumed fees/slippage; no actual orders. 24h forward tracking; gaps invalidate complete cohort. Minute snapshots and event checkpoints are saved to the existing persistent archive when available; restore does not invent missing observations. Free sleep still interrupts live monitoring; continuous window resets after gaps. Max 500 saved signal events; no further recording once full."})
 
 def momentum_self_test():
     hunter=EarlyMomentumHunter()
@@ -337,6 +368,12 @@ def momentum_self_test():
     assert hunter.events[0]["exits"]["tp3"]["reason"]=="TARGET"
     hunter.observe(market(20,110))
     assert hunter.events[0]["coverage_gap"] and hunter.status=="WARMUP"
+    restored=EarlyMomentumHunter()
+    restored.restore({"ok":True,"samples":[market(i,100) for i in range(10)],"events":[],"as_of_ms":market(9,100)["as_of_ms"],"saved_samples":10})
+    assert len(restored.history)==10 and restored.saved_samples==10
+    for i in range(10,16):
+        restored.observe(market(i,103 if i==15 else 100))
+    assert len(restored.events)==1 and restored.status=="OBSERVING"
 
 def register_lab(app, require_token, get, ReadError):
     register_archive(app)
@@ -546,19 +583,48 @@ def register_lab(app, require_token, get, ReadError):
             time.sleep(3600)
 
     def momentum_worker():
+        # Restore before observing: never overwrite an older checkpoint with empty state.
+        while True:
+            restored=relay("/momentum")
+            if restored.get("ok"):
+                try:
+                    with momentum_lock:
+                        momentum.restore(restored)
+                    print("YARVIS_MOMENTUM_ARCHIVE: RESTORE_PASS samples="+str(momentum.restored_samples)+" saved="+str(momentum.saved_samples),flush=True)
+                    break
+                except (ValueError,TypeError,KeyError):
+                    pass
+            with momentum_lock:
+                momentum.archive_status="RESTORE_RETRY"
+                momentum.status="ARCHIVE_UNAVAILABLE"
+            print("YARVIS_MOMENTUM_ARCHIVE: RESTORE_RETRY",flush=True)
+            time.sleep(60)
         while True:
             started_at=time.monotonic()
             result=attempt(get_markets)
+            payload=None
             with momentum_lock:
                 try:
                     if result["ok"]:
+                        old_stamp=momentum.last_stamp
                         momentum.observe(result["data"])
+                        if momentum.last_stamp>old_stamp:
+                            payload={"market":result["data"],"events":momentum.report()["events"]}
                     else:
                         momentum.error=result["reason"]
                         momentum.status="DATA_UNAVAILABLE"
                 except Exception:
                     momentum.error="OBSERVATION_FAILED"
                     momentum.status="DATA_UNAVAILABLE"
+            if payload is not None:
+                saved=relay("/momentum",payload)
+                with momentum_lock:
+                    if saved.get("ok"):
+                        momentum.archive_status="SAVED"
+                        momentum.saved_samples=saved["saved_samples"]
+                    else:
+                        momentum.archive_status="SAVE_FAILED"
+                print("YARVIS_MOMENTUM_ARCHIVE: "+("SAVE_PASS samples="+str(momentum.saved_samples) if saved.get("ok") else "SAVE_FAILED"),flush=True)
             time.sleep(max(5,60-(time.monotonic()-started_at)))
 
     def startup():
