@@ -51,13 +51,15 @@ def clean(kind, data):
             raise ValueError("INVALID_TEST_PERIOD")
         version=data.get("version",1)
         interval=data.get("interval_minutes",5)
-        if version not in (1,2) or interval not in (5,15,60,240):
+        if version not in (1,2,3) or interval not in (5,15,60,240):
             raise ValueError("INVALID_TEST_VERSION")
         result.update(mode="SIMULATION_ONLY",symbol=symbol,results={})
-        if version==2:
-            result.update(version=2,interval_minutes=interval,requested_days=finite(data.get("requested_days")))
-        names=("trend","breakout","mean_reversion","recovery") if version==2 else ("trend","breakout","mean_reversion")
-        periods=("development","validation","holdout") if version==2 else ("development","holdout")
+        if version in (2,3):
+            result.update(version=version,interval_minutes=interval,requested_days=finite(data.get("requested_days")))
+        names=("trend","breakout","mean_reversion","recovery") if version in (2,3) else ("trend","breakout","mean_reversion")
+        if version==3:
+            names += ("regime_breakout","trend_pullback")
+        periods=("development","validation","holdout") if version in (2,3) else ("development","holdout")
         for name in names:
             source=data["results"][name]
             result["results"][name]={p:{k:finite(source[p].get(k)) for k in ("net_return_pct","trades","win_rate_pct","max_drawdown_pct")} for p in periods}
@@ -77,8 +79,8 @@ def store_record(kind,data):
     data=clean(kind,data)
     ts=int(data["as_of_ms"] if kind=="markets" else data["end_ms"])
     key="markets:"+str(ts//3600000) if kind=="markets" else "test:"+data["symbol"]+":"+str(ts)
-    if kind=="test" and data.get("version")==2:
-        key="test:v2:"+data["symbol"]+":"+str(data["interval_minutes"])+":"+str(ts)
+    if kind=="test" and data.get("version") in (2,3):
+        key="test:v"+str(data["version"])+":"+data["symbol"]+":"+str(data["interval_minutes"])+":"+str(ts)
     compressed=gzip.compress(json.dumps(data,separators=(",",":"),allow_nan=False).encode(),mtime=0)
     if len(compressed)>100000:
         raise ValueError("RECORD_TOO_LARGE")
