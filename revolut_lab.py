@@ -1,6 +1,7 @@
 """YARVIS Revolut X Lab V1: strictly read-only; offline-style paper backtests."""
 import math
 import hmac
+import yarvis_adaptive
 import os
 from yarvis_archive import register_archive, publish, relay, load_momentum, save_momentum
 from yarvis_research import shortlist, assess, self_test as research_self_test, STABLE, PROTECTED
@@ -386,6 +387,8 @@ def register_lab(app, require_token, get, ReadError):
     research_state = {"mode":"RESEARCH_ONLY","status":"NOT_RUN"}
     momentum_lock=threading.Lock()
     momentum=EarlyMomentumHunter()
+    adaptive_ready=False
+    adaptive_error="NOT_STARTED"
     def clean_symbol(value):
         s = value.upper().replace("/","-")
         if not re.fullmatch(r"[A-Z0-9]{1,20}-[A-Z0-9]{1,20}", s):
@@ -609,6 +612,7 @@ def register_lab(app, require_token, get, ReadError):
             time.sleep(3600)
 
     def momentum_worker():
+        nonlocal adaptive_error
         # Restore before observing: never overwrite an older checkpoint with empty state.
         while True:
             try:
@@ -663,6 +667,16 @@ def register_lab(app, require_token, get, ReadError):
                     else:
                         momentum.archive_status="SAVE_FAILED"
                 print("YARVIS_MOMENTUM_ARCHIVE: "+("SAVE_PASS samples="+str(momentum.saved_samples) if saved.get("ok") else "SAVE_FAILED"),flush=True)
+                if adaptive_ready and saved.get("ok"):
+                    try:
+                        with momentum_lock:
+                            history=list(momentum.history)
+                        state=yarvis_adaptive.cycle(history)
+                        adaptive_error=None
+                        print("YARVIS_ADAPTIVE: CYCLE_PASS regime="+state["regime"]+" eligible="+str(state["scanned"])+" cycles="+str(state["cycles"]),flush=True)
+                    except Exception:
+                        adaptive_error="CYCLE_FAILED"
+                        print("YARVIS_ADAPTIVE: CYCLE_FAILED",flush=True)
             time.sleep(max(5,60-(time.monotonic()-started_at)))
 
     def startup():
@@ -694,9 +708,18 @@ def register_lab(app, require_token, get, ReadError):
             threading.Thread(target=research_worker,daemon=True,name="yarvis-research").start()
 
     def start_local_momentum():
+        nonlocal adaptive_ready,adaptive_error
         if os.getenv("YARVIS_ARCHIVE_ROLE")=="receiver":
             try:
                 momentum_self_test()
+                try:
+                    yarvis_adaptive.self_test()
+                    adaptive_ready=True
+                    adaptive_error=None
+                    print("YARVIS_ADAPTIVE: SELF_TEST_PASS",flush=True)
+                except Exception:
+                    adaptive_error="SELF_TEST_FAILED"
+                    print("YARVIS_ADAPTIVE: SELF_TEST_FAIL",flush=True)
                 print("YARVIS_EARLY_MOMENTUM: SELF_TEST_PASS",flush=True)
                 threading.Thread(target=momentum_worker,daemon=True,name="yarvis-early-momentum").start()
             except Exception:
@@ -724,6 +747,12 @@ def register_lab(app, require_token, get, ReadError):
             report["status"]="STALE_DATA"
             report["candidates"]=[]
         report["note"]="Minute public Revolut X EEA ticker snapshots and simulated outcomes. Collector runs on existing persistent Starter server, independent of free dashboard. No private API credentials, no live orders. Gaps invalidate continuous windows; no volume acceleration or depth confirmation yet. Up to 500 recorded events."
+        try:
+            report["adaptive"]=yarvis_adaptive.report() if adaptive_ready else {"status":"UNAVAILABLE","error":adaptive_error}
+            if adaptive_error:
+                report["adaptive"]["error"]=adaptive_error
+        except Exception:
+            report["adaptive"]={"status":"UNAVAILABLE","error":"REPORT_FAILED"}
         return report
 
     @app.get("/revolut-x/archive/momentum/report")
