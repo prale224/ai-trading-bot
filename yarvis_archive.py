@@ -91,6 +91,78 @@ def store_record(kind,data):
     db.close()
     return {"ok":True}
 
+def clean_momentum_events(events,stamp):
+    if not isinstance(events,list) or len(events)>500:
+        raise ValueError("INVALID_EVENTS")
+    out=[]
+    for e in events:
+        symbol=str(e["symbol"])
+        if not PAIR.fullmatch(symbol) or symbol.split("-")[0] in {"XRP","XPR"} or symbol.split("-")[1] not in {"USD","EUR"}:
+            raise ValueError("INVALID_SYMBOL")
+        row={"symbol":symbol,"volume_confirmation":"NOT_MEASURED"}
+        for k in ("change_15m_pct","relative_to_btc_pct_points","spread_bps","quote_volume_24h","entry_ask","max_observed_net_pct","min_observed_net_pct"):
+            row[k]=finite(e.get(k))
+            if row[k] is None: raise ValueError("INVALID_EVENT_NUMBER")
+        if row["entry_ask"]<=0: raise ValueError("INVALID_ENTRY")
+        for k in ("signal_ms","last_observed_ms"):
+            v=e[k]
+            if type(v) is not int or not 0<v<=stamp: raise ValueError("INVALID_EVENT_TIME")
+            row[k]=v
+        for k in ("complete","coverage_gap"):
+            if type(e.get(k)) is not bool: raise ValueError("INVALID_EVENT_FLAG")
+            row[k]=e[k]
+        row["exits"]={}
+        for k,v in e["exits"].items():
+            if k not in {"tp3","tp5","tp10"} or v["reason"] not in {"TARGET","STOP"}: raise ValueError("INVALID_EXIT")
+            n=finite(v["net_pct"]); t=v["at_ms"]
+            if n is None or type(t) is not int or not row["signal_ms"]<=t<=stamp: raise ValueError("INVALID_EXIT")
+            row["exits"][k]={"net_pct":n,"at_ms":t,"reason":v["reason"]}
+        row["horizons"]={}
+        for k,v in e["horizons"].items():
+            if k not in {"60","240","1440"}: raise ValueError("INVALID_HORIZON")
+            if v.get("status")=="MISSING":
+                row["horizons"][k]={"status":"MISSING"}
+            else:
+                n=finite(v["net_pct"]); t=v["at_ms"]
+                if n is None or type(t) is not int or not row["signal_ms"]<=t<=stamp: raise ValueError("INVALID_HORIZON")
+                row["horizons"][k]={"net_pct":n,"at_ms":t}
+        out.append(row)
+    return out
+
+def momentum_tables(db):
+    db.execute("CREATE TABLE IF NOT EXISTS momentum_samples (ts INTEGER PRIMARY KEY,payload BLOB NOT NULL)")
+    db.execute("CREATE TABLE IF NOT EXISTS momentum_checkpoint (id INTEGER PRIMARY KEY CHECK(id=1),ts INTEGER NOT NULL,payload BLOB NOT NULL)")
+
+def save_momentum(value):
+    market=clean("markets",value["market"])
+    stamp=market["as_of_ms"]
+    market["tickers"]=[r for r in market["tickers"] if r["symbol"].split("-")[0] not in {"XRP","XPR"} and r["symbol"].split("-")[1] in {"EUR","USD"}]
+    market["count"]=len(market["tickers"])
+    events=clean_momentum_events(value["events"],stamp)
+    def pack(v):
+        return gzip.compress(json.dumps(v,separators=(",",":"),allow_nan=False).encode(),mtime=0)
+    with archive_db() as db:
+        momentum_tables(db)
+        previous=db.execute("SELECT ts FROM momentum_checkpoint WHERE id=1").fetchone()
+        if previous and stamp<=previous[0]:
+            return {"ok":False,"reason":"STALE_CHECKPOINT","as_of_ms":previous[0]}
+        db.execute("INSERT OR REPLACE INTO momentum_samples(ts,payload) VALUES(?,?)",(stamp,pack(market)))
+        db.execute("INSERT OR REPLACE INTO momentum_checkpoint(id,ts,payload) VALUES(1,?,?)",(stamp,pack(events)))
+        db.execute("DELETE FROM momentum_samples WHERE ts<?",(stamp-3*86400000,))
+        db.execute("DELETE FROM momentum_samples WHERE ts IN (SELECT ts FROM momentum_samples ORDER BY ts DESC LIMIT -1 OFFSET 4320)")
+        count=db.execute("SELECT COUNT(*) FROM momentum_samples").fetchone()[0]
+    db.close()
+    return {"ok":True,"as_of_ms":stamp,"saved_samples":count}
+
+def load_momentum():
+    with archive_db() as db:
+        momentum_tables(db)
+        rows=db.execute("SELECT payload FROM momentum_samples ORDER BY ts DESC LIMIT 32").fetchall()
+        cp=db.execute("SELECT ts,payload FROM momentum_checkpoint WHERE id=1").fetchone()
+        count=db.execute("SELECT COUNT(*) FROM momentum_samples").fetchone()[0]
+    db.close()
+    return {"ok":True,"samples":[json.loads(gzip.decompress(r[0])) for r in reversed(rows)],"events":json.loads(gzip.decompress(cp[1])) if cp else [],"as_of_ms":cp[0] if cp else 0,"saved_samples":count}
+
 def archive_status():
     with archive_db() as db:
         counts={kind:{"records":count,"latest_ms":latest} for kind,count,latest in db.execute("SELECT kind,COUNT(*),MAX(ts) FROM archive GROUP BY kind")}
@@ -113,7 +185,7 @@ def relay(path, payload=None):
     try:
         req=Request(ARCHIVE_URL+path,data=data,headers=headers,method="POST" if data is not None else "GET")
         with build_opener(NoRedirect()).open(req,timeout=8) as response:
-            result=json.loads(response.read(65536))
+            result=json.loads(response.read(6_000_000 if path=="/momentum" else 65536))
         return result if isinstance(result,dict) else {"ok":False,"reason":"INVALID_ARCHIVE_RESPONSE"}
     except Exception:
         return {"ok":False,"reason":"ARCHIVE_UNAVAILABLE"}
@@ -143,6 +215,19 @@ def register_archive(app):
             return jsonify(store_record(value.get("kind"),value.get("data")))
         except (ValueError,TypeError,KeyError):
             return jsonify(ok=False,reason="INVALID_RECORD"),422
+        except Exception:
+            return jsonify(ok=False,reason="ARCHIVE_UNAVAILABLE"),503
+    @app.route("/revolut-x/archive/momentum", methods=["GET","POST"], endpoint="yarvis_archive_momentum")
+    def momentum():
+        if not allowed():
+            return jsonify(ok=False,reason="AUTH_REQUIRED"),401
+        try:
+            if request.method=="GET":
+                return jsonify(load_momentum())
+            request.max_content_length=MAX_BYTES
+            return jsonify(save_momentum(request.get_json(silent=True)))
+        except (ValueError,TypeError,KeyError,AttributeError):
+            return jsonify(ok=False,reason="INVALID_MOMENTUM_RECORD"),422
         except Exception:
             return jsonify(ok=False,reason="ARCHIVE_UNAVAILABLE"),503
     @app.get("/revolut-x/archive/status", endpoint="yarvis_archive_status")
