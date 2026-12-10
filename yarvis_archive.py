@@ -135,6 +135,8 @@ def momentum_tables(db):
 
 def save_momentum(value):
     market=clean("markets",value["market"])
+    if value["market"].get("source")=="REVOLUT_PUBLIC_EEA":
+        market["source"]="REVOLUT_PUBLIC_EEA"
     stamp=market["as_of_ms"]
     market["tickers"]=[r for r in market["tickers"] if r["symbol"].split("-")[0] not in {"XRP","XPR"} and r["symbol"].split("-")[1] in {"EUR","USD"}]
     market["count"]=len(market["tickers"])
@@ -185,7 +187,7 @@ def relay(path, payload=None):
     try:
         req=Request(ARCHIVE_URL+path,data=data,headers=headers,method="POST" if data is not None else "GET")
         with build_opener(NoRedirect()).open(req,timeout=8) as response:
-            result=json.loads(response.read(6_000_000 if path=="/momentum" else 65536))
+            result=json.loads(response.read(6_000_000 if path in {"/momentum","/momentum/report"} else 65536))
         return result if isinstance(result,dict) else {"ok":False,"reason":"INVALID_ARCHIVE_RESPONSE"}
     except Exception:
         return {"ok":False,"reason":"ARCHIVE_UNAVAILABLE"}
@@ -224,8 +226,7 @@ def register_archive(app):
         try:
             if request.method=="GET":
                 return jsonify(load_momentum())
-            request.max_content_length=MAX_BYTES
-            return jsonify(save_momentum(request.get_json(silent=True)))
+            return jsonify(ok=False,reason="LOCAL_COLLECTOR_ONLY"),409
         except (ValueError,TypeError,KeyError,AttributeError):
             return jsonify(ok=False,reason="INVALID_MOMENTUM_RECORD"),422
         except Exception:
