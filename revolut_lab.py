@@ -3,7 +3,11 @@ import math
 import hmac
 import os
 from yarvis_archive import register_archive, publish, relay
-from yarvis_research import shortlist, assess, self_test as research_self_test, INTERVAL_DAYS, STABLE, PROTECTED
+from yarvis_research import shortlist, assess, self_test as research_self_test, STABLE, PROTECTED
+
+# V3: bounded history windows; no gap filling or real execution.
+INTERVAL_DAYS = {5: 7, 15: 14, 60: 30, 240: 90}
+BATCH_CANDLES = 96
 import re
 import threading
 import time
@@ -133,12 +137,78 @@ def compare(candles):
                "holdout":backtest(candles[cut:],s)}
             for s in ("trend","breakout","mean_reversion")}
 
+def backtest_regime(candles, strategy, cost):
+    """Research only: fixed rules, next-open fills, max 25% exposure."""
+    from statistics import median
+    cash, qty, entry, entry_equity, stop, target, opened = 100.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0
+    peak, max_dd, trades, wins = 100.0, 0.0, 0, 0
+    closes = [c[4] for c in candles]
+    for i in range(50, len(candles)-1):
+        p, fill = closes[i], candles[i+1][1]
+        fast = sum(closes[i-19:i+1])/20
+        slow = sum(closes[i-49:i+1])/50
+        prev_fast = sum(closes[i-24:i-4])/20
+        atr = sum(max(candles[j][2]-candles[j][3], abs(candles[j][2]-closes[j-1]), abs(candles[j][3]-closes[j-1])) for j in range(i-13,i+1))/14
+        vol = median(c[5] for c in candles[i-20:i])
+        regime = p>slow and fast>slow and fast>prev_fast
+        risk_distance = max(2*atr, p*0.008)
+        if qty:
+            if p<=stop or p>=target or p<slow or i-opened>=36:
+                cash += qty*fill*(1-cost)
+                trades += 1
+                wins += int(cash>entry_equity)
+                qty = 0.0
+        elif regime and vol>0 and candles[i][5]>0 and risk_distance/p>=4*cost:
+            if strategy=="regime_breakout":
+                buy = p>max(c[2] for c in candles[i-20:i]) and candles[i][5]>=1.5*vol
+            elif strategy=="trend_pullback":
+                buy = closes[i-1]<sum(closes[i-20:i])/20 and p>fast and p>candles[i-1][2] and candles[i][5]>=vol
+            else:
+                raise ValueError("UNKNOWN_STRATEGY")
+            if buy and abs(fill/p-1)<=risk_distance/p:
+                entry_equity, entry, opened = cash, fill, i+1
+                stop, target = entry-risk_distance, entry+2*risk_distance
+                # Nominal risk budget 0.5%, exposure capped at 25%; gaps can exceed budget.
+                notional = min(cash*0.25, cash*0.005/(risk_distance/entry+2*cost))
+                qty = notional/(entry*(1+cost))
+                cash -= notional
+        equity = cash+qty*fill*(1-cost)
+        peak = max(peak,equity)
+        max_dd = max(max_dd,(peak-equity)/peak)
+    if qty:
+        cash += qty*candles[-1][4]*(1-cost)
+        trades += 1
+        wins += int(cash>entry_equity)
+        max_dd = max(max_dd,(peak-cash)/peak)
+    return {"net_return_pct":round(cash-100,3),"trades":trades,"win_rate_pct":round(100*wins/trades,2) if trades else None,"max_drawdown_pct":round(max_dd*100,3)}
+
 def compare_v2(candles,cost):
     a,b=int(len(candles)*0.5),int(len(candles)*0.75)
     segments={"development":candles[:a],"validation":candles[a:b],"holdout":candles[b:]}
     if min(map(len,segments.values()))<120:
         raise ValueError("INSUFFICIENT_HOLDOUT")
-    return {s:{k:backtest(v,s,cost) for k,v in segments.items()} for s in ("trend","breakout","mean_reversion","recovery")}
+    results = {s:{k:backtest(v,s,cost) for k,v in segments.items()} for s in ("trend","breakout","mean_reversion","recovery")}
+    for s in ("regime_breakout","trend_pullback"):
+        results[s] = {k:backtest_regime(v,s,cost) for k,v in segments.items()}
+    return results
+
+def wide_radar(market, selected):
+    used = {r["symbol"].split("-")[0] for r in selected}
+    eligible=[]
+    for r in market.get("tickers",[]):
+        base, _, quote = r.get("symbol","").partition("-")
+        if base in STABLE|PROTECTED|used or r.get("excluded_from_strategy") or quote not in {"USD","EUR"} or r.get("volume_estimated"):
+            continue
+        change, vol, spread = (number(r.get(k)) for k in ("change_24h_pct","quote_volume_24h","spread_bps"))
+        if None not in (change,vol,spread) and change>=3 and vol>=100000 and 0<=spread<=100:
+            eligible.append(dict(r,selection_reason="WIDE_MOMENTUM_RESEARCH"))
+    chosen=[]
+    for r in sorted(eligible,key=lambda x:(-x["change_24h_pct"],x["spread_bps"])):
+        base=r["symbol"].split("-")[0]
+        if base not in used:
+            used.add(base)
+            chosen.append(r)
+    return chosen[:2]
 
 def self_test():
     sample = {"data":[{"symbol":"BTC/USD","bid":"99","ask":"101","last_price":"100","price_change_24h":"5","volume_24h":"10"}]}
@@ -150,6 +220,10 @@ def self_test():
     assert compare(rising)["trend"]["holdout"]["trades"] > 0
     flat_long=[(i*INTERVAL,100,100,100,100,1) for i in range(600)]
     assert all(r["trades"]==0 for p in compare_v2(flat_long,COST).values() for r in p.values())
+    falling=[(i*INTERVAL,1000-i,1000-i,1000-i,1000-i,10) for i in range(600)]
+    assert all(backtest_regime(falling,s,COST)["trades"]==0 for s in ("regime_breakout","trend_pullback"))
+    radar_sample={"tickers":[{"symbol":"XRP-USD","change_24h_pct":40,"spread_bps":30,"quote_volume_24h":200000},{"symbol":"VVV-USD","change_24h_pct":10,"spread_bps":30,"quote_volume_24h":200000}]}
+    assert [r["symbol"] for r in wide_radar(radar_sample,[])]==["VVV-USD"]
     rising_long=[(i*INTERVAL,100+i,100+i,100+i,100+i,1) for i in range(600)]
     assert compare_v2(rising_long,0.003)["trend"]["holdout"]["net_return_pct"]<compare_v2(rising_long,COST)["trend"]["holdout"]["net_return_pct"]
 
@@ -170,7 +244,10 @@ def register_lab(app, require_token, get, ReadError):
             return {"ok": True,"data":fn()}
         except ReadError as exc:
             return {"ok":False,"reason":str(exc)}
-        except (ValueError,TypeError,KeyError):
+        except ValueError as exc:
+            code = str(exc)
+            return {"ok":False,"reason":code if re.fullmatch(r"[A-Z_]{1,60}",code) else "DATA_VALIDATION_FAILED"}
+        except (TypeError,KeyError):
             return {"ok":False,"reason":"DATA_VALIDATION_FAILED"}
         except Exception:
             return {"ok":False,"reason":"UNEXPECTED_ERROR"}
@@ -229,14 +306,24 @@ def register_lab(app, require_token, get, ReadError):
         if symbol.split("-")[0] in {"XRP","XPR"}:
             raise ValueError("PROTECTED_ASSET")
         end = int(time.time()*1000)//INTERVAL*INTERVAL
-        payload = get("/api/1.0/candles/"+symbol,{"interval":5,"since":end-3*86400000,"until":end})
-        candles = normalize_candles(payload,end)
+        start=end-3*86400000
+        candles=fetch_history(symbol,5,start,end)
         return {"mode":"SIMULATION_ONLY","symbol":symbol,"candles":len(candles),
                 "start_ms":candles[0][0],"end_ms":candles[-1][0]+INTERVAL,
                 "assumed_cost_pct_each_side":COST*100,"assumed_fee_pct_each_side":FEE*100,
                 "assumed_half_spread_pct":HALF_SPREAD*100,"assumed_slippage_pct":SLIPPAGE*100,
                 "note":"No real orders; next open fills, closed 5-min bars, fixed 60/40 split; costs are assumptions, not account-specific quotes. Short sample is not evidence of future profitability.",
                 "results":compare(candles)}
+
+    def fetch_history(symbol,minutes,start,end):
+        step=minutes*60000
+        raw_rows=[]
+        for a in range(start,end,BATCH_CANDLES*step):
+            b=min(end,a+BATCH_CANDLES*step)
+            payload=get("/api/1.0/candles/"+symbol,{"interval":minutes,"since":a,"until":b})
+            raw_rows.extend(rows(payload))
+            time.sleep(0.25)
+        return normalize_candles({"data":raw_rows},end,step,start)
 
     def get_test_v2(symbol, minutes, spread_bps):
         if symbol.split("-")[0] in STABLE|PROTECTED or minutes not in INTERVAL_DAYS:
@@ -245,14 +332,7 @@ def register_lab(app, require_token, get, ReadError):
         days=INTERVAL_DAYS[minutes]
         end=int(time.time()*1000)//interval_ms*interval_ms
         start=end-days*86400000
-        raw_rows=[]
-        # Bounded batches, no assuming that a truncated response is complete.
-        for a in range(start,end,720*interval_ms):
-            b=min(end,a+720*interval_ms)
-            payload=get("/api/1.0/candles/"+symbol,{"interval":minutes,"since":a,"until":b})
-            raw_rows.extend(rows(payload))
-            time.sleep(0.15)
-        candles=normalize_candles({"data":raw_rows},end,interval_ms,start)
+        candles=fetch_history(symbol,minutes,start,end)
         half_spread=max(HALF_SPREAD,spread_bps/20000)
         cost=FEE+half_spread+SLIPPAGE
         previous=candles[-21:-1]
@@ -260,7 +340,7 @@ def register_lab(app, require_token, get, ReadError):
         recent_peak=max(c[2] for c in candles[-21:-3])
         recent_low=min(c[3] for c in candles[-6:-1])
         features={"last_closed_candle_ms":candles[-1][0],"volume_ratio_vs_previous_20_median":round(candles[-1][5]/prev_vol,3) if prev_vol>0 else None,"recent_drawdown_pct":round((1-recent_low/recent_peak)*100,3),"rebound_from_recent_low_pct":round((candles[-1][4]/recent_low-1)*100,3)}
-        return {"version":2,"mode":"SIMULATION_ONLY","symbol":symbol,"interval_minutes":minutes,"requested_days":days,"candles":len(candles),"start_ms":start,"end_ms":end,"assumed_cost_pct_each_side":cost*100,"assumed_fee_pct_each_side":FEE*100,"assumed_half_spread_pct":half_spread*100,"assumed_slippage_pct":SLIPPAGE*100,"features":features,"note":"Three chronological segments 50/25/25, fixed rules, next-open execution, costs estimated from current spread, no actual orders; current candidate selection creates historical selection bias; no proof of future profitability.","results":compare_v2(candles,cost)}
+        return {"version":3,"mode":"SIMULATION_ONLY","symbol":symbol,"interval_minutes":minutes,"requested_days":days,"candles":len(candles),"start_ms":start,"end_ms":end,"assumed_cost_pct_each_side":cost*100,"assumed_fee_pct_each_side":FEE*100,"assumed_half_spread_pct":half_spread*100,"assumed_slippage_pct":SLIPPAGE*100,"features":features,"note":"Three chronological segments 50/25/25, fixed rules, next-open execution, costs estimated from current spread, no actual orders; current candidate selection creates historical selection bias; no proof of future profitability.","results":compare_v2(candles,cost)}
 
     def export_balances():
         raw = get("/api/1.0/balances")
@@ -303,6 +383,10 @@ def register_lab(app, require_token, get, ReadError):
             research_self_test()
             market=get_markets()
             report=shortlist(market)
+            report["version"]=3
+            report["wide_radar"]=wide_radar(market,report["candidates"])
+            report["candidates"].extend(report["wide_radar"])
+            report["limits"].update({"wide_radar_max_spread_bps":100,"wide_radar_max_candidates":2,"max_total_candidates":8,"history_days":INTERVAL_DAYS})
             report["market_archive"]=publish("markets",market)
             report["tests"]=[]
             for row in report["candidates"]:
@@ -311,31 +395,35 @@ def register_lab(app, require_token, get, ReadError):
                 if not book.get("ok"):
                     report["tests"].append({"symbol":symbol,"status":"BOOK_UNAVAILABLE"})
                     continue
-                if book["data"]["spread_bps"]>20 or min(book["data"]["bid_notional_top20"],book["data"]["ask_notional_top20"])<1000:
+                wide = row["selection_reason"]=="WIDE_MOMENTUM_RESEARCH"
+                if book["data"]["spread_bps"]>(100 if wide else 20) or min(book["data"]["bid_notional_top20"],book["data"]["ask_notional_top20"])<1000:
                     report["tests"].append({"symbol":symbol,"status":"BOOK_FILTERED"})
                     continue
-                for minutes in INTERVAL_DAYS:
+                for minutes in ((60,240) if wide else INTERVAL_DAYS):
                     r=attempt(lambda:get_test_v2(symbol,minutes,book["data"]["spread_bps"]))
                     if not r.get("ok"):
                         report["tests"].append({"symbol":symbol,"interval_minutes":minutes,"status":r["reason"]})
                         continue
                     result=r["data"]
-                    report["tests"].append({"symbol":symbol,"interval_minutes":minutes,"status":"SIMULATED","assessment":assess(result),"book_spread_bps":book["data"]["spread_bps"],"result":result,"archive":publish("test",result)})
+                    verdict=assess(result)
+                    if wide:
+                        verdict={k:("WIDE_RESEARCH_ONLY" if v=="FURTHER_FORWARD_VALIDATION_ONLY" else v) for k,v in verdict.items()}
+                    report["tests"].append({"symbol":symbol,"interval_minutes":minutes,"status":"SIMULATED","assessment":verdict,"book_spread_bps":book["data"]["spread_bps"],"result":result,"archive":publish("test",result)})
                     time.sleep(0.5)
             report["status"]="COMPLETE"
             report["finished_ms"]=int(time.time()*1000)
-            with research_lock:
-                research_state=report
             count=sum(t["status"]=="SIMULATED" for t in report["tests"])
             saved=sum(t.get("archive",{}).get("ok",False) for t in report["tests"])
             report["summary"]={"simulated_timeframes":count,"archived_timeframes":saved,"forward_validation_candidates":sum(v=="FURTHER_FORWARD_VALIDATION_ONLY" for t in report["tests"] for v in t.get("assessment",{}).values()),"failed_or_filtered":len(report["tests"])-count}
-            print("YARVIS_RESEARCH_V2: "+("PASS" if count and saved==count else "PARTIAL_OR_EMPTY")+" candidates="+str(len(report["candidates"]))+" simulated="+str(count)+" archived="+str(saved)+" further_validation="+str(report["summary"]["forward_validation_candidates"]),flush=True)
+            with research_lock:
+                research_state=report
+            print("YARVIS_RESEARCH_V3: "+("PASS" if count and saved==count else "PARTIAL_OR_EMPTY")+" candidates="+str(len(report["candidates"]))+" simulated="+str(count)+" archived="+str(saved)+" further_validation="+str(report["summary"]["forward_validation_candidates"]),flush=True)
             import json
-            print("YARVIS_RESEARCH_V2: PUBLIC_SUMMARY "+json.dumps({"summary":report["summary"],"tests":[{"symbol":t["symbol"],"interval_minutes":t.get("interval_minutes"),"status":t["status"],"assessment":t.get("assessment")} for t in report["tests"]]},separators=(",",":")),flush=True)
+            print("YARVIS_RESEARCH_V3: PUBLIC_SUMMARY "+json.dumps({"summary":report["summary"],"tests":[{"symbol":t["symbol"],"interval_minutes":t.get("interval_minutes"),"status":t["status"],"assessment":t.get("assessment")} for t in report["tests"]]},separators=(",",":")),flush=True)
         except Exception:
             with research_lock:
                 research_state={"mode":"RESEARCH_ONLY","status":"CYCLE_FAILED","finished_ms":int(time.time()*1000)}
-            print("YARVIS_RESEARCH_V2: FAIL",flush=True)
+            print("YARVIS_RESEARCH_V3: FAIL",flush=True)
 
     def research_worker():
         while True:
@@ -426,7 +514,7 @@ HTML = """<!doctype html><html lang="sr"><head><meta charset="utf-8"><meta name=
 *{box-sizing:border-box}body{font:15px system-ui,sans-serif;background:#10151d;color:#eef2f6;margin:0;padding:16px;max-width:1000px;margin:auto}h1{font-size:23px;margin:6px 0}h2{font-size:17px}p{color:#bac5d2;line-height:1.5}section{border:1px solid #354354;border-radius:12px;padding:14px;margin:12px 0;background:#19222d}input,button,select{font:inherit;border:1px solid #46566a;border-radius:8px;padding:10px;background:#111b26;color:#fff;max-width:100%}input{width:100%;margin:6px 0}button{background:#245d80;cursor:pointer;margin:4px}button:disabled{opacity:.5}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:7px;border-bottom:1px solid #354354}th{color:#a6bfd8}.scroll{overflow-x:auto}.tag{color:#7ee0b1;font-weight:bold}small{color:#bac5d2}</style></head><body>
 <h1>YARVIS Revolut X Lab V2</h1><p class="tag">READ ONLY · PAPER TEST · NEMA STVARNIH NALOGA</p>
 <section><h2>Zaštićeni pristup</h2><p>Unesi postojeći PAPER_API_TOKEN iz Render Environment, ne Revolut ključ. Token se ne čuva u browseru niti ide u URL.</p><input id="token" type="password" autocomplete="off" placeholder="PAPER_API_TOKEN"><button id="clear">Zaključaj</button></section>
-<section><h2>Portfolio i tržište</h2><button data-kind="portfolio">Očitaj portfolio i naloge</button><button data-kind="markets">Skeniraj sve parove</button><button data-kind="archive">Status trajne arhive</button><button data-kind="research">Automatski skener V2 i paper testovi</button><h2>Knjiga naloga i test strategija</h2><input id="symbol" value="BTC-USD" maxlength="41" placeholder="BTC-USD"><button data-kind="book">Knjiga naloga</button><button data-kind="test">Test 3 strategije</button><p><small>XRP/XPR su isključeni iz testa. Rezultati su simulacija, ne signal za trgovanje.</small></p></section>
+<section><h2>Portfolio i tržište</h2><button data-kind="portfolio">Očitaj portfolio i naloge</button><button data-kind="markets">Skeniraj sve parove</button><button data-kind="archive">Status trajne arhive</button><button data-kind="research">Automatski skener V3 i paper testovi</button><h2>Knjiga naloga i test strategija</h2><input id="symbol" value="BTC-USD" maxlength="41" placeholder="BTC-USD"><button data-kind="book">Knjiga naloga</button><button data-kind="test">Test 3 strategije</button><p><small>XRP/XPR su isključeni iz testa. Rezultati su simulacija, ne signal za trgovanje.</small></p></section>
 <section><h2 id="status">Rezultat</h2><button id="backup" disabled>Sačuvaj rezultat na telefon (JSON)</button><div class="scroll" id="output"></div></section>
 <script>
 const token=document.getElementById("token"), output=document.getElementById("output"), status=document.getElementById("status");
