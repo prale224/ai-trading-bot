@@ -2,7 +2,7 @@
 import math
 import hmac
 import os
-from yarvis_archive import register_archive, publish, relay
+from yarvis_archive import register_archive, publish, relay, load_momentum, save_momentum
 from yarvis_research import shortlist, assess, self_test as research_self_test, STABLE, PROTECTED
 
 # V3: bounded history windows; no gap filling or real execution.
@@ -420,6 +420,29 @@ def register_lab(app, require_token, get, ReadError):
             raise ValueError("STALE_OR_MISSING_MARKET_TIMESTAMP")
         return {"as_of_ms":int(stamp),"count":len(scan(raw)),"tickers":scan(raw)}
 
+    def get_public_momentum_markets():
+        import json
+        from urllib.request import Request, build_opener
+        from urllib.error import HTTPError, URLError
+        from yarvis_archive import NoRedirect
+        url="https://revx.revolut.com/api/1.0/public/tickers?region=EEA"
+        try:
+            with build_opener(NoRedirect()).open(Request(url,headers={"Accept":"application/json"}),timeout=12) as res:
+                raw=json.loads(res.read(2_000_000))
+        except HTTPError as exc:
+            raise ReadError("PUBLIC_HTTP_"+str(exc.code)) from None
+        except (URLError,TimeoutError,OSError,ValueError):
+            raise ReadError("PUBLIC_NETWORK_OR_SCHEMA_ERROR") from None
+        stamp=number(raw.get("metadata",{}).get("timestamp")) if isinstance(raw,dict) else None
+        age=int(time.time()*1000)-stamp if stamp is not None else None
+        if age is None or age < -5000 or age > 120000:
+            raise ValueError("STALE_OR_MISSING_MARKET_TIMESTAMP")
+        filtered=[r for r in rows(raw) if isinstance(r,dict) and r.get("region","EEA")=="EEA"]
+        tickers=scan({"data":filtered})
+        if len({r["symbol"] for r in tickers})!=len(tickers):
+            raise ValueError("DUPLICATE_REGION_TICKERS")
+        return {"source":"REVOLUT_PUBLIC_EEA","as_of_ms":int(stamp),"count":len(tickers),"tickers":tickers}
+
     def get_book(symbol):
         raw = get("/api/1.0/order-book/"+symbol,{"limit":20})
         book = raw.get("data",{}) if isinstance(raw,dict) else {}
@@ -585,11 +608,20 @@ def register_lab(app, require_token, get, ReadError):
     def momentum_worker():
         # Restore before observing: never overwrite an older checkpoint with empty state.
         while True:
-            restored=relay("/momentum")
+            try:
+                restored=load_momentum()
+            except Exception:
+                restored={"ok":False}
             if restored.get("ok"):
                 try:
                     with momentum_lock:
                         momentum.restore(restored)
+                        # Do not mix authenticated historical quotes with the new regional feed.
+                        if restored["samples"] and restored["samples"][-1].get("source")!="REVOLUT_PUBLIC_EEA":
+                            momentum.history.clear()
+                            for e in momentum.events:
+                                if not e["complete"]:
+                                    e["coverage_gap"]=True
                     print("YARVIS_MOMENTUM_ARCHIVE: RESTORE_PASS samples="+str(momentum.restored_samples)+" saved="+str(momentum.saved_samples),flush=True)
                     break
                 except (ValueError,TypeError,KeyError):
@@ -601,7 +633,7 @@ def register_lab(app, require_token, get, ReadError):
             time.sleep(60)
         while True:
             started_at=time.monotonic()
-            result=attempt(get_markets)
+            result=attempt(get_public_momentum_markets)
             payload=None
             with momentum_lock:
                 try:
@@ -617,7 +649,10 @@ def register_lab(app, require_token, get, ReadError):
                     momentum.error="OBSERVATION_FAILED"
                     momentum.status="DATA_UNAVAILABLE"
             if payload is not None:
-                saved=relay("/momentum",payload)
+                try:
+                    saved=save_momentum(payload)
+                except Exception:
+                    saved={"ok":False}
                 with momentum_lock:
                     if saved.get("ok"):
                         momentum.archive_status="SAVED"
@@ -654,6 +689,9 @@ def register_lab(app, require_token, get, ReadError):
                 print("YARVIS_LAB_V1: "+name+"_FAIL "+r["reason"],flush=True)
         if os.getenv("YARVIS_ARCHIVE_ROLE")=="sender":
             threading.Thread(target=research_worker,daemon=True,name="yarvis-research").start()
+
+    def start_local_momentum():
+        if os.getenv("YARVIS_ARCHIVE_ROLE")=="receiver":
             try:
                 momentum_self_test()
                 print("YARVIS_EARLY_MOMENTUM: SELF_TEST_PASS",flush=True)
@@ -666,12 +704,32 @@ def register_lab(app, require_token, get, ReadError):
     @app.before_request
     def lab_probe():
         nonlocal started
-        if os.getenv("YARVIS_ARCHIVE_ROLE")=="receiver":
-            return
         with lock:
             if not started:
                 started = True
-                threading.Thread(target=startup,daemon=True,name="yarvis-lab-probe").start()
+                if os.getenv("YARVIS_ARCHIVE_ROLE")=="receiver":
+                    threading.Thread(target=start_local_momentum,daemon=True,name="yarvis-local-startup").start()
+                else:
+                    threading.Thread(target=startup,daemon=True,name="yarvis-lab-probe").start()
+
+    def local_momentum_report():
+        with momentum_lock:
+            report=momentum.report()
+        report.update(version=3,collector="PERSISTENT_RENDER_STARTER",market_source="REVOLUT_PUBLIC_EEA")
+        report["age_seconds"]=round((time.time()*1000-report["as_of_ms"])/1000,1) if report["as_of_ms"] else None
+        if report["age_seconds"] is not None and report["age_seconds"]>150:
+            report["status"]="STALE_DATA"
+            report["candidates"]=[]
+        report["note"]="Minute public Revolut X EEA ticker snapshots and simulated outcomes. Collector runs on existing persistent Starter server, independent of free dashboard. No private API credentials, no live orders. Gaps invalidate continuous windows; no volume acceleration or depth confirmation yet. Up to 500 recorded events."
+        return report
+
+    @app.get("/revolut-x/archive/momentum/report")
+    def archive_momentum_report():
+        token=os.getenv("YARVIS_ARCHIVE_TOKEN","")
+        supplied=request.headers.get("Authorization","")
+        if os.getenv("YARVIS_ARCHIVE_ROLE")!="receiver" or len(token)<40 or not hmac.compare_digest(supplied.encode(),("Bearer "+token).encode()):
+            return jsonify(ok=False,reason="AUTH_REQUIRED"),401
+        return jsonify(ok=True,data=local_momentum_report())
 
     @app.get("/revolut-x/lab")
     def lab_page():
@@ -700,8 +758,13 @@ def register_lab(app, require_token, get, ReadError):
             elif kind=="archive":
                 result=relay("/status")
             elif kind=="momentum":
-                with momentum_lock:
-                    result=momentum.report()
+                if os.getenv("YARVIS_ARCHIVE_ROLE")=="receiver":
+                    result=local_momentum_report()
+                else:
+                    remote=relay("/momentum/report")
+                    if not remote.get("ok"):
+                        return jsonify(ok=False,reason="MOMENTUM_COLLECTOR_UNAVAILABLE"),503
+                    result=remote["data"]
             elif kind=="research":
                 with research_lock:
                     result=dict(research_state)
