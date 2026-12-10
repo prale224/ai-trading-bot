@@ -5,14 +5,61 @@ import sqlite3
 import time
 from pathlib import Path
 from statistics import median
+from urllib.request import Request, build_opener, HTTPRedirectHandler
+from urllib.parse import urlencode
+import re
+from yarvis_research import STABLE, PROTECTED
 
 INITIAL=100.0
 FEE=.0009
 SLIPPAGE=.0005
 NAMES=("early_momentum","relative_strength","recovery","range_reversal")
 RULES={"early_momentum":(.03,.015,120),"relative_strength":(.015,.008,90),"recovery":(.02,.012,120),"range_reversal":(.008,.006,60)}
+def portfolio():
+    return {"cash":INITIAL,"open":{},"pending":None,"trades":0,"wins":0,"net":0.0,"peak":INITIAL,"drawdown":0.0,"gaps":0,"day":"","day_start":INITIAL,"recent":[],"regimes":{},"rejections":{}}
 def fresh():
-    return {"stamp":0,"regime":"UNKNOWN","cycles":0,"scanned":0,"strategies":{name:{"cash":INITIAL,"open":{},"pending":None,"trades":0,"wins":0,"net":0.0,"peak":INITIAL,"drawdown":0.0,"gaps":0,"day":"","day_start":INITIAL,"recent":[],"regimes":{}} for name in NAMES},"candidates":{}}
+    return {"stamp":0,"regime":"UNKNOWN","cycles":0,"scanned":0,"strategies":{name:portfolio() for name in NAMES},"candidates":{}}
+
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self,*args,**kwargs): return None
+
+def public_get(path,params):
+    req=Request("https://revx.revolut.com/api/"+path+"?"+urlencode(params),headers={"Accept":"application/json"})
+    with build_opener(NoRedirect()).open(req,timeout=4) as res:
+        value=json.loads(res.read(500000))
+    meta=value["metadata"]
+    age=time.time()*1000-int(meta["timestamp"])
+    if meta.get("region")!="EEA" or not -5000<=age<=120000:
+        raise ValueError("REGION_OR_STALE")
+    return value["data"]
+
+def confirmation(symbol,stamp):
+    if not re.fullmatch(r"[A-Z0-9]{1,20}-(USD|EUR)",symbol): raise ValueError("INVALID_SYMBOL")
+    end=stamp//300000*300000
+    candles=public_get("1.0/public/candles/"+symbol,{"interval":5,"since":end-22*300000,"until":end,"region":"EEA"})
+    by={int(r["start"]):r for r in candles if int(r["start"])<end}
+    seq=[by[end-i*300000] for i in range(21,0,-1)]
+    vols=[float(r["volume"])*float(r["close"]) for r in seq]
+    if not all(math.isfinite(v) and v>=0 for v in vols): raise ValueError("BAD_VOLUME")
+    baseline=median(vols[:-1])
+    ratio=vols[-1]/baseline if baseline>0 else None
+    if ratio is None or baseline<50 or vols[-1]<250 or ratio<1.5 or float(seq[-1]["close"])<=float(seq[-1]["open"]):
+        return {"ok":False,"reason":"VOLUME_NOT_CONFIRMED","volume_ratio":round(ratio,3) if ratio is not None else None}
+    time.sleep(1.05)
+    book=public_get("2.0/public/order-book/"+symbol,{"limit":20,"region":"EEA"})
+    sides=[]
+    for side in ("bids","asks"):
+        levels=[(float(x["price"]),float(x["quantity"])) for x in book[side]]
+        if not levels or not all(math.isfinite(p) and math.isfinite(q) and p>0 and q>0 for p,q in levels): raise ValueError("BAD_BOOK")
+        best=max(p for p,q in levels) if side=="bids" else min(p for p,q in levels)
+        depth=sum(p*q for p,q in levels if abs(p/best-1)<=.005)
+        sides.append((best,depth))
+    (bid,bd),(ask,ad)=sides
+    if bid>ask: raise ValueError("CROSSED_BOOK")
+    spread=(ask-bid)/((bid+ask)/2)*10000
+    share=bd/(bd+ad) if bd+ad else 0
+    return {"ok":min(bd,ad)>=500 and spread<=30 and share>=.52,"reason":"BOOK_CHECK","volume_ratio":round(ratio,3),"book_spread_bps":round(spread,3),"bid_share":round(share,3),"bid_depth":round(bd,2),"ask_depth":round(ad,2),"book_ask":ask}
+
 
 def pct(a,b):
     return a/b-1
@@ -34,7 +81,7 @@ def screen(history):
     count=0
     for symbol,r in now.items():
         base,quote=symbol.split("-")
-        if base in {"BTC","XRP","XPR"} or quote not in {"EUR","USD"} or r.get("excluded_from_strategy") or r.get("volume_estimated"): continue
+        if base in (STABLE|PROTECTED|{"BTC","XRP","XPR"}) or quote not in {"EUR","USD"} or r.get("excluded_from_strategy") or r.get("volume_estimated"): continue
         if not (r.get("quote_volume_24h") or 0)>=100000 or not 0<r.get("bid",0)<=r.get("ask",0): continue
         spread=r.get("spread_bps")
         if spread is None or not 0<=spread<=40: continue
@@ -49,25 +96,30 @@ def screen(history):
         if pct(low,ps[0])<=-.012 and bounce>=.008 and short>=.003: metrics["recovery"]=bounce
         if regime=="RANGE" and .012<=width<=.05 and bounce>=.002 and p<=low+(high-low)*.35 and short>0: metrics["range_reversal"]=pct(high,p)
         for k,score in metrics.items():
-            found[k].append({"symbol":symbol,"score":round(score,6),"change_pct":round(change*100,3),"relative_pct":round(rel*100,3),"spread_bps":spread})
+            found[k].append({"symbol":symbol,"score":round(score,6),"change_pct":round(change*100,3),"relative_pct":round(rel*100,3),"spread_bps":spread,"minute_volatility":median([abs(pct(b,a)) for a,b in zip(ps,ps[1:])])})
     return regime,{k:sorted(v,key=lambda x:(-x["score"],x["spread_bps"]))[:10] for k,v in found.items()},count
 
-def advance(state,history):
+def advance(state,history,checks=None):
     stamp,now=history[-1]
     if stamp<=state["stamp"]: return
     gap=bool(state["stamp"] and stamp-state["stamp"]>150000)
     regime,found,count=screen(history)
-    state.update(stamp=stamp,regime=regime,cycles=state["cycles"]+1,scanned=count,candidates=found)
+    state.update(stamp=stamp,regime=regime,cycles=state["cycles"]+1,scanned=count,candidates=found,confirmations=checks or {})
     day=time.strftime("%Y-%m-%d",time.gmtime(stamp/1000))
     for name,s in state["strategies"].items():
-        target,stop,minutes=RULES[name]
+        verified=name.endswith("_confirmed")
+        base_name=name.removesuffix("_confirmed")
+        target,stop,minutes=RULES[base_name]
         for symbol,p in list(s["open"].items()):
             r=now.get(symbol)
             if gap or not r: p["gap"]=True
             if not r: continue
             value=p["units"]*r["bid"]*(1-FEE-SLIPPAGE)
             change=value/p["cost"]-1
-            reason="GAP" if p["gap"] else "TARGET" if change>=target else "STOP" if change<=-stop else "TIME" if stamp-p["stamp"]>=minutes*60000 else None
+            ptarget=p.get("target",target); pstop=p.get("stop",stop)
+            p["best"]=max(p.get("best",change),change)
+            trail=verified and p["best"]>=ptarget*.65 and change<=p["best"]-pstop*.7
+            reason="GAP" if p["gap"] else "TARGET" if change>=ptarget else "STOP" if change<=-pstop else "TRAIL" if trail else "TIME" if stamp-p["stamp"]>=minutes*60000 else None
             if not reason: continue
             pnl=value-p["cost"]
             s["cash"]+=value
@@ -87,18 +139,30 @@ def advance(state,history):
         pending=s["pending"]; s["pending"]=None
         if pending and not blocked and not gap and 0<stamp-pending["stamp"]<=150000 and len(s["open"])<3:
             symbol=pending["symbol"]; r=now.get(symbol)
-            if r and symbol not in s["open"] and not any(k.split("-")[0]==symbol.split("-")[0] for k in s["open"]) and (r.get("spread_bps") is not None and 0<=r["spread_bps"]<=40) and r["ask"]<=pending["ask"]*1.005:
+            spread_limit=30 if verified else 40
+            stable_price=not verified or (r and pending["ask"]*.998<=r["ask"]<=pending["ask"]*1.003)
+            if r and stable_price and symbol not in s["open"] and not any(k.split("-")[0]==symbol.split("-")[0] for k in s["open"]) and (r.get("spread_bps") is not None and 0<=r["spread_bps"]<=spread_limit) and r["ask"]<=pending["ask"]*1.005:
                 amount=min(s["cash"],equity*.1)
                 if amount>=5:
                     s["cash"]-=amount
-                    s["open"][symbol]={"cost":amount,"units":amount/(r["ask"]*(1+FEE+SLIPPAGE)),"stamp":stamp,"regime":pending["regime"],"gap":False}
+                    s["open"][symbol]={"cost":amount,"units":amount/(r["ask"]*(1+FEE+SLIPPAGE)),"stamp":stamp,"regime":pending["regime"],"gap":False,"target":pending.get("target",target),"stop":pending.get("stop",stop)}
         if not blocked and len(s["open"])<3:
             held={k.split("-")[0] for k in s["open"]}
-            for c in found.get(name,[]):
+            for c in found.get(base_name,[]):
                 symbol=c["symbol"]
                 if symbol.split("-")[0] in held: continue
                 if any(x["symbol"].split("-")[0]==symbol.split("-")[0] and stamp-x["exit_ms"]<1800000 for x in s["recent"]): continue
-                s["pending"]={"symbol":symbol,"stamp":stamp,"ask":now[symbol]["ask"],"regime":regime}
+                if verified:
+                    proof=(checks or {}).get(symbol,{})
+                    if not proof.get("ok") or c["spread_bps"]>30 or abs(proof.get("book_ask",0)/now[symbol]["ask"]-1)>.003:
+                        reason=proof.get("reason","NOT_CHECKED")
+                        s["rejections"][reason]=s["rejections"].get(reason,0)+1
+                        continue
+                    dstop=max(.009,min(.025,4*c["minute_volatility"]))
+                    dtarget=max(2*dstop,target)
+                    s["pending"]={"symbol":symbol,"stamp":stamp,"ask":now[symbol]["ask"],"regime":regime,"stop":dstop,"target":dtarget}
+                else:
+                    s["pending"]={"symbol":symbol,"stamp":stamp,"ask":now[symbol]["ask"],"regime":regime}
                 break
 
 def db():
@@ -108,13 +172,28 @@ def db():
     return conn
 
 def cycle(history):
+    regime,found,_=screen(history)
+    # At most two distinct candidates per minute; no private credentials.
+    selected=[]
+    for k in NAMES:
+        for c in found.get(k,[])[:1]:
+            if c["spread_bps"]<=30 and c["symbol"] not in selected: selected.append(c["symbol"])
+    checks={}
+    for symbol in selected[:2]:
+        try:
+            checks[symbol]=confirmation(symbol,history[-1][0])
+        except Exception:
+            checks[symbol]={"ok":False,"reason":"PUBLIC_DATA_UNAVAILABLE"}
+        time.sleep(1.05)
     conn=db()
     try:
         with conn:
             conn.execute("BEGIN IMMEDIATE")
             row=conn.execute("SELECT payload FROM state WHERE id=1").fetchone()
             state=json.loads(row[0]) if row else fresh()
-            advance(state,history)
+            for name in NAMES:
+                state["strategies"].setdefault(name+"_confirmed",portfolio())
+            advance(state,history,checks)
             conn.execute("INSERT OR REPLACE INTO state(id,payload) VALUES(1,?)",(json.dumps(state,allow_nan=False),))
         return state
     finally:
@@ -128,9 +207,9 @@ def report():
     finally: conn.close()
     ranking=[]
     for name,v in s["strategies"].items():
-        ranking.append({"strategy":name,"closed_trades":v["trades"],"net_pnl_virtual":round(v["net"],6),"win_rate_pct":round(100*v["wins"]/v["trades"],2) if v["trades"] else None,"max_drawdown_pct":round(v["drawdown"]*100,3),"gap_trades":v["gaps"],"open_count":len(v["open"]),"regimes":v["regimes"],"recent":v["recent"][-10:],"qualification":"RESEARCH_ONLY"})
+        ranking.append({"strategy":name,"closed_trades":v["trades"],"net_pnl_virtual":round(v["net"],6),"win_rate_pct":round(100*v["wins"]/v["trades"],2) if v["trades"] else None,"max_drawdown_pct":round(v["drawdown"]*100,3),"gap_trades":v["gaps"],"open_count":len(v["open"]),"regimes":v["regimes"],"recent":v["recent"][-10:],"qualification":"RESEARCH_ONLY","rejections":v.get("rejections",{}),"variant":"CONFIRMED" if name.endswith("_confirmed") else "BASELINE"})
     age=round((time.time()*1000-s["stamp"])/1000,1) if s["stamp"] else None
-    return {"mode":"PAPER_ONLY","version":1,"as_of_ms":s["stamp"],"age_seconds":age,"status":"STALE" if age is not None and age>150 else s["regime"],"cycles":s["cycles"],"eligible_pairs":s["scanned"],"starting_virtual_units_per_strategy":INITIAL,"ranking":sorted(ranking,key=lambda x:-x["net_pnl_virtual"]),"candidates":s["candidates"] if age is not None and age<=150 else {},"note":"Independent virtual portfolios. Net realized P/L in normalized quote units, not euros or actual funds. Next snapshot entries, bid/ask and assumed fees/slippage, no depth/fill validation; gap exits are flagged. Ranking is descriptive, not evidence of profitability. No live orders."}
+    return {"mode":"PAPER_ONLY","version":2,"as_of_ms":s["stamp"],"age_seconds":age,"status":"STALE" if age is not None and age>150 else s["regime"],"cycles":s["cycles"],"eligible_pairs":s["scanned"],"starting_virtual_units_per_strategy":INITIAL,"ranking":sorted(ranking,key=lambda x:-x["net_pnl_virtual"]),"confirmations":s.get("confirmations",{}) if age is not None and age<=150 else {},"candidates":s["candidates"] if age is not None and age<=150 else {},"note":"Independent virtual portfolios. Net realized P/L in normalized quote units, not euros or actual funds. Next snapshot entries, bid/ask and assumed fees/slippage, no depth/fill validation; gap exits are flagged. Ranking is descriptive, not evidence of profitability. Confirmed variants require closed 5-minute volume and fresh regional order-book checks, use adaptive stops and trailing exits; baseline results retained. No live orders."}
 
 def self_test():
     from collections import deque
