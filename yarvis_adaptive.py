@@ -179,6 +179,7 @@ def cycle(history):
         for c in found.get(k,[])[:1]:
             if c["spread_bps"]<=30 and c["symbol"] not in selected: selected.append(c["symbol"])
     checks={}
+    if selected: time.sleep(1.05)
     for symbol in selected[:2]:
         try:
             checks[symbol]=confirmation(symbol,history[-1][0])
@@ -228,3 +229,21 @@ def self_test():
     advance(s,h)
     assert a["trades"]==1 and a["net"]>0
     assert all("XRP-USD" not in v["open"] for v in s["strategies"].values())
+    # Explicitly test that missing confirmation cannot create a pending entry.
+    h=deque(maxlen=32); s=fresh()
+    s["strategies"]["early_momentum_confirmed"]=portfolio()
+    for i in range(16):
+        h.append((200000000+i*60000,{"BTC-USD":row(100),"ABC-USD":row(100 if i<15 else 103)}))
+        advance(s,h,{})
+    a=s["strategies"]["early_momentum_confirmed"]
+    assert a["pending"] is None and a["rejections"].get("NOT_CHECKED",0)>0
+    h.append((200000000+16*60000,{"BTC-USD":row(100),"ABC-USD":row(103.2)}))
+    advance(s,h,{"ABC-USD":{"ok":True,"book_ask":row(103.2)["ask"]}})
+    assert a["pending"]["symbol"]=="ABC-USD" and a["pending"]["target"]>=2*a["pending"]["stop"]
+    h.append((200000000+17*60000,{"BTC-USD":row(100),"ABC-USD":row(103.2)}))
+    advance(s,h,{})
+    assert "ABC-USD" in a["open"]
+    h.append((200000000+18*60000,{"BTC-USD":row(100),"ABC-USD":row(109)}))
+    advance(s,h,{})
+    assert a["trades"]==1 and a["net"]>0
+
