@@ -9,6 +9,7 @@ from urllib.request import Request, build_opener, HTTPRedirectHandler
 from urllib.parse import urlencode
 import re
 import yarvis_learning
+import yarvis_patterns
 from yarvis_research import STABLE, PROTECTED
 
 INITIAL=100.0
@@ -41,12 +42,13 @@ def confirmation(symbol,stamp):
     candles=public_get("1.0/public/candles/"+symbol,{"interval":5,"since":end-22*300000,"until":end,"region":"EEA"})
     by={int(r["start"]):r for r in candles if int(r["start"])<end}
     seq=[by[end-i*300000] for i in range(21,0,-1)]
+    pattern_data={"patterns":yarvis_patterns.detect(seq),"pattern_candle_ms":end-300000}
     vols=[float(r["volume"])*float(r["close"]) for r in seq]
     if not all(math.isfinite(v) and v>=0 for v in vols): raise ValueError("BAD_VOLUME")
     baseline=median(vols[:-1])
     ratio=vols[-1]/baseline if baseline>0 else None
     if ratio is None or baseline<50 or vols[-1]<250 or ratio<1.5 or float(seq[-1]["close"])<=float(seq[-1]["open"]):
-        return {"ok":False,"reason":"VOLUME_NOT_CONFIRMED","volume_ratio":round(ratio,3) if ratio is not None else None}
+        return {"ok":False,"reason":"VOLUME_NOT_CONFIRMED","volume_ratio":round(ratio,3) if ratio is not None else None,**pattern_data}
     time.sleep(1.05)
     book=public_get("2.0/public/order-book/"+symbol,{"limit":20,"region":"EEA"})
     sides=[]
@@ -60,7 +62,7 @@ def confirmation(symbol,stamp):
     if bid>ask: raise ValueError("CROSSED_BOOK")
     spread=(ask-bid)/((bid+ask)/2)*10000
     share=bd/(bd+ad) if bd+ad else 0
-    return {"ok":min(bd,ad)>=500 and spread<=30 and share>=.52,"reason":"BOOK_CHECK","volume_ratio":round(ratio,3),"book_spread_bps":round(spread,3),"bid_share":round(share,3),"bid_depth":round(bd,2),"ask_depth":round(ad,2),"book_ask":ask}
+    return {"ok":min(bd,ad)>=500 and spread<=30 and share>=.52,"reason":"BOOK_CHECK","volume_ratio":round(ratio,3),"book_spread_bps":round(spread,3),"bid_share":round(share,3),"bid_depth":round(bd,2),"ask_depth":round(ad,2),"book_ask":ask,**pattern_data}
 
 
 def pct(a,b):
@@ -201,6 +203,13 @@ def cycle(history):
             if c["spread_bps"]<=30 and c["symbol"] not in selected:
                 selected.append(c["symbol"])
                 break
+    # Fill spare confirmation slots with rotating liquid pairs, independent of momentum.
+    pool=sorted(k for k,r in history[-1][1].items() if k.endswith(("-EUR","-USD")) and k.split("-")[0] not in STABLE|PROTECTED|{"BTC","XRP","XPR"} and not r.get("excluded_from_strategy") and not r.get("volume_estimated") and (r.get("quote_volume_24h") or 0)>=100000 and r.get("spread_bps") is not None and 0<=r["spread_bps"]<=30)
+    if pool:
+        start=(history[-1][0]//60000)%len(pool)
+        for k in pool[start:]+pool[:start]:
+            if len(selected)>=2:break
+            if k not in selected:selected.append(k)
     checks={}
     if selected: time.sleep(1.05)
     for symbol in selected[:2]:
@@ -219,6 +228,7 @@ def cycle(history):
                 state["strategies"].setdefault(name+"_confirmed",portfolio())
             state["strategies"].setdefault(REENTRY,portfolio())
             advance(state,history,checks)
+            yarvis_patterns.advance(state,history[-1][0],history[-1][1],checks,regime)
             conn.execute("INSERT OR REPLACE INTO state(id,payload) VALUES(1,?)",(json.dumps(state,allow_nan=False),))
         yarvis_learning.maybe_start(screen)
         return state
@@ -235,10 +245,11 @@ def report():
     for name,v in s["strategies"].items():
         ranking.append({"strategy":name,"closed_trades":v["trades"],"net_pnl_virtual":round(v["net"],6),"win_rate_pct":round(100*v["wins"]/v["trades"],2) if v["trades"] else None,"max_drawdown_pct":round(v["drawdown"]*100,3),"gap_trades":v["gaps"],"open_count":len(v["open"]),"regimes":v["regimes"],"recent":v["recent"][-10:],"qualification":"RESEARCH_ONLY","rejections":v.get("rejections",{}),"variant":"REENTRY_EXPERIMENT" if name==REENTRY else "CONFIRMED" if name.endswith("_confirmed") else "BASELINE"})
     age=round((time.time()*1000-s["stamp"])/1000,1) if s["stamp"] else None
-    return {"mode":"PAPER_ONLY","version":4,"learning":yarvis_learning.report(),"as_of_ms":s["stamp"],"age_seconds":age,"status":"STALE" if age is not None and age>150 else s["regime"],"cycles":s["cycles"],"eligible_pairs":s["scanned"],"starting_virtual_units_per_strategy":INITIAL,"ranking":sorted(ranking,key=lambda x:-x["net_pnl_virtual"]),"confirmations":s.get("confirmations",{}) if age is not None and age<=150 else {},"candidates":s["candidates"] if age is not None and age<=150 else {},"note":"Independent virtual portfolios. Net realized P/L in normalized quote units, not euros or actual funds. Next snapshot entries, bid/ask and assumed fees/slippage, no depth/fill validation; gap exits are flagged. Ranking is descriptive, not evidence of profitability. Confirmed variants require closed 5-minute volume and fresh regional order-book checks, use adaptive stops and trailing exits; baseline results retained. Reentry experiment permits one confirmed reclaim after a stop within 5–30 minutes. Confirmation selection rotates; results before and after the change are not directly comparable. No live orders."}
+    return {"mode":"PAPER_ONLY","version":5,"pattern_research":yarvis_patterns.report(s),"learning":yarvis_learning.report(),"as_of_ms":s["stamp"],"age_seconds":age,"status":"STALE" if age is not None and age>150 else s["regime"],"cycles":s["cycles"],"eligible_pairs":s["scanned"],"starting_virtual_units_per_strategy":INITIAL,"ranking":sorted(ranking,key=lambda x:-x["net_pnl_virtual"]),"confirmations":s.get("confirmations",{}) if age is not None and age<=150 else {},"candidates":s["candidates"] if age is not None and age<=150 else {},"note":"Independent virtual portfolios. Net realized P/L in normalized quote units, not euros or actual funds. Next snapshot entries, bid/ask and assumed fees/slippage, no depth/fill validation; gap exits are flagged. Ranking is descriptive, not evidence of profitability. Confirmed variants require closed 5-minute volume and fresh regional order-book checks, use adaptive stops and trailing exits; baseline results retained. Reentry experiment permits one confirmed reclaim after a stop within 5–30 minutes. Confirmation selection rotates; results before and after the change are not directly comparable. No live orders."}
 
 def self_test():
     yarvis_learning.self_test()
+    yarvis_patterns.self_test()
     from collections import deque
     h=deque(maxlen=32); s=fresh()
     def row(p):
