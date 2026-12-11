@@ -64,6 +64,88 @@
       "timestamp_source": "fetch_commit.result.commit.created_at",
       "snapshot_age_at_commit_seconds": 196.357,
       "commit_url": "https://github.com/prale224/ai-trading-bot/commit/ec296f36b003ffbf406da1ad67305c99d30598fa"
+    },
+    {
+      "type": "result",
+      "forecast_id": "gpt-20261211-182230Z",
+      "mode": "RESEARCH_ONLY",
+      "status": "VALID",
+      "decision": "ABSTAIN",
+      "forecast_commit_sha": "ec296f36b003ffbf406da1ad67305c99d30598fa",
+      "forecast_commit_timestamp": "2026-12-11T18:22:54.000Z",
+      "cash_baseline_pct": 0,
+      "net_theoretical_return_pct": 0,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_status": "VALID",
+      "baseline_net_return_pct": -0.5813476115206995,
+      "entry": {
+        "snapshot_at": "2026-12-11T18:24:45.605Z",
+        "log_id": "08e5717b-4cd4-4b28-b0d5-e58f587dd974",
+        "bid": 43350,
+        "ask": 43366.31
+      },
+      "exit": {
+        "snapshot_at": "2026-12-11T19:26:16.573Z",
+        "log_id": "3dad5be9-93b0-4c26-84f1-74628e0690d2",
+        "bid": 43235.09,
+        "ask": 43262.29
+      },
+      "fee_per_side_pct": 0.14,
+      "continuity": {
+        "snapshots": 13,
+        "max_gap_seconds": 309.784,
+        "all_matching": true,
+        "pagination_complete": true
+      },
+      "evaluated_at": "2026-12-11T19:28:36Z"
+    },
+    {
+      "type": "forecast",
+      "id": "gpt-20261211-192836Z",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-11T19:28:36Z",
+      "forecast_time_basis": "original GitHub commit timestamp to be fetched and appended separately",
+      "horizon_minutes": 60,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "snapshot_at": "2026-12-11T19:26:16.573Z",
+      "snapshot_log_at": "2026-12-11T19:26:20.615880504Z",
+      "snapshot_log_id": "3dad5be9-93b0-4c26-84f1-74628e0690d2",
+      "snapshot_age_seconds": 139.427,
+      "regime": "RANGE",
+      "eligible_count": 10,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_selection": "highest reported 24h quote volume among eligible snapshot pairs",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 43235.09,
+        "ask": 43262.29,
+        "spread_bps": 6.29,
+        "quote_volume_24h": 6597561.32,
+        "ret_1m_pct": -0.00009,
+        "ret_5m_pct": -0.07009,
+        "ret_15m_pct": -0.34696
+      },
+      "cash_baseline_pct": 0,
+      "fee_per_side_pct": 0.14,
+      "rationale": "All ten eligible pairs negative over 15m; none positive over 5m. BTC -0.347%, SOL -0.783%, PEPE -0.792% over 15m. No demonstrated positive edge after friction. Timestamped public reporting describes risk-off context, not a causal hourly signal.",
+      "invalidation": "No retroactive decision change; baseline INVALID if timestamp, freshness, matching quotes or continuity fails.",
+      "references": [
+        {
+          "url": "https://www.fxempire.com/forecasts/article/upbeat-us-inflation-lifts-the-dollar-as-stocks-sell-off-while-bitcoin-slips-to-46k-1651628",
+          "published_at": "2026-12-11T15:32:00Z"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-11T19:26:20.615880504Z"
+        }
+      ],
+      "status": "PENDING"
     }
   ]
 }
