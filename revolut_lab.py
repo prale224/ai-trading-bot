@@ -432,12 +432,15 @@ def register_lab(app, require_token, get, ReadError):
 
     fast_report={"mode":"RESEARCH_ONLY","status":"NOT_STARTED"}
 
-    def get_public_momentum_markets(fast=False):
+    def get_public_momentum_markets(fast=False,watch=None):
         import json
         from urllib.request import Request, build_opener
         from urllib.error import HTTPError, URLError
         from yarvis_archive import NoRedirect
-        url="https://revx.revolut.com/api/1.0/public/tickers?region=EEA"
+        from urllib.parse import urlencode
+        params={"region":"EEA"}
+        if fast and watch:params["symbols"]=",".join(watch)
+        url="https://revx.revolut.com/api/1.0/public/tickers?"+urlencode(params)
         try:
             with build_opener(NoRedirect()).open(Request(url,headers={"Accept":"application/json"}),timeout=4 if fast else 12) as res:
                 raw=json.loads(res.read(2_000_000))
@@ -449,9 +452,7 @@ def register_lab(app, require_token, get, ReadError):
         age=int(time.time()*1000)-stamp if stamp is not None else None
         if age is None or age < -5000 or age > 120000:
             raise ValueError("STALE_OR_MISSING_MARKET_TIMESTAMP")
-        if fast and raw.get("metadata",{}).get("region")!="EEA":
-            raise ValueError("FAST_REGION_NOT_CONFIRMED")
-        filtered=[r for r in rows(raw) if isinstance(r,dict) and r.get("region","EEA")=="EEA"]
+        filtered=yarvis_fast_quotes.regional_rows(raw,watch) if fast else [r for r in rows(raw) if isinstance(r,dict) and r.get("region","EEA")=="EEA"]
         tickers=scan({"data":filtered})
         if len({r["symbol"] for r in tickers})!=len(tickers):
             raise ValueError("DUPLICATE_REGION_TICKERS")
@@ -706,7 +707,7 @@ def register_lab(app, require_token, get, ReadError):
                     while tape.watch and time.monotonic()<started_at+54 and time.monotonic()>=tape.cooldown:
                         time.sleep(5)
                         if time.monotonic()>=started_at+54:break
-                        quick=attempt(lambda:get_public_momentum_markets(fast=True))
+                        quick=attempt(lambda:get_public_momentum_markets(fast=True,watch=tape.watch))
                         if quick["ok"]:tape.ingest(quick["data"])
                         else:tape.fail(quick.get("reason","DATA_UNAVAILABLE"))
                     fast_report={**tape.summary(),"status":"COLLECTING" if tape.last and time.time()*1000-tape.last<=15000 else "NO_FRESH_DATA"}
