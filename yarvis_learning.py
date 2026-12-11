@@ -242,6 +242,9 @@ def worker(screen):
                 conn.execute("INSERT INTO reports VALUES(?,?)",(stamp,json.dumps(data,allow_nan=False)))
                 conn.execute("DELETE FROM reports WHERE stamp NOT IN (SELECT stamp FROM reports ORDER BY stamp DESC LIMIT 30)")
         finally: conn.close()
+        short=data["short_horizon_study"]
+        compact={name:{k:m[k] for k in ("trades","net_return_pct","profit_factor","max_drawdown_pct","win_rate_pct")} for name,m in short.get("development",{}).items()}
+        print("YARVIS_SHORT_STUDY: "+json.dumps({"status":short["status"],"samples":short["samples"],"development":compact,"selected":short.get("selected")},separators=(",",":")),flush=True)
         print("YARVIS_LEARNING: REPLAY_PASS status="+data["status"]+" samples="+str(data["samples"])+" short_status="+data["short_horizon_study"]["status"],flush=True)
     except Exception as e:
         print("YARVIS_LEARNING: REPLAY_FAILED "+type(e).__name__,flush=True)
