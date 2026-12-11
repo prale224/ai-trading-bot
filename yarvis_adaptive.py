@@ -8,6 +8,7 @@ from statistics import median
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 from urllib.parse import urlencode
 import re
+import yarvis_learning
 from yarvis_research import STABLE, PROTECTED
 
 INITIAL=100.0
@@ -130,6 +131,7 @@ def advance(state,history,checks=None):
             change=value/p["cost"]-1
             ptarget=p.get("target",target); pstop=p.get("stop",stop)
             p["best"]=max(p.get("best",change),change)
+            p["worst"]=min(p.get("worst",change),change)
             trail=verified and p["best"]>=ptarget*.65 and change<=p["best"]-pstop*.7
             reason="GAP" if p["gap"] else "TARGET" if change>=ptarget else "STOP" if change<=-pstop else "TRAIL" if trail else "TIME" if stamp-p["stamp"]>=minutes*60000 else None
             if not reason: continue
@@ -141,7 +143,7 @@ def advance(state,history,checks=None):
             s["gaps"]+=int(p["gap"])
             bucket=s["regimes"].setdefault(p["regime"],{"trades":0,"net":0.0,"gaps":0})
             bucket["trades"]+=1; bucket["net"]+=pnl; bucket["gaps"]+=int(p["gap"])
-            s["recent"]=(s["recent"]+[{"symbol":symbol,"entry_ms":p["stamp"],"exit_ms":stamp,"net":round(pnl,6),"reason":reason,"regime":p["regime"],"entry_ask":p.get("entry_ask"),"reentry":p.get("reentry",False)}])[-100:]
+            s["recent"]=(s["recent"]+[{"symbol":symbol,"entry_ms":p["stamp"],"exit_ms":stamp,"net":round(pnl,6),"reason":reason,"regime":p["regime"],"entry_ask":p.get("entry_ask"),"reentry":p.get("reentry",False),"mfe_pct":round(p["best"]*100,4),"mae_pct":round(p["worst"]*100,4),"net_pct":round(change*100,4),"duration_minutes":round((stamp-p["stamp"])/60000,2),"diagnostic_coverage":"FULL_FROM_ENTRY" if p.get("audit") else "PARTIAL_LEGACY"}])[-100:]
             del s["open"][symbol]
         equity=s["cash"]+sum(p["units"]*now[k]["bid"]*(1-FEE-SLIPPAGE) if k in now else p["cost"] for k,p in s["open"].items())
         s["peak"]=max(s["peak"],equity)
@@ -157,7 +159,7 @@ def advance(state,history,checks=None):
                 amount=min(s["cash"],equity*.1)
                 if amount>=5:
                     s["cash"]-=amount
-                    s["open"][symbol]={"cost":amount,"units":amount/(r["ask"]*(1+FEE+SLIPPAGE)),"stamp":stamp,"regime":pending["regime"],"gap":False,"target":pending.get("target",target),"stop":pending.get("stop",stop),"entry_ask":r["ask"],"reentry":pending.get("reentry",False)}
+                    s["open"][symbol]={"cost":amount,"units":amount/(r["ask"]*(1+FEE+SLIPPAGE)),"stamp":stamp,"regime":pending["regime"],"gap":False,"target":pending.get("target",target),"stop":pending.get("stop",stop),"entry_ask":r["ask"],"reentry":pending.get("reentry",False),"audit":True}
         if not blocked and not gap and len(s["open"])<3:
             held={k.split("-")[0] for k in s["open"]}
             for c in found.get(base_name,[]):
@@ -218,6 +220,7 @@ def cycle(history):
             state["strategies"].setdefault(REENTRY,portfolio())
             advance(state,history,checks)
             conn.execute("INSERT OR REPLACE INTO state(id,payload) VALUES(1,?)",(json.dumps(state,allow_nan=False),))
+        yarvis_learning.maybe_start(screen)
         return state
     finally:
         conn.close()
@@ -232,9 +235,10 @@ def report():
     for name,v in s["strategies"].items():
         ranking.append({"strategy":name,"closed_trades":v["trades"],"net_pnl_virtual":round(v["net"],6),"win_rate_pct":round(100*v["wins"]/v["trades"],2) if v["trades"] else None,"max_drawdown_pct":round(v["drawdown"]*100,3),"gap_trades":v["gaps"],"open_count":len(v["open"]),"regimes":v["regimes"],"recent":v["recent"][-10:],"qualification":"RESEARCH_ONLY","rejections":v.get("rejections",{}),"variant":"REENTRY_EXPERIMENT" if name==REENTRY else "CONFIRMED" if name.endswith("_confirmed") else "BASELINE"})
     age=round((time.time()*1000-s["stamp"])/1000,1) if s["stamp"] else None
-    return {"mode":"PAPER_ONLY","version":3,"as_of_ms":s["stamp"],"age_seconds":age,"status":"STALE" if age is not None and age>150 else s["regime"],"cycles":s["cycles"],"eligible_pairs":s["scanned"],"starting_virtual_units_per_strategy":INITIAL,"ranking":sorted(ranking,key=lambda x:-x["net_pnl_virtual"]),"confirmations":s.get("confirmations",{}) if age is not None and age<=150 else {},"candidates":s["candidates"] if age is not None and age<=150 else {},"note":"Independent virtual portfolios. Net realized P/L in normalized quote units, not euros or actual funds. Next snapshot entries, bid/ask and assumed fees/slippage, no depth/fill validation; gap exits are flagged. Ranking is descriptive, not evidence of profitability. Confirmed variants require closed 5-minute volume and fresh regional order-book checks, use adaptive stops and trailing exits; baseline results retained. Reentry experiment permits one confirmed reclaim after a stop within 5–30 minutes. Confirmation selection rotates; results before and after the change are not directly comparable. No live orders."}
+    return {"mode":"PAPER_ONLY","version":4,"learning":yarvis_learning.report(),"as_of_ms":s["stamp"],"age_seconds":age,"status":"STALE" if age is not None and age>150 else s["regime"],"cycles":s["cycles"],"eligible_pairs":s["scanned"],"starting_virtual_units_per_strategy":INITIAL,"ranking":sorted(ranking,key=lambda x:-x["net_pnl_virtual"]),"confirmations":s.get("confirmations",{}) if age is not None and age<=150 else {},"candidates":s["candidates"] if age is not None and age<=150 else {},"note":"Independent virtual portfolios. Net realized P/L in normalized quote units, not euros or actual funds. Next snapshot entries, bid/ask and assumed fees/slippage, no depth/fill validation; gap exits are flagged. Ranking is descriptive, not evidence of profitability. Confirmed variants require closed 5-minute volume and fresh regional order-book checks, use adaptive stops and trailing exits; baseline results retained. Reentry experiment permits one confirmed reclaim after a stop within 5–30 minutes. Confirmation selection rotates; results before and after the change are not directly comparable. No live orders."}
 
 def self_test():
+    yarvis_learning.self_test()
     from collections import deque
     h=deque(maxlen=32); s=fresh()
     def row(p):
