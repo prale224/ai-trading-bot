@@ -1,0 +1,83 @@
+"""Pure research radar: consumes existing snapshots, never requests or trades."""
+import math
+import unittest
+
+def positive(x):
+    return isinstance(x, (int, float)) and math.isfinite(x) and x > 0
+
+def scan(state, inventory, quotes, now_ms):
+    """Inventory is authoritative; quotes require source timestamp_ms.
+    Volume is optional comparable interval volume, not rolling 24h volume.
+    State is JSON serializable. Caller owns persistence and polling limits.
+    """
+    history = state.setdefault("radar_history", {})
+    rows = {}
+    for symbol in sorted(set(inventory)):
+        r = quotes.get(symbol) or {}
+        ts = r.get("timestamp_ms")
+        age = now_ms-ts if positive(ts) else None
+        bid, ask = r.get("bid"), r.get("ask")
+        protected = symbol.split("-")[0] in ("XRP", "XPR")
+        row = dict(age_ms=age, protected=protected, alarms=[], changes={},
+                   relative_volume=None, spread_bps=None,
+                   quote_volume_24h=r.get("quote_volume_24h"))
+        rows[symbol] = row
+        if not r:
+            row["status"]="MISSING"
+        elif age is None or not 0 <= age <= 90000:
+            row["status"]="STALE_OR_UNKNOWN"
+        elif not (positive(bid) and positive(ask) and bid <= ask):
+            row["status"]="INVALID_QUOTE"
+        else:
+            row["status"]="FRESH"
+            mid=(bid+ask)/2
+            row["spread_bps"]=10000*(ask-bid)/mid
+            h=history.setdefault(symbol, [])
+            h[:]=[p for p in h if now_ms-1020000 <= p[0] <= now_ms]
+            if not h or ts>h[-1][0]:
+                v=r.get("interval_volume")
+                h.append([ts,mid,v if positive(v) else None])
+            for m in (1,5,15):
+                target=ts-m*60000
+                candidates=[p for p in h if target-60000 <= p[0] <= target]
+                change=100*(mid/candidates[-1][1]-1) if candidates else None
+                row["changes"][str(m)]=change
+                if change is not None:
+                    for threshold in (1,3,5):
+                        if abs(change)>=threshold:
+                            row["alarms"].append([m,threshold,"UP" if change>0 else "DOWN"])
+            prior=[p[2] for p in h if p[0]<ts and p[2] is not None]
+            v=r.get("interval_volume")
+            if prior and positive(v):
+                row["relative_volume"]=v/(sum(prior)/len(prior))
+        row["paper_gate"]="PROTECTED" if protected else "NOT_EVALUATED"
+    for symbol in list(history):
+        if symbol not in rows:
+            del history[symbol]
+    counts={k:sum(r["status"]==k for r in rows.values()) for k in
+            ("FRESH","MISSING","STALE_OR_UNKNOWN","INVALID_QUOTE")}
+    return dict(mode="RESEARCH_ONLY",as_of_ms=now_ms,total=len(rows),
+                coverage=counts["FRESH"]/len(rows) if rows else None,
+                counts=counts,rows=rows)
+
+class RadarTests(unittest.TestCase):
+    def test_inventory_and_moves(self):
+        state={}
+        t=100000000
+        symbols=["A-EUR","B-USD","C-USDC","XRP-EUR"]+["Z%d-GBP"%i for i in range(300)]
+        def q(p,ts): return dict(bid=p,ask=p,timestamp_ms=ts,interval_volume=10)
+        scan(state,symbols,{"A-EUR":q(100,t),"B-USD":q(100,t)},t)
+        out=scan(state,symbols,{"A-EUR":q(106,t+60000),"B-USD":q(94,t+60000),
+                 "C-USDC":q(100,t-100000),"XRP-EUR":q(100,t+60000)},t+60000)
+        self.assertEqual(out["total"],304)
+        self.assertEqual(out["counts"],dict(FRESH=3,MISSING=300,STALE_OR_UNKNOWN=1,INVALID_QUOTE=0))
+        self.assertIn([1,5,"UP"],out["rows"]["A-EUR"]["alarms"])
+        self.assertIn([1,5,"DOWN"],out["rows"]["B-USD"]["alarms"])
+        self.assertEqual(out["rows"]["XRP-EUR"]["paper_gate"],"PROTECTED")
+        self.assertIsNone(out["rows"]["A-EUR"]["changes"]["15"])
+        scan(state,symbols,{"A-EUR":q(110,t+300000)},t+300000)
+        out=scan(state,symbols,{"A-EUR":q(120,t+900000)},t+900000)
+        self.assertAlmostEqual(out["rows"]["A-EUR"]["changes"]["15"],20)
+
+if __name__=="__main__":
+    unittest.main()
