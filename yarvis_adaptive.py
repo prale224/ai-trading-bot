@@ -244,7 +244,7 @@ def cycle(history):
         # Aggregate paper diagnostics only; never credentials or account balances.
         if state["cycles"]%5==0:
             s=yarvis_scalp.report(state)
-            summary={k:{"closed":v["closed"],"wins":v["wins"],"open":v["open"],"net":v["net_realized_eur"],"hour":v["closed_last_hour"],"target_hits":v.get("recent_statistics",{}).get("target_hits"),"gaps":v["gap_trades"]} for k,v in s["portfolios"].items()}
+            summary={k:{"closed":v["closed"],"wins":v["wins"],"open":v["open"],"net":v["net_realized_eur"],"hour":v["closed_last_hour"],"target_hits":v.get("recent_statistics",{}).get("target_hits"),"own_target_hits":v.get("recent_statistics",{}).get("own_target_hits"),"observed_half_percent_peak":v.get("recent_statistics",{}).get("observed_half_percent_peak"),"profit_factor":v.get("recent_statistics",{}).get("profit_factor"),"gaps":v["gap_trades"]} for k,v in s["portfolios"].items()}
             print("YARVIS_SCALP_PAPER: "+json.dumps(summary,separators=(",",":")),flush=True)
             audit=yarvis_opportunity.report(state)
             print("YARVIS_OPPORTUNITY: "+json.dumps({k:v for k,v in audit.items() if k not in {"recent","note"}},separators=(",",":")),flush=True)
