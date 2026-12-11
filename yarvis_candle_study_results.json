@@ -1,0 +1,1860 @@
+{
+  "mode": "RESEARCH_ONLY",
+  "experiments": [
+    {
+      "mode": "RESEARCH_ONLY",
+      "source": "REVOLUT_X_EEA_PUBLIC_CANDLES",
+      "interval_minutes": 5,
+      "start_ms": 1796245500000,
+      "end_ms": 1797023100000,
+      "periods": {
+        "development": [
+          1796245500000,
+          1796504700000
+        ],
+        "validation": [
+          1796504700000,
+          1796763900000
+        ],
+        "holdout": [
+          1796763900000,
+          1797023100000
+        ]
+      },
+      "symbols": [
+        "ADA",
+        "ALGO",
+        "AVAX",
+        "DOGE",
+        "ETH",
+        "HYPE",
+        "LINK",
+        "LTC",
+        "NEAR",
+        "PEPE",
+        "SOL",
+        "STRK",
+        "SUI",
+        "XLM"
+      ],
+      "candles": 36288,
+      "notional_eur": 25.0,
+      "target_net_pct": 2,
+      "per_side_cost": 0.0024,
+      "stress_per_side_cost": 0.0035,
+      "selection": [],
+      "candidates": [],
+      "results": {
+        "breakout_6bars_stop0.6": {
+          "family": "breakout",
+          "development": {
+            "net_eur": -8.4795,
+            "trades": 90,
+            "wins": 9,
+            "targets": 8,
+            "target_hits_per_day": 2.667,
+            "invalid": 4,
+            "profit_factor": 0.334,
+            "drawdown_eur": 8.6295,
+            "symbols": 13
+          },
+          "validation": {
+            "net_eur": -12.7175,
+            "trades": 127,
+            "wins": 12,
+            "targets": 8,
+            "target_hits_per_day": 2.667,
+            "invalid": 4,
+            "profit_factor": 0.271,
+            "drawdown_eur": 12.7175,
+            "symbols": 14
+          },
+          "holdout": {
+            "net_eur": -10.7665,
+            "trades": 82,
+            "wins": 4,
+            "targets": 1,
+            "target_hits_per_day": 0.333,
+            "invalid": 4,
+            "profit_factor": 0.072,
+            "drawdown_eur": 10.7665,
+            "symbols": 14
+          },
+          "holdout_stress": {
+            "net_eur": -18.1365,
+            "trades": 104,
+            "wins": 0,
+            "targets": 0,
+            "target_hits_per_day": 0.0,
+            "invalid": 0,
+            "profit_factor": 0.0,
+            "drawdown_eur": 18.1365,
+            "symbols": 14
+          },
+          "status": "NOT_VALIDATED"
+        },
+        "breakout_12bars_stop1": {
+          "family": "breakout",
+          "development": {
+            "net_eur": -12.0352,
+            "trades": 71,
+            "wins": 9,
+            "targets": 8,
+            "target_hits_per_day": 2.667,
+            "invalid": 8,
+            "profit_factor": 0.26,
+            "drawdown_eur": 12.0352,
+            "symbols": 13
+          },
+          "validation": {
+            "net_eur": -11.39,
+            "trades": 83,
+            "wins": 15,
+            "targets": 10,
+            "target_hits_per_day": 3.333,
+            "invalid": 13,
+            "profit_factor": 0.335,
+            "drawdown_eur": 11.3911,
+            "symbols": 14
+          },
+          "holdout": {
+            "net_eur": -6.3645,
+            "trades": 34,
+            "wins": 4,
+            "targets": 2,
+            "target_hits_per_day": 0.667,
+            "invalid": 23,
+            "profit_factor": 0.153,
+            "drawdown_eur": 6.3645,
+            "symbols": 11
+          },
+          "holdout_stress": {
+            "net_eur": -10.9421,
+            "trades": 47,
+            "wins": 2,
+            "targets": 1,
+            "target_hits_per_day": 0.333,
+            "invalid": 19,
+            "profit_factor": 0.049,
+            "drawdown_eur": 10.9421,
+            "symbols": 11
+          },
+          "status": "NOT_VALIDATED"
+        },
+        "breakout_24bars_stop1.5": {
+          "family": "breakout",
+          "development": {
+            "net_eur": -9.8872,
+            "trades": 53,
+            "wins": 12,
+            "targets": 11,
+            "target_hits_per_day": 3.667,
+            "invalid": 12,
+            "profit_factor": 0.368,
+            "drawdown_eur": 9.8872,
+            "symbols": 12
+          },
+          "validation": {
+            "net_eur": -5.8552,
+            "trades": 44,
+            "wins": 12,
+            "targets": 11,
+            "target_hits_per_day": 3.667,
+            "invalid": 30,
+            "profit_factor": 0.505,
+            "drawdown_eur": 5.8552,
+            "symbols": 10
+          },
+          "holdout": {
+            "net_eur": -5.7334,
+            "trades": 19,
+            "wins": 2,
+            "targets": 1,
+            "target_hits_per_day": 0.333,
+            "invalid": 28,
+            "profit_factor": 0.087,
+            "drawdown_eur": 5.7334,
+            "symbols": 10
+          },
+          "holdout_stress": {
+            "net_eur": -6.8578,
+            "trades": 19,
+            "wins": 0,
+            "targets": 0,
+            "target_hits_per_day": 0.0,
+            "invalid": 27,
+            "profit_factor": 0.0,
+            "drawdown_eur": 6.8578,
+            "symbols": 10
+          },
+          "status": "NOT_VALIDATED"
+        },
+        "pullback_6bars_stop0.6": {
+          "family": "pullback",
+          "development": {
+            "net_eur": -3.9115,
+            "trades": 30,
+            "wins": 1,
+            "targets": 1,
+            "target_hits_per_day": 0.333,
+            "invalid": 1,
+            "profit_factor": 0.113,
+            "drawdown_eur": 4.2615,
+            "symbols": 12
+          },
+          "validation": {
+            "net_eur": -6.6732,
+            "trades": 57,
+            "wins": 5,
+            "targets": 1,
+            "target_hits_per_day": 0.333,
+            "invalid": 3,
+            "profit_factor": 0.143,
+            "drawdown_eur": 6.6732,
+            "symbols": 13
+          },
+          "holdout": {
+            "net_eur": -3.6168,
+            "trades": 30,
+            "wins": 2,
+            "targets": 0,
+            "target_hits_per_day": 0.0,
+            "invalid": 3,
+            "profit_factor": 0.109,
+            "drawdown_eur": 3.8337,
+            "symbols": 12
+          },
+          "holdout_stress": {
+            "net_eur": -6.278,
+            "trades": 36,
+            "wins": 0,
+            "targets": 0,
+            "target_hits_per_day": 0.0,
+            "invalid": 0,
+            "profit_factor": 0.0,
+            "drawdown_eur": 6.278,
+            "symbols": 13
+          },
+          "status": "NOT_VALIDATED"
+        },
+        "pullback_12bars_stop1": {
+          "family": "pullback",
+          "development": {
+            "net_eur": -2.4777,
+            "trades": 21,
+            "wins": 4,
+            "targets": 3,
+            "target_hits_per_day": 1.0,
+            "invalid": 2,
+            "profit_factor": 0.383,
+            "drawdown_eur": 2.7277,
+            "symbols": 9
+          },
+          "validation": {
+            "net_eur": -5.3369,
+            "trades": 33,
+            "wins": 7,
+            "targets": 0,
+            "target_hits_per_day": 0.0,
+            "invalid": 14,
+            "profit_factor": 0.127,
+            "drawdown_eur": 5.3776,
+            "symbols": 10
+          },
+          "holdout": {
+            "net_eur": -2.0891,
+            "trades": 16,
+            "wins": 3,
+            "targets": 0,
+            "target_hits_per_day": 0.0,
+            "invalid": 12,
+            "profit_factor": 0.307,
+            "drawdown_eur": 2.4996,
+            "symbols": 7
+          },
+          "holdout_stress": {
+            "net_eur": -4.2516,
+            "trades": 21,
+            "wins": 2,
+            "targets": 0,
+            "target_hits_per_day": 0.0,
+            "invalid": 9,
+            "profit_factor": 0.108,
+            "drawdown_eur": 4.6063,
+            "symbols": 9
+          },
+          "status": "NOT_VALIDATED"
+        },
+        "pullback_24bars_stop1.5": {
+          "family": "pullback",
+          "development": {
+            "net_eur": -2.7884,
+            "trades": 16,
+            "wins": 4,
+            "targets": 3,
+            "target_hits_per_day": 1.0,
+            "invalid": 5,
+            "profit_factor": 0.351,
+            "drawdown_eur": 2.9134,
+            "symbols": 7
+          },
+          "validation": {
+            "net_eur": -1.9453,
+            "trades": 15,
+            "wins": 6,
+            "targets": 1,
+            "target_hits_per_day": 0.333,
+            "invalid": 21,
+            "profit_factor": 0.385,
+            "drawdown_eur": 1.9859,
+            "symbols": 7
+          },
+          "holdout": {
+            "net_eur": -1.2759,
+            "trades": 9,
+            "wins": 2,
+            "targets": 2,
+            "target_hits_per_day": 0.667,
+            "invalid": 18,
+            "profit_factor": 0.439,
+            "drawdown_eur": 1.7759,
+            "symbols": 6
+          },
+          "holdout_stress": {
+            "net_eur": -2.8368,
+            "trades": 10,
+            "wins": 1,
+            "targets": 0,
+            "target_hits_per_day": 0.0,
+            "invalid": 17,
+            "profit_factor": 0.084,
+            "drawdown_eur": 2.8368,
+            "symbols": 6
+          },
+          "status": "NOT_VALIDATED"
+        },
+        "reversal_6bars_stop0.6": {
+          "family": "reversal",
+          "development": {
+            "net_eur": -6.2726,
+            "trades": 52,
+            "wins": 4,
+            "targets": 3,
+            "target_hits_per_day": 1.0,
+            "invalid": 3,
+            "profit_factor": 0.216,
+            "drawdown_eur": 6.8226,
+            "symbols": 13
+          },
+          "validation": {
+            "net_eur": -0.2372,
+            "trades": 18,
+            "wins": 5,
+            "targets": 3,
+            "target_hits_per_day": 1.0,
+            "invalid": 2,
+            "profit_factor": 0.891,
+            "drawdown_eur": 0.8311,
+            "symbols": 5
+          },
+          "holdout": {
+            "net_eur": -0.3851,
+            "trades": 6,
+            "wins": 1,
+            "targets": 0,
+            "target_hits_per_day": 0.0,
+            "invalid": 1,
+            "profit_factor": 0.363,
+            "drawdown_eur": 0.4545,
+            "symbols": 6
+          },
+          "holdout_stress": {
+            "net_eur": -1.3951,
+            "trades": 8,
+            "wins": 0,
+            "targets": 0,
+            "target_hits_per_day": 0.0,
+            "invalid": 0,
+            "profit_factor": 0.0,
+            "drawdown_eur": 1.3951,
+            "symbols": 6
+          },
+          "status": "NOT_VALIDATED"
+        },
+        "reversal_12bars_stop1": {
+          "family": "reversal",
+          "development": {
+            "net_eur": -7.0408,
+            "trades": 43,
+            "wins": 6,
+            "targets": 5,
+            "target_hits_per_day": 1.667,
+            "invalid": 7,
+            "profit_factor": 0.267,
+            "drawdown_eur": 7.2908,
+            "symbols": 13
+          },
+          "validation": {
+            "net_eur": -0.1535,
+            "trades": 17,
+            "wins": 6,
+            "targets": 4,
+            "target_hits_per_day": 1.333,
+            "invalid": 1,
+            "profit_factor": 0.947,
+            "drawdown_eur": 1.1311,
+            "symbols": 5
+          },
+          "holdout": {
+            "net_eur": -0.6544,
+            "trades": 3,
+            "wins": 0,
+            "targets": 0,
+            "target_hits_per_day": 0.0,
+            "invalid": 3,
+            "profit_factor": 0.0,
+            "drawdown_eur": 0.6544,
+            "symbols": 3
+          },
+          "holdout_stress": {
+            "net_eur": -0.709,
+            "trades": 3,
+            "wins": 0,
+            "targets": 0,
+            "target_hits_per_day": 0.0,
+            "invalid": 3,
+            "profit_factor": 0.0,
+            "drawdown_eur": 0.709,
+            "symbols": 3
+          },
+          "status": "NOT_VALIDATED"
+        },
+        "reversal_24bars_stop1.5": {
+          "family": "reversal",
+          "development": {
+            "net_eur": -7.472,
+            "trades": 36,
+            "wins": 7,
+            "targets": 7,
+            "target_hits_per_day": 2.333,
+            "invalid": 9,
+            "profit_factor": 0.319,
+            "drawdown_eur": 7.722,
+            "symbols": 12
+          },
+          "validation": {
+            "net_eur": -0.6506,
+            "trades": 14,
+            "wins": 5,
+            "targets": 5,
+            "target_hits_per_day": 1.667,
+            "invalid": 4,
+            "profit_factor": 0.808,
+            "drawdown_eur": 1.2561,
+            "symbols": 4
+          },
+          "holdout": {
+            "net_eur": -1.0663,
+            "trades": 3,
+            "wins": 0,
+            "targets": 0,
+            "target_hits_per_day": 0.0,
+            "invalid": 3,
+            "profit_factor": 0.0,
+            "drawdown_eur": 1.0663,
+            "symbols": 3
+          },
+          "holdout_stress": {
+            "net_eur": -1.125,
+            "trades": 3,
+            "wins": 0,
+            "targets": 0,
+            "target_hits_per_day": 0.0,
+            "invalid": 3,
+            "profit_factor": 0.0,
+            "drawdown_eur": 1.125,
+            "symbols": 3
+          },
+          "status": "NOT_VALIDATED"
+        },
+        "relative_strength_6bars_stop0.6": {
+          "family": "relative_strength",
+          "development": {
+            "net_eur": -7.7878,
+            "trades": 85,
+            "wins": 9,
+            "targets": 8,
+            "target_hits_per_day": 2.667,
+            "invalid": 2,
+            "profit_factor": 0.353,
+            "drawdown_eur": 8.2378,
+            "symbols": 13
+          },
+          "validation": {
+            "net_eur": -8.6485,
+            "trades": 106,
+            "wins": 13,
+            "targets": 9,
+            "target_hits_per_day": 3.0,
+            "invalid": 3,
+            "profit_factor": 0.381,
+            "drawdown_eur": 8.6485,
+            "symbols": 14
+          },
+          "holdout": {
+            "net_eur": -8.6613,
+            "trades": 65,
+            "wins": 3,
+            "targets": 1,
+            "target_hits_per_day": 0.333,
+            "invalid": 2,
+            "profit_factor": 0.076,
+            "drawdown_eur": 8.6613,
+            "symbols": 13
+          },
+          "holdout_stress": {
+            "net_eur": -13.9512,
+            "trades": 80,
+            "wins": 0,
+            "targets": 0,
+            "target_hits_per_day": 0.0,
+            "invalid": 0,
+            "profit_factor": 0.0,
+            "drawdown_eur": 13.9512,
+            "symbols": 13
+          },
+          "status": "NOT_VALIDATED"
+        },
+        "relative_strength_12bars_stop1": {
+          "family": "relative_strength",
+          "development": {
+            "net_eur": -11.1387,
+            "trades": 66,
+            "wins": 8,
+            "targets": 8,
+            "target_hits_per_day": 2.667,
+            "invalid": 7,
+            "profit_factor": 0.27,
+            "drawdown_eur": 11.1387,
+            "symbols": 11
+          },
+          "validation": {
+            "net_eur": -10.8464,
+            "trades": 79,
+            "wins": 14,
+            "targets": 9,
+            "target_hits_per_day": 3.0,
+            "invalid": 8,
+            "profit_factor": 0.333,
+            "drawdown_eur": 10.9707,
+            "symbols": 13
+          },
+          "holdout": {
+            "net_eur": -6.5,
+            "trades": 33,
+            "wins": 3,
+            "targets": 2,
+            "target_hits_per_day": 0.667,
+            "invalid": 14,
+            "profit_factor": 0.147,
+            "drawdown_eur": 6.5,
+            "symbols": 11
+          },
+          "holdout_stress": {
+            "net_eur": -8.2467,
+            "trades": 36,
+            "wins": 2,
+            "targets": 1,
+            "target_hits_per_day": 0.333,
+            "invalid": 11,
+            "profit_factor": 0.064,
+            "drawdown_eur": 8.2467,
+            "symbols": 11
+          },
+          "status": "NOT_VALIDATED"
+        },
+        "relative_strength_24bars_stop1.5": {
+          "family": "relative_strength",
+          "development": {
+            "net_eur": -9.3216,
+            "trades": 52,
+            "wins": 12,
+            "targets": 11,
+            "target_hits_per_day": 3.667,
+            "invalid": 12,
+            "profit_factor": 0.382,
+            "drawdown_eur": 9.3216,
+            "symbols": 9
+          },
+          "validation": {
+            "net_eur": -5.7978,
+            "trades": 45,
+            "wins": 13,
+            "targets": 12,
+            "target_hits_per_day": 4.0,
+            "invalid": 23,
+            "profit_factor": 0.514,
+            "drawdown_eur": 6.2978,
+            "symbols": 9
+          },
+          "holdout": {
+            "net_eur": -5.5722,
+            "trades": 18,
+            "wins": 2,
+            "targets": 1,
+            "target_hits_per_day": 0.333,
+            "invalid": 20,
+            "profit_factor": 0.089,
+            "drawdown_eur": 5.5722,
+            "symbols": 9
+          },
+          "holdout_stress": {
+            "net_eur": -7.7147,
+            "trades": 21,
+            "wins": 0,
+            "targets": 0,
+            "target_hits_per_day": 0.0,
+            "invalid": 18,
+            "profit_factor": 0.0,
+            "drawdown_eur": 7.7147,
+            "symbols": 9
+          },
+          "status": "NOT_VALIDATED"
+        },
+        "squeeze_6bars_stop0.6": {
+          "family": "squeeze",
+          "development": {
+            "net_eur": -4.4771,
+            "trades": 37,
+            "wins": 3,
+            "targets": 1,
+            "target_hits_per_day": 0.333,
+            "invalid": 5,
+            "profit_factor": 0.128,
+            "drawdown_eur": 4.7834,
+            "symbols": 13
+          },
+          "validation": {
+            "net_eur": -4.7437,
+            "trades": 47,
+            "wins": 6,
+            "targets": 2,
+            "target_hits_per_day": 0.667,
+            "invalid": 6,
+            "profit_factor": 0.253,
+            "drawdown_eur": 4.7437,
+            "symbols": 13
+          },
+          "holdout": {
+            "net_eur": -3.1566,
+            "trades": 26,
+            "wins": 2,
+            "targets": 0,
+            "target_hits_per_day": 0.0,
+            "invalid": 1,
+            "profit_factor": 0.113,
+            "drawdown_eur": 3.1566,
+            "symbols": 10
+          },
+          "holdout_stress": {
+            "net_eur": -5.5805,
+            "trades": 32,
+            "wins": 0,
+            "targets": 0,
+            "target_hits_per_day": 0.0,
+            "invalid": 0,
+            "profit_factor": 0.0,
+            "drawdown_eur": 5.5805,
+            "symbols": 10
+          },
+          "status": "NOT_VALIDATED"
+        },
+        "squeeze_12bars_stop1": {
+          "family": "squeeze",
+          "development": {
+            "net_eur": -5.495,
+            "trades": 27,
+            "wins": 2,
+            "targets": 1,
+            "target_hits_per_day": 0.333,
+            "invalid": 9,
+            "profit_factor": 0.099,
+            "drawdown_eur": 5.495,
+            "symbols": 13
+          },
+          "validation": {
+            "net_eur": -2.6616,
+            "trades": 28,
+            "wins": 6,
+            "targets": 4,
+            "target_hits_per_day": 1.333,
+            "invalid": 13,
+            "profit_factor": 0.485,
+            "drawdown_eur": 2.922,
+            "symbols": 11
+          },
+          "holdout": {
+            "net_eur": -1.8039,
+            "trades": 15,
+            "wins": 3,
+            "targets": 2,
+            "target_hits_per_day": 0.667,
+            "invalid": 8,
+            "profit_factor": 0.391,
+            "drawdown_eur": 2.3039,
+            "symbols": 9
+          },
+          "holdout_stress": {
+            "net_eur": -4.5505,
+            "trades": 20,
+            "wins": 1,
+            "targets": 1,
+            "target_hits_per_day": 0.333,
+            "invalid": 6,
+            "profit_factor": 0.099,
+            "drawdown_eur": 4.5505,
+            "symbols": 9
+          },
+          "status": "NOT_VALIDATED"
+        },
+        "squeeze_24bars_stop1.5": {
+          "family": "squeeze",
+          "development": {
+            "net_eur": -4.2545,
+            "trades": 18,
+            "wins": 3,
+            "targets": 2,
+            "target_hits_per_day": 0.667,
+            "invalid": 11,
+            "profit_factor": 0.215,
+            "drawdown_eur": 5.2766,
+            "symbols": 11
+          },
+          "validation": {
+            "net_eur": -0.0089,
+            "trades": 17,
+            "wins": 7,
+            "targets": 7,
+            "target_hits_per_day": 2.333,
+            "invalid": 20,
+            "profit_factor": 0.997,
+            "drawdown_eur": 2.5193,
+            "symbols": 6
+          },
+          "holdout": {
+            "net_eur": -0.9806,
+            "trades": 7,
+            "wins": 2,
+            "targets": 2,
+            "target_hits_per_day": 0.667,
+            "invalid": 15,
+            "profit_factor": 0.508,
+            "drawdown_eur": 1.6189,
+            "symbols": 5
+          },
+          "holdout_stress": {
+            "net_eur": -1.8518,
+            "trades": 9,
+            "wins": 2,
+            "targets": 2,
+            "target_hits_per_day": 0.667,
+            "invalid": 14,
+            "profit_factor": 0.351,
+            "drawdown_eur": 2.3518,
+            "symbols": 7
+          },
+          "status": "NOT_VALIDATED"
+        }
+      },
+      "warning": "Historical spread and fills unavailable; current universe selection may bias results. Candle OHLC stop-first, same-candle open entries, one position. No real trades. Positive holdout is not forward proof.",
+      "data_sha256": {
+        "ADA": "c67aec5a843b05447f4d1f202e3fe6590ceab080dff999b2d29ab7cdc1eb9d16",
+        "ALGO": "f13a0db48af18efa32563c55bc7d0b02df1a578a1e0ef53c3d087e1aed6fc10f",
+        "AVAX": "0f5f90e97017b86ec7990c068794c3b01655a750eb8b1fca0e61d124dec054bc",
+        "DOGE": "42060a66c69629799bb41885c014dcfd5d2c02486a966db24fc417b1fd063c58",
+        "ETH": "e91b3a1e9c3bd4a8c2727fbe33d2745b46963fc55a5d838d217d2ce2a5ba32ae",
+        "HYPE": "1012968c63a4d7a1fc2825fb7655207f58043fdabebd52371cd0adcdf0ac16e4",
+        "LINK": "f7121aba9db76b4600add2074cf6b1939bcdaaa21d3b0113c5dca5a6f7bd388b",
+        "LTC": "c9b3c298ea0fde2723d6570ce2758474bce80a1906c3f5cb5dcfc7ac14fd2792",
+        "NEAR": "28f2fc959693db829fad4c556d4c6200d79b07690566cd23cab300d6d4aadde8",
+        "PEPE": "c6e4b603d12758bfe9a3813f661640f19ef7b8e31763c2fb3be01a3806aff705",
+        "SOL": "793116436cf9bdfe07b831d8ee466ad6a9f3decbe651cc784893e421bc492f5c",
+        "STRK": "dfbb0a8b7e521a06581d913ee227249b512a1edad9e94a77b5644d7431319d35",
+        "SUI": "b584afe11b21d928fcb976c79bd2338082749f76e9de655893499c297023783f",
+        "XLM": "b34f646748d8a7b0c0b0218b26c3cf82bd7e91129de1c30c94c527c0ed3e5d91"
+      }
+    },
+    {
+      "mode": "RESEARCH_ONLY",
+      "source": "REVOLUT_X_EEA_PUBLIC_CANDLES",
+      "interval_minutes": 60,
+      "start_ms": 1791061200000,
+      "end_ms": 1796245200000,
+      "periods": {
+        "development": [
+          1791061200000,
+          1792789200000
+        ],
+        "validation": [
+          1792789200000,
+          1794517200000
+        ],
+        "holdout": [
+          1794517200000,
+          1796245200000
+        ]
+      },
+      "symbols": [
+        "ADA",
+        "ALGO",
+        "AVAX",
+        "DOGE",
+        "ETH",
+        "HYPE",
+        "LINK",
+        "LTC",
+        "NEAR",
+        "PEPE",
+        "SOL",
+        "STRK",
+        "SUI",
+        "XLM"
+      ],
+      "candles": 20137,
+      "notional_eur": 25.0,
+      "target_net_pct": 2,
+      "per_side_cost": 0.0024,
+      "stress_per_side_cost": 0.0035,
+      "selection": [],
+      "candidates": [],
+      "results": {
+        "breakout_6bars_stop1.2": {
+          "family": "breakout",
+          "development": {
+            "net_eur": -8.3901,
+            "trades": 38,
+            "wins": 4,
+            "targets": 3,
+            "target_hits_per_day": 0.15,
+            "invalid": 0,
+            "profit_factor": 0.165,
+            "drawdown_eur": 8.3901,
+            "symbols": 10
+          },
+          "validation": {
+            "net_eur": -3.6814,
+            "trades": 37,
+            "wins": 10,
+            "targets": 8,
+            "target_hits_per_day": 0.4,
+            "invalid": 0,
+            "profit_factor": 0.525,
+            "drawdown_eur": 3.7054,
+            "symbols": 12
+          },
+          "holdout": {
+            "net_eur": -1.9246,
+            "trades": 28,
+            "wins": 9,
+            "targets": 7,
+            "target_hits_per_day": 0.35,
+            "invalid": 0,
+            "profit_factor": 0.662,
+            "drawdown_eur": 2.3246,
+            "symbols": 8
+          },
+          "holdout_stress": {
+            "net_eur": -4.493,
+            "trades": 29,
+            "wins": 6,
+            "targets": 4,
+            "target_hits_per_day": 0.2,
+            "invalid": 0,
+            "profit_factor": 0.339,
+            "drawdown_eur": 4.493,
+            "symbols": 10
+          },
+          "status": "NOT_VALIDATED"
+        },
+        "breakout_12bars_stop1.8": {
+          "family": "breakout",
+          "development": {
+            "net_eur": -10.7411,
+            "trades": 35,
+            "wins": 6,
+            "targets": 4,
+            "target_hits_per_day": 0.2,
+            "invalid": 0,
+            "profit_factor": 0.177,
+            "drawdown_eur": 10.9105,
+            "symbols": 11
+          },
+          "validation": {
+            "net_eur": -3.1976,
+            "trades": 29,
+            "wins": 10,
+            "targets": 9,
+            "target_hits_per_day": 0.45,
+            "invalid": 0,
+            "profit_factor": 0.586,
+            "drawdown_eur": 3.7522,
+            "symbols": 10
+          },
+          "holdout": {
+            "net_eur": -2.4389,
+            "trades": 25,
+            "wins": 10,
+            "targets": 8,
+            "target_hits_per_day": 0.4,
+            "invalid": 0,
+            "profit_factor": 0.639,
+            "drawdown_eur": 2.4389,
+            "symbols": 8
+          },
+          "holdout_stress": {
+            "net_eur": -4.4367,
+            "trades": 25,
+            "wins": 8,
+            "targets": 6,
+            "target_hits_per_day": 0.3,
+            "invalid": 0,
+            "profit_factor": 0.42,
+            "drawdown_eur": 4.4367,
+            "symbols": 10
+          },
+          "status": "NOT_VALIDATED"
+        },
+        "breakout_24bars_stop2.5": {
+          "family": "breakout",
+          "development": {
+            "net_eur": -10.4957,
+            "trades": 29,
+            "wins": 6,
+            "targets": 6,
+            "target_hits_per_day": 0.3,
+            "invalid": 0,
+            "profit_factor": 0.222,
+            "drawdown_eur": 10.4957,
+            "symbols": 10
+          },
+          "validation": {
+            "net_eur": -4.3381,
+            "trades": 25,
+            "wins": 9,
+            "targets": 9,
+            "target_hits_per_day": 0.45,
+            "invalid": 0,
+            "profit_factor": 0.509,
+            "drawdown_eur": 4.4507,
+            "symbols": 9
+          },
+          "holdout": {
+            "net_eur": -1.5709,
+            "trades": 20,
+            "wins": 10,
+            "targets": 9,
+            "target_hits_per_day": 0.45,
+            "invalid": 0,
+            "profit_factor": 0.749,
+            "drawdown_eur": 2.75,
+            "symbols": 8
+          },
+          "holdout_stress": {
+            "net_eur": -4.625,
+            "trades": 20,
+            "wins": 7,
+            "targets": 7,
+            "target_hits_per_day": 0.35,
+            "invalid": 0,
+            "profit_factor": 0.431,
+            "drawdown_eur": 4.625,
+            "symbols": 8
+          },
+          "status": "NOT_VALIDATED"
+        },
+        "pullback_6bars_stop1.2": {
+          "family": "pullback",
+          "development": {
+            "net_eur": -1.7829,
+            "trades": 9,
+            "wins": 1,
+            "targets": 0,
+            "target_hits_per_day": 0.0,
+            "invalid": 0,
+            "profit_factor": 0.13,
+            "drawdown_eur": 1.7829,
+            "symbols": 7
+          },
+          "validation": {
+            "net_eur": -1.63,
+            "trades": 25,
+            "wins": 7,
+            "targets": 7,
+            "target_hits_per_day": 0.35,
+            "invalid": 0,
+            "profit_factor": 0.682,
+            "drawdown_eur": 2.93,
+            "symbols": 11
+          },
+          "holdout": {
+            "net_eur": -2.8363,
+            "trades": 25,
+            "wins": 5,
+            "targets": 5,
+            "target_hits_per_day": 0.25,
+            "invalid": 0,
+            "profit_factor": 0.468,
+            "drawdown_eur": 2.8363,
+            "symbols": 11
+          },
+          "holdout_stress": {
+            "net_eur": -3.7275,
+            "trades": 26,
+            "wins": 5,
+            "targets": 4,
+            "target_hits_per_day": 0.2,
+            "invalid": 0,
+            "profit_factor": 0.389,
+            "drawdown_eur": 3.7275,
+            "symbols": 11
+          },
+          "status": "NOT_VALIDATED"
+        },
+        "pullback_12bars_stop1.8": {
+          "family": "pullback",
+          "development": {
+            "net_eur": -2.9711,
+            "trades": 8,
+            "wins": 0,
+            "targets": 0,
+            "target_hits_per_day": 0.0,
+            "invalid": 0,
+            "profit_factor": 0.0,
+            "drawdown_eur": 2.9711,
+            "symbols": 7
+          },
+          "validation": {
+            "net_eur": -0.0344,
+            "trades": 24,
+            "wins": 11,
+            "targets": 10,
+            "target_hits_per_day": 0.5,
+            "invalid": 0,
+            "profit_factor": 0.994,
+            "drawdown_eur": 2.7251,
+            "symbols": 11
+          },
+          "holdout": {
+            "net_eur": -1.9978,
+            "trades": 18,
+            "wins": 6,
+            "targets": 4,
+            "target_hits_per_day": 0.2,
+            "invalid": 0,
+            "profit_factor": 0.559,
+            "drawdown_eur": 2.2822,
+            "symbols": 9
+          },
+          "holdout_stress": {
+            "net_eur": -2.6687,
+            "trades": 19,
+            "wins": 6,
+            "targets": 4,
+            "target_hits_per_day": 0.2,
+            "invalid": 0,
+            "profit_factor": 0.476,
+            "drawdown_eur": 2.842,
+            "symbols": 9
+          },
+          "status": "NOT_VALIDATED"
+        },
+        "pullback_24bars_stop2.5": {
+          "family": "pullback",
+          "development": {
+            "net_eur": -2.8707,
+            "trades": 7,
+            "wins": 1,
+            "targets": 1,
+            "target_hits_per_day": 0.05,
+            "invalid": 0,
+            "profit_factor": 0.148,
+            "drawdown_eur": 2.8707,
+            "symbols": 6
+          },
+          "validation": {
+            "net_eur": -0.875,
+            "trades": 23,
+            "wins": 12,
+            "targets": 12,
+            "target_hits_per_day": 0.6,
+            "invalid": 0,
+            "profit_factor": 0.873,
+            "drawdown_eur": 4.25,
+            "symbols": 9
+          },
+          "holdout": {
+            "net_eur": -0.5474,
+            "trades": 12,
+            "wins": 6,
+            "targets": 5,
+            "target_hits_per_day": 0.25,
+            "invalid": 0,
+            "profit_factor": 0.834,
+            "drawdown_eur": 1.875,
+            "symbols": 7
+          },
+          "holdout_stress": {
+            "net_eur": -1.6956,
+            "trades": 14,
+            "wins": 6,
+            "targets": 5,
+            "target_hits_per_day": 0.25,
+            "invalid": 0,
+            "profit_factor": 0.614,
+            "drawdown_eur": 2.5,
+            "symbols": 8
+          },
+          "status": "NOT_VALIDATED"
+        },
+        "reversal_6bars_stop1.2": {
+          "family": "reversal",
+          "development": {
+            "net_eur": -4.5409,
+            "trades": 32,
+            "wins": 6,
+            "targets": 5,
+            "target_hits_per_day": 0.25,
+            "invalid": 0,
+            "profit_factor": 0.386,
+            "drawdown_eur": 4.5409,
+            "symbols": 7
+          },
+          "validation": {
+            "net_eur": -5.1216,
+            "trades": 33,
+            "wins": 7,
+            "targets": 5,
+            "target_hits_per_day": 0.25,
+            "invalid": 0,
+            "profit_factor": 0.343,
+            "drawdown_eur": 5.1279,
+            "symbols": 12
+          },
+          "holdout": {
+            "net_eur": -5.4465,
+            "trades": 38,
+            "wins": 8,
+            "targets": 6,
+            "target_hits_per_day": 0.3,
+            "invalid": 0,
+            "profit_factor": 0.382,
+            "drawdown_eur": 6.2514,
+            "symbols": 14
+          },
+          "holdout_stress": {
+            "net_eur": -6.9896,
+            "trades": 39,
+            "wins": 6,
+            "targets": 4,
+            "target_hits_per_day": 0.2,
+            "invalid": 0,
+            "profit_factor": 0.273,
+            "drawdown_eur": 7.6896,
+            "symbols": 14
+          },
+          "status": "NOT_VALIDATED"
+        },
+        "reversal_12bars_stop1.8": {
+          "family": "reversal",
+          "development": {
+            "net_eur": -5.1322,
+            "trades": 31,
+            "wins": 9,
+            "targets": 9,
+            "target_hits_per_day": 0.45,
+            "invalid": 0,
+            "profit_factor": 0.467,
+            "drawdown_eur": 5.6322,
+            "symbols": 7
+          },
+          "validation": {
+            "net_eur": -3.6985,
+            "trades": 32,
+            "wins": 12,
+            "targets": 8,
+            "target_hits_per_day": 0.4,
+            "invalid": 0,
+            "profit_factor": 0.569,
+            "drawdown_eur": 4.7048,
+            "symbols": 12
+          },
+          "holdout": {
+            "net_eur": -4.5252,
+            "trades": 32,
+            "wins": 11,
+            "targets": 9,
+            "target_hits_per_day": 0.45,
+            "invalid": 0,
+            "profit_factor": 0.513,
+            "drawdown_eur": 6.3368,
+            "symbols": 13
+          },
+          "holdout_stress": {
+            "net_eur": -7.99,
+            "trades": 33,
+            "wins": 8,
+            "targets": 6,
+            "target_hits_per_day": 0.3,
+            "invalid": 0,
+            "profit_factor": 0.283,
+            "drawdown_eur": 8.7973,
+            "symbols": 13
+          },
+          "status": "NOT_VALIDATED"
+        },
+        "reversal_24bars_stop2.5": {
+          "family": "reversal",
+          "development": {
+            "net_eur": -5.738,
+            "trades": 29,
+            "wins": 10,
+            "targets": 10,
+            "target_hits_per_day": 0.5,
+            "invalid": 0,
+            "profit_factor": 0.466,
+            "drawdown_eur": 6.6864,
+            "symbols": 6
+          },
+          "validation": {
+            "net_eur": -1.7414,
+            "trades": 27,
+            "wins": 14,
+            "targets": 11,
+            "target_hits_per_day": 0.55,
+            "invalid": 0,
+            "profit_factor": 0.77,
+            "drawdown_eur": 2.7477,
+            "symbols": 12
+          },
+          "holdout": {
+            "net_eur": -6.878,
+            "trades": 28,
+            "wins": 9,
+            "targets": 8,
+            "target_hits_per_day": 0.4,
+            "invalid": 0,
+            "profit_factor": 0.379,
+            "drawdown_eur": 8.9437,
+            "symbols": 13
+          },
+          "holdout_stress": {
+            "net_eur": -7.8026,
+            "trades": 28,
+            "wins": 8,
+            "targets": 8,
+            "target_hits_per_day": 0.4,
+            "invalid": 0,
+            "profit_factor": 0.339,
+            "drawdown_eur": 9.5526,
+            "symbols": 13
+          },
+          "status": "NOT_VALIDATED"
+        },
+        "relative_strength_6bars_stop1.2": {
+          "family": "relative_strength",
+          "development": {
+            "net_eur": -9.5537,
+            "trades": 43,
+            "wins": 4,
+            "targets": 4,
+            "target_hits_per_day": 0.2,
+            "invalid": 0,
+            "profit_factor": 0.173,
+            "drawdown_eur": 9.5537,
+            "symbols": 10
+          },
+          "validation": {
+            "net_eur": -5.0093,
+            "trades": 44,
+            "wins": 12,
+            "targets": 8,
+            "target_hits_per_day": 0.4,
+            "invalid": 0,
+            "profit_factor": 0.478,
+            "drawdown_eur": 5.0093,
+            "symbols": 11
+          },
+          "holdout": {
+            "net_eur": -3.6355,
+            "trades": 35,
+            "wins": 9,
+            "targets": 8,
+            "target_hits_per_day": 0.4,
+            "invalid": 0,
+            "profit_factor": 0.534,
+            "drawdown_eur": 4.2,
+            "symbols": 11
+          },
+          "holdout_stress": {
+            "net_eur": -5.193,
+            "trades": 34,
+            "wins": 7,
+            "targets": 5,
+            "target_hits_per_day": 0.25,
+            "invalid": 0,
+            "profit_factor": 0.351,
+            "drawdown_eur": 5.193,
+            "symbols": 10
+          },
+          "status": "NOT_VALIDATED"
+        },
+        "relative_strength_12bars_stop1.8": {
+          "family": "relative_strength",
+          "development": {
+            "net_eur": -12.6306,
+            "trades": 40,
+            "wins": 6,
+            "targets": 5,
+            "target_hits_per_day": 0.25,
+            "invalid": 0,
+            "profit_factor": 0.174,
+            "drawdown_eur": 12.8,
+            "symbols": 10
+          },
+          "validation": {
+            "net_eur": -3.842,
+            "trades": 29,
+            "wins": 9,
+            "targets": 9,
+            "target_hits_per_day": 0.45,
+            "invalid": 0,
+            "profit_factor": 0.539,
+            "drawdown_eur": 3.892,
+            "symbols": 9
+          },
+          "holdout": {
+            "net_eur": -4.3352,
+            "trades": 31,
+            "wins": 10,
+            "targets": 9,
+            "target_hits_per_day": 0.45,
+            "invalid": 0,
+            "profit_factor": 0.522,
+            "drawdown_eur": 4.3352,
+            "symbols": 10
+          },
+          "holdout_stress": {
+            "net_eur": -7.1446,
+            "trades": 32,
+            "wins": 8,
+            "targets": 7,
+            "target_hits_per_day": 0.35,
+            "invalid": 0,
+            "profit_factor": 0.341,
+            "drawdown_eur": 7.1446,
+            "symbols": 10
+          },
+          "status": "NOT_VALIDATED"
+        },
+        "relative_strength_24bars_stop2.5": {
+          "family": "relative_strength",
+          "development": {
+            "net_eur": -12.6732,
+            "trades": 37,
+            "wins": 9,
+            "targets": 9,
+            "target_hits_per_day": 0.45,
+            "invalid": 1,
+            "profit_factor": 0.262,
+            "drawdown_eur": 12.6732,
+            "symbols": 10
+          },
+          "validation": {
+            "net_eur": -5.5,
+            "trades": 25,
+            "wins": 9,
+            "targets": 9,
+            "target_hits_per_day": 0.45,
+            "invalid": 0,
+            "profit_factor": 0.45,
+            "drawdown_eur": 5.5,
+            "symbols": 8
+          },
+          "holdout": {
+            "net_eur": -4.9027,
+            "trades": 25,
+            "wins": 9,
+            "targets": 9,
+            "target_hits_per_day": 0.45,
+            "invalid": 0,
+            "profit_factor": 0.479,
+            "drawdown_eur": 5.2777,
+            "symbols": 9
+          },
+          "holdout_stress": {
+            "net_eur": -7.8326,
+            "trades": 26,
+            "wins": 7,
+            "targets": 7,
+            "target_hits_per_day": 0.35,
+            "invalid": 0,
+            "profit_factor": 0.309,
+            "drawdown_eur": 7.8326,
+            "symbols": 9
+          },
+          "status": "NOT_VALIDATED"
+        },
+        "squeeze_6bars_stop1.2": {
+          "family": "squeeze",
+          "development": {
+            "net_eur": -2.6815,
+            "trades": 12,
+            "wins": 1,
+            "targets": 1,
+            "target_hits_per_day": 0.05,
+            "invalid": 0,
+            "profit_factor": 0.157,
+            "drawdown_eur": 2.6815,
+            "symbols": 8
+          },
+          "validation": {
+            "net_eur": -1.3065,
+            "trades": 18,
+            "wins": 6,
+            "targets": 3,
+            "target_hits_per_day": 0.15,
+            "invalid": 0,
+            "profit_factor": 0.613,
+            "drawdown_eur": 1.4727,
+            "symbols": 9
+          },
+          "holdout": {
+            "net_eur": -3.3666,
+            "trades": 18,
+            "wins": 3,
+            "targets": 2,
+            "target_hits_per_day": 0.1,
+            "invalid": 0,
+            "profit_factor": 0.252,
+            "drawdown_eur": 3.3666,
+            "symbols": 12
+          },
+          "holdout_stress": {
+            "net_eur": -3.7218,
+            "trades": 19,
+            "wins": 3,
+            "targets": 2,
+            "target_hits_per_day": 0.1,
+            "invalid": 0,
+            "profit_factor": 0.225,
+            "drawdown_eur": 3.7218,
+            "symbols": 12
+          },
+          "status": "NOT_VALIDATED"
+        },
+        "squeeze_12bars_stop1.8": {
+          "family": "squeeze",
+          "development": {
+            "net_eur": -2.6831,
+            "trades": 11,
+            "wins": 2,
+            "targets": 2,
+            "target_hits_per_day": 0.1,
+            "invalid": 0,
+            "profit_factor": 0.272,
+            "drawdown_eur": 2.6831,
+            "symbols": 7
+          },
+          "validation": {
+            "net_eur": -1.3419,
+            "trades": 16,
+            "wins": 6,
+            "targets": 6,
+            "target_hits_per_day": 0.3,
+            "invalid": 0,
+            "profit_factor": 0.691,
+            "drawdown_eur": 1.8919,
+            "symbols": 8
+          },
+          "holdout": {
+            "net_eur": -5.3,
+            "trades": 16,
+            "wins": 2,
+            "targets": 2,
+            "target_hits_per_day": 0.1,
+            "invalid": 0,
+            "profit_factor": 0.159,
+            "drawdown_eur": 5.3,
+            "symbols": 10
+          },
+          "holdout_stress": {
+            "net_eur": -5.75,
+            "trades": 17,
+            "wins": 2,
+            "targets": 2,
+            "target_hits_per_day": 0.1,
+            "invalid": 0,
+            "profit_factor": 0.148,
+            "drawdown_eur": 5.75,
+            "symbols": 11
+          },
+          "status": "NOT_VALIDATED"
+        },
+        "squeeze_24bars_stop2.5": {
+          "family": "squeeze",
+          "development": {
+            "net_eur": -3.1211,
+            "trades": 11,
+            "wins": 3,
+            "targets": 3,
+            "target_hits_per_day": 0.15,
+            "invalid": 0,
+            "profit_factor": 0.325,
+            "drawdown_eur": 3.1211,
+            "symbols": 7
+          },
+          "validation": {
+            "net_eur": -1.0549,
+            "trades": 15,
+            "wins": 7,
+            "targets": 6,
+            "target_hits_per_day": 0.3,
+            "invalid": 0,
+            "profit_factor": 0.748,
+            "drawdown_eur": 2.1887,
+            "symbols": 7
+          },
+          "holdout": {
+            "net_eur": -5.4647,
+            "trades": 14,
+            "wins": 3,
+            "targets": 3,
+            "target_hits_per_day": 0.15,
+            "invalid": 0,
+            "profit_factor": 0.215,
+            "drawdown_eur": 5.4647,
+            "symbols": 10
+          },
+          "holdout_stress": {
+            "net_eur": -5.5181,
+            "trades": 14,
+            "wins": 3,
+            "targets": 3,
+            "target_hits_per_day": 0.15,
+            "invalid": 0,
+            "profit_factor": 0.214,
+            "drawdown_eur": 5.5181,
+            "symbols": 10
+          },
+          "status": "NOT_VALIDATED"
+        },
+        "breadth_breakout_6bars_stop1.2": {
+          "family": "breadth_breakout",
+          "development": {
+            "net_eur": -6.0364,
+            "trades": 27,
+            "wins": 3,
+            "targets": 2,
+            "target_hits_per_day": 0.1,
+            "invalid": 0,
+            "profit_factor": 0.162,
+            "drawdown_eur": 6.0364,
+            "symbols": 10
+          },
+          "validation": {
+            "net_eur": -4.5563,
+            "trades": 29,
+            "wins": 6,
+            "targets": 4,
+            "target_hits_per_day": 0.2,
+            "invalid": 0,
+            "profit_factor": 0.313,
+            "drawdown_eur": 4.5563,
+            "symbols": 12
+          },
+          "holdout": {
+            "net_eur": -1.6246,
+            "trades": 27,
+            "wins": 9,
+            "targets": 7,
+            "target_hits_per_day": 0.35,
+            "invalid": 0,
+            "profit_factor": 0.699,
+            "drawdown_eur": 2.0246,
+            "symbols": 8
+          },
+          "holdout_stress": {
+            "net_eur": -4.193,
+            "trades": 28,
+            "wins": 6,
+            "targets": 4,
+            "target_hits_per_day": 0.2,
+            "invalid": 0,
+            "profit_factor": 0.355,
+            "drawdown_eur": 4.193,
+            "symbols": 10
+          },
+          "status": "NOT_VALIDATED"
+        },
+        "breadth_breakout_12bars_stop1.8": {
+          "family": "breadth_breakout",
+          "development": {
+            "net_eur": -6.2411,
+            "trades": 25,
+            "wins": 6,
+            "targets": 4,
+            "target_hits_per_day": 0.2,
+            "invalid": 0,
+            "profit_factor": 0.27,
+            "drawdown_eur": 6.4105,
+            "symbols": 10
+          },
+          "validation": {
+            "net_eur": -3.1586,
+            "trades": 20,
+            "wins": 6,
+            "targets": 5,
+            "target_hits_per_day": 0.25,
+            "invalid": 0,
+            "profit_factor": 0.444,
+            "drawdown_eur": 4.0132,
+            "symbols": 9
+          },
+          "holdout": {
+            "net_eur": -1.9889,
+            "trades": 24,
+            "wins": 10,
+            "targets": 8,
+            "target_hits_per_day": 0.4,
+            "invalid": 0,
+            "profit_factor": 0.684,
+            "drawdown_eur": 1.9889,
+            "symbols": 8
+          },
+          "holdout_stress": {
+            "net_eur": -3.9867,
+            "trades": 24,
+            "wins": 8,
+            "targets": 6,
+            "target_hits_per_day": 0.3,
+            "invalid": 0,
+            "profit_factor": 0.446,
+            "drawdown_eur": 3.9867,
+            "symbols": 10
+          },
+          "status": "NOT_VALIDATED"
+        },
+        "breadth_breakout_24bars_stop2.5": {
+          "family": "breadth_breakout",
+          "development": {
+            "net_eur": -6.6207,
+            "trades": 21,
+            "wins": 5,
+            "targets": 5,
+            "target_hits_per_day": 0.25,
+            "invalid": 0,
+            "profit_factor": 0.274,
+            "drawdown_eur": 6.6207,
+            "symbols": 9
+          },
+          "validation": {
+            "net_eur": -3.2816,
+            "trades": 16,
+            "wins": 5,
+            "targets": 5,
+            "target_hits_per_day": 0.25,
+            "invalid": 0,
+            "profit_factor": 0.432,
+            "drawdown_eur": 4.1443,
+            "symbols": 7
+          },
+          "holdout": {
+            "net_eur": -0.9459,
+            "trades": 19,
+            "wins": 10,
+            "targets": 9,
+            "target_hits_per_day": 0.45,
+            "invalid": 0,
+            "profit_factor": 0.832,
+            "drawdown_eur": 2.125,
+            "symbols": 8
+          },
+          "holdout_stress": {
+            "net_eur": -4.0,
+            "trades": 19,
+            "wins": 7,
+            "targets": 7,
+            "target_hits_per_day": 0.35,
+            "invalid": 0,
+            "profit_factor": 0.467,
+            "drawdown_eur": 4.0,
+            "symbols": 8
+          },
+          "status": "NOT_VALIDATED"
+        },
+        "breadth_reversal_6bars_stop1.2": {
+          "family": "breadth_reversal",
+          "development": {
+            "net_eur": -2.2567,
+            "trades": 11,
+            "wins": 1,
+            "targets": 1,
+            "target_hits_per_day": 0.05,
+            "invalid": 0,
+            "profit_factor": 0.181,
+            "drawdown_eur": 2.2567,
+            "symbols": 4
+          },
+          "validation": {
+            "net_eur": -0.3,
+            "trades": 9,
+            "wins": 3,
+            "targets": 3,
+            "target_hits_per_day": 0.15,
+            "invalid": 0,
+            "profit_factor": 0.833,
+            "drawdown_eur": 1.2,
+            "symbols": 5
+          },
+          "holdout": {
+            "net_eur": -0.6465,
+            "trades": 14,
+            "wins": 5,
+            "targets": 3,
+            "target_hits_per_day": 0.15,
+            "invalid": 0,
+            "profit_factor": 0.743,
+            "drawdown_eur": 1.4514,
+            "symbols": 9
+          },
+          "holdout_stress": {
+            "net_eur": -0.9387,
+            "trades": 14,
+            "wins": 4,
+            "targets": 3,
+            "target_hits_per_day": 0.15,
+            "invalid": 0,
+            "profit_factor": 0.653,
+            "drawdown_eur": 1.5065,
+            "symbols": 9
+          },
+          "status": "NOT_VALIDATED"
+        },
+        "breadth_reversal_12bars_stop1.8": {
+          "family": "breadth_reversal",
+          "development": {
+            "net_eur": -1.65,
+            "trades": 10,
+            "wins": 3,
+            "targets": 3,
+            "target_hits_per_day": 0.15,
+            "invalid": 0,
+            "profit_factor": 0.476,
+            "drawdown_eur": 2.15,
+            "symbols": 4
+          },
+          "validation": {
+            "net_eur": -1.2,
+            "trades": 9,
+            "wins": 3,
+            "targets": 3,
+            "target_hits_per_day": 0.15,
+            "invalid": 0,
+            "profit_factor": 0.556,
+            "drawdown_eur": 1.8,
+            "symbols": 5
+          },
+          "holdout": {
+            "net_eur": 1.5748,
+            "trades": 10,
+            "wins": 7,
+            "targets": 5,
+            "target_hits_per_day": 0.25,
+            "invalid": 0,
+            "profit_factor": 2.325,
+            "drawdown_eur": 0.9,
+            "symbols": 8
+          },
+          "holdout_stress": {
+            "net_eur": 0.46,
+            "trades": 10,
+            "wins": 6,
+            "targets": 4,
+            "target_hits_per_day": 0.2,
+            "invalid": 0,
+            "profit_factor": 1.272,
+            "drawdown_eur": 0.9,
+            "symbols": 8
+          },
+          "status": "NOT_VALIDATED"
+        },
+        "breadth_reversal_24bars_stop2.5": {
+          "family": "breadth_reversal",
+          "development": {
+            "net_eur": -2.875,
+            "trades": 10,
+            "wins": 3,
+            "targets": 3,
+            "target_hits_per_day": 0.15,
+            "invalid": 0,
+            "profit_factor": 0.343,
+            "drawdown_eur": 3.375,
+            "symbols": 4
+          },
+          "validation": {
+            "net_eur": -1.125,
+            "trades": 9,
+            "wins": 4,
+            "targets": 4,
+            "target_hits_per_day": 0.2,
+            "invalid": 0,
+            "profit_factor": 0.64,
+            "drawdown_eur": 1.5,
+            "symbols": 5
+          },
+          "holdout": {
+            "net_eur": 0.7476,
+            "trades": 8,
+            "wins": 5,
+            "targets": 4,
+            "target_hits_per_day": 0.2,
+            "invalid": 0,
+            "profit_factor": 1.518,
+            "drawdown_eur": 1.4431,
+            "symbols": 8
+          },
+          "holdout_stress": {
+            "net_eur": 0.154,
+            "trades": 10,
+            "wins": 5,
+            "targets": 5,
+            "target_hits_per_day": 0.25,
+            "invalid": 0,
+            "profit_factor": 1.066,
+            "drawdown_eur": 1.721,
+            "symbols": 8
+          },
+          "status": "NOT_VALIDATED"
+        }
+      },
+      "warning": "Historical spread and fills unavailable; current universe selection may bias results. Candle OHLC stop-first, same-candle open entries, one position. No real trades. Positive holdout is not forward proof.",
+      "data_sha256": {
+        "ADA": "93a1a967eeb084570ef7cf0bab6c568fc0abfbf86d0dfc535e762b03e845239e",
+        "ALGO": "5d099f2f85f15a12fb354fccaebd1689b5218b7dfab106b98eac025fcf5aad21",
+        "AVAX": "28dae0cec13131fe03a2e43587236a356f6ead1b6621a04eda2078bdb6d39741",
+        "DOGE": "e28d0e4e77d86678b6b9ec114bed2f8d3e362efbdf991008eed3f97f52b2f3a5",
+        "ETH": "74a6e37144bd58ac6d7f79c369ade692d42a7350b6f96cddab8d6b074f81d914",
+        "HYPE": "bf019da384b2a6ed12608c474800749a50b4a79cc157adb85ed8b48696c40130",
+        "LINK": "ebe48ac3ea6aa06e4c61e1206f8143c69c61314ff45fe4f87b00d17e555bd2dd",
+        "LTC": "b024d482570bacfb436d9dbbc6c0932bfcb2033c0e4f507915523f75d572b6c9",
+        "NEAR": "15c67be688709b9bae89d3ce297bc2b6dc8dd338183528db9f75f31a550d9eb2",
+        "PEPE": "e60763848c7e51647164e23ac09fc2badb46aa4361e077baa4f496d3f8c34a30",
+        "SOL": "67204756e52be700a9565bea6812af1b600cc19c23cc97a252419be5c3a43d11",
+        "STRK": "a954305fa010b274868f4add54135918e56badeb67cfcdcb05c3a2652f8a23c2",
+        "SUI": "eace8cde31afadabfeeda08e6dce75d5c99c897af725cda16692e1220ddf8637",
+        "XLM": "7d336933d8b95f9124b4182fab1b0bb98c75bc1cfea04d4c5e1a2a236dfdbc8c"
+      }
+    }
+  ],
+  "note": "No validated strategy found. Two hourly variants of the same breadth-reversal family were positive in holdout only; development/validation failed. Not recommendations or actual orders."
+}

@@ -7,7 +7,9 @@ from pathlib import Path
 from yarvis_research import STABLE, PROTECTED
 
 INTERVAL=5
-MAX_PAIRS=6
+MAX_PAIRS=80
+COLLECTION_MIN_VOL=0
+COLLECTION_MAX_SPREAD=150
 MAX_AGE_MS=15000
 MAX_GAP_MS=15000
 RETENTION_MS=86400000
@@ -21,6 +23,16 @@ def eligible(r):
                 and r["quote_volume_24h"]>=100000 and math.isfinite(r["bid"])
                 and math.isfinite(r["ask"]) and 0<r["bid"]<=r["ask"]
                 and math.isfinite(r["spread_bps"]) and 0<=r["spread_bps"]<=20)
+    except (ValueError,TypeError,KeyError):return False
+
+def collectible(r):
+    """Broad capture only; thresholds for simulated entries remain separate."""
+    try:
+        base,currency=r["symbol"].split("-")
+        b,a,v,spread=(r[k] for k in ("bid","ask","quote_volume_24h","spread_bps"))
+        return (currency=="EUR" and base not in EXCLUDED and not r.get("excluded_from_strategy")
+                and not r.get("volume_estimated") and all(math.isfinite(x) for x in (b,a,v,spread))
+                and 0<b<=a and v>COLLECTION_MIN_VOL and 0<=spread<=COLLECTION_MAX_SPREAD)
     except (ValueError,TypeError,KeyError):return False
 
 def regional_rows(raw,watch=None):
@@ -39,15 +51,15 @@ def regional_rows(raw,watch=None):
     return result
 
 def choose(market):
-    return [r["symbol"] for r in sorted((r for r in market["tickers"] if eligible(r)),key=lambda r:(-r["quote_volume_24h"],r["symbol"]))[:MAX_PAIRS]]
+    return [r["symbol"] for r in sorted((r for r in market["tickers"] if collectible(r)),key=lambda r:(-r["quote_volume_24h"],r["symbol"]))[:MAX_PAIRS]]
 
 def clean(market,received,watch,last):
     stamp=market.get("as_of_ms")
     if market.get("source")!="REVOLUT_PUBLIC_EEA" or type(stamp) is not int or not -5000<=received-stamp<=MAX_AGE_MS:
         return "STALE_OR_SOURCE",None
     if stamp<=last:return "DUPLICATE_OR_REORDERED",None
-    rows={r["symbol"]:r for r in market["tickers"] if r.get("symbol") in watch and eligible(r)}
-    data={s:[r["bid"],r["ask"],r["spread_bps"]] for s,r in rows.items()}
+    rows={r["symbol"]:r for r in market["tickers"] if r.get("symbol") in watch and collectible(r)}
+    data={s:[r["bid"],r["ask"],r["spread_bps"],r["quote_volume_24h"]] for s,r in rows.items()}
     if not data:return "EMPTY",None
     return "OK",dict(stamp=stamp,received=received,watch=list(watch),quotes=data,gap=bool(last and stamp-last>MAX_GAP_MS),complete=len(data)==len(watch),interval_ms=stamp-last if last else None)
 
@@ -67,7 +79,7 @@ class Tape:
         self.errors[reason]=self.errors.get(reason,0)+1
         if reason=="PUBLIC_HTTP_429":self.cooldown=time.monotonic()+120
     def select(self,market):
-        stamp=market["as_of_ms"];bucket=stamp//900000
+        stamp=market["as_of_ms"];bucket=stamp//60000
         if bucket!=self.bucket:
             self.watch=choose(market);self.bucket=bucket
     def ingest(self,market,received=None):
@@ -93,11 +105,11 @@ class Tape:
                     samples_last_hour=len(rows),saved_samples_24h=count,complete_last_hour=sum(r["complete"] for r in rows),
                     gap_samples_last_hour=sum(r["gap"] for r in rows),median_interval_seconds=round(intervals[len(intervals)//2]/1000,2) if intervals else None,
                     attempts_session=self.attempts,rejections_session=self.errors.copy(),target_interval_seconds=INTERVAL,
-                    note="Public bid/ask snapshots only; not trades, candles, order depth or executable fills. Watchlist selected prospectively by liquidity every 15 minutes. Minute collector takes priority.")
+                    note="Public bid/ask snapshots only; not trades, candles, order depth or executable fills. Broad EUR capture, refreshed every minute; simulated entry filters are separate. Shared request limiter; no orders.")
     def replay_rows(self):
         """Read a bounded chronological slice of the retained public quote tape."""
         with sqlite3.connect(self.path, timeout=5) as conn:
-            rows=conn.execute("SELECT payload FROM quotes ORDER BY stamp DESC LIMIT 20000").fetchall()
+            rows=conn.execute("SELECT payload FROM quotes ORDER BY stamp DESC LIMIT 5000").fetchall()
         return [json.loads(row[0]) for row in reversed(rows)]
 
     def maybe_log(self):

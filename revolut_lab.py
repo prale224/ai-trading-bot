@@ -432,8 +432,14 @@ def register_lab(app, require_token, get, ReadError):
         return {"as_of_ms":int(stamp),"count":len(scan(raw)),"tickers":scan(raw)}
 
     fast_report={"mode":"RESEARCH_ONLY","status":"NOT_STARTED"}
+    fast_scalp_report=None
+    ticker_lock=threading.Lock()
+    ticker_started=0.
+    ticker_cooldown=0.
+
 
     def get_public_momentum_markets(fast=False,watch=None):
+        nonlocal ticker_started,ticker_cooldown
         import json
         from urllib.request import Request, build_opener
         from urllib.error import HTTPError, URLError
@@ -443,8 +449,18 @@ def register_lab(app, require_token, get, ReadError):
         if fast and watch:params["symbols"]=",".join(watch)
         url="https://revx.revolut.com/api/1.0/public/tickers?"+urlencode(params)
         try:
-            with build_opener(NoRedirect()).open(Request(url,headers={"Accept":"application/json"}),timeout=4 if fast else 12) as res:
-                raw=json.loads(res.read(2_000_000))
+            with ticker_lock:
+                if time.monotonic()<ticker_cooldown:
+                    raise ReadError("PUBLIC_HTTP_429")
+                time.sleep(max(0,1.1-(time.monotonic()-ticker_started)))
+                ticker_started=time.monotonic()
+                try:
+                    with build_opener(NoRedirect()).open(Request(url,headers={"Accept":"application/json"}),timeout=4 if fast else 12) as res:
+                        raw=json.loads(res.read(2_000_000))
+                except HTTPError as exc:
+                    if exc.code==429:
+                        ticker_cooldown=time.monotonic()+120
+                    raise
         except HTTPError as exc:
             raise ReadError("PUBLIC_HTTP_"+str(exc.code)) from None
         except (URLError,TimeoutError,OSError,ValueError):
@@ -648,17 +664,7 @@ def register_lab(app, require_token, get, ReadError):
                 momentum.status="ARCHIVE_UNAVAILABLE"
             print("YARVIS_MOMENTUM_ARCHIVE: RESTORE_RETRY",flush=True)
             time.sleep(60)
-        tape=None
-        fast_scalp_report=None
-        fast_scalp_last=0
-        try:
-            yarvis_fast_quotes.self_test()
-            tape=yarvis_fast_quotes.Tape()
-            fast_report={"mode":"RESEARCH_ONLY","status":"WARMUP"}
-            print("YARVIS_FAST_QUOTES: SELF_TEST_PASS",flush=True)
-        except Exception as exc:
-            fast_report={"mode":"RESEARCH_ONLY","status":"SELF_TEST_OR_DISK_FAILED"}
-            print("YARVIS_FAST_QUOTES: START_FAILED "+type(exc).__name__,flush=True)
+        threading.Thread(target=fast_collect_worker,daemon=True,name="yarvis-fast-collector").start()
         while True:
             started_at=time.monotonic()
             result=attempt(get_public_momentum_markets)
@@ -698,37 +704,52 @@ def register_lab(app, require_token, get, ReadError):
                     except Exception:
                         adaptive_error="CYCLE_FAILED"
                         print("YARVIS_ADAPTIVE: CYCLE_FAILED",flush=True)
-            # Keep minute decisions unchanged. Additional public polling uses only
-            # idle time in the same worker, never concurrent with confirmation calls.
-            if tape is not None:
-                try:
-                    if result["ok"]:
-                        tape.select(result["data"])
-                        # Minute sample is not copied into the fast tape: strict regional
-                        # verification is applied to every independently fetched fast sample.
-                    else:tape.fail(result.get("reason","DATA_UNAVAILABLE"))
-                    while tape.watch and time.monotonic()<started_at+54 and time.monotonic()>=tape.cooldown:
-                        time.sleep(5)
-                        if time.monotonic()>=started_at+54:break
-                        quick=attempt(lambda:get_public_momentum_markets(fast=True,watch=tape.watch))
-                        if quick["ok"]:tape.ingest(quick["data"])
-                        else:tape.fail(quick.get("reason","DATA_UNAVAILABLE"))
-                    fast_report={**tape.summary(),"status":"COLLECTING" if tape.last and time.time()*1000-tape.last<=15000 else "NO_FRESH_DATA"}
-                    print("YARVIS_FAST_QUOTES: "+__import__("json").dumps(fast_report,separators=(",",":")),flush=True)
-                    if fast_scalp_report is None or time.monotonic()-fast_scalp_last>=300:
-                        try:
-                            fast_scalp_report=yarvis_fast_scalp.report(tape.replay_rows(),int(time.time()*1000))
-                            fast_scalp_last=time.monotonic()
-                            print("YARVIS_FAST_SCALP: "+__import__("json").dumps(fast_scalp_report,separators=(",",":"),allow_nan=False),flush=True)
-                        except Exception as exc:
-                            fast_scalp_report={"mode":"PAPER_ONLY","status":"REPLAY_FAILED"}
-                            print("YARVIS_FAST_SCALP: REPLAY_FAILED "+type(exc).__name__,flush=True)
-                    fast_report["fast_scalp"]=fast_scalp_report
-
-                except Exception as exc:
-                    fast_report={"mode":"RESEARCH_ONLY","status":"COLLECTION_FAILED","error":type(exc).__name__}
-                    print("YARVIS_FAST_QUOTES: COLLECTION_FAILED "+type(exc).__name__,flush=True)
             time.sleep(max(5,60-(time.monotonic()-started_at)))
+
+    def fast_collect_worker():
+        nonlocal fast_report,fast_scalp_report
+        try:
+            yarvis_fast_quotes.self_test()
+            tape=yarvis_fast_quotes.Tape()
+            fast_report={"mode":"RESEARCH_ONLY","status":"WARMUP"}
+        except Exception as exc:
+            fast_report={"mode":"RESEARCH_ONLY","status":"SELF_TEST_OR_DISK_FAILED"}
+            print("YARVIS_FAST_QUOTES: START_FAILED "+type(exc).__name__,flush=True)
+            return
+        def replay_worker():
+            nonlocal fast_scalp_report
+            while True:
+                try:
+                    fast_scalp_report=yarvis_fast_scalp.report(tape.replay_rows(),int(time.time()*1000))
+                    print("YARVIS_FAST_SCALP: "+__import__("json").dumps(fast_scalp_report,separators=(",",":"),allow_nan=False),flush=True)
+                except Exception as exc:
+                    fast_scalp_report={"mode":"PAPER_ONLY","status":"REPLAY_FAILED"}
+                    print("YARVIS_FAST_SCALP: REPLAY_FAILED "+type(exc).__name__,flush=True)
+                time.sleep(300)
+        threading.Thread(target=replay_worker,daemon=True,name="yarvis-fast-replay").start()
+        last_summary=0.
+        all_count=0
+        while True:
+            started_at=time.monotonic()
+            if started_at>=tape.cooldown:
+                try:
+                    quick=attempt(lambda:get_public_momentum_markets(fast=True))
+                    if quick["ok"]:
+                        all_count=quick["data"]["count"]
+                        tape.select(quick["data"])
+                        tape.ingest(quick["data"])
+                    else:tape.fail(quick.get("reason","DATA_UNAVAILABLE"))
+                    if started_at-last_summary>=60:
+                        fast_report={**tape.summary(),"source_pairs":all_count,
+                                     "status":"COLLECTING" if tape.last and time.time()*1000-tape.last<=15000 else "NO_FRESH_DATA"}
+                        print("YARVIS_FAST_QUOTES: "+__import__("json").dumps(fast_report,separators=(",",":")),flush=True)
+                        last_summary=started_at
+                except Exception as exc:
+                    print("YARVIS_FAST_QUOTES: COLLECTION_FAILED "+type(exc).__name__,flush=True)
+            else:
+                fast_report={**fast_report,"status":"RATE_LIMIT_COOLDOWN",
+                             "age_seconds":round((time.time()*1000-tape.last)/1000,1) if tape.last else None}
+            time.sleep(max(.2,5-(time.monotonic()-started_at)))
 
     def startup():
         try:
@@ -789,10 +810,18 @@ def register_lab(app, require_token, get, ReadError):
                 else:
                     threading.Thread(target=startup,daemon=True,name="yarvis-lab-probe").start()
 
+    def candle_study_report():
+        import json
+        from pathlib import Path
+        try:
+            return json.loads(Path(__file__).with_name("yarvis_candle_study_results.json").read_text())
+        except (OSError,ValueError):
+            return {"status":"UNAVAILABLE"}
+
     def local_momentum_report():
         with momentum_lock:
             report=momentum.report()
-        report.update(version=3,collector="PERSISTENT_RENDER_STARTER",market_source="REVOLUT_PUBLIC_EEA",fast_quotes=fast_report)
+        report.update(version=3,collector="PERSISTENT_RENDER_STARTER",market_source="REVOLUT_PUBLIC_EEA",fast_quotes={**fast_report,"fast_scalp":fast_scalp_report},candle_study=candle_study_report())
         report["age_seconds"]=round((time.time()*1000-report["as_of_ms"])/1000,1) if report["as_of_ms"] else None
         if report["age_seconds"] is not None and report["age_seconds"]>150:
             report["status"]="STALE_DATA"
@@ -878,6 +907,8 @@ const scalpButton=document.querySelector('[data-kind="momentum"]'),autoScalp=doc
 function stopAuto(){if(scalpTimer!==null)clearInterval(scalpTimer);scalpTimer=null;autoScalp.textContent="Automatsko osvežavanje: ISKLJUČENO"}
 autoScalp.onclick=()=>{if(scalpTimer!==null){stopAuto();return}if(!token.value.trim()){status.textContent="Prvo unesi pristupni token";return}autoScalp.textContent="Automatsko osvežavanje: UKLJUČENO";scalpButton.click();scalpTimer=setInterval(()=>{if(!token.value.trim()){stopAuto();return}if(!scalpButton.disabled)scalpButton.click()},60000)};
 function scalpView(d){
+ const study=d.candle_study;
+ if(study?.experiments){const title=document.createElement("h2");title.textContent="Istorijska validacija 2% neto · odvojeni periodi";output.append(title);for(const e of study.experiments){const p=document.createElement("p");p.textContent=e.interval_minutes+" min · "+e.candles+" sveća · kandidati: "+e.candidates.length;output.append(p);table(Object.entries(e.results).map(([name,v])=>({name,development:v.development.net_eur,validation:v.validation.net_eur,holdout:v.holdout.net_eur,stress:v.holdout_stress.net_eur,targets:v.holdout.targets,status:v.status})),["name","development","validation","holdout","stress","targets","status"]);}}
  const fast=d.fast_quotes?.fast_scalp;
  if(fast){const title=document.createElement("h2");title.textContent="5-sekundni PAPER test · istorijski i budući odvojeno";output.append(title);const results=[];for(const cohort of ["historical_replay","forward"]){for(const [name,v] of Object.entries(fast[cohort]||{}))results.push({cohort,name,...v})}table(results,["cohort","name","target_net_pct","max_hold_seconds","target_hits","target_hits_last_hour","target_hit_pct","closed","wins","net_eur","invalid_trades","status"]);}
  const s=d.adaptive?.scalp_research;

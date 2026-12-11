@@ -19,12 +19,15 @@ HOLD_MS = 60000
 TARGET, STOP = .005, .004
 PROFILES = ("momentum", "reclaim")
 PERCENT2_START_MS = int(datetime(2026, 12, 11, 20, 53, tzinfo=timezone.utc).timestamp() * 1000)
+WIDE_START_MS = int(datetime(2026, 12, 11, 21, 9, tzinfo=timezone.utc).timestamp() * 1000)
 
 
-def quote(value):
+def quote(value, wide=False):
     try:
-        bid, ask, spread = value
-        if all(math.isfinite(x) for x in (bid, ask, spread)) and 0 < bid <= ask and 0 <= spread <= 20:
+        bid, ask, spread = value[:3]
+        if len(value)>3 and value[3]<(25000 if wide else 100000):return None
+        if wide and len(value)<4:return None
+        if all(math.isfinite(x) for x in (bid, ask, spread)) and 0 < bid <= ask and 0 <= spread <= (50 if wide else 20):
             return bid, ask
     except (ValueError, TypeError):
         pass
@@ -52,7 +55,7 @@ def signal(history, kind):
     return trough / first - 1 <= -.003 and last / trough - 1 >= .002 and last > prices[-2]
 
 
-def replay(rows, kind, begin_ms, end_ms, target=TARGET, hold_ms=HOLD_MS):
+def replay(rows, kind, begin_ms, end_ms, target=TARGET, hold_ms=HOLD_MS, wide=False):
     """One position at a time; signal then next eligible quote, never same tick."""
     hist = {}
     pending = pos = None
@@ -69,7 +72,7 @@ def replay(rows, kind, begin_ms, end_ms, target=TARGET, hold_ms=HOLD_MS):
         gap = bool(row.get("gap") or (last_stamp and stamp - last_stamp > MAX_GAP_MS))
         last_stamp = stamp
         observed = {s: q for s, value in row["quotes"].items()
-                    if eligible(s) and (q := quote(value)) is not None}
+                    if eligible(s) and (q := quote(value, wide)) is not None}
         if gap:
             hist.clear()
         for sym in list(hist):
@@ -147,9 +150,12 @@ def report(rows, now_ms):
             name=f"{p}_net2pct_{seconds}s"
             historical[name]=replay(rows,p,start,min(PERCENT2_START_MS,now_ms+1),target=.02,hold_ms=seconds*1000)
             forward[name]=replay(rows,p,max(start,PERCENT2_START_MS),now_ms+1,target=.02,hold_ms=seconds*1000)
-    return dict(mode="PAPER_ONLY", version=VERSION, as_of_ms=now_ms,
+    for p in PROFILES:
+        name=f"{p}_wide_net2pct_300s"
+        forward[name]=replay(rows,p,max(start,WIDE_START_MS),now_ms+1,target=.02,hold_ms=300000,wide=True)
+    return dict(mode="PAPER_ONLY", version=2, as_of_ms=now_ms, wide_start_ms=WIDE_START_MS,
                 archive_start_ms=start, forward_start_ms=FORWARD_START_MS, percent2_forward_start_ms=PERCENT2_START_MS,
                 samples=len(rows), notional_eur=NOTIONAL, per_side_fee=FEE,
                 per_side_slippage=SLIPPAGE, cash_baseline_eur=0,
                 historical_replay=historical, forward=forward,
-                note="Rolling retained quote archive, not actual fills. Fixed 30s signal, next quote entry, 0.5% reference target (60s), alongside 2% net targets (60s/300s), modeled 0.4% stop. Gap/vanished quotes invalidate the trade; net excludes invalid/open trades, never qualifies if coverage is poor. Historical data and post-freeze observations are distinct. No orders." )
+                note="Rolling retained quote archive, not actual fills. Fixed 30s signal, next quote entry, 0.5% reference target (60s), alongside 2% net targets (60s/300s), modeled 0.4% stop. Gap/vanished quotes invalidate the trade; net excludes invalid/open trades, never qualifies if coverage is poor. Historical data and post-freeze observations are distinct. Wide forward cohort allows 25k quoted volume and 50bps spread; legacy cohorts retain stricter limits. No orders." )
