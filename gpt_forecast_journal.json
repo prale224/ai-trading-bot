@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "mode": "RESEARCH_ONLY",
+  "protocol": {
+    "description": "Independent GPT hypotheses. No actual or simulated order execution. Append-only records; do not modify past forecasts or scores. Quote outcomes are theoretical marks, not trading profits.",
+    "source": "YARVIS_PUBLIC_RESEARCH logs, Revolut X EEA",
+    "decision": "One LONG or ABSTAIN per scheduled run; EUR nonprotected pairs only. Commit forecast before subsequent observation. Cite timestamped evidence, no lookahead.",
+    "horizon_minutes": 60,
+    "entry": "First matching snapshot strictly after forecast commit, within 10 minutes; ask plus 0.14% assumed per side; otherwise INVALID.",
+    "exit": "First matching snapshot at or after 60 minutes from entry, within 10 minutes. Bid less 0.14% modeled costs. No intrahour stop or fill assumptions.",
+    "baseline": "Cash zero return and same-time most-liquid eligible nonprotected EUR pair, same entry/exit windows and costs.",
+    "evaluation": "Append separate result record. Missing or stale quotes invalidate result. Abstentions recorded and not counted as trades. No user funds, no account access, no orders."
+  },
+  "records": []
+}
