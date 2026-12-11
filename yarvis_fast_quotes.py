@@ -23,6 +23,21 @@ def eligible(r):
                 and math.isfinite(r["spread_bps"]) and 0<=r["spread_bps"]<=20)
     except (ValueError,TypeError,KeyError):return False
 
+def regional_rows(raw,watch=None):
+    """Ticker region is a row field, unlike candles/order books."""
+    if not isinstance(raw,dict) or not isinstance(raw.get("data"),list):
+        raise ValueError("FAST_BAD_SCHEMA")
+    meta=raw.get("metadata",{})
+    if not isinstance(meta,dict) or meta.get("region") not in (None,"EEA"):
+        raise ValueError("FAST_REGION_NOT_CONFIRMED")
+    result=[]
+    for r in raw["data"]:
+        if not isinstance(r,dict) or r.get("region")!="EEA":continue
+        symbol=str(r.get("symbol","")).upper().replace("/","-")
+        if watch is None or symbol in watch:result.append(r)
+    if not result:raise ValueError("FAST_NO_EEA_ROWS")
+    return result
+
 def choose(market):
     return [r["symbol"] for r in sorted((r for r in market["tickers"] if eligible(r)),key=lambda r:(-r["quote_volume_24h"],r["symbol"]))[:MAX_PAIRS]]
 
@@ -46,7 +61,9 @@ class Tape:
             conn.execute("CREATE TABLE IF NOT EXISTS quotes (stamp INTEGER PRIMARY KEY, received INTEGER NOT NULL, payload TEXT NOT NULL)")
             self.last=conn.execute("SELECT COALESCE(MAX(stamp),0) FROM quotes").fetchone()[0]
     def fail(self,reason):
-        reason=str(reason) if str(reason).startswith("PUBLIC_HTTP_") else "DATA_UNAVAILABLE"
+        reason=str(reason)
+        import re
+        if not re.fullmatch(r"(?:PUBLIC_HTTP_[0-9]{3}|PUBLIC_NETWORK_OR_SCHEMA_ERROR|STALE_OR_MISSING_MARKET_TIMESTAMP|FAST_[A-Z_]{1,40}|DATA_VALIDATION_FAILED|UNEXPECTED_ERROR|DUPLICATE_REGION_TICKERS)",reason):reason="DATA_UNAVAILABLE"
         self.errors[reason]=self.errors.get(reason,0)+1
         if reason=="PUBLIC_HTTP_429":self.cooldown=time.monotonic()+120
     def select(self,market):
@@ -89,6 +106,11 @@ def self_test():
     def market(stamp):return dict(source="REVOLUT_PUBLIC_EEA",as_of_ms=stamp,tickers=[r,dict(r,symbol="XRP-EUR"),dict(r,symbol="BTC-EUR")])
     stamp=100000000
     assert choose(market(stamp))==["ABC-EUR"]
+    raw={"metadata":{"timestamp":stamp},"data":[{"symbol":"ABC/EUR","region":"EEA"},{"symbol":"ABC/EUR","region":"UK"},{"symbol":"XYZ/EUR"}]}
+    assert regional_rows(raw,["ABC-EUR"])==[raw["data"][0]]
+    try:regional_rows({"metadata":{"region":"UK"},"data":raw["data"]})
+    except ValueError:pass
+    else:raise AssertionError("Wrong region accepted")
     with tempfile.TemporaryDirectory() as d:
         path=d+"/tape.sqlite3";t=Tape(path);t.select(market(stamp))
         assert t.ingest(market(stamp),stamp+100)
