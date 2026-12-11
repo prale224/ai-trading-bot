@@ -57,7 +57,9 @@ def step(p,stamp,now,checks,minutes,regime,gap,method="CONFIRMED"):
         amount=min(p["cash"],p["initial"]*.25)
         if amount<5:reject(p,"CAPITAL");continue
         p["cash"]-=amount
-        p["positions"][symbol]=dict(cost=amount,units=amount/(r["ask"]*(1+FEE+SLIPPAGE)),stamp=stamp,pattern=sig["pattern"],best=0.,worst=0.,gap=False)
+        units=amount/(r["ask"]*(1+FEE+SLIPPAGE))
+        initial_net=units*r["bid"]*(1-FEE-SLIPPAGE)-amount
+        p["positions"][symbol]=dict(cost=amount,units=units,stamp=stamp,pattern=sig["pattern"],best=initial_net,worst=initial_net,gap=False)
     for symbol,proof in checks.items():
         if len(p["positions"])+len(p["pending"])>=MAX_OPEN:break
         if not symbol.endswith("-EUR") or symbol.split("-")[0] in {"XRP","XPR"}:
@@ -98,6 +100,18 @@ def quote_signals(history):
             result[symbol]={"pattern_candle_ms":stamp,"patterns":[{"pattern":"quote_breakout_5m","direction":"BULLISH"}],"score":change}
     return dict(sorted(result.items(),key=lambda x:-x[1]["score"])[:5])
 
+def mark(p,stamp,now):
+    positions=[]
+    total=0.
+    complete=True
+    for symbol,pos in p["positions"].items():
+        r=now.get(symbol)
+        net=pos["units"]*r["bid"]*(1-FEE-SLIPPAGE)-pos["cost"] if valid(r) else None
+        if net is None:complete=False
+        else:total+=net
+        positions.append(dict(symbol=symbol,pattern=pos["pattern"],entry_ms=pos["stamp"],age_minutes=round((stamp-pos["stamp"])/60000,2),cost_eur=pos["cost"],net_unrealized_eur=round(net,6) if net is not None else None,target_net_pct=round(100*TARGET_EUR/pos["cost"],4),gap=pos["gap"]))
+    p["mark"]=dict(as_of_ms=stamp,complete=complete,positions=positions,unrealized_eur=round(total,6) if complete else None,equity_eur=round(p["cash"]+sum(x["cost"] for x in p["positions"].values())+total,6) if complete else None)
+
 def advance(state,stamp,now,checks,regime,history=None):
     s=state.setdefault("scalp",{"stamp":0,"portfolios":{}})
     if stamp<=s["stamp"]:return
@@ -109,6 +123,7 @@ def advance(state,stamp,now,checks,regime,history=None):
     for name,(capital,minutes,method) in EXPERIMENTS.items():
         p=s["portfolios"].setdefault(name,fresh(capital))
         step(p,stamp,now,signals if method=="QUOTE_ONLY" else checks,minutes,regime,gap,method)
+    for p in s["portfolios"].values():mark(p,stamp,now)
     s["stamp"]=stamp
 
 def report(state):
@@ -117,12 +132,16 @@ def report(state):
     out={}
     for name,p in s.get("portfolios",{}).items():
         recent=p["recent"]
-        out[name]=dict(entry_method=EXPERIMENTS[name][2] if name in EXPERIMENTS else "CONFIRMED",initial_eur=p["initial"],cash_eur=round(p["cash"],4),allocated_eur=round(sum(x["cost"] for x in p["positions"].values()),4),
+        mark_data=p.get("mark",{})
+        observed=[t for t in recent if not t.get("gap")]
+        gross_profit=sum(t["net_eur"] for t in observed if t["net_eur"]>0)
+        gross_loss=-sum(t["net_eur"] for t in observed if t["net_eur"]<0)
+        out[name]=dict(mark=mark_data, recent_statistics=dict(window_closed=len(recent),non_gap_closed=len(observed),target_hits=sum(t["net_eur"]>=TARGET_EUR for t in observed),mean_net_eur=round(sum(t["net_eur"] for t in observed)/len(observed),6) if observed else None,profit_factor=round(gross_profit/gross_loss,4) if gross_loss>0 else None),entry_method=EXPERIMENTS[name][2] if name in EXPERIMENTS else "CONFIRMED",initial_eur=p["initial"],cash_eur=round(p["cash"],4),allocated_eur=round(sum(x["cost"] for x in p["positions"].values()),4),
             net_realized_eur=round(p["net"],6),closed=p["closed"],wins=p["wins"],open=len(p["positions"]),gap_trades=p["gap_trades"],
             max_drawdown_pct=round(p["max_drawdown"]*100,4),closed_last_hour=sum(t["exit_ms"]>stamp-3600000 for t in recent),
             recent=recent[-20:],rejections=p["rejections"],qualification="RESEARCH_ONLY")
     return dict(mode="PAPER_ONLY",as_of_ms=stamp,profit_target_eur=TARGET_EUR,max_open_positions=MAX_OPEN,
-        portfolios=out,note="Independent hypothetical EUR-only portfolios, not user funds. 25% of initial capital per position, no leverage, assumed fees/slippage, minute snapshots, no actual fills. 5/10-minute time exits may be delayed by sampling or gaps. Trade frequency is measured, not enforced. Experimental pattern-only and quote-only arms omit book/volume confirmation solely to measure filter effects in paper mode; never eligible for live orders.")
+        portfolios=out,note="Independent hypothetical EUR-only portfolios, not user funds. 25% of initial capital per position, no leverage, assumed fees/slippage, minute snapshots, no actual fills. 5/10-minute time exits may be delayed by sampling or gaps. Trade frequency is measured, not enforced. Open marks use the last observed bid and modeled exit costs, not executable fills. Recent statistics cover at most 300 closed trades; gap trades excluded from those metrics. Experimental pattern-only and quote-only arms omit book/volume confirmation solely to measure filter effects in paper mode; never eligible for live orders.")
 
 def self_test():
     state={};stamp=6000000;symbol="ABC-EUR";r={"bid":99.9,"ask":100.1,"spread_bps":20}
@@ -153,3 +172,13 @@ def self_test():
         history.append((stamp+i*60000,{symbol:dict(mid=price,bid=price*.999,ask=price*1.001,spread_bps=20,quote_volume_24h=200000)}))
     assert symbol in quote_signals(history)
     assert not quote_signals(history[:-2]+history[-1:])
+
+    # Opening spread and estimated round-trip fees are included in marked P/L.
+    state={};stamp=8000000
+    advance(state,stamp,{symbol:r},{symbol:{"ok":True,"book_ask":100.1,"pattern_candle_ms":stamp-300000,"patterns":[{"pattern":"test","direction":"BULLISH"}]}},"UP")
+    advance(state,stamp+60000,{symbol:r},{},"UP")
+    p=state["scalp"]["portfolios"]["eur400_5m"]
+    assert p["mark"]["unrealized_eur"]<0 and p["mark"]["equity_eur"]<400
+    assert p["mark"]["positions"][0]["target_net_pct"]==2
+    advance(state,stamp+120000,{},{},"UP")
+    assert p["mark"]["equity_eur"] is None and not p["mark"]["complete"]
