@@ -6,6 +6,7 @@ FEE=.0009
 SLIPPAGE=.0005
 TARGET_EUR=2.0
 CONFIGS={"eur100_5m":(100.,5),"eur100_10m":(100.,10),"eur400_5m":(400.,5),"eur400_10m":(400.,10)}
+EXPERIMENTS={"pattern_only_400_5m":(400.,5,"PATTERN_ONLY"),"pattern_only_400_10m":(400.,10,"PATTERN_ONLY"),"quote_breakout_400_5m":(400.,5,"QUOTE_ONLY"),"quote_breakout_400_10m":(400.,10,"QUOTE_ONLY")}
 MAX_OPEN=3
 MAX_SPREAD=30
 STOP_RATE=.01
@@ -19,7 +20,7 @@ def reject(p,reason):
 def usable(r):
     return valid(r) and r.get("spread_bps") is not None and 0<=r["spread_bps"]<=MAX_SPREAD
 
-def step(p,stamp,now,checks,minutes,regime,gap):
+def step(p,stamp,now,checks,minutes,regime,gap,method="CONFIRMED"):
     import time
     day=time.strftime("%Y-%m-%d",time.gmtime(stamp/1000))
     for symbol,pos in list(p["positions"].items()):
@@ -59,25 +60,55 @@ def step(p,stamp,now,checks,minutes,regime,gap):
         p["positions"][symbol]=dict(cost=amount,units=amount/(r["ask"]*(1+FEE+SLIPPAGE)),stamp=stamp,pattern=sig["pattern"],best=0.,worst=0.,gap=False)
     for symbol,proof in checks.items():
         if len(p["positions"])+len(p["pending"])>=MAX_OPEN:break
-        if not symbol.endswith("-EUR") or symbol.split("-")[0] in {"XRP","XPR"} or symbol in p["positions"]:continue
+        if not symbol.endswith("-EUR") or symbol.split("-")[0] in {"XRP","XPR"}:
+            reject(p,"QUOTE_OR_PROTECTED");continue
+        if symbol in p["positions"]:continue
         r=now.get(symbol)
-        if not usable(r) or not proof.get("ok"):continue
-        candle=proof.get("pattern_candle_ms")
-        if type(candle) is not int or not 300000<=stamp-candle<=600000 or p["last_signal"].get(symbol,0)>=candle:continue
-        if abs(proof.get("book_ask",0)/r["ask"]-1)>.003:continue
-        if stamp-p["last_exit"].get(symbol,0)<300000:continue
+        if not usable(r):
+            reject(p,"SPREAD_OR_QUOTE");continue
         patterns=[x["pattern"] for x in proof.get("patterns",[]) if x.get("direction")=="BULLISH"]
-        if not patterns or any(x.get("direction")=="BEARISH" for x in proof.get("patterns",[])):continue
+        if not patterns or any(x.get("direction")=="BEARISH" for x in proof.get("patterns",[])):
+            reject(p,"NO_CLEAR_BULLISH_PATTERN");continue
+        if method=="CONFIRMED" and not proof.get("ok"):
+            reject(p,proof.get("reason","NO_CONFIRMATION"));continue
+        candle=proof.get("pattern_candle_ms")
+        age_min,age_max=(0,0) if method=="QUOTE_ONLY" else (300000,600000)
+        if type(candle) is not int or not age_min<=stamp-candle<=age_max or p["last_signal"].get(symbol,0)>=candle:
+            reject(p,"DUPLICATE_OR_STALE_SIGNAL");continue
+        if method=="CONFIRMED" and abs(proof.get("book_ask",0)/r["ask"]-1)>.003:
+            reject(p,"BOOK_PRICE_MISMATCH");continue
+        if stamp-p["last_exit"].get(symbol,0)<300000:continue
         p["last_signal"][symbol]=candle
         p["pending"][symbol]=dict(stamp=stamp,ask=r["ask"],pattern=patterns[0])
 
-def advance(state,stamp,now,checks,regime):
+def quote_signals(history):
+    # Quote-only experiment, not OHLC candles or evidence of executable depth.
+    if len(history)<6:return {}
+    window=history[-6:]
+    if any(not 45000<=b[0]-a[0]<=90000 for a,b in zip(window,window[1:])):return {}
+    stamp,now=window[-1]
+    result={}
+    for symbol,r in now.items():
+        if not symbol.endswith("-EUR") or symbol.split("-")[0] in {"XRP","XPR","BTC"} or r.get("excluded_from_strategy") or r.get("volume_estimated") or (r.get("quote_volume_24h") or 0)<100000 or not usable(r):continue
+        rows=[m.get(symbol) for _,m in window]
+        if not all(valid(x) and isinstance(x.get("mid"),(int,float)) and math.isfinite(x["mid"]) and x["mid"]>0 for x in rows):continue
+        prices=[x["mid"] for x in rows]
+        change=prices[-1]/prices[0]-1
+        if .006<=change<=.025 and prices[-1]>max(prices[:-1]) and prices[-1]/prices[-3]-1>=.002:
+            result[symbol]={"pattern_candle_ms":stamp,"patterns":[{"pattern":"quote_breakout_5m","direction":"BULLISH"}],"score":change}
+    return dict(sorted(result.items(),key=lambda x:-x[1]["score"])[:5])
+
+def advance(state,stamp,now,checks,regime,history=None):
     s=state.setdefault("scalp",{"stamp":0,"portfolios":{}})
     if stamp<=s["stamp"]:return
     gap=bool(s["stamp"] and stamp-s["stamp"]>150000)
     for name,(capital,minutes) in CONFIGS.items():
         p=s["portfolios"].setdefault(name,fresh(capital))
         step(p,stamp,now,checks,minutes,regime,gap)
+    signals=quote_signals(list(history or []))
+    for name,(capital,minutes,method) in EXPERIMENTS.items():
+        p=s["portfolios"].setdefault(name,fresh(capital))
+        step(p,stamp,now,signals if method=="QUOTE_ONLY" else checks,minutes,regime,gap,method)
     s["stamp"]=stamp
 
 def report(state):
@@ -86,12 +117,12 @@ def report(state):
     out={}
     for name,p in s.get("portfolios",{}).items():
         recent=p["recent"]
-        out[name]=dict(initial_eur=p["initial"],cash_eur=round(p["cash"],4),allocated_eur=round(sum(x["cost"] for x in p["positions"].values()),4),
+        out[name]=dict(entry_method=EXPERIMENTS[name][2] if name in EXPERIMENTS else "CONFIRMED",initial_eur=p["initial"],cash_eur=round(p["cash"],4),allocated_eur=round(sum(x["cost"] for x in p["positions"].values()),4),
             net_realized_eur=round(p["net"],6),closed=p["closed"],wins=p["wins"],open=len(p["positions"]),gap_trades=p["gap_trades"],
             max_drawdown_pct=round(p["max_drawdown"]*100,4),closed_last_hour=sum(t["exit_ms"]>stamp-3600000 for t in recent),
             recent=recent[-20:],rejections=p["rejections"],qualification="RESEARCH_ONLY")
     return dict(mode="PAPER_ONLY",as_of_ms=stamp,profit_target_eur=TARGET_EUR,max_open_positions=MAX_OPEN,
-        portfolios=out,note="Independent hypothetical EUR-only portfolios, not user funds. 25% of initial capital per position, no leverage, assumed fees/slippage, minute snapshots, no actual fills. 5/10-minute time exits may be delayed by sampling or gaps. Trade frequency is measured, not enforced.")
+        portfolios=out,note="Independent hypothetical EUR-only portfolios, not user funds. 25% of initial capital per position, no leverage, assumed fees/slippage, minute snapshots, no actual fills. 5/10-minute time exits may be delayed by sampling or gaps. Trade frequency is measured, not enforced. Experimental pattern-only and quote-only arms omit book/volume confirmation solely to measure filter effects in paper mode; never eligible for live orders.")
 
 def self_test():
     state={};stamp=6000000;symbol="ABC-EUR";r={"bid":99.9,"ask":100.1,"spread_bps":20}
@@ -107,3 +138,18 @@ def self_test():
     advance(state,stamp+360000,{symbol:r},{},"UP")
     assert q["gap_trades"]==1
     assert report(state)["mode"]=="PAPER_ONLY"
+
+    # A rejected volume check cannot enter the confirmed arm, but can enter
+    # the isolated pattern-only comparison. Quote signals require contiguous samples.
+    state={};stamp=7000000
+    failed={symbol:{"ok":False,"reason":"VOLUME_NOT_CONFIRMED","pattern_candle_ms":stamp-300000,"patterns":[{"pattern":"test","direction":"BULLISH"}]}}
+    advance(state,stamp,{symbol:r},failed,"UP")
+    advance(state,stamp+60000,{symbol:r},{},"UP")
+    assert not state["scalp"]["portfolios"]["eur400_5m"]["positions"]
+    assert state["scalp"]["portfolios"]["pattern_only_400_5m"]["positions"]
+    history=[]
+    for i in range(6):
+        price=100+i*.2
+        history.append((stamp+i*60000,{symbol:dict(mid=price,bid=price*.999,ask=price*1.001,spread_bps=20,quote_volume_24h=200000)}))
+    assert symbol in quote_signals(history)
+    assert not quote_signals(history[:-2]+history[-1:])
