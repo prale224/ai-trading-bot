@@ -7,6 +7,9 @@ SLIPPAGE=.0005
 TARGET_EUR=2.0
 CONFIGS={"eur100_5m":(100.,5),"eur100_10m":(100.,10),"eur400_5m":(400.,5),"eur400_10m":(400.,10)}
 EXPERIMENTS={"pattern_only_400_5m":(400.,5,"PATTERN_ONLY"),"pattern_only_400_10m":(400.,10,"PATTERN_ONLY"),"quote_breakout_400_5m":(400.,5,"QUOTE_ONLY"),"quote_breakout_400_10m":(400.,10,"QUOTE_ONLY")}
+# Matched forward cohorts, same entry logic/capital/risk, only exit target differs.
+# The percentage arm is a predeclared hypothesis, not a proven improvement.
+EXIT_STUDY={"exit_control_100_5m":(100.,5,"CONFIRMED",None),"exit_small_100_5m":(100.,5,"CONFIRMED",.005)}
 MAX_OPEN=3
 MAX_SPREAD=30
 STOP_RATE=.01
@@ -20,7 +23,7 @@ def reject(p,reason):
 def usable(r):
     return valid(r) and r.get("spread_bps") is not None and 0<=r["spread_bps"]<=MAX_SPREAD
 
-def step(p,stamp,now,checks,minutes,regime,gap,method="CONFIRMED"):
+def step(p,stamp,now,checks,minutes,regime,gap,method="CONFIRMED",target_rate=None):
     import time
     day=time.strftime("%Y-%m-%d",time.gmtime(stamp/1000))
     for symbol,pos in list(p["positions"].items()):
@@ -30,10 +33,10 @@ def step(p,stamp,now,checks,minutes,regime,gap,method="CONFIRMED"):
         value=pos["units"]*r["bid"]*(1-FEE-SLIPPAGE)
         net=value-pos["cost"]
         pos["best"]=max(pos["best"],net);pos["worst"]=min(pos["worst"],net)
-        reason=("GAP" if pos["gap"] else "TARGET" if net>=TARGET_EUR else "STOP" if net<=-STOP_RATE*pos["cost"] else "TIME" if stamp-pos["stamp"]>=minutes*60000 else None)
+        reason=("GAP" if pos["gap"] else "TARGET" if net>=pos.get("target_eur",TARGET_EUR) else "STOP" if net<=-STOP_RATE*pos["cost"] else "TIME" if stamp-pos["stamp"]>=minutes*60000 else None)
         if not reason:continue
         p["cash"]+=value;p["net"]+=net;p["closed"]+=1;p["wins"]+=int(net>0);p["gap_trades"]+=int(pos["gap"])
-        p["recent"]=(p["recent"]+[dict(symbol=symbol,entry_ms=pos["stamp"],exit_ms=stamp,net_eur=round(net,6),reason=reason,pattern=pos["pattern"],cost_eur=pos["cost"],best_eur=round(pos["best"],6),worst_eur=round(pos["worst"],6),gap=pos["gap"])])[-300:]
+        p["recent"]=(p["recent"]+[dict(symbol=symbol,entry_ms=pos["stamp"],exit_ms=stamp,net_eur=round(net,6),reason=reason,pattern=pos["pattern"],cost_eur=pos["cost"],best_eur=round(pos["best"],6),worst_eur=round(pos["worst"],6),gap=pos["gap"],target_eur=pos.get("target_eur",TARGET_EUR))])[-300:]
         p["last_exit"][symbol]=stamp;del p["positions"][symbol]
     equity=p["cash"]
     complete=True
@@ -59,7 +62,7 @@ def step(p,stamp,now,checks,minutes,regime,gap,method="CONFIRMED"):
         p["cash"]-=amount
         units=amount/(r["ask"]*(1+FEE+SLIPPAGE))
         initial_net=units*r["bid"]*(1-FEE-SLIPPAGE)-amount
-        p["positions"][symbol]=dict(cost=amount,units=units,stamp=stamp,pattern=sig["pattern"],best=initial_net,worst=initial_net,gap=False)
+        p["positions"][symbol]=dict(cost=amount,units=units,stamp=stamp,pattern=sig["pattern"],best=initial_net,worst=initial_net,gap=False,target_eur=TARGET_EUR if target_rate is None else amount*target_rate)
     for symbol,proof in checks.items():
         if len(p["positions"])+len(p["pending"])>=MAX_OPEN:break
         if not symbol.endswith("-EUR") or symbol.split("-")[0] in {"XRP","XPR"}:
@@ -109,7 +112,7 @@ def mark(p,stamp,now):
         net=pos["units"]*r["bid"]*(1-FEE-SLIPPAGE)-pos["cost"] if valid(r) else None
         if net is None:complete=False
         else:total+=net
-        positions.append(dict(symbol=symbol,pattern=pos["pattern"],entry_ms=pos["stamp"],age_minutes=round((stamp-pos["stamp"])/60000,2),cost_eur=pos["cost"],net_unrealized_eur=round(net,6) if net is not None else None,target_net_pct=round(100*TARGET_EUR/pos["cost"],4),gap=pos["gap"]))
+        positions.append(dict(symbol=symbol,pattern=pos["pattern"],entry_ms=pos["stamp"],age_minutes=round((stamp-pos["stamp"])/60000,2),cost_eur=pos["cost"],net_unrealized_eur=round(net,6) if net is not None else None,target_net_pct=round(100*pos.get("target_eur",TARGET_EUR)/pos["cost"],4),gap=pos["gap"]))
     p["mark"]=dict(as_of_ms=stamp,complete=complete,positions=positions,unrealized_eur=round(total,6) if complete else None,equity_eur=round(p["cash"]+sum(x["cost"] for x in p["positions"].values())+total,6) if complete else None)
 
 def advance(state,stamp,now,checks,regime,history=None):
@@ -123,6 +126,9 @@ def advance(state,stamp,now,checks,regime,history=None):
     for name,(capital,minutes,method) in EXPERIMENTS.items():
         p=s["portfolios"].setdefault(name,fresh(capital))
         step(p,stamp,now,signals if method=="QUOTE_ONLY" else checks,minutes,regime,gap,method)
+    for name,(capital,minutes,method,target_rate) in EXIT_STUDY.items():
+        p=s["portfolios"].setdefault(name,fresh(capital))
+        step(p,stamp,now,checks,minutes,regime,gap,method,target_rate)
     for p in s["portfolios"].values():mark(p,stamp,now)
     s["stamp"]=stamp
 
@@ -136,12 +142,12 @@ def report(state):
         observed=[t for t in recent if not t.get("gap")]
         gross_profit=sum(t["net_eur"] for t in observed if t["net_eur"]>0)
         gross_loss=-sum(t["net_eur"] for t in observed if t["net_eur"]<0)
-        out[name]=dict(mark=mark_data, recent_statistics=dict(window_closed=len(recent),non_gap_closed=len(observed),target_hits=sum(t["net_eur"]>=TARGET_EUR for t in observed),mean_net_eur=round(sum(t["net_eur"] for t in observed)/len(observed),6) if observed else None,profit_factor=round(gross_profit/gross_loss,4) if gross_loss>0 else None),entry_method=EXPERIMENTS[name][2] if name in EXPERIMENTS else "CONFIRMED",initial_eur=p["initial"],cash_eur=round(p["cash"],4),allocated_eur=round(sum(x["cost"] for x in p["positions"].values()),4),
+        out[name]=dict(mark=mark_data, recent_statistics=dict(window_closed=len(recent),non_gap_closed=len(observed),target_hits=sum(t["net_eur"]>=TARGET_EUR for t in observed),own_target_hits=sum(t["net_eur"]>=t.get("target_eur",TARGET_EUR) for t in observed),observed_half_percent_peak=sum(t.get("best_eur",0)>=.005*t["cost_eur"] for t in observed if t.get("cost_eur",0)>0),mean_net_eur=round(sum(t["net_eur"] for t in observed)/len(observed),6) if observed else None,profit_factor=round(gross_profit/gross_loss,4) if gross_loss>0 else None),entry_method=EXPERIMENTS[name][2] if name in EXPERIMENTS else "CONFIRMED",target_rule="NET_0.5_PERCENT" if name=="exit_small_100_5m" else "NET_2_EUR",initial_eur=p["initial"],cash_eur=round(p["cash"],4),allocated_eur=round(sum(x["cost"] for x in p["positions"].values()),4),
             net_realized_eur=round(p["net"],6),closed=p["closed"],wins=p["wins"],open=len(p["positions"]),gap_trades=p["gap_trades"],
             max_drawdown_pct=round(p["max_drawdown"]*100,4),closed_last_hour=sum(t["exit_ms"]>stamp-3600000 for t in recent),
             recent=recent[-20:],rejections=p["rejections"],qualification="RESEARCH_ONLY")
     return dict(mode="PAPER_ONLY",as_of_ms=stamp,profit_target_eur=TARGET_EUR,max_open_positions=MAX_OPEN,
-        portfolios=out,note="Independent hypothetical EUR-only portfolios, not user funds. 25% of initial capital per position, no leverage, assumed fees/slippage, minute snapshots, no actual fills. 5/10-minute time exits may be delayed by sampling or gaps. Trade frequency is measured, not enforced. Open marks use the last observed bid and modeled exit costs, not executable fills. Recent statistics cover at most 300 closed trades; gap trades excluded from those metrics. Experimental pattern-only and quote-only arms omit book/volume confirmation solely to measure filter effects in paper mode; never eligible for live orders.")
+        portfolios=out,note="Independent hypothetical EUR-only portfolios, not user funds. 25% of initial capital per position, no leverage, assumed fees/slippage, minute snapshots, no actual fills. 5/10-minute time exits may be delayed by sampling or gaps. Trade frequency is measured, not enforced. Matched EXIT_STUDY arms start together with 100 virtual EUR; same confirmed entries, 25% allocation, 1% net stop and 5-minute time exit; one has 0.5% net target and the other 2 EUR. Diverging subsequent positions are possible due to exits. Target hits remain the 2 EUR goal; own_target_hits measures each arm separately. Open marks use the last observed bid and modeled exit costs, not executable fills. Recent statistics cover at most 300 closed trades; gap trades excluded from those metrics. Experimental pattern-only and quote-only arms omit book/volume confirmation solely to measure filter effects in paper mode; never eligible for live orders.")
 
 def self_test():
     state={};stamp=6000000;symbol="ABC-EUR";r={"bid":99.9,"ask":100.1,"spread_bps":20}
@@ -182,3 +188,16 @@ def self_test():
     assert p["mark"]["positions"][0]["target_net_pct"]==2
     advance(state,stamp+120000,{},{},"UP")
     assert p["mark"]["equity_eur"] is None and not p["mark"]["complete"]
+
+    # Separate fresh cohorts: one exits at 0.5% net; control holds for EUR 2.
+    state={};stamp=9000000
+    sig={symbol:{"ok":True,"book_ask":100.1,"pattern_candle_ms":stamp-300000,"patterns":[{"pattern":"test","direction":"BULLISH"}]}}
+    advance(state,stamp,{symbol:r},sig,"UP")
+    advance(state,stamp+60000,{symbol:r},{},"UP")
+    arms=state["scalp"]["portfolios"]
+    a=arms["exit_small_100_5m"];b=arms["exit_control_100_5m"]
+    assert a["positions"][symbol]["target_eur"]==.125 and b["positions"][symbol]["target_eur"]==2
+    advance(state,stamp+120000,{symbol:{"bid":101.2,"ask":101.3,"spread_bps":10}},{},"UP")
+    assert a["closed"]==1 and a["recent"][-1]["reason"]=="TARGET" and b["closed"]==0
+    rr=report(state)["portfolios"]["exit_small_100_5m"]["recent_statistics"]
+    assert rr["own_target_hits"]==1 and rr["target_hits"]==0
