@@ -19,6 +19,16 @@ PROFILES = (
     ("range_base","range_reversal",.008,.006,60,("RANGE",),40,False),
     ("range_selective","range_reversal",.018,.009,90,("RANGE",),20,False),
 )
+# Independent, predeclared research inspired by Corbet et al. (2019)
+# and Svogun/Bazan-Palomino (2022). Not a reproduction of their strategies.
+SHORT_PROFILES=(
+    ("ma_cross_5m","ma_cross",.006,.005,5,("UP","RANGE"),20,False),
+    ("ma_cross_10m","ma_cross",.01,.006,10,("UP","RANGE"),20,False),
+    ("channel_break_5m","channel_break",.006,.005,5,("UP","RANGE"),20,False),
+    ("channel_break_10m","channel_break",.01,.006,10,("UP","RANGE"),20,False),
+    ("ma_cross_2pct_10m","ma_cross",.02,.01,10,("UP","RANGE"),20,False),
+    ("channel_break_2pct_10m","channel_break",.02,.01,10,("UP","RANGE"),20,False),
+)
 FEE=.0009
 SLIPPAGE=.0005
 INITIAL=100.0
@@ -108,6 +118,32 @@ def eligible(m,min_trades):
         and m["net_return_pct"]>0 and (m["profit_factor"] is None or m["profit_factor"]>=1.2)
         and m["max_drawdown_pct"]<=3)
 
+def short_screen(history,regime):
+    # All features use available minute mids only. No fabricated candles or fills.
+    from yarvis_research import STABLE, PROTECTED
+    h=list(history)[-13:]
+    out={"ma_cross":[],"channel_break":[]}
+    if len(h)<13 or any(not 45000<=b[0]-a[0]<=90000 for a,b in zip(h,h[1:])):return out
+    for symbol,r in h[-1][1].items():
+        if not symbol.endswith("-EUR") or symbol.split("-")[0] in STABLE|PROTECTED|{"XRP","XPR"}:continue
+        if not valid_quote(r) or r.get("excluded_from_strategy") or r.get("volume_estimated") or (r.get("quote_volume_24h") or 0)<100000:continue
+        spread=r.get("spread_bps")
+        if spread is None or not 0<=spread<=20:continue
+        rows=[m.get(symbol) for _,m in h]
+        if not all(valid_quote(x) for x in rows):continue
+        ps=[x["mid"] for x in rows]
+        fast=sum(ps[-3:])/3; slow=sum(ps[-12:])/12
+        oldfast=sum(ps[-4:-1])/3; oldslow=sum(ps[-13:-1])/12
+        momentum=ps[-1]/ps[-4]-1
+        # Reject moves already extended by >1.5% over three minutes.
+        if not .001<=momentum<=.015:continue
+        cost=(r["ask"]/r["bid"])*(1+FEE+SLIPPAGE)/(1-FEE-SLIPPAGE)-1
+        if oldfast<=oldslow and fast>slow:
+            out["ma_cross"].append(dict(symbol=symbol,spread_bps=spread,score=momentum-cost))
+        if ps[-1]>max(ps[-11:-1])*1.001 and fast>slow:
+            out["channel_break"].append(dict(symbol=symbol,spread_bps=spread,score=momentum-cost))
+    return {k:sorted(v,key=lambda x:-x["score"])[:5] for k,v in out.items()}
+
 def phase(samples,profiles,screen):
     h=deque(maxlen=32); states={p[0]:portfolio() for p in profiles}
     prev=0
@@ -116,16 +152,18 @@ def phase(samples,profiles,screen):
         if gap: h.clear()
         h.append((stamp,now)); prev=stamp
         regime,candidates,_=screen(h)
+        if any(p[1] in {"ma_cross","channel_break"} for p in profiles):
+            candidates={**candidates,**short_screen(h,regime)}
         for p in profiles:
             step(states[p[0]],p,stamp,now,regime,candidates,gap,i==len(samples)-1)
     return {k:metrics(v) for k,v in states.items()}
 
-def learn(samples,screen):
+def learn(samples,screen,profiles=PROFILES):
     n=len(samples)
     if n<240: return {"status":"INSUFFICIENT_HISTORY","samples":n}
     a=n//2; b=3*n//4
-    dev=phase(samples[:a],PROFILES,screen)
-    passing=[p for p in PROFILES if eligible(dev[p[0]],10)]
+    dev=phase(samples[:a],profiles,screen)
+    passing=[p for p in profiles if eligible(dev[p[0]],10)]
     selected=max(passing,key=lambda p:dev[p[0]]["net_return_pct"],default=None)
     result=dict(status="NO_DEVELOPMENT_EDGE",samples=n,development=dev,selected=None,
         windows={"development":[samples[0][0],samples[a-1][0]],"validation":[samples[a][0],samples[b-1][0]],"holdout":[samples[b][0],samples[-1][0]]})
@@ -182,14 +220,20 @@ def self_test():
     step(s,p,100240000,{symbol:r(100)},"UP",{},gap=True)
     assert not s["position"] and not s["pending"]
     assert learn([],lambda h:None)["status"]=="INSUFFICIENT_HISTORY"
+    h=[(100000000+i*60000,{"ABC-EUR":dict(r(100 if i<12 else 101),quote_volume_24h=200000)}) for i in range(13)]
+    assert short_screen(h,"RANGE")["channel_break"][0]["symbol"]=="ABC-EUR"
+    assert not short_screen(h[:-2]+h[-1:],"RANGE")["channel_break"]
 
 def worker(screen):
     global RUNNING
     try:
         self_test()
-        data=learn(load_samples(),screen)
+        samples=load_samples()
+        data=learn(samples,screen)
+        data["short_horizon_study"]=learn(samples,screen,SHORT_PROFILES)
+        data["short_horizon_study"]["note"]="Independent EUR-only MA(3/12) crossover and 10-minute channel break hypotheses inspired by published research; fixed 5/10 minute exits, 0.6/1/2 percent targets. Same chronological gates, modeled costs, no evidence of real fills; one virtual position per profile. No orders."
         stamp=int(time.time()*1000)
-        data.update(mode="RESEARCH_ONLY",version=1,as_of_ms=stamp,
+        data.update(mode="RESEARCH_ONLY",version=2,as_of_ms=stamp,
             note="Historical minute quote replay, independent of live paper portfolios. Nine fixed profiles, chronological disjoint windows; no candle volume/order book or fill evidence. Repeated rolling windows are not independent. A candidate is not a live authorization. No orders.",
             thresholds={"development_trades":10,"validation_trades":5,"holdout_trades":5,"min_profit_factor":1.2,"max_drawdown_pct":3})
         conn=db()
@@ -198,7 +242,7 @@ def worker(screen):
                 conn.execute("INSERT INTO reports VALUES(?,?)",(stamp,json.dumps(data,allow_nan=False)))
                 conn.execute("DELETE FROM reports WHERE stamp NOT IN (SELECT stamp FROM reports ORDER BY stamp DESC LIMIT 30)")
         finally: conn.close()
-        print("YARVIS_LEARNING: REPLAY_PASS status="+data["status"]+" samples="+str(data["samples"]),flush=True)
+        print("YARVIS_LEARNING: REPLAY_PASS status="+data["status"]+" samples="+str(data["samples"])+" short_status="+data["short_horizon_study"]["status"],flush=True)
     except Exception as e:
         print("YARVIS_LEARNING: REPLAY_FAILED "+type(e).__name__,flush=True)
     finally:
