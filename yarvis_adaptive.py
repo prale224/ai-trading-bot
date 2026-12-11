@@ -239,6 +239,11 @@ def cycle(history):
             yarvis_scalp.advance(state,history[-1][0],history[-1][1],checks,regime,history)
             conn.execute("INSERT OR REPLACE INTO state(id,payload) VALUES(1,?)",(json.dumps(state,allow_nan=False),))
         yarvis_learning.maybe_start(screen)
+        # Aggregate paper diagnostics only; never credentials or account balances.
+        if state["cycles"]%5==0:
+            s=yarvis_scalp.report(state)
+            summary={k:{"closed":v["closed"],"wins":v["wins"],"open":v["open"],"net":v["net_realized_eur"],"hour":v["closed_last_hour"],"target_hits":v.get("recent_statistics",{}).get("target_hits"),"gaps":v["gap_trades"]} for k,v in s["portfolios"].items()}
+            print("YARVIS_SCALP_PAPER: "+json.dumps(summary,separators=(",",":")),flush=True)
         return state
     finally:
         conn.close()
