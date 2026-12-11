@@ -1,5 +1,6 @@
 """Research-only learning from archived public quotes; no account or order API."""
 import gzip
+import yarvis_ml_research
 import json
 import math
 import sqlite3
@@ -206,6 +207,7 @@ def report():
     return {"status":"NOT_RUN","mode":"RESEARCH_ONLY"}
 
 def self_test():
+    yarvis_ml_research.self_test()
     p=PROFILES[0]; s=portfolio()
     r=lambda price:dict(bid=price*.999,ask=price*1.001,mid=price,spread_bps=20)
     symbol="ABC-USD"; c={"early_momentum":[{"symbol":symbol,"spread_bps":20}]}
@@ -231,6 +233,7 @@ def worker(screen):
         samples=load_samples()
         data=learn(samples,screen)
         data["short_horizon_study"]=learn(samples,screen,SHORT_PROFILES)
+        data["ml_study"]=yarvis_ml_research.study(samples)
         data["short_horizon_study"]["note"]="Independent EUR-only MA(3/12) crossover and 10-minute channel break hypotheses inspired by published research; fixed 5/10 minute exits, 0.6/1/2 percent targets. Same chronological gates, modeled costs, no evidence of real fills; one virtual position per profile. No orders."
         stamp=int(time.time()*1000)
         data.update(mode="RESEARCH_ONLY",version=2,as_of_ms=stamp,
@@ -242,6 +245,7 @@ def worker(screen):
                 conn.execute("INSERT INTO reports VALUES(?,?)",(stamp,json.dumps(data,allow_nan=False)))
                 conn.execute("DELETE FROM reports WHERE stamp NOT IN (SELECT stamp FROM reports ORDER BY stamp DESC LIMIT 30)")
         finally: conn.close()
+        print("YARVIS_ML_STUDY: "+json.dumps(data["ml_study"],separators=(",",":")),flush=True)
         short=data["short_horizon_study"]
         compact={name:{k:m[k] for k in ("trades","net_return_pct","profit_factor","max_drawdown_pct","win_rate_pct")} for name,m in short.get("development",{}).items()}
         print("YARVIS_SHORT_STUDY: "+json.dumps({"status":short["status"],"samples":short["samples"],"development":compact,"selected":short.get("selected")},separators=(",",":")),flush=True)
