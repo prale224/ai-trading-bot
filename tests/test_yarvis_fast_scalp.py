@@ -69,3 +69,30 @@ def test_tape_replay_reads_actual_persisted_rows(tmp_path):
         assert tape.ingest(market,stamp+i*5000+100)
     rows = tape.replay_rows()
     assert [r["stamp"] for r in rows] == [stamp,stamp+5000,stamp+10000]
+
+
+def test_two_percent_target_is_not_two_euros():
+    rows = path()
+    r = replay(rows, "momentum", FORWARD_START_MS, rows[-1]["stamp"]+1, target=.02, hold_ms=60000)
+    assert r["closed"] == 0 and r["open_at_boundary"] == 1
+    rows.append(row(rows[-1]["stamp"]+5000, 103.1))
+    r = replay(rows, "momentum", FORWARD_START_MS, rows[-1]["stamp"]+1, target=.02, hold_ms=60000)
+    assert r["closed"] == 1 and r["target_hits"] == 1
+    assert r["net_eur"] >= .50
+    assert r["net_eur"] < 2
+    assert r["target_net_pct"] == 2
+
+
+def test_minute_scalper_has_independent_two_percent_arms():
+    import yarvis_scalp
+    state = {}
+    stamp = 6000000
+    symbol = "ABC-EUR"
+    q = {"bid": 99.9, "ask": 100.1, "spread_bps": 20}
+    proof = {symbol: {"ok": True, "book_ask": 100.1, "pattern_candle_ms": stamp-300000,
+                       "patterns": [{"pattern": "test", "direction": "BULLISH"}]}}
+    yarvis_scalp.advance(state, stamp, {symbol: q}, proof, "UP")
+    yarvis_scalp.advance(state, stamp+60000, {symbol: q}, {}, "UP")
+    p = state["scalp"]["portfolios"]["exit_percent2_100_5m"]
+    assert p["positions"][symbol]["target_eur"] == .50
+    assert yarvis_scalp.report(state)["portfolios"]["exit_percent2_100_5m"]["target_rule"] == "NET_2_PERCENT"

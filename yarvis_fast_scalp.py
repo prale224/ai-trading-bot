@@ -18,6 +18,7 @@ LOOKBACK_MS = 30000
 HOLD_MS = 60000
 TARGET, STOP = .005, .004
 PROFILES = ("momentum", "reclaim")
+PERCENT2_START_MS = int(datetime(2026, 12, 11, 20, 53, tzinfo=timezone.utc).timestamp() * 1000)
 
 
 def quote(value):
@@ -51,7 +52,7 @@ def signal(history, kind):
     return trough / first - 1 <= -.003 and last / trough - 1 >= .002 and last > prices[-2]
 
 
-def replay(rows, kind, begin_ms, end_ms):
+def replay(rows, kind, begin_ms, end_ms, target=TARGET, hold_ms=HOLD_MS):
     """One position at a time; signal then next eligible quote, never same tick."""
     hist = {}
     pending = pos = None
@@ -60,6 +61,7 @@ def replay(rows, kind, begin_ms, end_ms):
     pnl = gain = loss = peak = drawdown = 0.0
     last_exit = 0
     recent = []
+    targets = targets_last_hour = 0
     for row in rows:
         stamp = row["stamp"]
         if stamp < begin_ms or stamp >= end_ms or stamp <= last_stamp:
@@ -88,7 +90,7 @@ def replay(rows, kind, begin_ms, end_ms):
                 last_exit = stamp
             else:
                 r = net_return(ask, observed[sym][0])
-                reason = "TARGET" if r >= TARGET else "STOP" if r <= -STOP else "TIME" if stamp-opened >= HOLD_MS else None
+                reason = "TARGET" if r >= target else "STOP" if r <= -STOP else "TIME" if stamp-opened >= hold_ms else None
                 if reason:
                     value = NOTIONAL * r
                     pnl += value
@@ -100,6 +102,9 @@ def replay(rows, kind, begin_ms, end_ms):
                     drawdown = max(drawdown, peak-pnl)
                     recent.append(dict(symbol=sym, entry_ms=opened, exit_ms=stamp,
                                        net_eur=round(value, 6), reason=reason))
+                    if reason == "TARGET":
+                        targets += 1
+                        targets_last_hour += int(stamp >= end_ms - 3600000)
                     recent = recent[-10:]
                     pos = None
                     last_exit = stamp
@@ -122,7 +127,7 @@ def replay(rows, kind, begin_ms, end_ms):
     status = ("INSUFFICIENT_SAMPLE" if closed < 30 else
               "INCOMPLETE_COVERAGE" if incomplete > .05 * entries else
               "POSITIVE_OBSERVED_ONLY" if pnl > 0 else "NEGATIVE_OR_FLAT")
-    return dict(signals=signals, entries=entries, closed=closed, wins=wins,
+    return dict(target_net_pct=round(target*100, 6), max_hold_seconds=hold_ms//1000, target_hits=targets, target_hits_last_hour=targets_last_hour, target_hit_pct=round(100*targets/closed,2) if closed else None, signals=signals, entries=entries, closed=closed, wins=wins,
                 invalid_trades=invalid, open_at_boundary=int(pos is not None),
                 canceled_entries=canceled, net_eur=round(pnl, 6),
                 mean_eur=round(pnl/closed, 6) if closed else None,
@@ -134,11 +139,17 @@ def replay(rows, kind, begin_ms, end_ms):
 def report(rows, now_ms):
     rows = list(rows)
     start = rows[0]["stamp"] if rows else now_ms
-    historical = {p: replay(rows, p, start, FORWARD_START_MS) for p in PROFILES}
+    historical = {p: replay(rows, p, start, min(FORWARD_START_MS, now_ms+1)) for p in PROFILES}
     forward = {p: replay(rows, p, max(start, FORWARD_START_MS), now_ms+1) for p in PROFILES}
+    # Freeze the user-requested 2% arms separately; do not pool with prior data.
+    for p in PROFILES:
+        for seconds in (60, 300):
+            name=f"{p}_net2pct_{seconds}s"
+            historical[name]=replay(rows,p,start,min(PERCENT2_START_MS,now_ms+1),target=.02,hold_ms=seconds*1000)
+            forward[name]=replay(rows,p,max(start,PERCENT2_START_MS),now_ms+1,target=.02,hold_ms=seconds*1000)
     return dict(mode="PAPER_ONLY", version=VERSION, as_of_ms=now_ms,
-                archive_start_ms=start, forward_start_ms=FORWARD_START_MS,
+                archive_start_ms=start, forward_start_ms=FORWARD_START_MS, percent2_forward_start_ms=PERCENT2_START_MS,
                 samples=len(rows), notional_eur=NOTIONAL, per_side_fee=FEE,
                 per_side_slippage=SLIPPAGE, cash_baseline_eur=0,
                 historical_replay=historical, forward=forward,
-                note="Rolling retained quote archive, not actual fills. Fixed 30s signal, next quote entry, 60s max hold, modeled 0.5% net target/0.4% stop. Gap/vanished quotes invalidate the trade; net excludes invalid/open trades, never qualifies if coverage is poor. Historical data and post-freeze observations are distinct. No orders." )
+                note="Rolling retained quote archive, not actual fills. Fixed 30s signal, next quote entry, 0.5% reference target (60s), alongside 2% net targets (60s/300s), modeled 0.4% stop. Gap/vanished quotes invalidate the trade; net excludes invalid/open trades, never qualifies if coverage is poor. Historical data and post-freeze observations are distinct. No orders." )
