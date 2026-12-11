@@ -3,6 +3,7 @@ import math
 import hmac
 import yarvis_adaptive
 import yarvis_fast_quotes
+import yarvis_fast_scalp
 import os
 from yarvis_archive import register_archive, publish, relay, load_momentum, save_momentum
 from yarvis_research import shortlist, assess, self_test as research_self_test, STABLE, PROTECTED
@@ -648,6 +649,8 @@ def register_lab(app, require_token, get, ReadError):
             print("YARVIS_MOMENTUM_ARCHIVE: RESTORE_RETRY",flush=True)
             time.sleep(60)
         tape=None
+        fast_scalp_report=None
+        fast_scalp_last=0
         try:
             yarvis_fast_quotes.self_test()
             tape=yarvis_fast_quotes.Tape()
@@ -712,6 +715,16 @@ def register_lab(app, require_token, get, ReadError):
                         else:tape.fail(quick.get("reason","DATA_UNAVAILABLE"))
                     fast_report={**tape.summary(),"status":"COLLECTING" if tape.last and time.time()*1000-tape.last<=15000 else "NO_FRESH_DATA"}
                     print("YARVIS_FAST_QUOTES: "+__import__("json").dumps(fast_report,separators=(",",":")),flush=True)
+                    if fast_scalp_report is None or time.monotonic()-fast_scalp_last>=300:
+                        try:
+                            fast_scalp_report=yarvis_fast_scalp.report(tape.replay_rows(),int(time.time()*1000))
+                            fast_scalp_last=time.monotonic()
+                            print("YARVIS_FAST_SCALP: "+__import__("json").dumps(fast_scalp_report,separators=(",",":"),allow_nan=False),flush=True)
+                        except Exception as exc:
+                            fast_scalp_report={"mode":"PAPER_ONLY","status":"REPLAY_FAILED"}
+                            print("YARVIS_FAST_SCALP: REPLAY_FAILED "+type(exc).__name__,flush=True)
+                    fast_report["fast_scalp"]=fast_scalp_report
+
                 except Exception as exc:
                     fast_report={"mode":"RESEARCH_ONLY","status":"COLLECTION_FAILED","error":type(exc).__name__}
                     print("YARVIS_FAST_QUOTES: COLLECTION_FAILED "+type(exc).__name__,flush=True)
@@ -865,6 +878,8 @@ const scalpButton=document.querySelector('[data-kind="momentum"]'),autoScalp=doc
 function stopAuto(){if(scalpTimer!==null)clearInterval(scalpTimer);scalpTimer=null;autoScalp.textContent="Automatsko osvežavanje: ISKLJUČENO"}
 autoScalp.onclick=()=>{if(scalpTimer!==null){stopAuto();return}if(!token.value.trim()){status.textContent="Prvo unesi pristupni token";return}autoScalp.textContent="Automatsko osvežavanje: UKLJUČENO";scalpButton.click();scalpTimer=setInterval(()=>{if(!token.value.trim()){stopAuto();return}if(!scalpButton.disabled)scalpButton.click()},60000)};
 function scalpView(d){
+ const fast=d.fast_quotes?.fast_scalp;
+ if(fast){const title=document.createElement("h2");title.textContent="5-sekundni PAPER test · istorijski i budući odvojeno";output.append(title);const results=[];for(const cohort of ["historical_replay","forward"]){for(const [name,v] of Object.entries(fast[cohort]||{}))results.push({cohort,name,...v})}table(results,["cohort","name","closed","wins","net_eur","invalid_trades","status"]);}
  const s=d.adaptive?.scalp_research;
  if(!s){const p=document.createElement("p");p.textContent="Scalp rezultati još nisu dostupni.";output.append(p);return}
  const p=document.createElement("p");p.textContent="PAPER ONLY · Virtuelni cilj +2 EUR · Poslednji podatak: "+(s.as_of_ms?new Date(s.as_of_ms).toLocaleString():"nema");output.append(p);

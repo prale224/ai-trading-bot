@@ -94,6 +94,12 @@ class Tape:
                     gap_samples_last_hour=sum(r["gap"] for r in rows),median_interval_seconds=round(intervals[len(intervals)//2]/1000,2) if intervals else None,
                     attempts_session=self.attempts,rejections_session=self.errors.copy(),target_interval_seconds=INTERVAL,
                     note="Public bid/ask snapshots only; not trades, candles, order depth or executable fills. Watchlist selected prospectively by liquidity every 15 minutes. Minute collector takes priority.")
+    def replay_rows(self):
+        """Read a bounded chronological slice of the retained public quote tape."""
+        with sqlite3.connect(self.path, timeout=5) as conn:
+            rows=conn.execute("SELECT payload FROM quotes ORDER BY stamp DESC LIMIT 20000").fetchall()
+        return [json.loads(row[0]) for row in reversed(rows)]
+
     def maybe_log(self):
         now=time.monotonic()
         if now-self.last_log>=60:
