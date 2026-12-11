@@ -357,7 +357,7 @@ class EarlyMomentumHunter:
         import copy
         # Do not claim a positive edge: these are forward observations, not live fills.
         complete=[e for e in self.events if e["complete"] and not e["coverage_gap"]]
-        return copy.deepcopy({"version":2,"mode":"RESEARCH_ONLY","status":self.status,"archive_status":self.archive_status,"saved_samples":self.saved_samples,"restored_samples":self.restored_samples,"as_of_ms":self.last_stamp,"error":self.error,"market_pairs_observed":self.coverage,"samples":len(self.history),"candidates":self.latest,"events":self.events,"summary":{"events":len(self.events),"complete_without_detected_gaps":len(complete),"observed_10pct_net_peak":sum(e["max_observed_net_pct"]>=10 for e in complete)},"note":"Minute sampled ticker quotes, EUR/USD pairs only; deduplicated base assets. No volume acceleration or book depth confirmation yet. Hypothetical entry at ask and exit at bid, assumed fees/slippage; no actual orders. 24h forward tracking; gaps invalidate complete cohort. Minute snapshots and event checkpoints are saved to the existing persistent archive when available; restore does not invent missing observations. Free sleep still interrupts live monitoring; continuous window resets after gaps. Max 500 saved signal events; no further recording once full."})
+        return copy.deepcopy({"version":2,"mode":"RESEARCH_ONLY","status":self.status,"archive_status":self.archive_status,"saved_samples":self.saved_samples,"restored_samples":self.restored_samples,"as_of_ms":self.last_stamp,"error":self.error,"market_pairs_observed":self.coverage,"samples":len(self.history),"candidates":self.latest,"events":self.events,"summary":{"events":len(self.events),"complete_without_detected_gaps":len(complete),"observed_10pct_net_peak":sum(e["max_observed_net_pct"]>=10 for e in complete),"ongoing_without_detected_gaps":sum(not e["complete"] and not e["coverage_gap"] for e in self.events),"ongoing_observed_10pct_net_peak":sum(not e["complete"] and not e["coverage_gap"] and e["max_observed_net_pct"]>=10 for e in self.events),"tp10_target_observed_without_detected_gaps":sum(not e["coverage_gap"] and e.get("exits",{}).get("tp10",{}).get("reason")=="TARGET" for e in self.events)},"note":"Minute sampled ticker quotes, EUR/USD pairs only; deduplicated base assets. No volume acceleration or book depth confirmation yet. Hypothetical entry at ask and exit at bid, assumed fees/slippage; no actual orders. 24h forward tracking; gaps invalidate complete cohort. Minute snapshots and event checkpoints are saved to the existing persistent archive when available; restore does not invent missing observations. Free sleep still interrupts live monitoring; continuous window resets after gaps. Max 500 saved signal events; no further recording once full."})
 
 def momentum_self_test():
     hunter=EarlyMomentumHunter()
@@ -370,6 +370,9 @@ def momentum_self_test():
     assert hunter.status=="OBSERVING" and len(hunter.events)==1 and hunter.events[0]["symbol"]=="ABC-USD"
     hunter.observe(market(16,109))
     assert hunter.events[0]["exits"]["tp3"]["reason"]=="TARGET"
+    hunter.observe(market(17,118))
+    assert hunter.report()["summary"]["ongoing_observed_10pct_net_peak"]==1
+    assert hunter.report()["summary"]["observed_10pct_net_peak"]==0
     hunter.observe(market(20,110))
     assert hunter.events[0]["coverage_gap"] and hunter.status=="WARMUP"
     restored=EarlyMomentumHunter()
