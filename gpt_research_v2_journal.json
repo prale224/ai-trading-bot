@@ -1,0 +1,30 @@
+{
+  "version": 2,
+  "mode": "RESEARCH_ONLY",
+  "protocol": {
+    "source": "YARVIS_PUBLIC_RESEARCH public EEA quotes",
+    "scope": "All available eligible nonprotected EUR pairs; exclude XRP/XPR and stablecoins. No orders, funds, leverage, private keys, paid services or deployment.",
+    "families": [
+      "momentum",
+      "mean_reversion",
+      "breakout",
+      "micro_scalp",
+      "relative_strength",
+      "synthetic_short",
+      "arbitrage_observation"
+    ],
+    "horizons_minutes": [
+      5,
+      15,
+      30,
+      60
+    ],
+    "decision": "At most one precommitted candidate per family per run, with fixed horizon, timestamped evidence, expected net range and invalidation; otherwise ABSTAIN. Report all candidates, no cherry picking. Arbitrage only with synchronized independently verified quotes and all costs; otherwise unavailable.",
+    "entry": "First matching quote strictly after original forecast commit within 10 minutes; for 5/15 minute horizons require entry within 2 minutes, otherwise INVALID.",
+    "exit": "First matching quote at or after entry plus fixed horizon; tolerance 2 minutes for 5/15, 10 minutes otherwise. No interpolations. Verify pagination and continuity; missing data INVALID.",
+    "returns": "LONG: bid_exit*(1-0.0014)/(ask_entry*(1+0.0014))-1. Synthetic SHORT unlevered directional quote metric: (bid_entry*(1-0.0014)-ask_exit*(1+0.0014))/bid_entry; not executable spot short or profit. No borrowing or leverage.",
+    "baseline": "Cash and most liquid eligible pair LONG, same horizon and timing; separate metrics by family and horizon; report sample size, mean net, median, win rate, invalid count and abstentions. No profitability claim without independent forward evidence.",
+    "integrity": "Append-only separate forecast, original commit SHA/time via fetch_commit, and outcome records; use current blob SHA on update. Snapshot <=6 minutes at commit, shorter horizons require <=2 minutes. No lookahead. Do not modify v1 journal or strategies. Do not deploy."
+  },
+  "records": []
+}
