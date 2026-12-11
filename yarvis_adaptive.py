@@ -14,6 +14,7 @@ INITIAL=100.0
 FEE=.0009
 SLIPPAGE=.0005
 NAMES=("early_momentum","relative_strength","recovery","range_reversal")
+REENTRY="early_momentum_reentry_confirmed"
 RULES={"early_momentum":(.03,.015,120),"relative_strength":(.015,.008,90),"recovery":(.02,.012,120),"range_reversal":(.008,.006,60)}
 def portfolio():
     return {"cash":INITIAL,"open":{},"pending":None,"trades":0,"wins":0,"net":0.0,"peak":INITIAL,"drawdown":0.0,"gaps":0,"day":"","day_start":INITIAL,"recent":[],"regimes":{},"rejections":{}}
@@ -99,6 +100,17 @@ def screen(history):
             found[k].append({"symbol":symbol,"score":round(score,6),"change_pct":round(change*100,3),"relative_pct":round(rel*100,3),"spread_bps":spread,"minute_volatility":median([abs(pct(b,a)) for a,b in zip(ps,ps[1:])])})
     return regime,{k:sorted(v,key=lambda x:(-x["score"],x["spread_bps"]))[:10] for k,v in found.items()},count
 
+def reentry_status(s,symbol,stamp,ask):
+    """Return NORMAL, REENTRY or BLOCKED; one retry per stopped trade."""
+    base=symbol.split("-")[0]
+    last=next((x for x in reversed(s["recent"]) if x["symbol"].split("-")[0]==base),None)
+    if not last or stamp-last["exit_ms"]>=1800000: return "NORMAL"
+    if (stamp-last["exit_ms"]>=300000 and last["symbol"]==symbol
+            and last["reason"]=="STOP" and not last.get("reentry")
+            and (last.get("entry_ask") or 0)>0 and ask>=last["entry_ask"]):
+        return "REENTRY"
+    return "BLOCKED"
+
 def advance(state,history,checks=None):
     stamp,now=history[-1]
     if stamp<=state["stamp"]: return
@@ -108,7 +120,7 @@ def advance(state,history,checks=None):
     day=time.strftime("%Y-%m-%d",time.gmtime(stamp/1000))
     for name,s in state["strategies"].items():
         verified=name.endswith("_confirmed")
-        base_name=name.removesuffix("_confirmed")
+        base_name="early_momentum" if name==REENTRY else name.removesuffix("_confirmed")
         target,stop,minutes=RULES[base_name]
         for symbol,p in list(s["open"].items()):
             r=now.get(symbol)
@@ -129,7 +141,7 @@ def advance(state,history,checks=None):
             s["gaps"]+=int(p["gap"])
             bucket=s["regimes"].setdefault(p["regime"],{"trades":0,"net":0.0,"gaps":0})
             bucket["trades"]+=1; bucket["net"]+=pnl; bucket["gaps"]+=int(p["gap"])
-            s["recent"]=(s["recent"]+[{"symbol":symbol,"entry_ms":p["stamp"],"exit_ms":stamp,"net":round(pnl,6),"reason":reason,"regime":p["regime"]}])[-100:]
+            s["recent"]=(s["recent"]+[{"symbol":symbol,"entry_ms":p["stamp"],"exit_ms":stamp,"net":round(pnl,6),"reason":reason,"regime":p["regime"],"entry_ask":p.get("entry_ask"),"reentry":p.get("reentry",False)}])[-100:]
             del s["open"][symbol]
         equity=s["cash"]+sum(p["units"]*now[k]["bid"]*(1-FEE-SLIPPAGE) if k in now else p["cost"] for k,p in s["open"].items())
         s["peak"]=max(s["peak"],equity)
@@ -145,13 +157,18 @@ def advance(state,history,checks=None):
                 amount=min(s["cash"],equity*.1)
                 if amount>=5:
                     s["cash"]-=amount
-                    s["open"][symbol]={"cost":amount,"units":amount/(r["ask"]*(1+FEE+SLIPPAGE)),"stamp":stamp,"regime":pending["regime"],"gap":False,"target":pending.get("target",target),"stop":pending.get("stop",stop)}
-        if not blocked and len(s["open"])<3:
+                    s["open"][symbol]={"cost":amount,"units":amount/(r["ask"]*(1+FEE+SLIPPAGE)),"stamp":stamp,"regime":pending["regime"],"gap":False,"target":pending.get("target",target),"stop":pending.get("stop",stop),"entry_ask":r["ask"],"reentry":pending.get("reentry",False)}
+        if not blocked and not gap and len(s["open"])<3:
             held={k.split("-")[0] for k in s["open"]}
             for c in found.get(base_name,[]):
                 symbol=c["symbol"]
                 if symbol.split("-")[0] in held: continue
-                if any(x["symbol"].split("-")[0]==symbol.split("-")[0] and stamp-x["exit_ms"]<1800000 for x in s["recent"]): continue
+                retry=False
+                if name==REENTRY:
+                    status=reentry_status(s,symbol,stamp,now[symbol]["ask"])
+                    if status=="BLOCKED": continue
+                    retry=status=="REENTRY"
+                elif any(x["symbol"].split("-")[0]==symbol.split("-")[0] and stamp-x["exit_ms"]<1800000 for x in s["recent"]): continue
                 if verified:
                     proof=(checks or {}).get(symbol,{})
                     if not proof.get("ok") or c["spread_bps"]>30 or abs(proof.get("book_ask",0)/now[symbol]["ask"]-1)>.003:
@@ -160,7 +177,7 @@ def advance(state,history,checks=None):
                         continue
                     dstop=max(.009,min(.025,4*c["minute_volatility"]))
                     dtarget=max(2*dstop,target)
-                    s["pending"]={"symbol":symbol,"stamp":stamp,"ask":now[symbol]["ask"],"regime":regime,"stop":dstop,"target":dtarget}
+                    s["pending"]={"symbol":symbol,"stamp":stamp,"ask":now[symbol]["ask"],"regime":regime,"stop":dstop,"target":dtarget,"reentry":retry}
                 else:
                     s["pending"]={"symbol":symbol,"stamp":stamp,"ask":now[symbol]["ask"],"regime":regime}
                 break
@@ -175,9 +192,13 @@ def cycle(history):
     regime,found,_=screen(history)
     # At most two distinct candidates per minute; no private credentials.
     selected=[]
-    for k in NAMES:
-        for c in found.get(k,[])[:1]:
-            if c["spread_bps"]<=30 and c["symbol"] not in selected: selected.append(c["symbol"])
+    # Rotate priority, and do not let an ineligible top candidate hide the next one.
+    offset=(history[-1][0]//60000)%len(NAMES)
+    for k in NAMES[offset:]+NAMES[:offset]:
+        for c in found.get(k,[]):
+            if c["spread_bps"]<=30 and c["symbol"] not in selected:
+                selected.append(c["symbol"])
+                break
     checks={}
     if selected: time.sleep(1.05)
     for symbol in selected[:2]:
@@ -194,6 +215,7 @@ def cycle(history):
             state=json.loads(row[0]) if row else fresh()
             for name in NAMES:
                 state["strategies"].setdefault(name+"_confirmed",portfolio())
+            state["strategies"].setdefault(REENTRY,portfolio())
             advance(state,history,checks)
             conn.execute("INSERT OR REPLACE INTO state(id,payload) VALUES(1,?)",(json.dumps(state,allow_nan=False),))
         return state
@@ -208,9 +230,9 @@ def report():
     finally: conn.close()
     ranking=[]
     for name,v in s["strategies"].items():
-        ranking.append({"strategy":name,"closed_trades":v["trades"],"net_pnl_virtual":round(v["net"],6),"win_rate_pct":round(100*v["wins"]/v["trades"],2) if v["trades"] else None,"max_drawdown_pct":round(v["drawdown"]*100,3),"gap_trades":v["gaps"],"open_count":len(v["open"]),"regimes":v["regimes"],"recent":v["recent"][-10:],"qualification":"RESEARCH_ONLY","rejections":v.get("rejections",{}),"variant":"CONFIRMED" if name.endswith("_confirmed") else "BASELINE"})
+        ranking.append({"strategy":name,"closed_trades":v["trades"],"net_pnl_virtual":round(v["net"],6),"win_rate_pct":round(100*v["wins"]/v["trades"],2) if v["trades"] else None,"max_drawdown_pct":round(v["drawdown"]*100,3),"gap_trades":v["gaps"],"open_count":len(v["open"]),"regimes":v["regimes"],"recent":v["recent"][-10:],"qualification":"RESEARCH_ONLY","rejections":v.get("rejections",{}),"variant":"REENTRY_EXPERIMENT" if name==REENTRY else "CONFIRMED" if name.endswith("_confirmed") else "BASELINE"})
     age=round((time.time()*1000-s["stamp"])/1000,1) if s["stamp"] else None
-    return {"mode":"PAPER_ONLY","version":2,"as_of_ms":s["stamp"],"age_seconds":age,"status":"STALE" if age is not None and age>150 else s["regime"],"cycles":s["cycles"],"eligible_pairs":s["scanned"],"starting_virtual_units_per_strategy":INITIAL,"ranking":sorted(ranking,key=lambda x:-x["net_pnl_virtual"]),"confirmations":s.get("confirmations",{}) if age is not None and age<=150 else {},"candidates":s["candidates"] if age is not None and age<=150 else {},"note":"Independent virtual portfolios. Net realized P/L in normalized quote units, not euros or actual funds. Next snapshot entries, bid/ask and assumed fees/slippage, no depth/fill validation; gap exits are flagged. Ranking is descriptive, not evidence of profitability. Confirmed variants require closed 5-minute volume and fresh regional order-book checks, use adaptive stops and trailing exits; baseline results retained. No live orders."}
+    return {"mode":"PAPER_ONLY","version":3,"as_of_ms":s["stamp"],"age_seconds":age,"status":"STALE" if age is not None and age>150 else s["regime"],"cycles":s["cycles"],"eligible_pairs":s["scanned"],"starting_virtual_units_per_strategy":INITIAL,"ranking":sorted(ranking,key=lambda x:-x["net_pnl_virtual"]),"confirmations":s.get("confirmations",{}) if age is not None and age<=150 else {},"candidates":s["candidates"] if age is not None and age<=150 else {},"note":"Independent virtual portfolios. Net realized P/L in normalized quote units, not euros or actual funds. Next snapshot entries, bid/ask and assumed fees/slippage, no depth/fill validation; gap exits are flagged. Ranking is descriptive, not evidence of profitability. Confirmed variants require closed 5-minute volume and fresh regional order-book checks, use adaptive stops and trailing exits; baseline results retained. Reentry experiment permits one confirmed reclaim after a stop within 5–30 minutes. Confirmation selection rotates; results before and after the change are not directly comparable. No live orders."}
 
 def self_test():
     from collections import deque
@@ -247,3 +269,14 @@ def self_test():
     advance(s,h,{})
     assert a["trades"]==1 and a["net"]>0
 
+
+    # A stopped trade may be retried once, only after price reclaim and a cooldown.
+    p=portfolio()
+    p["recent"]=[{"symbol":"ABC-USD","exit_ms":1000000,"reason":"STOP","entry_ask":100,"reentry":False}]
+    assert reentry_status(p,"ABC-USD",1299999,101)=="BLOCKED"
+    assert reentry_status(p,"ABC-USD",1300000,99)=="BLOCKED"
+    assert reentry_status(p,"ABC-USD",1300000,101)=="REENTRY"
+    assert reentry_status(p,"ABC-EUR",1300000,101)=="BLOCKED"
+    p["recent"][-1]["reentry"]=True
+    assert reentry_status(p,"ABC-USD",1300000,101)=="BLOCKED"
+    assert reentry_status(p,"ABC-USD",2800000,101)=="NORMAL"
