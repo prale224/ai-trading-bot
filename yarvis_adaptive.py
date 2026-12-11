@@ -194,6 +194,31 @@ def db():
     conn.execute("CREATE TABLE IF NOT EXISTS state (id INTEGER PRIMARY KEY CHECK(id=1), payload TEXT NOT NULL)")
     return conn
 
+def public_research_snapshot(history,regime):
+    """Bounded public quotes for independent timestamped forecast research."""
+    history=list(history)
+    stamp,now=history[-1]
+    old={}
+    for minutes in (1,5,15):
+        target=stamp-minutes*60000
+        earlier=[(t,m) for t,m in history[:-1] if abs(t-target)<=30000]
+        if earlier:old[minutes]=min(earlier,key=lambda p:abs(p[0]-target))[1]
+    rows=[]
+    for symbol,r in now.items():
+        if not symbol.endswith("-EUR") or symbol.split("-")[0] in STABLE|PROTECTED|{"XRP","XPR"}:continue
+        if r.get("excluded_from_strategy") or r.get("volume_estimated"):continue
+        try:
+            bid,ask,mid,spread,volume=(r[k] for k in ("bid","ask","mid","spread_bps","quote_volume_24h"))
+            if not all(math.isfinite(x) for x in (bid,ask,mid,spread,volume)) or not 0<bid<=ask or mid<=0 or not 0<=spread<=30 or volume<100000:continue
+        except (TypeError,KeyError):continue
+        item=dict(symbol=symbol,bid=bid,ask=ask,spread_bps=spread,quote_volume_24h=volume)
+        for minutes in (1,5,15):
+            prev=old.get(minutes,{}).get(symbol,{}).get("mid")
+            item["ret_"+str(minutes)+"m_pct"]=round(100*(mid/prev-1),5) if isinstance(prev,(int,float)) and math.isfinite(prev) and prev>0 else None
+        rows.append(item)
+    rows.sort(key=lambda r:(-r["quote_volume_24h"],r["symbol"]))
+    return dict(mode="RESEARCH_ONLY",source="REVOLUT_PUBLIC_EEA",as_of_ms=stamp,regime=regime,eligible_count=len(rows),quotes=rows[:40])
+
 def cycle(history):
     regime,found,_=screen(history)
     # At most two distinct candidates per minute; no private credentials.
@@ -248,6 +273,7 @@ def cycle(history):
             print("YARVIS_SCALP_PAPER: "+json.dumps(summary,separators=(",",":")),flush=True)
             audit=yarvis_opportunity.report(state)
             print("YARVIS_OPPORTUNITY: "+json.dumps({k:v for k,v in audit.items() if k not in {"recent","note"}},separators=(",",":")),flush=True)
+            print("YARVIS_PUBLIC_RESEARCH: "+json.dumps(public_research_snapshot(history,regime),separators=(",",":"),allow_nan=False),flush=True)
         return state
     finally:
         conn.close()
@@ -269,6 +295,9 @@ def self_test():
     yarvis_patterns.self_test()
     yarvis_scalp.self_test()
     yarvis_opportunity.self_test()
+    r=dict(bid=100.,ask=100.1,mid=100.05,spread_bps=10.,quote_volume_24h=200000.)
+    sample=public_research_snapshot([(100000000,{"ABC-EUR":r,"XRP-EUR":r})],"RANGE")
+    assert sample["eligible_count"]==1 and sample["quotes"][0]["ret_5m_pct"] is None and sample["quotes"][0]["symbol"]=="ABC-EUR"
     from collections import deque
     h=deque(maxlen=32); s=fresh()
     def row(p):
