@@ -211,6 +211,12 @@ def cycle(history):
         for k in pool[start:]+pool[:start]:
             if len(selected)>=2:break
             if k not in selected:selected.append(k)
+    # Reserve one of the two existing request slots for rotating eligible EUR pairs.
+    eur_pool=[k for k in pool if k.endswith("-EUR")]
+    if eur_pool:
+        preferred=eur_pool[(history[-1][0]//60000)%len(eur_pool)]
+        if preferred not in selected[:2]:
+            selected=[preferred]+selected[:1]
     checks={}
     if selected: time.sleep(1.05)
     for symbol in selected[:2]:
@@ -230,7 +236,7 @@ def cycle(history):
             state["strategies"].setdefault(REENTRY,portfolio())
             advance(state,history,checks)
             yarvis_patterns.advance(state,history[-1][0],history[-1][1],checks,regime)
-            yarvis_scalp.advance(state,history[-1][0],history[-1][1],checks,regime)
+            yarvis_scalp.advance(state,history[-1][0],history[-1][1],checks,regime,history)
             conn.execute("INSERT OR REPLACE INTO state(id,payload) VALUES(1,?)",(json.dumps(state,allow_nan=False),))
         yarvis_learning.maybe_start(screen)
         return state
@@ -247,7 +253,7 @@ def report():
     for name,v in s["strategies"].items():
         ranking.append({"strategy":name,"closed_trades":v["trades"],"net_pnl_virtual":round(v["net"],6),"win_rate_pct":round(100*v["wins"]/v["trades"],2) if v["trades"] else None,"max_drawdown_pct":round(v["drawdown"]*100,3),"gap_trades":v["gaps"],"open_count":len(v["open"]),"regimes":v["regimes"],"recent":v["recent"][-10:],"qualification":"RESEARCH_ONLY","rejections":v.get("rejections",{}),"variant":"REENTRY_EXPERIMENT" if name==REENTRY else "CONFIRMED" if name.endswith("_confirmed") else "BASELINE"})
     age=round((time.time()*1000-s["stamp"])/1000,1) if s["stamp"] else None
-    return {"mode":"PAPER_ONLY","version":6,"scalp_research":yarvis_scalp.report(s),"pattern_research":yarvis_patterns.report(s),"learning":yarvis_learning.report(),"as_of_ms":s["stamp"],"age_seconds":age,"status":"STALE" if age is not None and age>150 else s["regime"],"cycles":s["cycles"],"eligible_pairs":s["scanned"],"starting_virtual_units_per_strategy":INITIAL,"ranking":sorted(ranking,key=lambda x:-x["net_pnl_virtual"]),"confirmations":s.get("confirmations",{}) if age is not None and age<=150 else {},"candidates":s["candidates"] if age is not None and age<=150 else {},"note":"Independent virtual portfolios. Net realized P/L in normalized quote units, not euros or actual funds. Next snapshot entries, bid/ask and assumed fees/slippage, no depth/fill validation; gap exits are flagged. Ranking is descriptive, not evidence of profitability. Confirmed variants require closed 5-minute volume and fresh regional order-book checks, use adaptive stops and trailing exits; baseline results retained. Reentry experiment permits one confirmed reclaim after a stop within 5–30 minutes. Confirmation selection rotates; results before and after the change are not directly comparable. No live orders."}
+    return {"mode":"PAPER_ONLY","version":7,"scalp_research":yarvis_scalp.report(s),"pattern_research":yarvis_patterns.report(s),"learning":yarvis_learning.report(),"as_of_ms":s["stamp"],"age_seconds":age,"status":"STALE" if age is not None and age>150 else s["regime"],"cycles":s["cycles"],"eligible_pairs":s["scanned"],"starting_virtual_units_per_strategy":INITIAL,"ranking":sorted(ranking,key=lambda x:-x["net_pnl_virtual"]),"confirmations":s.get("confirmations",{}) if age is not None and age<=150 else {},"candidates":s["candidates"] if age is not None and age<=150 else {},"note":"Independent virtual portfolios. Net realized P/L in normalized quote units, not euros or actual funds. Next snapshot entries, bid/ask and assumed fees/slippage, no depth/fill validation; gap exits are flagged. Ranking is descriptive, not evidence of profitability. Confirmed variants require closed 5-minute volume and fresh regional order-book checks, use adaptive stops and trailing exits; baseline results retained. Reentry experiment permits one confirmed reclaim after a stop within 5–30 minutes. Confirmation selection rotates; results before and after the change are not directly comparable. No live orders."}
 
 def self_test():
     yarvis_learning.self_test()
