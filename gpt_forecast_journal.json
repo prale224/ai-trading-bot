@@ -146,6 +146,15 @@
         }
       ],
       "status": "PENDING"
+    },
+    {
+      "type": "forecast_commit",
+      "forecast_id": "gpt-20261211-192836Z",
+      "commit_sha": "652515ac5775e4b3121954b8330e5198bcccb7d1",
+      "commit_timestamp": "2026-12-11T19:29:03Z",
+      "timestamp_source": "fetch_commit",
+      "snapshot_age_at_commit_seconds": 166.427,
+      "commit_url": "https://github.com/prale224/ai-trading-bot/commit/652515ac5775e4b3121954b8330e5198bcccb7d1"
     }
   ]
 }
