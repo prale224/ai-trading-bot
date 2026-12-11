@@ -11,5 +11,50 @@
     "baseline": "Cash zero return and same-time most-liquid eligible nonprotected EUR pair, same entry/exit windows and costs.",
     "evaluation": "Append separate result record. Missing or stale quotes invalidate result. Abstentions recorded and not counted as trades. No user funds, no account access, no orders."
   },
-  "records": []
+  "records": [
+    {
+      "type": "forecast",
+      "id": "gpt-20261211-182230Z",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-11T18:22:30Z",
+      "forecast_time_basis": "original GitHub commit timestamp to be fetched and appended separately",
+      "horizon_minutes": 60,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "snapshot_at": "2026-12-11T18:19:37.643Z",
+      "snapshot_log_at": "2026-12-11T18:19:41.676528783Z",
+      "snapshot_log_id": "f9fc68f0-91cc-4b87-97e9-c0c3ee8c572c",
+      "snapshot_age_seconds": 172.357,
+      "regime": "RANGE",
+      "eligible_count": 8,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_selection": "highest reported 24h quote volume among eligible snapshot pairs",
+      "baseline_reference": {
+        "bid": 43404.1,
+        "ask": 43428.21,
+        "quote_volume_24h": 6487373.18,
+        "spread_bps": 5.55
+      },
+      "cash_baseline_pct": 0,
+      "fee_per_side_pct": 0.14,
+      "rationale": "All eight eligible pairs have negative 15m returns; seven have negative 5m returns. PEPE alone positive 5m (+0.14718%) but negative 15m (-0.37122%) and spread 20.78 bps; modeled round-trip friction about 0.49%. No demonstrated positive edge. Timestamped market reporting describes risk-off context after Fed tightening; not a causal 60m signal.",
+      "invalidation": "No retroactive decision change. Baseline INVALID if commit timestamp, matching quotes or continuity cannot be confirmed under protocol. A later recovery is a new hypothesis only.",
+      "references": [
+        {
+          "url": "https://www.coindesk.com/markets/2026/12/11/bitcoin-drops-nearly-5-to-usd46-700-as-ai-fears-hammer-asian-tech-stocks",
+          "published_at": "2026-12-11T05:50:00Z"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-11T18:19:41.676528783Z"
+        }
+      ],
+      "status": "PENDING"
+    }
+  ]
 }
