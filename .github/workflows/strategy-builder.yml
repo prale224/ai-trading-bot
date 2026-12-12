@@ -1,0 +1,20 @@
+name: YARVIS Strategy Builder
+on:
+  push:
+    branches: [paper-trading-integration]
+    paths:
+      - 'tools/strategy_builder.py'
+      - '.github/workflows/strategy-builder.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  research-self-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m tools.strategy_builder --self-test
