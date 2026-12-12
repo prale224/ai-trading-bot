@@ -1,4 +1,5 @@
 """YARVIS Strategy Builder v1 — offline PAPER research, no order execution.
+python -m tools.strategy_builder --symbol ETH-EUR --capital 100
 python -m tools.strategy_builder --csv candles.csv --capital 100
 python -m tools.strategy_builder --self-test
 CSV: timestamp (UTC ISO8601),open,high,low,close,volume. Closed 15m candles only.
@@ -8,6 +9,10 @@ import argparse
 import csv
 import json
 import math
+import re
+import time
+from urllib.request import urlopen
+from urllib.parse import urlencode
 from datetime import datetime, timezone, timedelta
 from statistics import mean
 
@@ -51,6 +56,36 @@ def load_csv(path):
             if rows and t-rows[-1][0] != STEP:
                 raise ValueError("Missing or duplicated candle")
             rows.append((t,o,h,l,c,v))
+    return rows
+
+def load_revolut(symbol):
+    """Public GET only. Reject incomplete or conflicting data, no synthetic fill."""
+    if not re.fullmatch(r"[A-Z0-9]{2,20}-EUR",symbol):
+        raise ValueError("Use an EUR spot symbol, e.g. ETH-EUR")
+    end = int(time.time()*1000)//900000*900000
+    start = end-(WARM+90*96)*900000
+    rows = []
+    for a in range(start,end,7*96*900000):
+        b = min(end,a+7*96*900000)
+        query = urlencode(dict(interval=15,region="EEA",since=a,until=b-1))
+        with urlopen(f"https://revx.revolut.com/api/1.0/public/candles/{symbol}?{query}",timeout=25) as response:
+            payload = json.load(response)
+        if payload["metadata"]["region"] != "EEA":
+            raise ValueError("Unexpected region")
+        page = {}
+        for x in payload["data"]:
+            ts = int(x["start"])
+            values = tuple(float(x[k]) for k in ("open","high","low","close","volume"))
+            o,h,l,c,v = values
+            if not all(map(math.isfinite,values)) or not 0<l<=min(o,c)<=max(o,c)<=h or v<0:
+                raise ValueError("Invalid public candle")
+            if ts in page and page[ts] != values:
+                raise ValueError("Conflicting candle")
+            page[ts] = values
+        if sorted(page) != list(range(a,b,900000)):
+            raise ValueError(f"{symbol}: missing or unexpected candles; no report produced")
+        rows.extend((datetime.fromtimestamp(ts/1000,timezone.utc),*page[ts]) for ts in sorted(page))
+        time.sleep(.5)
     return rows
 
 def features(rows, periods):
@@ -166,14 +201,16 @@ def self_test():
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--csv"); p.add_argument("--strategies")
+    source = p.add_mutually_exclusive_group()
+    source.add_argument("--csv"); source.add_argument("--symbol")
+    p.add_argument("--strategies")
     p.add_argument("--capital",type=float,default=100)
     p.add_argument("--fee",type=float,default=.0009)
     p.add_argument("--friction",type=float,default=.0005)
     p.add_argument("--self-test",action="store_true")
     a=p.parse_args()
     if a.self_test: self_test(); return
-    if not a.csv: p.error("--csv required")
+    if not (a.csv or a.symbol): p.error("--csv or --symbol required")
     if not all(map(math.isfinite,(a.capital,a.fee,a.friction))) or a.capital<=0 or not 0<=a.fee<.1 or not 0<=a.friction<.1:
         p.error("Invalid costs/capital")
     if a.strategies:
@@ -181,7 +218,10 @@ def main():
     else: strategies=generate()
     if not 2<=len(strategies)<=100 or len({s["name"] for s in strategies})!=len(strategies):
         p.error("Need 2-100 unique strategies")
-    print(json.dumps(evaluate(load_csv(a.csv),strategies,a.capital,a.fee,a.friction),indent=2))
+    rows = load_csv(a.csv) if a.csv else load_revolut(a.symbol)
+    report = evaluate(rows,strategies,a.capital,a.fee,a.friction)
+    report.update(source="CSV" if a.csv else "REVOLUT_X_PUBLIC_EEA", symbol=a.symbol, first_candle=rows[0][0].isoformat(), last_candle=rows[-1][0].isoformat())
+    print(json.dumps(report,indent=2))
 
 if __name__=="__main__":
     main()
