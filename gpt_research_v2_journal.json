@@ -1208,6 +1208,69 @@
       "id": "gpt-20261212-222435Z-arbitrage_observation",
       "family": "arbitrage_observation",
       "horizon_minutes": 60
+    },
+    {
+      "type": "forecast_commit",
+      "forecast_id": "gpt-20261212-222435Z-momentum",
+      "commit_sha": "18f767fc0d3335f45e9bf492ab167ce944e8a27e",
+      "commit_timestamp": "2026-12-12T22:24:59Z",
+      "timestamp_source": "fetch_commit.created_at",
+      "snapshot_age_at_commit_seconds": 163.537,
+      "commit_url": "https://github.com/prale224/ai-trading-bot/commit/18f767fc0d3335f45e9bf492ab167ce944e8a27e"
+    },
+    {
+      "type": "forecast_commit",
+      "forecast_id": "gpt-20261212-222435Z-mean_reversion",
+      "commit_sha": "18f767fc0d3335f45e9bf492ab167ce944e8a27e",
+      "commit_timestamp": "2026-12-12T22:24:59Z",
+      "timestamp_source": "fetch_commit.created_at",
+      "snapshot_age_at_commit_seconds": 163.537,
+      "commit_url": "https://github.com/prale224/ai-trading-bot/commit/18f767fc0d3335f45e9bf492ab167ce944e8a27e"
+    },
+    {
+      "type": "forecast_commit",
+      "forecast_id": "gpt-20261212-222435Z-breakout",
+      "commit_sha": "18f767fc0d3335f45e9bf492ab167ce944e8a27e",
+      "commit_timestamp": "2026-12-12T22:24:59Z",
+      "timestamp_source": "fetch_commit.created_at",
+      "snapshot_age_at_commit_seconds": 163.537,
+      "commit_url": "https://github.com/prale224/ai-trading-bot/commit/18f767fc0d3335f45e9bf492ab167ce944e8a27e"
+    },
+    {
+      "type": "forecast_commit",
+      "forecast_id": "gpt-20261212-222435Z-micro_scalp",
+      "commit_sha": "18f767fc0d3335f45e9bf492ab167ce944e8a27e",
+      "commit_timestamp": "2026-12-12T22:24:59Z",
+      "timestamp_source": "fetch_commit.created_at",
+      "snapshot_age_at_commit_seconds": 163.537,
+      "commit_url": "https://github.com/prale224/ai-trading-bot/commit/18f767fc0d3335f45e9bf492ab167ce944e8a27e"
+    },
+    {
+      "type": "forecast_commit",
+      "forecast_id": "gpt-20261212-222435Z-relative_strength",
+      "commit_sha": "18f767fc0d3335f45e9bf492ab167ce944e8a27e",
+      "commit_timestamp": "2026-12-12T22:24:59Z",
+      "timestamp_source": "fetch_commit.created_at",
+      "snapshot_age_at_commit_seconds": 163.537,
+      "commit_url": "https://github.com/prale224/ai-trading-bot/commit/18f767fc0d3335f45e9bf492ab167ce944e8a27e"
+    },
+    {
+      "type": "forecast_commit",
+      "forecast_id": "gpt-20261212-222435Z-synthetic_short",
+      "commit_sha": "18f767fc0d3335f45e9bf492ab167ce944e8a27e",
+      "commit_timestamp": "2026-12-12T22:24:59Z",
+      "timestamp_source": "fetch_commit.created_at",
+      "snapshot_age_at_commit_seconds": 163.537,
+      "commit_url": "https://github.com/prale224/ai-trading-bot/commit/18f767fc0d3335f45e9bf492ab167ce944e8a27e"
+    },
+    {
+      "type": "forecast_commit",
+      "forecast_id": "gpt-20261212-222435Z-arbitrage_observation",
+      "commit_sha": "18f767fc0d3335f45e9bf492ab167ce944e8a27e",
+      "commit_timestamp": "2026-12-12T22:24:59Z",
+      "timestamp_source": "fetch_commit.created_at",
+      "snapshot_age_at_commit_seconds": 163.537,
+      "commit_url": "https://github.com/prale224/ai-trading-bot/commit/18f767fc0d3335f45e9bf492ab167ce944e8a27e"
     }
   ]
 }
