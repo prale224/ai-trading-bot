@@ -275,6 +275,15 @@
       "id": "gpt-20261212-192421Z",
       "horizon_minutes": 60,
       "rationale": "Six eligible pairs, mixed 5m momentum, LINK 15m +0.56163% but only +0.07553% over 5m; no validated forward edge after costs or verified external catalyst."
+    },
+    {
+      "type": "forecast_commit",
+      "forecast_id": "gpt-20261212-192421Z",
+      "commit_sha": "f68fe0e10eeba1edf0db03991eda085647873896",
+      "commit_timestamp": "2026-12-12T19:24:47Z",
+      "timestamp_source": "fetch_commit",
+      "snapshot_age_at_commit_seconds": 286.698,
+      "commit_url": "https://github.com/prale224/ai-trading-bot/commit/f68fe0e10eeba1edf0db03991eda085647873896"
     }
   ]
 }
