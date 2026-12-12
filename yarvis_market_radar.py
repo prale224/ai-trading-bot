@@ -12,8 +12,14 @@ def scan(state, inventory, quotes, now_ms):
     """
     history = state.setdefault("radar_history", {})
     rows = {}
+    for symbol in list(history):
+        history[symbol] = [p for p in history[symbol] if now_ms-1020000 <= p[0] <= now_ms]
+        if not history[symbol]:
+            del history[symbol]
     for symbol in sorted(set(inventory)):
-        r = quotes.get(symbol) or {}
+        raw = quotes.get(symbol)
+        malformed = raw is not None and not isinstance(raw, dict)
+        r = raw if isinstance(raw, dict) else {}
         ts = r.get("timestamp_ms")
         age = now_ms-ts if positive(ts) else None
         bid, ask = r.get("bid"), r.get("ask")
@@ -22,7 +28,9 @@ def scan(state, inventory, quotes, now_ms):
                    relative_volume=None, spread_bps=None,
                    quote_volume_24h=r.get("quote_volume_24h"))
         rows[symbol] = row
-        if not r:
+        if malformed:
+            row["status"]="INVALID_QUOTE"
+        elif not r:
             row["status"]="MISSING"
         elif age is None or not 0 <= age <= 90000:
             row["status"]="STALE_OR_UNKNOWN"
@@ -41,7 +49,7 @@ def scan(state, inventory, quotes, now_ms):
                 h.append([ts,mid,v if positive(v) else None])
             for m in (1,5,15):
                 target=ts-m*60000
-                candidates=[p for p in h if target-60000 <= p[0] <= target]
+                candidates=[p for p in h if target-15000 <= p[0] <= target]
                 change=100*(mid/candidates[-1][1]-1) if candidates else None
                 row["changes"][str(m)]=change
                 if is_new and change is not None:
@@ -95,6 +103,23 @@ class RadarTests(unittest.TestCase):
             self.assertEqual(out["rows"]["A-EUR"]["alarms"], [])
             self.assertFalse(out["rows"]["A-EUR"]["new_sample"])
         self.assertEqual(len(state["radar_history"]["A-EUR"]), 2)
+
+    def test_bad_quote_and_expired_history(self):
+        t = 100000000
+        state = {}
+        scan(state, ["A-EUR"], {"A-EUR": dict(bid=100,ask=100,timestamp_ms=t)}, t)
+        out = scan(state, ["A-EUR","B-USD"], {"A-EUR": [1], "B-USD": dict(bid=2,ask=2,timestamp_ms=t+1100000)}, t+1100000)
+        self.assertEqual(out["rows"]["A-EUR"]["status"], "INVALID_QUOTE")
+        self.assertEqual(out["rows"]["B-USD"]["status"], "FRESH")
+        self.assertNotIn("A-EUR", state["radar_history"])
+
+    def test_no_alarm_from_wrong_window(self):
+        t = 100000000
+        state = {}
+        scan(state, ["A-EUR"], {"A-EUR": dict(bid=100,ask=100,timestamp_ms=t)}, t)
+        out = scan(state, ["A-EUR"], {"A-EUR": dict(bid=110,ask=110,timestamp_ms=t+100000)}, t+100000)
+        self.assertIsNone(out["rows"]["A-EUR"]["changes"]["1"])
+        self.assertEqual(out["rows"]["A-EUR"]["alarms"], [])
 
 if __name__=="__main__":
     unittest.main()
