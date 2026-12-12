@@ -189,6 +189,42 @@
         "pagination_complete": true
       },
       "evaluated_at": "2026-12-12T01:23:04Z"
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-12T18:20:56Z",
+      "snapshot_at": "2026-12-12T18:20:00.274Z",
+      "snapshot_log_at": "2026-12-12T18:20:04.086723939Z",
+      "snapshot_log_id": "fed1284d-cfeb-4d89-8298-0c6eb13bc051",
+      "eligible_count": 5,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "bid": 44200,
+        "ask": 44250.82,
+        "quote_volume_24h": 3198475.55
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-12T18:20:04.086723939Z"
+        }
+      ],
+      "invalidation": "Missing matching quotes, continuity or verified commit time; no retroactive changes.",
+      "status": "PENDING",
+      "id": "gpt-20261212-182056Z",
+      "horizon_minutes": 60,
+      "rationale": "All five pairs negative over 5m and 15m; four positive over 1m, reversal unconfirmed. No verified timestamped external catalyst or positive edge after costs."
     }
   ]
 }
