@@ -225,6 +225,15 @@
       "id": "gpt-20261212-182056Z",
       "horizon_minutes": 60,
       "rationale": "All five pairs negative over 5m and 15m; four positive over 1m, reversal unconfirmed. No verified timestamped external catalyst or positive edge after costs."
+    },
+    {
+      "type": "forecast_commit",
+      "forecast_id": "gpt-20261212-182056Z",
+      "commit_sha": "687bcaae5840979d16ab747cafab38dfe9c2a9ee",
+      "commit_timestamp": "2026-12-12T18:21:17Z",
+      "timestamp_source": "fetch_commit",
+      "snapshot_age_at_commit_seconds": 76.726,
+      "commit_url": "https://github.com/prale224/ai-trading-bot/commit/687bcaae5840979d16ab747cafab38dfe9c2a9ee"
     }
   ]
 }
