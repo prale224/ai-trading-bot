@@ -942,6 +942,272 @@
       "exit": null,
       "baseline_net_pct": null,
       "net_return_pct": null
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-12T22:24:35Z",
+      "snapshot_at": "2026-12-12T22:22:15.463Z",
+      "snapshot_log_at": "2026-12-12T22:22:19.525508261Z",
+      "snapshot_log_id": "32d8c94c-8c09-4727-8e1b-d7841caee251",
+      "eligible_count": 5,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 44555.24,
+        "ask": 44560.5,
+        "quote_volume_24h": 2963350.79
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-12T22:22:19.525508261Z"
+        }
+      ],
+      "invalidation": "Missing matching quotes, freshness, continuity or verified commit time; no retroactive changes.",
+      "status": "PENDING",
+      "rationale": "Five eligible pairs in latest snapshot; maximum absolute 15m return 0.15002%, below modeled 0.28% fees before spread. No independently verified news catalyst or forward edge.",
+      "id": "gpt-20261212-222435Z-momentum",
+      "family": "momentum",
+      "horizon_minutes": 60
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-12T22:24:35Z",
+      "snapshot_at": "2026-12-12T22:22:15.463Z",
+      "snapshot_log_at": "2026-12-12T22:22:19.525508261Z",
+      "snapshot_log_id": "32d8c94c-8c09-4727-8e1b-d7841caee251",
+      "eligible_count": 5,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 44555.24,
+        "ask": 44560.5,
+        "quote_volume_24h": 2963350.79
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-12T22:22:19.525508261Z"
+        }
+      ],
+      "invalidation": "Missing matching quotes, freshness, continuity or verified commit time; no retroactive changes.",
+      "status": "PENDING",
+      "rationale": "Five eligible pairs in latest snapshot; maximum absolute 15m return 0.15002%, below modeled 0.28% fees before spread. No independently verified news catalyst or forward edge.",
+      "id": "gpt-20261212-222435Z-mean_reversion",
+      "family": "mean_reversion",
+      "horizon_minutes": 60
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-12T22:24:35Z",
+      "snapshot_at": "2026-12-12T22:22:15.463Z",
+      "snapshot_log_at": "2026-12-12T22:22:19.525508261Z",
+      "snapshot_log_id": "32d8c94c-8c09-4727-8e1b-d7841caee251",
+      "eligible_count": 5,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 44555.24,
+        "ask": 44560.5,
+        "quote_volume_24h": 2963350.79
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-12T22:22:19.525508261Z"
+        }
+      ],
+      "invalidation": "Missing matching quotes, freshness, continuity or verified commit time; no retroactive changes.",
+      "status": "PENDING",
+      "rationale": "Five eligible pairs in latest snapshot; maximum absolute 15m return 0.15002%, below modeled 0.28% fees before spread. No independently verified news catalyst or forward edge.",
+      "id": "gpt-20261212-222435Z-breakout",
+      "family": "breakout",
+      "horizon_minutes": 60
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-12T22:24:35Z",
+      "snapshot_at": "2026-12-12T22:22:15.463Z",
+      "snapshot_log_at": "2026-12-12T22:22:19.525508261Z",
+      "snapshot_log_id": "32d8c94c-8c09-4727-8e1b-d7841caee251",
+      "eligible_count": 5,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 44555.24,
+        "ask": 44560.5,
+        "quote_volume_24h": 2963350.79
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-12T22:22:19.525508261Z"
+        }
+      ],
+      "invalidation": "Missing matching quotes, freshness, continuity or verified commit time; no retroactive changes.",
+      "status": "PENDING",
+      "rationale": "Five eligible pairs in latest snapshot; maximum absolute 15m return 0.15002%, below modeled 0.28% fees before spread. No independently verified news catalyst or forward edge. Snapshot already older than two minutes.",
+      "id": "gpt-20261212-222435Z-micro_scalp",
+      "family": "micro_scalp",
+      "horizon_minutes": 5
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-12T22:24:35Z",
+      "snapshot_at": "2026-12-12T22:22:15.463Z",
+      "snapshot_log_at": "2026-12-12T22:22:19.525508261Z",
+      "snapshot_log_id": "32d8c94c-8c09-4727-8e1b-d7841caee251",
+      "eligible_count": 5,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 44555.24,
+        "ask": 44560.5,
+        "quote_volume_24h": 2963350.79
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-12T22:22:19.525508261Z"
+        }
+      ],
+      "invalidation": "Missing matching quotes, freshness, continuity or verified commit time; no retroactive changes.",
+      "status": "PENDING",
+      "rationale": "Five eligible pairs in latest snapshot; maximum absolute 15m return 0.15002%, below modeled 0.28% fees before spread. No independently verified news catalyst or forward edge.",
+      "id": "gpt-20261212-222435Z-relative_strength",
+      "family": "relative_strength",
+      "horizon_minutes": 60
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-12T22:24:35Z",
+      "snapshot_at": "2026-12-12T22:22:15.463Z",
+      "snapshot_log_at": "2026-12-12T22:22:19.525508261Z",
+      "snapshot_log_id": "32d8c94c-8c09-4727-8e1b-d7841caee251",
+      "eligible_count": 5,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 44555.24,
+        "ask": 44560.5,
+        "quote_volume_24h": 2963350.79
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-12T22:22:19.525508261Z"
+        }
+      ],
+      "invalidation": "Missing matching quotes, freshness, continuity or verified commit time; no retroactive changes.",
+      "status": "PENDING",
+      "rationale": "Five eligible pairs in latest snapshot; maximum absolute 15m return 0.15002%, below modeled 0.28% fees before spread. No independently verified news catalyst or forward edge.",
+      "id": "gpt-20261212-222435Z-synthetic_short",
+      "family": "synthetic_short",
+      "horizon_minutes": 60
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-12T22:24:35Z",
+      "snapshot_at": "2026-12-12T22:22:15.463Z",
+      "snapshot_log_at": "2026-12-12T22:22:19.525508261Z",
+      "snapshot_log_id": "32d8c94c-8c09-4727-8e1b-d7841caee251",
+      "eligible_count": 5,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 44555.24,
+        "ask": 44560.5,
+        "quote_volume_24h": 2963350.79
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-12T22:22:19.525508261Z"
+        }
+      ],
+      "invalidation": "Missing matching quotes, freshness, continuity or verified commit time; no retroactive changes.",
+      "status": "PENDING",
+      "rationale": "Five eligible pairs in latest snapshot; maximum absolute 15m return 0.15002%, below modeled 0.28% fees before spread. No independently verified news catalyst or forward edge. No synchronized independent venue quotes.",
+      "id": "gpt-20261212-222435Z-arbitrage_observation",
+      "family": "arbitrage_observation",
+      "horizon_minutes": 60
     }
   ]
 }
