@@ -18,7 +18,8 @@ def scan_market(state, symbols, quotes, now_ms, inventory_ms):
     for symbol,row in out["rows"].items():
         row["rejection_reason"] = "PROTECTED" if row["protected"] else (
             row["status"] if row["status"] != "FRESH" else "RESEARCH_ONLY")
-        q = quotes.get(symbol) or {}
+        raw = quotes.get(symbol)
+        q = raw if isinstance(raw, dict) else {}
         row["top_book_quote_depth"] = min(q["bid"]*q["bid_size"], q["ask"]*q["ask_size"]) if (
             row["status"] == "FRESH" and all(positive(q.get(k)) for k in ("bid_size","ask_size"))) else None
     return out
@@ -41,6 +42,15 @@ class InventoryTests(unittest.TestCase):
             self.assertEqual(out["inventory_status"], "INVALID")
             self.assertFalse(out["execution_allowed"])
             self.assertEqual(state, {})
+    def test_invalid_quote_isolated(self):
+        t=1000000
+        out=scan_market({},["A-EUR","B-USD","C-USDC"],
+                        {"A-EUR":[1],"B-USD":dict(bid=2,ask=2,timestamp_ms=t)},t,t)
+        self.assertEqual(out["rows"]["A-EUR"]["status"],"INVALID_QUOTE")
+        self.assertIsNone(out["rows"]["A-EUR"]["top_book_quote_depth"])
+        self.assertEqual(out["rows"]["B-USD"]["status"],"FRESH")
+        self.assertEqual(out["rows"]["C-USDC"]["status"],"MISSING")
+        self.assertFalse(out["execution_allowed"])
     def test_stale_inventory(self):
         state={}
         out=scan_market(state,["A-EUR"],{},1000000,1)
