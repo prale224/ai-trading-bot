@@ -353,6 +353,15 @@
       "rationale": "Five eligible pairs in latest snapshot; maximum absolute 15m return 0.15002%, below modeled 0.28% fees before spread. No independently verified news catalyst or forward edge.",
       "id": "gpt-20261212-222435Z",
       "horizon_minutes": 60
+    },
+    {
+      "type": "forecast_commit",
+      "forecast_id": "gpt-20261212-222435Z",
+      "commit_sha": "fb30521b4bb1491efb333cfbea0ca514b7cbfe80",
+      "commit_timestamp": "2026-12-12T22:24:57Z",
+      "timestamp_source": "fetch_commit.created_at",
+      "snapshot_age_at_commit_seconds": 161.537,
+      "commit_url": "https://github.com/prale224/ai-trading-bot/commit/fb30521b4bb1491efb333cfbea0ca514b7cbfe80"
     }
   ]
 }
