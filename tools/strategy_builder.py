@@ -58,15 +58,15 @@ def load_csv(path):
             rows.append((t,o,h,l,c,v))
     return rows
 
-def load_revolut(symbol):
+def load_revolut(symbol, days=90):
     """Public GET only. Reject incomplete or conflicting data, no synthetic fill."""
     if not re.fullmatch(r"[A-Z0-9]{2,20}-EUR",symbol):
         raise ValueError("Use an EUR spot symbol, e.g. ETH-EUR")
     end = int(time.time()*1000)//900000*900000
-    start = end-(WARM+90*96)*900000
+    start = end-(WARM+days*96)*900000
     rows = []
-    for a in range(start,end,7*96*900000):
-        b = min(end,a+7*96*900000)
+    for a in range(start,end,96*900000):
+        b = min(end,a+96*900000)
         query = urlencode(dict(interval=15,region="EEA",since=a,until=b-1))
         with urlopen(f"https://revx.revolut.com/api/1.0/public/candles/{symbol}?{query}",timeout=25) as response:
             payload = json.load(response)
@@ -85,7 +85,7 @@ def load_revolut(symbol):
         if sorted(page) != list(range(a,b,900000)):
             raise ValueError(f"{symbol}: missing or unexpected candles; no report produced")
         rows.extend((datetime.fromtimestamp(ts/1000,timezone.utc),*page[ts]) for ts in sorted(page))
-        time.sleep(.5)
+        time.sleep(1.15)
     return rows
 
 def features(rows, periods):
@@ -138,7 +138,7 @@ def backtest(rows, feat, s, start, end, capital=100, fee=.0009, friction=.0005):
         units = 0
     for i in range(start,end):
         _,o,h,l,c,_ = rows[i]
-        if not units and signal(rows,feat,s,i-1):
+        if not units and rows[i-1][5] > 0 and signal(rows,feat,s,i-1):
             basis = cash*.25
             gross = basis/(1+fee)
             fees += gross*fee
@@ -158,12 +158,12 @@ def backtest(rows, feat, s, start, end, capital=100, fee=.0009, friction=.0005):
     return dict(net_pct=round(100*(cash/capital-1),5),max_drawdown_pct=round(100*dd,5),
                 trades=trades,wins=wins,fees=round(fees,6))
 
-def evaluate(rows, strategies, capital, fee, friction):
-    if len(rows) < WARM+90*96: raise ValueError("Need 90 days + 200 closed 15m candles")
+def evaluate(rows, strategies, capital, fee, friction, days=90, holdout_days=30):
+    if not 7 <= holdout_days < days <= 90 or len(rows) < WARM+days*96: raise ValueError("Insufficient history or invalid split")
     feat = features(rows,{s[k] for s in strategies for k in ("fast","slow")})
     end = len(rows)
-    start = end-90*96
-    split = end-30*96
+    start = end-days*96
+    split = end-holdout_days*96
     ranked = []
     for s in strategies:
         train = backtest(rows,feat,s,start,split,capital,fee,friction)
@@ -173,13 +173,13 @@ def evaluate(rows, strategies, capital, fee, friction):
     for s,train in ranked[:2]:
         holdout = backtest(rows,feat,s,split,end,capital,fee,friction)
         stress = backtest(rows,feat,s,split,end,capital,fee,friction*2)
-        windows = {str(d):backtest(rows,feat,s,end-d*96,end,capital,fee,friction) for d in (7,30,90)}
+        windows = {str(d):backtest(rows,feat,s,end-d*96,end,capital,fee,friction) for d in (7,30,90) if d <= days}
         passes = all(x["net_pct"]>0 and x["trades"]>=10 and x["max_drawdown_pct"]<=5 for x in (train,holdout,stress))
-        results.append(dict(strategy=s,train60=train,holdout30=holdout,stress30=stress,windows=windows,
+        results.append(dict(strategy=s,train=train,holdout=holdout,stress=stress,windows=windows,
                             status="RESEARCH_CANDIDATE" if passes else "REJECTED"))
     return dict(mode="RESEARCH_ONLY",fee_per_side=fee,friction_per_side=friction,
                 training_candidates=len(ranked),training_ranking=[dict(name=s["name"],**r) for s,r in ranked],
-                selected=results,holdout_note="Select top two only on first 60 days; final 30 days are untouched by ranking. 7/30/90 summaries overlap.")
+                selected=results,train_days=days-holdout_days,holdout_days=holdout_days,holdout_note="Top two selected on training only. Summary windows overlap.")
 
 def self_test():
     t=datetime(2020,1,1,tzinfo=timezone.utc)
@@ -207,6 +207,8 @@ def main():
     p.add_argument("--capital",type=float,default=100)
     p.add_argument("--fee",type=float,default=.0009)
     p.add_argument("--friction",type=float,default=.0005)
+    p.add_argument("--days",type=int,default=90)
+    p.add_argument("--holdout-days",type=int,default=30)
     p.add_argument("--self-test",action="store_true")
     a=p.parse_args()
     if a.self_test: self_test(); return
@@ -218,8 +220,9 @@ def main():
     else: strategies=generate()
     if not 2<=len(strategies)<=100 or len({s["name"] for s in strategies})!=len(strategies):
         p.error("Need 2-100 unique strategies")
-    rows = load_csv(a.csv) if a.csv else load_revolut(a.symbol)
-    report = evaluate(rows,strategies,a.capital,a.fee,a.friction)
+    if not 7 <= a.holdout_days < a.days <= 90: p.error("Invalid days")
+    rows = load_csv(a.csv) if a.csv else load_revolut(a.symbol,a.days)
+    report = evaluate(rows,strategies,a.capital,a.fee,a.friction,a.days,a.holdout_days)
     report.update(source="CSV" if a.csv else "REVOLUT_X_PUBLIC_EEA", symbol=a.symbol, first_candle=rows[0][0].isoformat(), last_candle=rows[-1][0].isoformat())
     print(json.dumps(report,indent=2))
 
