@@ -34,7 +34,9 @@ def scan(state, inventory, quotes, now_ms):
             row["spread_bps"]=10000*(ask-bid)/mid
             h=history.setdefault(symbol, [])
             h[:]=[p for p in h if now_ms-1020000 <= p[0] <= now_ms]
-            if not h or ts>h[-1][0]:
+            is_new = not h or ts > h[-1][0]
+            row["new_sample"] = is_new
+            if is_new:
                 v=r.get("interval_volume")
                 h.append([ts,mid,v if positive(v) else None])
             for m in (1,5,15):
@@ -42,7 +44,7 @@ def scan(state, inventory, quotes, now_ms):
                 candidates=[p for p in h if target-60000 <= p[0] <= target]
                 change=100*(mid/candidates[-1][1]-1) if candidates else None
                 row["changes"][str(m)]=change
-                if change is not None:
+                if is_new and change is not None:
                     for threshold in (1,3,5):
                         if abs(change)>=threshold:
                             row["alarms"].append([m,threshold,"UP" if change>0 else "DOWN"])
@@ -78,6 +80,21 @@ class RadarTests(unittest.TestCase):
         scan(state,symbols,{"A-EUR":q(110,t+300000)},t+300000)
         out=scan(state,symbols,{"A-EUR":q(120,t+900000)},t+900000)
         self.assertAlmostEqual(out["rows"]["A-EUR"]["changes"]["15"],20)
+
+    def test_duplicate_and_out_of_order_after_restart(self):
+        import json
+        t = 100000000
+        state = {}
+        def q(p, ts): return dict(bid=p, ask=p, timestamp_ms=ts)
+        scan(state, ["A-EUR"], {"A-EUR": q(100,t)}, t)
+        out = scan(state, ["A-EUR"], {"A-EUR": q(106,t+60000)}, t+60000)
+        self.assertIn([1,5,"UP"], out["rows"]["A-EUR"]["alarms"])
+        state = json.loads(json.dumps(state))
+        for ts in (t+60000, t+59000):
+            out = scan(state, ["A-EUR"], {"A-EUR": q(106,ts)}, t+61000)
+            self.assertEqual(out["rows"]["A-EUR"]["alarms"], [])
+            self.assertFalse(out["rows"]["A-EUR"]["new_sample"])
+        self.assertEqual(len(state["radar_history"]["A-EUR"]), 2)
 
 if __name__=="__main__":
     unittest.main()
