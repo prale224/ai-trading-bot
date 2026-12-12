@@ -18,3 +18,17 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m tools.strategy_builder --self-test
+      - name: Real public historical data research
+        shell: bash
+        run: |
+          failed=0
+          for symbol in SOL-EUR PEPE-EUR ETH-EUR; do
+            echo "RESEARCH $symbol"
+            if python -m tools.strategy_builder --symbol "$symbol" --days 14 --holdout-days 7 > "$symbol.json"; then
+              cat "$symbol.json"
+            else
+              echo "DATA_UNAVAILABLE $symbol"
+              failed=1
+            fi
+          done
+          exit "$failed"
