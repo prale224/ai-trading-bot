@@ -7,10 +7,11 @@ def scan_market(state, symbols, quotes, now_ms, inventory_ms):
     if symbols is None or not positive(inventory_ms) or not 0 <= now_ms-inventory_ms <= 300000:
         return dict(mode="RESEARCH_ONLY", inventory_status="UNAVAILABLE_OR_STALE",
                     coverage=None, rows={}, execution_allowed=False)
-    inventory = sorted(set(symbols))
+    inventory = list(symbols) if isinstance(symbols, (list, tuple, set)) else []
     if not inventory or any(not isinstance(s,str) or len(s.split("-")) != 2 or not all(s.split("-")) for s in inventory):
         return dict(mode="RESEARCH_ONLY", inventory_status="INVALID",
                     coverage=None, rows={}, execution_allowed=False)
+    inventory = sorted(set(inventory))
     out = scan(state, inventory, quotes, now_ms)
     out.update(inventory_status="FRESH", inventory_age_ms=now_ms-inventory_ms,
                execution_allowed=False, quote_currencies=sorted({s.split("-")[1] for s in inventory}))
@@ -33,6 +34,13 @@ class InventoryTests(unittest.TestCase):
         self.assertEqual(out["rows"]["A-EUR"]["top_book_quote_depth"],200)
         self.assertEqual(out["rows"]["XPR-USD"]["rejection_reason"],"PROTECTED")
         self.assertFalse(out["execution_allowed"])
+    def test_malformed_inventory_fails_closed(self):
+        for symbols in (["A-EUR", 42], ["A-EUR", {}], "A-EUR", ["A-EUR", None]):
+            state = {}
+            out = scan_market(state, symbols, {}, 1000000, 1000000)
+            self.assertEqual(out["inventory_status"], "INVALID")
+            self.assertFalse(out["execution_allowed"])
+            self.assertEqual(state, {})
     def test_stale_inventory(self):
         state={}
         out=scan_market(state,["A-EUR"],{},1000000,1)
