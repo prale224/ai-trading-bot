@@ -471,10 +471,14 @@ def register_lab(app, require_token, get, ReadError):
         if age is None or age < -5000 or age > 120000:
             raise ValueError("STALE_OR_MISSING_MARKET_TIMESTAMP")
         filtered=yarvis_fast_quotes.regional_rows(raw,watch) if fast else [r for r in rows(raw) if isinstance(r,dict) and r.get("region","EEA")=="EEA"]
+        inventory_symbols = sorted({str(r.get("symbol", "")).replace("/", "-").upper()
+                                    for r in filtered if isinstance(r, dict)
+                                    and re.fullmatch(r"[A-Z0-9]{1,20}-[A-Z0-9]{1,20}",
+                                                     str(r.get("symbol", "")).replace("/", "-").upper())})
         tickers=scan({"data":filtered})
         if len({r["symbol"] for r in tickers})!=len(tickers):
             raise ValueError("DUPLICATE_REGION_TICKERS")
-        return {"source":"REVOLUT_PUBLIC_EEA","as_of_ms":int(stamp),"count":len(tickers),"tickers":tickers}
+        return {"source":"REVOLUT_PUBLIC_EEA","as_of_ms":int(stamp),"count":len(tickers),"tickers":tickers,"observed_inventory":inventory_symbols}
 
     def get_book(symbol):
         raw = get("/api/1.0/order-book/"+symbol,{"limit":20})
@@ -743,7 +747,9 @@ def register_lab(app, require_token, get, ReadError):
                         now_ms=int(time.time()*1000)
                         stamp=market["as_of_ms"]
                         quotes={r["symbol"]:dict(r,timestamp_ms=stamp) for r in market["tickers"]}
-                        radar_report=scan_market(radar_state,list(quotes),quotes,now_ms,stamp)
+                        radar_report=scan_market(radar_state,market["observed_inventory"],quotes,now_ms,stamp)
+                        radar_report["inventory_scope"]="OBSERVED_TICKER_RESPONSE"
+                        radar_report["exchange_inventory_verified"]=False
                         tape.select(market)
                         tape.ingest(market)
                     else:tape.fail(quick.get("reason","DATA_UNAVAILABLE"))
