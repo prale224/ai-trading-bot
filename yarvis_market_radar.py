@@ -45,7 +45,7 @@ def scan(state, inventory, quotes, now_ms):
             is_new = not h or ts > h[-1][0]
             row["new_sample"] = is_new
             if not is_new:
-                row["status"] = "STALE_OR_UNKNOWN"
+                row["status"] = "FRESH" if ts == h[-1][0] else "STALE_OR_UNKNOWN"
                 row["sample_reason"] = "DUPLICATE_OR_OUT_OF_ORDER"
                 row["paper_gate"] = "PROTECTED" if protected else "NOT_EVALUATED"
                 continue
@@ -73,6 +73,7 @@ def scan(state, inventory, quotes, now_ms):
             ("FRESH","MISSING","STALE_OR_UNKNOWN","INVALID_QUOTE")}
     return dict(mode="RESEARCH_ONLY",as_of_ms=now_ms,total=len(rows),
                 coverage=counts["FRESH"]/len(rows) if rows else None,
+                new_sample_coverage=sum(r.get("new_sample", False) for r in rows.values())/len(rows) if rows else None,
                 counts=counts,rows=rows)
 
 class RadarTests(unittest.TestCase):
@@ -107,9 +108,11 @@ class RadarTests(unittest.TestCase):
             out = scan(state, ["A-EUR"], {"A-EUR": q(106,ts)}, t+61000)
             self.assertEqual(out["rows"]["A-EUR"]["alarms"], [])
             self.assertFalse(out["rows"]["A-EUR"]["new_sample"])
+            self.assertEqual(out["coverage"], 1 if ts == t+60000 else 0)
+            self.assertEqual(out["new_sample_coverage"], 0)
         self.assertEqual(len(state["radar_history"]["A-EUR"]), 2)
 
-    def test_replayed_quote_does_not_count_as_fresh(self):
+    def test_replayed_quote_is_fresh_but_not_new(self):
         t = 100000000
         state = {}
         symbols = ["A-EUR", "B-GBP", "XPR-USDC"]
@@ -117,7 +120,8 @@ class RadarTests(unittest.TestCase):
         scan(state, symbols, {"A-EUR": q, "XPR-USDC": q}, t)
         out = scan(state, symbols, {"A-EUR": q, "XPR-USDC": q,
                    "B-GBP": dict(bid=2, ask=2, timestamp_ms=t+1000)}, t+1000)
-        self.assertAlmostEqual(out["coverage"], 1/3)
+        self.assertAlmostEqual(out["coverage"], 1)
+        self.assertAlmostEqual(out["new_sample_coverage"], 1/3)
         self.assertEqual(out["rows"]["A-EUR"]["changes"], {})
         self.assertEqual(out["rows"]["XPR-USDC"]["paper_gate"], "PROTECTED")
         self.assertEqual(out["rows"]["A-EUR"]["sample_reason"], "DUPLICATE_OR_OUT_OF_ORDER")
