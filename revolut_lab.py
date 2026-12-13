@@ -3,6 +3,7 @@ import math
 import hmac
 import yarvis_adaptive
 import yarvis_fast_quotes
+from yarvis_radar_inventory import scan_market
 import yarvis_fast_scalp
 import os
 from yarvis_archive import register_archive, publish, relay, load_momentum, save_momentum
@@ -729,6 +730,8 @@ def register_lab(app, require_token, get, ReadError):
         threading.Thread(target=replay_worker,daemon=True,name="yarvis-fast-replay").start()
         last_summary=0.
         all_count=0
+        radar_state={}
+        radar_report=None
         while True:
             started_at=time.monotonic()
             if started_at>=tape.cooldown:
@@ -736,11 +739,17 @@ def register_lab(app, require_token, get, ReadError):
                     quick=attempt(lambda:get_public_momentum_markets(fast=True))
                     if quick["ok"]:
                         all_count=quick["data"]["count"]
-                        tape.select(quick["data"])
-                        tape.ingest(quick["data"])
+                        market=quick["data"]
+                        now_ms=int(time.time()*1000)
+                        stamp=market["as_of_ms"]
+                        quotes={r["symbol"]:dict(r,timestamp_ms=stamp) for r in market["tickers"]}
+                        radar_report=scan_market(radar_state,list(quotes),quotes,now_ms,stamp)
+                        tape.select(market)
+                        tape.ingest(market)
                     else:tape.fail(quick.get("reason","DATA_UNAVAILABLE"))
                     if started_at-last_summary>=60:
                         fast_report={**tape.summary(),"source_pairs":all_count,
+                                     "market_radar":radar_report if quick["ok"] else {"mode":"RESEARCH_ONLY","inventory_status":"UNAVAILABLE","coverage":None,"execution_allowed":False},
                                      "status":"COLLECTING" if tape.last and time.time()*1000-tape.last<=15000 else "NO_FRESH_DATA"}
                         print("YARVIS_FAST_QUOTES: "+__import__("json").dumps(fast_report,separators=(",",":")),flush=True)
                         last_summary=started_at
