@@ -3,7 +3,7 @@ import math
 import unittest
 
 def positive(x):
-    return isinstance(x, (int, float)) and math.isfinite(x) and x > 0
+    return type(x) in (int, float) and math.isfinite(x) and x > 0
 
 def scan(state, inventory, quotes, now_ms):
     """Inventory is authoritative; quotes require source timestamp_ms.
@@ -44,6 +44,11 @@ def scan(state, inventory, quotes, now_ms):
             h[:]=[p for p in h if now_ms-1020000 <= p[0] <= now_ms]
             is_new = not h or ts > h[-1][0]
             row["new_sample"] = is_new
+            if not is_new:
+                row["status"] = "STALE_OR_UNKNOWN"
+                row["sample_reason"] = "DUPLICATE_OR_OUT_OF_ORDER"
+                row["paper_gate"] = "PROTECTED" if protected else "NOT_EVALUATED"
+                continue
             if is_new:
                 v=r.get("interval_volume")
                 h.append([ts,mid,v if positive(v) else None])
@@ -103,6 +108,20 @@ class RadarTests(unittest.TestCase):
             self.assertEqual(out["rows"]["A-EUR"]["alarms"], [])
             self.assertFalse(out["rows"]["A-EUR"]["new_sample"])
         self.assertEqual(len(state["radar_history"]["A-EUR"]), 2)
+
+    def test_replayed_quote_does_not_count_as_fresh(self):
+        t = 100000000
+        state = {}
+        symbols = ["A-EUR", "B-GBP", "XPR-USDC"]
+        q = dict(bid=100, ask=100, timestamp_ms=t)
+        scan(state, symbols, {"A-EUR": q, "XPR-USDC": q}, t)
+        out = scan(state, symbols, {"A-EUR": q, "XPR-USDC": q,
+                   "B-GBP": dict(bid=2, ask=2, timestamp_ms=t+1000)}, t+1000)
+        self.assertAlmostEqual(out["coverage"], 1/3)
+        self.assertEqual(out["rows"]["A-EUR"]["changes"], {})
+        self.assertEqual(out["rows"]["XPR-USDC"]["paper_gate"], "PROTECTED")
+        self.assertEqual(out["rows"]["A-EUR"]["sample_reason"], "DUPLICATE_OR_OUT_OF_ORDER")
+        self.assertFalse(positive(True))
 
     def test_bad_quote_and_expired_history(self):
         t = 100000000
