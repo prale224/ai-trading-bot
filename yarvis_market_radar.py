@@ -144,5 +144,57 @@ class RadarTests(unittest.TestCase):
         self.assertIsNone(out["rows"]["A-EUR"]["changes"]["1"])
         self.assertEqual(out["rows"]["A-EUR"]["alarms"], [])
 
+def scan_verified_inventory(state, inventory, quotes, now_ms, inventory_timestamp_ms,
+                            inventory_complete=False, max_inventory_age_ms=300000):
+    """Fail closed on incomplete discovery; preserve history on discovery failure.
+    Completeness must be asserted by the caller after all exchange pages arrive.
+    """
+    age = now_ms-inventory_timestamp_ms if positive(inventory_timestamp_ms) else None
+    valid = (inventory_complete is True and age is not None
+             and 0 <= age <= max_inventory_age_ms
+             and isinstance(inventory, (list, tuple, set))
+             and bool(inventory)
+             and all(isinstance(s, str) and s.count("-") == 1
+                     and all(s.split("-")) for s in inventory))
+    if not valid:
+        return dict(mode="RESEARCH_ONLY", inventory_status="UNVERIFIED",
+                    inventory_age_ms=age, total=None, coverage=None,
+                    new_sample_coverage=None, rows={}, paper_gate="BLOCKED")
+    out = scan(state, inventory, quotes, now_ms)
+    out["inventory_status"] = "VERIFIED_BY_CALLER"
+    out["inventory_age_ms"] = age
+    out["unexpected_quote_symbols"] = sorted(set(quotes)-set(inventory))
+    out["quote_currency_counts"] = {}
+    for symbol in out["rows"]:
+        currency = symbol.split("-")[1]
+        out["quote_currency_counts"][currency] = out["quote_currency_counts"].get(currency, 0)+1
+    return out
+
+
+class VerifiedInventoryTests(unittest.TestCase):
+    def test_partial_inventory_preserves_history_and_blocks(self):
+        t = 100000000
+        state = {}
+        q = dict(bid=100, ask=100, timestamp_ms=t)
+        scan_verified_inventory(state, ["A-EUR"], {"A-EUR": q}, t, t, True)
+        before = repr(state)
+        for complete, stamp in ((False,t), (True,t-400000), (True,t+1)):
+            out = scan_verified_inventory(state, ["B-USD"], {}, t, stamp, complete)
+            self.assertEqual(out["paper_gate"], "BLOCKED")
+            self.assertIsNone(out["coverage"])
+            self.assertEqual(repr(state), before)
+
+    def test_full_inventory_currency_counts_and_missing(self):
+        t = 100000000
+        symbols = ["A%d-EUR" % i for i in range(501)] + ["XPR-USD", "B-USDC"]
+        q = dict(bid=100, ask=100, timestamp_ms=t)
+        out = scan_verified_inventory({}, symbols, {"XPR-USD": q, "OTHER-GBP": q}, t, t, True)
+        self.assertEqual(out["total"], 503)
+        self.assertEqual(out["quote_currency_counts"], {"EUR":501,"USD":1,"USDC":1})
+        self.assertEqual(out["counts"]["MISSING"], 502)
+        self.assertEqual(out["unexpected_quote_symbols"], ["OTHER-GBP"])
+        self.assertEqual(out["rows"]["XPR-USD"]["paper_gate"], "PROTECTED")
+
+
 if __name__=="__main__":
     unittest.main()
