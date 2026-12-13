@@ -45,7 +45,8 @@ def scan(state, inventory, quotes, now_ms):
             is_new = not h or ts > h[-1][0]
             row["new_sample"] = is_new
             if not is_new:
-                row["status"] = "FRESH" if ts == h[-1][0] else "STALE_OR_UNKNOWN"
+                row["status"] = ("INVALID_QUOTE" if ts == h[-1][0] and mid != h[-1][1]
+                                 else "FRESH" if ts == h[-1][0] else "STALE_OR_UNKNOWN")
                 row["sample_reason"] = "DUPLICATE_OR_OUT_OF_ORDER"
                 row["paper_gate"] = "PROTECTED" if protected else "NOT_EVALUATED"
                 continue
@@ -126,6 +127,16 @@ class RadarTests(unittest.TestCase):
         self.assertEqual(out["rows"]["XPR-USDC"]["paper_gate"], "PROTECTED")
         self.assertEqual(out["rows"]["A-EUR"]["sample_reason"], "DUPLICATE_OR_OUT_OF_ORDER")
         self.assertFalse(positive(True))
+
+    def test_conflicting_replay_does_not_count_as_fresh(self):
+        t = 100000000
+        state = {}
+        scan(state, ["A-EUR"], {"A-EUR": dict(bid=100,ask=100,timestamp_ms=t)}, t)
+        out = scan(state, ["A-EUR"], {"A-EUR": dict(bid=110,ask=110,timestamp_ms=t)}, t+1000)
+        self.assertEqual(out["rows"]["A-EUR"]["status"], "INVALID_QUOTE")
+        self.assertEqual(out["coverage"], 0)
+        self.assertEqual(out["rows"]["A-EUR"]["alarms"], [])
+        self.assertEqual(state["radar_history"]["A-EUR"], [[t,100,None]])
 
     def test_bad_quote_and_expired_history(self):
         t = 100000000
