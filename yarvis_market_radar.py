@@ -38,8 +38,8 @@ def scan(state, inventory, quotes, now_ms):
             row["status"]="INVALID_QUOTE"
         else:
             row["status"]="FRESH"
-            mid=(bid+ask)/2
-            row["spread_bps"]=10000*(ask-bid)/mid
+            mid=bid/2+ask/2
+            row["spread_bps"]=10000*((ask-bid)/mid)
             h=history.setdefault(symbol, [])
             h[:]=[p for p in h if now_ms-1020000 <= p[0] <= now_ms]
             is_new = not h or ts > h[-1][0]
@@ -57,6 +57,8 @@ def scan(state, inventory, quotes, now_ms):
                 target=ts-m*60000
                 candidates=[p for p in h if target-15000 <= p[0] <= target]
                 change=100*(mid/candidates[-1][1]-1) if candidates else None
+                if change is not None and not math.isfinite(change):
+                    change=None
                 row["changes"][str(m)]=change
                 if is_new and change is not None:
                     for threshold in (1,3,5):
@@ -137,6 +139,16 @@ class RadarTests(unittest.TestCase):
         self.assertEqual(out["coverage"], 0)
         self.assertEqual(out["rows"]["A-EUR"]["alarms"], [])
         self.assertEqual(state["radar_history"]["A-EUR"], [[t,100,None]])
+
+    def test_extreme_finite_prices_do_not_overflow_mid_or_alarm(self):
+        t = 100000000
+        state = {}
+        scan(state, ["A-EUR"], {"A-EUR": dict(bid=1e-300,ask=1e-300,timestamp_ms=t)}, t)
+        out = scan(state, ["A-EUR"], {"A-EUR": dict(bid=1e308,ask=1e308,timestamp_ms=t+60000)}, t+60000)
+        self.assertEqual(out["rows"]["A-EUR"]["spread_bps"], 0)
+        self.assertIsNone(out["rows"]["A-EUR"]["changes"]["1"])
+        self.assertEqual(out["rows"]["A-EUR"]["alarms"], [])
+        self.assertTrue(math.isfinite(state["radar_history"]["A-EUR"][-1][1]))
 
     def test_bad_quote_and_expired_history(self):
         t = 100000000
