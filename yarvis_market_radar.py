@@ -23,7 +23,7 @@ def scan(state, inventory, quotes, now_ms):
         ts = r.get("timestamp_ms")
         age = now_ms-ts if positive(ts) else None
         bid, ask = r.get("bid"), r.get("ask")
-        protected = symbol.split("-")[0] in ("XRP", "XPR")
+        protected = any(asset.upper() in ("XRP", "XPR") for asset in symbol.split("-"))
         row = dict(age_ms=age, protected=protected, alarms=[], changes={},
                    relative_volume=None, spread_bps=None,
                    quote_volume_24h=r.get("quote_volume_24h"))
@@ -172,6 +172,16 @@ def scan_verified_inventory(state, inventory, quotes, now_ms, inventory_timestam
 
 
 class VerifiedInventoryTests(unittest.TestCase):
+    def test_protected_assets_on_either_side(self):
+        t = 100000000
+        symbols = ["XRP-EUR", "BTC-XRP", "ETH-XPR", "XPR-USD", "SOL-EUR"]
+        q = dict(bid=100, ask=100, timestamp_ms=t)
+        out = scan_verified_inventory({}, symbols, {s: q for s in symbols}, t, t, True)
+        for symbol in symbols[:-1]:
+            self.assertEqual(out["rows"][symbol]["paper_gate"], "PROTECTED")
+        self.assertEqual(out["rows"]["SOL-EUR"]["paper_gate"], "NOT_EVALUATED")
+        self.assertEqual(out["coverage"], 1)
+
     def test_partial_inventory_preserves_history_and_blocks(self):
         t = 100000000
         state = {}
