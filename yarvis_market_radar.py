@@ -38,7 +38,7 @@ def scan(state, inventory, quotes, now_ms):
             row["status"]="INVALID_QUOTE"
         else:
             row["status"]="FRESH"
-            mid=bid/2+ask/2
+            mid=bid+(ask-bid)/2
             row["spread_bps"]=10000*((ask-bid)/mid)
             h=history.setdefault(symbol, [])
             h[:]=[p for p in h if now_ms-1020000 <= p[0] <= now_ms]
@@ -67,7 +67,10 @@ def scan(state, inventory, quotes, now_ms):
             prior=[p[2] for p in h if p[0]<ts and p[2] is not None]
             v=r.get("interval_volume")
             if prior and positive(v):
-                row["relative_volume"]=v/(sum(prior)/len(prior))
+                scale=max(prior)
+                mean=scale*(sum(p/scale for p in prior)/len(prior))
+                ratio=v/mean if mean else None
+                row["relative_volume"]=ratio if ratio is not None and math.isfinite(ratio) else None
         row["paper_gate"]="PROTECTED" if protected else "NOT_EVALUATED"
     for symbol in list(history):
         if symbol not in rows:
@@ -149,6 +152,23 @@ class RadarTests(unittest.TestCase):
         self.assertIsNone(out["rows"]["A-EUR"]["changes"]["1"])
         self.assertEqual(out["rows"]["A-EUR"]["alarms"], [])
         self.assertTrue(math.isfinite(state["radar_history"]["A-EUR"][-1][1]))
+
+    def test_subnormal_prices_and_extreme_volume(self):
+        t = 100000000
+        state = {}
+        symbols = ["A-EUR", "B-USDC"]
+        def q(p, v, ts):
+            return dict(bid=p, ask=p, interval_volume=v, timestamp_ms=ts)
+        for offset in (0, 1000):
+            scan(state, symbols, {"A-EUR": q(5e-324, 1e308, t+offset),
+                                  "B-USDC": q(1, 1e-300, t+offset)}, t+offset)
+        out = scan(state, symbols, {"A-EUR": q(5e-324, 1e308, t+60000),
+                                    "B-USDC": q(1, 1e308, t+60000)}, t+60000)
+        self.assertEqual(out["coverage"], 1)
+        self.assertEqual(out["rows"]["A-EUR"]["spread_bps"], 0)
+        self.assertEqual(out["rows"]["A-EUR"]["relative_volume"], 1)
+        self.assertIsNone(out["rows"]["B-USDC"]["relative_volume"])
+        self.assertEqual(out["rows"]["A-EUR"]["alarms"], [])
 
     def test_bad_quote_and_expired_history(self):
         t = 100000000
