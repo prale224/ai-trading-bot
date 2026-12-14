@@ -252,6 +252,10 @@ def scan_verified_inventory(state, inventory, quotes, now_ms, inventory_timestam
         depth = min(q["bid"]*q["bid_size"], q["ask"]*q["ask_size"]) if (
             row["status"] == "FRESH" and all(positive(q.get(k)) for k in ("bid_size","ask_size"))) else None
         row["top_book_quote_depth"] = depth if positive(depth) else None
+        row["liquidity_status"] = ("AVAILABLE" if row["top_book_quote_depth"] is not None
+                                   else "UNKNOWN_OR_INVALID")
+        row["volume_status"] = ("AVAILABLE" if row["relative_volume"] is not None
+                                else "UNKNOWN_OR_INSUFFICIENT_HISTORY")
         row["rejection_reason"] = "PROTECTED" if row["protected"] else (
             row["status"] if row["status"] != "FRESH" else "RESEARCH_ONLY")
         currency = symbol.split("-")[1]
@@ -260,6 +264,15 @@ def scan_verified_inventory(state, inventory, quotes, now_ms, inventory_timestam
 
 
 class VerifiedInventoryTests(unittest.TestCase):
+    def test_missing_depth_and_volume_are_explicit(self):
+        t = 100000000
+        q = dict(bid=100, ask=101, timestamp_ms=t)
+        out = scan_verified_inventory({}, ["A-EUR", "B-USD"], {"A-EUR": q}, t,t,True)
+        for row in out["rows"].values():
+            self.assertEqual(row["liquidity_status"], "UNKNOWN_OR_INVALID")
+            self.assertEqual(row["volume_status"], "UNKNOWN_OR_INSUFFICIENT_HISTORY")
+        self.assertFalse(out["execution_allowed"])
+
     def test_verified_depth_and_rejection(self):
         t = 100000000
         q = dict(bid=100, ask=101, bid_size=2, ask_size=3, timestamp_ms=t)
