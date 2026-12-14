@@ -240,6 +240,11 @@ def scan_verified_inventory(state, inventory, quotes, now_ms, inventory_timestam
                     new_sample_coverage=None, rows={}, paper_gate="BLOCKED",
                     execution_allowed=False)
     age = now_ms-inventory_timestamp_ms if positive(inventory_timestamp_ms) else None
+    if not positive(max_inventory_age_ms):
+        return dict(mode="RESEARCH_ONLY", inventory_status="UNVERIFIED",
+                    inventory_age_ms=age, total=None, coverage=None,
+                    new_sample_coverage=None, rows={}, paper_gate="BLOCKED",
+                    execution_allowed=False, inventory_reason="INVALID_MAX_AGE")
     valid = (inventory_complete is True and age is not None
              and 0 <= age <= max_inventory_age_ms
              and isinstance(inventory, (list, tuple, set))
@@ -291,6 +296,18 @@ def scan_verified_inventory(state, inventory, quotes, now_ms, inventory_timestam
 
 
 class VerifiedInventoryTests(unittest.TestCase):
+    def test_invalid_inventory_age_configuration_fails_closed(self):
+        t = 100000000
+        state = {}
+        q = dict(bid=100, ask=100, timestamp_ms=t)
+        scan_verified_inventory(state, ["A-EUR"], {"A-EUR": q}, t,t,True)
+        before = repr(state)
+        for limit in (None, True, 0, -1, float("inf"), float("nan"), "300000"):
+            out = scan_verified_inventory(state, ["B-USD"], {}, t,t,True,limit)
+            self.assertEqual(out["inventory_reason"], "INVALID_MAX_AGE")
+            self.assertFalse(out["execution_allowed"])
+            self.assertEqual(repr(state), before)
+
     def test_exact_alarm_boundaries_across_market(self):
         t = 100000000
         state = {}
