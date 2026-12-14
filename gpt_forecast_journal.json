@@ -396,6 +396,43 @@
         "pagination_complete": true
       },
       "evaluated_at": "2026-12-13T03:28:00Z"
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-14T00:23:09Z",
+      "snapshot_at": "2026-12-14T00:19:16.226Z",
+      "snapshot_log_at": "2026-12-14T00:19:20.336026147Z",
+      "snapshot_log_id": "360644c3-9012-4cb3-ae4d-370adb633a84",
+      "eligible_count": 5,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "bid": 44344.43,
+        "ask": 44385.25,
+        "quote_volume_24h": 4152502.44,
+        "spread_bps": 9.2
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "UP",
+      "references": [
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-14T00:19:20.336026147Z"
+        }
+      ],
+      "invalidation": "Missing matching quotes, continuity, verified commit time or snapshot freshness at commit; no retroactive changes.",
+      "status": "PENDING",
+      "id": "gpt-20261214-002309Z",
+      "horizon_minutes": 60,
+      "rationale": "All five rising; PEPE 15m +0.68903%, ETH +0.55227%, but no validated continuation edge or independently verified catalyst. No verified external news; abstain."
     }
   ]
 }
