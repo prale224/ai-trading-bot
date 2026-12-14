@@ -68,7 +68,7 @@ def scan(state, inventory, quotes, now_ms):
                 row["changes"][str(m)]=change
                 if is_new and change is not None:
                     for threshold in (1,3,5):
-                        if abs(change)>=threshold:
+                        if abs(change)>=threshold or math.isclose(abs(change), threshold, rel_tol=0, abs_tol=1e-10):
                             row["alarms"].append([m,threshold,"UP" if change>0 else "DOWN"])
             prior=[p[2] for p in h if p[0]<ts and p[2] is not None]
             v=r.get("interval_volume")
@@ -291,6 +291,19 @@ def scan_verified_inventory(state, inventory, quotes, now_ms, inventory_timestam
 
 
 class VerifiedInventoryTests(unittest.TestCase):
+    def test_exact_alarm_boundaries_across_market(self):
+        t = 100000000
+        state = {}
+        prices = {"A-EUR": 101, "B-USD": 97, "C-USDC": 105, "D-GBP": 100.99}
+        def quotes(values, ts):
+            return {s: dict(bid=p, ask=p, timestamp_ms=ts) for s,p in values.items()}
+        scan_verified_inventory(state, list(prices), quotes(dict.fromkeys(prices,100),t), t,t,True)
+        out = scan_verified_inventory(state, list(prices), quotes(prices,t+60000), t+60000,t,True)
+        for s, threshold, direction in (("A-EUR",1,"UP"),("B-USD",3,"DOWN"),("C-USDC",5,"UP")):
+            self.assertIn([1,threshold,direction], out["rows"][s]["alarms"])
+        self.assertEqual(out["rows"]["D-GBP"]["alarms"], [])
+        self.assertFalse(out["execution_allowed"])
+
     def test_one_sided_depth_overflow_is_unknown(self):
         t = 100000000
         q = dict(bid=1, ask=1e308, bid_size=2, ask_size=1e308, timestamp_ms=t)
