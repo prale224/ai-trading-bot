@@ -232,7 +232,8 @@ def scan_verified_inventory(state, inventory, quotes, now_ms, inventory_timestam
     if not valid:
         return dict(mode="RESEARCH_ONLY", inventory_status="UNVERIFIED",
                     inventory_age_ms=age, total=None, coverage=None,
-                    new_sample_coverage=None, rows={}, paper_gate="BLOCKED")
+                    new_sample_coverage=None, rows={}, paper_gate="BLOCKED",
+                    execution_allowed=False)
     if not isinstance(quotes, dict) or any(not isinstance(k, str) for k in quotes):
         return dict(mode="RESEARCH_ONLY", inventory_status="VERIFIED_BY_CALLER",
                     inventory_age_ms=age, quote_status="INVALID_BATCH",
@@ -245,13 +246,29 @@ def scan_verified_inventory(state, inventory, quotes, now_ms, inventory_timestam
     out["inventory_age_ms"] = age
     out["unexpected_quote_symbols"] = sorted(set(quotes)-set(inventory))
     out["quote_currency_counts"] = {}
-    for symbol in out["rows"]:
+    for symbol, row in out["rows"].items():
+        raw = quotes.get(symbol)
+        q = raw if isinstance(raw, dict) else {}
+        depth = min(q["bid"]*q["bid_size"], q["ask"]*q["ask_size"]) if (
+            row["status"] == "FRESH" and all(positive(q.get(k)) for k in ("bid_size","ask_size"))) else None
+        row["top_book_quote_depth"] = depth if positive(depth) else None
+        row["rejection_reason"] = "PROTECTED" if row["protected"] else (
+            row["status"] if row["status"] != "FRESH" else "RESEARCH_ONLY")
         currency = symbol.split("-")[1]
         out["quote_currency_counts"][currency] = out["quote_currency_counts"].get(currency, 0)+1
     return out
 
 
 class VerifiedInventoryTests(unittest.TestCase):
+    def test_verified_depth_and_rejection(self):
+        t = 100000000
+        q = dict(bid=100, ask=101, bid_size=2, ask_size=3, timestamp_ms=t)
+        out = scan_verified_inventory({}, ["A-EUR","B-USD","XRP-USDC"], {"A-EUR":q}, t,t,True)
+        self.assertEqual(out["rows"]["A-EUR"]["top_book_quote_depth"], 200)
+        self.assertEqual(out["rows"]["B-USD"]["rejection_reason"], "MISSING")
+        self.assertEqual(out["rows"]["XRP-USDC"]["rejection_reason"], "PROTECTED")
+        self.assertFalse(scan_verified_inventory({}, [], {}, t,t,False)["execution_allowed"])
+
     def test_invalid_batch_preserves_verified_history(self):
         t = 100000000
         state = {}
