@@ -1772,6 +1772,304 @@
       "family": "arbitrage_observation",
       "horizon_minutes": 60,
       "rationale": "No synchronized independent venue quotes or complete costs."
+    },
+    {
+      "type": "forecast_commit",
+      "forecast_id": "gpt-20261214-002309Z-momentum",
+      "commit_sha": "0e43f45909a5b54c40a144e53b0ae280a6150e0f",
+      "commit_timestamp": "2026-12-14T00:23:35Z",
+      "timestamp_source": "fetch_commit.created_at",
+      "snapshot_age_at_commit_seconds": 258.774,
+      "commit_url": "https://github.com/prale224/ai-trading-bot/commit/0e43f45909a5b54c40a144e53b0ae280a6150e0f"
+    },
+    {
+      "type": "result",
+      "forecast_id": "gpt-20261214-002309Z-momentum",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "family": "momentum",
+      "horizon_minutes": 60,
+      "status": "VALID",
+      "reason": null,
+      "forecast_commit_sha": "0e43f45909a5b54c40a144e53b0ae280a6150e0f",
+      "forecast_commit_timestamp": "2026-12-14T00:23:35Z",
+      "baseline_symbol": "BTC-EUR",
+      "cash_baseline_pct": 0,
+      "net_theoretical_return_pct": 0,
+      "baseline_status": "VALID",
+      "baseline_net_return_pct": -0.940692420612288,
+      "entry": {
+        "snapshot_at": "2026-12-14T00:24:16.179Z",
+        "log_id": "7827ecee-1f98-43eb-bb9f-83a1d435ad9a",
+        "bid": 44405.98,
+        "ask": 44417.46
+      },
+      "exit": {
+        "snapshot_at": "2026-12-14T01:24:16.218Z",
+        "log_id": "88f255ea-8780-4dbb-b741-5a38dddeb61d",
+        "bid": 44123,
+        "ask": 44161.1
+      },
+      "continuity": {
+        "snapshots": 13,
+        "max_gap_seconds": 300.037,
+        "pagination_complete": true
+      },
+      "evaluated_at": "2026-12-14T05:25:53Z"
+    },
+    {
+      "type": "forecast_commit",
+      "forecast_id": "gpt-20261214-002309Z-mean_reversion",
+      "commit_sha": "0e43f45909a5b54c40a144e53b0ae280a6150e0f",
+      "commit_timestamp": "2026-12-14T00:23:35Z",
+      "timestamp_source": "fetch_commit.created_at",
+      "snapshot_age_at_commit_seconds": 258.774,
+      "commit_url": "https://github.com/prale224/ai-trading-bot/commit/0e43f45909a5b54c40a144e53b0ae280a6150e0f"
+    },
+    {
+      "type": "result",
+      "forecast_id": "gpt-20261214-002309Z-mean_reversion",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "family": "mean_reversion",
+      "horizon_minutes": 60,
+      "status": "VALID",
+      "reason": null,
+      "forecast_commit_sha": "0e43f45909a5b54c40a144e53b0ae280a6150e0f",
+      "forecast_commit_timestamp": "2026-12-14T00:23:35Z",
+      "baseline_symbol": "BTC-EUR",
+      "cash_baseline_pct": 0,
+      "net_theoretical_return_pct": 0,
+      "baseline_status": "VALID",
+      "baseline_net_return_pct": -0.940692420612288,
+      "entry": {
+        "snapshot_at": "2026-12-14T00:24:16.179Z",
+        "log_id": "7827ecee-1f98-43eb-bb9f-83a1d435ad9a",
+        "bid": 44405.98,
+        "ask": 44417.46
+      },
+      "exit": {
+        "snapshot_at": "2026-12-14T01:24:16.218Z",
+        "log_id": "88f255ea-8780-4dbb-b741-5a38dddeb61d",
+        "bid": 44123,
+        "ask": 44161.1
+      },
+      "continuity": {
+        "snapshots": 13,
+        "max_gap_seconds": 300.037,
+        "pagination_complete": true
+      },
+      "evaluated_at": "2026-12-14T05:25:53Z"
+    },
+    {
+      "type": "forecast_commit",
+      "forecast_id": "gpt-20261214-002309Z-breakout",
+      "commit_sha": "0e43f45909a5b54c40a144e53b0ae280a6150e0f",
+      "commit_timestamp": "2026-12-14T00:23:35Z",
+      "timestamp_source": "fetch_commit.created_at",
+      "snapshot_age_at_commit_seconds": 258.774,
+      "commit_url": "https://github.com/prale224/ai-trading-bot/commit/0e43f45909a5b54c40a144e53b0ae280a6150e0f"
+    },
+    {
+      "type": "result",
+      "forecast_id": "gpt-20261214-002309Z-breakout",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "family": "breakout",
+      "horizon_minutes": 60,
+      "status": "VALID",
+      "reason": null,
+      "forecast_commit_sha": "0e43f45909a5b54c40a144e53b0ae280a6150e0f",
+      "forecast_commit_timestamp": "2026-12-14T00:23:35Z",
+      "baseline_symbol": "BTC-EUR",
+      "cash_baseline_pct": 0,
+      "net_theoretical_return_pct": 0,
+      "baseline_status": "VALID",
+      "baseline_net_return_pct": -0.940692420612288,
+      "entry": {
+        "snapshot_at": "2026-12-14T00:24:16.179Z",
+        "log_id": "7827ecee-1f98-43eb-bb9f-83a1d435ad9a",
+        "bid": 44405.98,
+        "ask": 44417.46
+      },
+      "exit": {
+        "snapshot_at": "2026-12-14T01:24:16.218Z",
+        "log_id": "88f255ea-8780-4dbb-b741-5a38dddeb61d",
+        "bid": 44123,
+        "ask": 44161.1
+      },
+      "continuity": {
+        "snapshots": 13,
+        "max_gap_seconds": 300.037,
+        "pagination_complete": true
+      },
+      "evaluated_at": "2026-12-14T05:25:53Z"
+    },
+    {
+      "type": "forecast_commit",
+      "forecast_id": "gpt-20261214-002309Z-micro_scalp",
+      "commit_sha": "0e43f45909a5b54c40a144e53b0ae280a6150e0f",
+      "commit_timestamp": "2026-12-14T00:23:35Z",
+      "timestamp_source": "fetch_commit.created_at",
+      "snapshot_age_at_commit_seconds": 258.774,
+      "commit_url": "https://github.com/prale224/ai-trading-bot/commit/0e43f45909a5b54c40a144e53b0ae280a6150e0f"
+    },
+    {
+      "type": "result",
+      "forecast_id": "gpt-20261214-002309Z-micro_scalp",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "family": "micro_scalp",
+      "horizon_minutes": 5,
+      "status": "INVALID",
+      "reason": "snapshot freshness at original commit exceeds protocol",
+      "forecast_commit_sha": "0e43f45909a5b54c40a144e53b0ae280a6150e0f",
+      "forecast_commit_timestamp": "2026-12-14T00:23:35Z",
+      "baseline_symbol": "BTC-EUR",
+      "cash_baseline_pct": 0,
+      "net_theoretical_return_pct": null,
+      "baseline_status": "INVALID",
+      "baseline_net_return_pct": null,
+      "entry": null,
+      "exit": null,
+      "continuity": {
+        "snapshots": 2,
+        "max_gap_seconds": 300.014,
+        "pagination_complete": true
+      },
+      "evaluated_at": "2026-12-14T05:25:53Z"
+    },
+    {
+      "type": "forecast_commit",
+      "forecast_id": "gpt-20261214-002309Z-relative_strength",
+      "commit_sha": "0e43f45909a5b54c40a144e53b0ae280a6150e0f",
+      "commit_timestamp": "2026-12-14T00:23:35Z",
+      "timestamp_source": "fetch_commit.created_at",
+      "snapshot_age_at_commit_seconds": 258.774,
+      "commit_url": "https://github.com/prale224/ai-trading-bot/commit/0e43f45909a5b54c40a144e53b0ae280a6150e0f"
+    },
+    {
+      "type": "result",
+      "forecast_id": "gpt-20261214-002309Z-relative_strength",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "family": "relative_strength",
+      "horizon_minutes": 60,
+      "status": "VALID",
+      "reason": null,
+      "forecast_commit_sha": "0e43f45909a5b54c40a144e53b0ae280a6150e0f",
+      "forecast_commit_timestamp": "2026-12-14T00:23:35Z",
+      "baseline_symbol": "BTC-EUR",
+      "cash_baseline_pct": 0,
+      "net_theoretical_return_pct": 0,
+      "baseline_status": "VALID",
+      "baseline_net_return_pct": -0.940692420612288,
+      "entry": {
+        "snapshot_at": "2026-12-14T00:24:16.179Z",
+        "log_id": "7827ecee-1f98-43eb-bb9f-83a1d435ad9a",
+        "bid": 44405.98,
+        "ask": 44417.46
+      },
+      "exit": {
+        "snapshot_at": "2026-12-14T01:24:16.218Z",
+        "log_id": "88f255ea-8780-4dbb-b741-5a38dddeb61d",
+        "bid": 44123,
+        "ask": 44161.1
+      },
+      "continuity": {
+        "snapshots": 13,
+        "max_gap_seconds": 300.037,
+        "pagination_complete": true
+      },
+      "evaluated_at": "2026-12-14T05:25:53Z"
+    },
+    {
+      "type": "forecast_commit",
+      "forecast_id": "gpt-20261214-002309Z-synthetic_short",
+      "commit_sha": "0e43f45909a5b54c40a144e53b0ae280a6150e0f",
+      "commit_timestamp": "2026-12-14T00:23:35Z",
+      "timestamp_source": "fetch_commit.created_at",
+      "snapshot_age_at_commit_seconds": 258.774,
+      "commit_url": "https://github.com/prale224/ai-trading-bot/commit/0e43f45909a5b54c40a144e53b0ae280a6150e0f"
+    },
+    {
+      "type": "result",
+      "forecast_id": "gpt-20261214-002309Z-synthetic_short",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "family": "synthetic_short",
+      "horizon_minutes": 60,
+      "status": "VALID",
+      "reason": null,
+      "forecast_commit_sha": "0e43f45909a5b54c40a144e53b0ae280a6150e0f",
+      "forecast_commit_timestamp": "2026-12-14T00:23:35Z",
+      "baseline_symbol": "BTC-EUR",
+      "cash_baseline_pct": 0,
+      "net_theoretical_return_pct": 0,
+      "baseline_status": "VALID",
+      "baseline_net_return_pct": -0.940692420612288,
+      "entry": {
+        "snapshot_at": "2026-12-14T00:24:16.179Z",
+        "log_id": "7827ecee-1f98-43eb-bb9f-83a1d435ad9a",
+        "bid": 44405.98,
+        "ask": 44417.46
+      },
+      "exit": {
+        "snapshot_at": "2026-12-14T01:24:16.218Z",
+        "log_id": "88f255ea-8780-4dbb-b741-5a38dddeb61d",
+        "bid": 44123,
+        "ask": 44161.1
+      },
+      "continuity": {
+        "snapshots": 13,
+        "max_gap_seconds": 300.037,
+        "pagination_complete": true
+      },
+      "evaluated_at": "2026-12-14T05:25:53Z"
+    },
+    {
+      "type": "forecast_commit",
+      "forecast_id": "gpt-20261214-002309Z-arbitrage_observation",
+      "commit_sha": "0e43f45909a5b54c40a144e53b0ae280a6150e0f",
+      "commit_timestamp": "2026-12-14T00:23:35Z",
+      "timestamp_source": "fetch_commit.created_at",
+      "snapshot_age_at_commit_seconds": 258.774,
+      "commit_url": "https://github.com/prale224/ai-trading-bot/commit/0e43f45909a5b54c40a144e53b0ae280a6150e0f"
+    },
+    {
+      "type": "result",
+      "forecast_id": "gpt-20261214-002309Z-arbitrage_observation",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "family": "arbitrage_observation",
+      "horizon_minutes": 60,
+      "status": "VALID",
+      "reason": null,
+      "forecast_commit_sha": "0e43f45909a5b54c40a144e53b0ae280a6150e0f",
+      "forecast_commit_timestamp": "2026-12-14T00:23:35Z",
+      "baseline_symbol": "BTC-EUR",
+      "cash_baseline_pct": 0,
+      "net_theoretical_return_pct": 0,
+      "baseline_status": "VALID",
+      "baseline_net_return_pct": -0.940692420612288,
+      "entry": {
+        "snapshot_at": "2026-12-14T00:24:16.179Z",
+        "log_id": "7827ecee-1f98-43eb-bb9f-83a1d435ad9a",
+        "bid": 44405.98,
+        "ask": 44417.46
+      },
+      "exit": {
+        "snapshot_at": "2026-12-14T01:24:16.218Z",
+        "log_id": "88f255ea-8780-4dbb-b741-5a38dddeb61d",
+        "bid": 44123,
+        "ask": 44161.1
+      },
+      "continuity": {
+        "snapshots": 13,
+        "max_gap_seconds": 300.037,
+        "pagination_complete": true
+      },
+      "evaluated_at": "2026-12-14T05:25:53Z"
     }
   ]
 }
