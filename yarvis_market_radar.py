@@ -83,12 +83,20 @@ def scan(state, inventory, quotes, now_ms):
             del history[symbol]
     counts={k:sum(r["status"]==k for r in rows.values()) for k in
             ("FRESH","MISSING","STALE_OR_UNKNOWN","INVALID_QUOTE")}
-    return dict(mode="RESEARCH_ONLY",as_of_ms=now_ms,total=len(rows),
+    return dict(mode="RESEARCH_ONLY",execution_allowed=False,as_of_ms=now_ms,total=len(rows),
                 coverage=counts["FRESH"]/len(rows) if rows else None,
                 new_sample_coverage=sum(r.get("new_sample", False) for r in rows.values())/len(rows) if rows else None,
                 counts=counts,rows=rows)
 
 class RadarTests(unittest.TestCase):
+    def test_raw_scan_never_authorizes_execution(self):
+        t = 100000000
+        for symbols in ([], ["A-EUR", "XRP-USD"]):
+            q = dict(bid=100, ask=100, timestamp_ms=t)
+            out = scan({}, symbols, {s: q for s in symbols}, t)
+            self.assertIs(out["execution_allowed"], False)
+            self.assertEqual(out["mode"], "RESEARCH_ONLY")
+
     def test_inventory_and_moves(self):
         state={}
         t=100000000
