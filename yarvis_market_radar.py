@@ -246,6 +246,7 @@ def scan_verified_inventory(state, inventory, quotes, now_ms, inventory_timestam
     out["inventory_age_ms"] = age
     out["unexpected_quote_symbols"] = sorted(set(quotes)-set(inventory))
     out["quote_currency_counts"] = {}
+    out["quote_currency_coverage"] = {}
     for symbol, row in out["rows"].items():
         raw = quotes.get(symbol)
         q = raw if isinstance(raw, dict) else {}
@@ -260,10 +261,31 @@ def scan_verified_inventory(state, inventory, quotes, now_ms, inventory_timestam
             row["status"] if row["status"] != "FRESH" else "RESEARCH_ONLY")
         currency = symbol.split("-")[1]
         out["quote_currency_counts"][currency] = out["quote_currency_counts"].get(currency, 0)+1
+        bucket = out["quote_currency_coverage"].setdefault(currency, dict(total=0, fresh=0, new=0))
+        bucket["total"] += 1
+        bucket["fresh"] += int(row["status"] == "FRESH")
+        bucket["new"] += int(row.get("new_sample", False))
+    for bucket in out["quote_currency_coverage"].values():
+        bucket["coverage"] = bucket["fresh"] / bucket["total"]
+        bucket["new_sample_coverage"] = bucket["new"] / bucket["total"]
     return out
 
 
 class VerifiedInventoryTests(unittest.TestCase):
+    def test_currency_coverage_exposes_missing_market_segment(self):
+        t = 100000000
+        q = dict(bid=100, ask=101, timestamp_ms=t)
+        state = {}
+        symbols = ["A-EUR", "B-EUR", "C-USD", "D-USDC"]
+        out = scan_verified_inventory(state, symbols, {"A-EUR": q, "D-USDC": q}, t,t,True)
+        self.assertEqual(out["quote_currency_coverage"]["EUR"]["coverage"], 0.5)
+        self.assertEqual(out["quote_currency_coverage"]["USD"]["coverage"], 0)
+        self.assertEqual(out["quote_currency_coverage"]["USDC"]["new_sample_coverage"], 1)
+        out = scan_verified_inventory(state, symbols, {"D-USDC": q}, t+1000,t,True)
+        self.assertEqual(out["quote_currency_coverage"]["USDC"]["coverage"], 1)
+        self.assertEqual(out["quote_currency_coverage"]["USDC"]["new_sample_coverage"], 0)
+        self.assertFalse(out["execution_allowed"])
+
     def test_missing_depth_and_volume_are_explicit(self):
         t = 100000000
         q = dict(bid=100, ask=101, timestamp_ms=t)
