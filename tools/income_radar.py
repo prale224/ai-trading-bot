@@ -2,6 +2,8 @@
 import json
 import sys
 import math
+from decimal import Decimal, DecimalException
+from datetime import date
 
 PLATFORMS = {
     "paidwork": "HUMAN_ONLY", "jtn": "HUMAN_ONLY",
@@ -17,6 +19,35 @@ PLATFORMS = {
     "fiverr": "VERIFY_RULES", "shopify": "PREPARE_ONLY",
     "youtube": "PREPARE_ONLY", "ebookmaker.ai": "VERIFY_RULES",
 }
+
+def net_eur(row):
+    """Explicit fees in reward currency; FX supplied by caller, never fetched."""
+    required = ("reward", "minutes", "cost", "platform_fee", "withdrawal_fee", "currency")
+    if any(k not in row for k in required):
+        return None, "MISSING_INPUT"
+    try:
+        reward, minutes, cost, fee, withdrawal = (Decimal(str(row[k])) for k in required[:5])
+        currency = str(row["currency"]).strip().upper()
+        if len(currency) != 3 or not currency.isascii() or not currency.isalpha():
+            return None, "INVALID_ESTIMATE"
+        fx = Decimal("1") if currency == "EUR" else Decimal(str(row["eur_per_unit"]))
+        if not all(x.is_finite() for x in (reward, minutes, cost, fee, withdrawal, fx)) or min(reward, cost, fee, withdrawal) < 0 or minutes <= 0 or fx <= 0:
+            return None, "INVALID_ESTIMATE"
+        if currency != "EUR":
+            try:
+                date.fromisoformat(row["fx_as_of"])
+            except (KeyError, ValueError, TypeError):
+                return None, "FX_DATE_UNKNOWN"
+        net = (reward - cost - fee - withdrawal) * fx
+        rate = float((net * 60 / minutes).quantize(Decimal(".01")))
+        if not math.isfinite(rate):
+            return None, "INVALID_ESTIMATE"
+        return rate, "BLOCKED_COST" if cost > 0 else "NO_NET_REWARD" if net <= 0 else "UNVERIFIED"
+    except KeyError:
+        return None, "FX_UNKNOWN"
+    except (DecimalException, ValueError, TypeError, OverflowError):
+        return None, "INVALID_ESTIMATE"
+
 
 def rank(rows):
     results = []
@@ -40,7 +71,9 @@ def rank(rows):
         except (KeyError, ValueError, TypeError):
             rate = None
             status = "INVALID_ESTIMATE"
+        eur_rate, eur_status = net_eur(row)
         results.append({"platform": platform, "mode": mode,
+                        "estimated_hourly_eur": eur_rate, "eur_status": eur_status,
                         "currency": row.get("currency", "UNKNOWN"),
                         "estimated_hourly_net": rate,
                         "status": status, "execution": "DISABLED"})
@@ -65,6 +98,17 @@ if __name__ == "__main__":
             "fiverr":"COST_UNKNOWN", "youtube":"NO_REWARD",
             "shopify":"INVALID_ESTIMATE"}
         assert all(x["execution"] == "DISABLED" for x in cases)
+        base = dict(reward=10, minutes=30, cost=0, platform_fee=2, withdrawal_fee=1, currency="EUR")
+        assert net_eur(base) == (14.0, "UNVERIFIED")
+        assert net_eur(dict(base, cost=1))[1] == "BLOCKED_COST"
+        assert net_eur(dict(base, currency="USD"))[1] == "FX_UNKNOWN"
+        assert net_eur(dict(base, currency="USD", eur_per_unit=.9))[1] == "FX_DATE_UNKNOWN"
+        assert net_eur(dict(base, currency="USD", eur_per_unit=.9, fx_as_of="2026-12-14")) == (12.6, "UNVERIFIED")
+        assert net_eur(dict(base, platform_fee=11))[1] == "NO_NET_REWARD"
+        assert net_eur(dict(base, minutes=0))[1] == "INVALID_ESTIMATE"
+        assert net_eur(dict(base, reward="NaN"))[1] == "INVALID_ESTIMATE"
+        assert net_eur({k:v for k,v in base.items() if k != "withdrawal_fee"})[1] == "MISSING_INPUT"
+        assert rank([base])[0]["estimated_hourly_eur"] == 14.0
         print("PASS")
     else:
         print(json.dumps(rank(json.load(sys.stdin)), ensure_ascii=False, indent=2))
