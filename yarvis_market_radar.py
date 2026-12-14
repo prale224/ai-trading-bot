@@ -233,7 +233,14 @@ def scan_verified_inventory(state, inventory, quotes, now_ms, inventory_timestam
         return dict(mode="RESEARCH_ONLY", inventory_status="UNVERIFIED",
                     inventory_age_ms=age, total=None, coverage=None,
                     new_sample_coverage=None, rows={}, paper_gate="BLOCKED")
+    if not isinstance(quotes, dict) or any(not isinstance(k, str) for k in quotes):
+        return dict(mode="RESEARCH_ONLY", inventory_status="VERIFIED_BY_CALLER",
+                    inventory_age_ms=age, quote_status="INVALID_BATCH",
+                    total=len(set(inventory)), coverage=None,
+                    new_sample_coverage=None, rows={}, paper_gate="BLOCKED",
+                    execution_allowed=False)
     out = scan(state, inventory, quotes, now_ms)
+    out["execution_allowed"] = False
     out["inventory_status"] = "VERIFIED_BY_CALLER"
     out["inventory_age_ms"] = age
     out["unexpected_quote_symbols"] = sorted(set(quotes)-set(inventory))
@@ -245,6 +252,22 @@ def scan_verified_inventory(state, inventory, quotes, now_ms, inventory_timestam
 
 
 class VerifiedInventoryTests(unittest.TestCase):
+    def test_invalid_batch_preserves_verified_history(self):
+        t = 100000000
+        state = {}
+        q = dict(bid=100, ask=100, timestamp_ms=t)
+        scan_verified_inventory(state, ["A-EUR"], {"A-EUR": q}, t, t, True)
+        before = repr(state)
+        for batch in (None, [], {1: q}):
+            out = scan_verified_inventory(state, ["B-USD"], batch, t, t, True)
+            self.assertEqual(out["quote_status"], "INVALID_BATCH")
+            self.assertIsNone(out["coverage"])
+            self.assertFalse(out["execution_allowed"])
+            self.assertEqual(repr(state), before)
+        out = scan_verified_inventory(state, ["A-EUR"], {}, t, t, True)
+        self.assertEqual(out["counts"]["MISSING"], 1)
+        self.assertFalse(out["execution_allowed"])
+
     def test_protected_assets_on_either_side(self):
         t = 100000000
         symbols = ["XRP-EUR", "BTC-XRP", "ETH-XPR", "XPR-USD", "SOL-EUR"]
