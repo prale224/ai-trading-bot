@@ -20,7 +20,7 @@ PLATFORMS = {
     "youtube": "PREPARE_ONLY", "ebookmaker.ai": "VERIFY_RULES",
 }
 
-def net_eur(row):
+def net_eur(row, *, as_of=None):
     """Explicit fees in reward currency; FX supplied by caller, never fetched."""
     required = ("reward", "minutes", "cost", "platform_fee", "withdrawal_fee", "currency")
     if any(k not in row for k in required):
@@ -35,9 +35,14 @@ def net_eur(row):
             return None, "INVALID_ESTIMATE"
         if currency != "EUR":
             try:
-                date.fromisoformat(row["fx_as_of"])
+                fx_date = date.fromisoformat(row["fx_as_of"])
             except (KeyError, ValueError, TypeError):
                 return None, "FX_DATE_UNKNOWN"
+            age = ((as_of or date.today()) - fx_date).days
+            if age < 0:
+                return None, "FX_FUTURE"
+            if age > 7:
+                return None, "FX_STALE"
         net = (reward - cost - fee - withdrawal) * fx
         rate = float((net * 60 / minutes).quantize(Decimal(".01")))
         if not math.isfinite(rate):
@@ -49,7 +54,7 @@ def net_eur(row):
         return None, "INVALID_ESTIMATE"
 
 
-def rank(rows):
+def rank(rows, *, as_of=None):
     results = []
     for row in rows:
         platform = str(row.get("platform", "")).strip().lower()
@@ -71,7 +76,7 @@ def rank(rows):
         except (KeyError, ValueError, TypeError):
             rate = None
             status = "INVALID_ESTIMATE"
-        eur_rate, eur_status = net_eur(row)
+        eur_rate, eur_status = net_eur(row, as_of=as_of)
         results.append({"platform": platform, "mode": mode,
                         "estimated_hourly_eur": eur_rate, "eur_status": eur_status,
                         "currency": row.get("currency", "UNKNOWN"),
@@ -108,7 +113,7 @@ if __name__ == "__main__":
         assert net_eur(dict(base, cost=1))[1] == "BLOCKED_COST"
         assert net_eur(dict(base, currency="USD"))[1] == "FX_UNKNOWN"
         assert net_eur(dict(base, currency="USD", eur_per_unit=.9))[1] == "FX_DATE_UNKNOWN"
-        assert net_eur(dict(base, currency="USD", eur_per_unit=.9, fx_as_of="2026-12-14")) == (12.6, "UNVERIFIED")
+        assert net_eur(dict(base, currency="USD", eur_per_unit=.9, fx_as_of=date.today().isoformat())) == (12.6, "UNVERIFIED")
         assert net_eur(dict(base, platform_fee=11))[1] == "NO_NET_REWARD"
         assert net_eur(dict(base, minutes=0))[1] == "INVALID_ESTIMATE"
         assert net_eur(dict(base, reward="NaN"))[1] == "INVALID_ESTIMATE"
@@ -118,10 +123,15 @@ if __name__ == "__main__":
             dict(base, platform="fiverr", reward=20, platform_fee=19),
             dict(base, platform="gumroad"),
             dict(base, platform="etsy", reward=100, cost=1),
-            dict(base, platform="paidwork", currency="USD", eur_per_unit=.9, fx_as_of="2026-12-14"),
+            dict(base, platform="paidwork", currency="USD", eur_per_unit=.9, fx_as_of=date.today().isoformat()),
         ])
         assert [x["platform"] for x in comparable[:2]] == ["gumroad", "paidwork"]
         assert comparable[2]["eur_status"] != "UNVERIFIED"
+        fx = dict(base, currency="USD", eur_per_unit=.9, fx_as_of="2026-12-14")
+        assert net_eur(fx, as_of=date(2026, 12, 21))[1] == "UNVERIFIED"
+        assert net_eur(fx, as_of=date(2026, 12, 22))[1] == "FX_STALE"
+        assert net_eur(fx, as_of=date(2026, 12, 13))[1] == "FX_FUTURE"
+        assert rank([fx], as_of=date(2026, 12, 22))[0]["eur_status"] == "FX_STALE"
         print("PASS")
     else:
         print(json.dumps(rank(json.load(sys.stdin)), ensure_ascii=False, indent=2))
