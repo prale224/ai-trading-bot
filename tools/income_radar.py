@@ -77,7 +77,12 @@ def rank(rows):
                         "currency": row.get("currency", "UNKNOWN"),
                         "estimated_hourly_net": rate,
                         "status": status, "execution": "DISABLED"})
-    return sorted(results, key=lambda x: (x["status"] != "UNVERIFIED", x["currency"], -(x["estimated_hourly_net"] if x["estimated_hourly_net"] is not None else -1e99)))
+    # Only comparable, positive, zero-upfront-cost EUR estimates lead.
+    return sorted(results, key=lambda x: (
+        x["eur_status"] != "UNVERIFIED",
+        -(x["estimated_hourly_eur"] if x["eur_status"] == "UNVERIFIED" else 0),
+        x["status"] != "UNVERIFIED", x["currency"],
+        -(x["estimated_hourly_net"] if x["estimated_hourly_net"] is not None else -1e99)))
 
 if __name__ == "__main__":
     if "--self-test" in sys.argv:
@@ -109,6 +114,14 @@ if __name__ == "__main__":
         assert net_eur(dict(base, reward="NaN"))[1] == "INVALID_ESTIMATE"
         assert net_eur({k:v for k,v in base.items() if k != "withdrawal_fee"})[1] == "MISSING_INPUT"
         assert rank([base])[0]["estimated_hourly_eur"] == 14.0
+        comparable = rank([
+            dict(base, platform="fiverr", reward=20, platform_fee=19),
+            dict(base, platform="gumroad"),
+            dict(base, platform="etsy", reward=100, cost=1),
+            dict(base, platform="paidwork", currency="USD", eur_per_unit=.9, fx_as_of="2026-12-14"),
+        ])
+        assert [x["platform"] for x in comparable[:2]] == ["gumroad", "paidwork"]
+        assert comparable[2]["eur_status"] != "UNVERIFIED"
         print("PASS")
     else:
         print(json.dumps(rank(json.load(sys.stdin)), ensure_ascii=False, indent=2))
