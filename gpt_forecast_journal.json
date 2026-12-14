@@ -433,6 +433,49 @@
       "id": "gpt-20261214-002309Z",
       "horizon_minutes": 60,
       "rationale": "All five rising; PEPE 15m +0.68903%, ETH +0.55227%, but no validated continuation edge or independently verified catalyst. No verified external news; abstain."
+    },
+    {
+      "type": "forecast_commit",
+      "forecast_id": "gpt-20261214-002309Z",
+      "commit_sha": "5c3377c033344b8e1834313d3244573433873a72",
+      "commit_timestamp": "2026-12-14T00:23:33Z",
+      "timestamp_source": "fetch_commit.created_at",
+      "snapshot_age_at_commit_seconds": 256.774,
+      "commit_url": "https://github.com/prale224/ai-trading-bot/commit/5c3377c033344b8e1834313d3244573433873a72"
+    },
+    {
+      "type": "result",
+      "forecast_id": "gpt-20261214-002309Z",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "horizon_minutes": 60,
+      "status": "VALID",
+      "reason": null,
+      "forecast_commit_sha": "5c3377c033344b8e1834313d3244573433873a72",
+      "forecast_commit_timestamp": "2026-12-14T00:23:33Z",
+      "baseline_symbol": "BTC-EUR",
+      "cash_baseline_pct": 0,
+      "net_theoretical_return_pct": 0,
+      "baseline_status": "VALID",
+      "baseline_net_return_pct": -0.940692420612288,
+      "entry": {
+        "snapshot_at": "2026-12-14T00:24:16.179Z",
+        "log_id": "7827ecee-1f98-43eb-bb9f-83a1d435ad9a",
+        "bid": 44405.98,
+        "ask": 44417.46
+      },
+      "exit": {
+        "snapshot_at": "2026-12-14T01:24:16.218Z",
+        "log_id": "88f255ea-8780-4dbb-b741-5a38dddeb61d",
+        "bid": 44123,
+        "ask": 44161.1
+      },
+      "continuity": {
+        "snapshots": 13,
+        "max_gap_seconds": 300.037,
+        "pagination_complete": true
+      },
+      "evaluated_at": "2026-12-14T05:25:53Z"
     }
   ]
 }
