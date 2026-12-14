@@ -11,6 +11,9 @@ def scan_market(state, symbols, quotes, now_ms, inventory_ms):
     if not inventory or any(not isinstance(s,str) or len(s.split("-")) != 2 or not all(s.split("-")) for s in inventory):
         return dict(mode="RESEARCH_ONLY", inventory_status="INVALID",
                     coverage=None, rows={}, execution_allowed=False)
+    if not isinstance(quotes, dict):
+        return dict(mode="RESEARCH_ONLY", inventory_status="FRESH",
+                    quote_status="INVALID_BATCH", coverage=None, rows={}, execution_allowed=False)
     inventory = sorted(set(inventory))
     out = scan(state, inventory, quotes, now_ms)
     out.update(inventory_status="FRESH", inventory_age_ms=now_ms-inventory_ms,
@@ -20,8 +23,9 @@ def scan_market(state, symbols, quotes, now_ms, inventory_ms):
             row["status"] if row["status"] != "FRESH" else "RESEARCH_ONLY")
         raw = quotes.get(symbol)
         q = raw if isinstance(raw, dict) else {}
-        row["top_book_quote_depth"] = min(q["bid"]*q["bid_size"], q["ask"]*q["ask_size"]) if (
+        depth = min(q["bid"]*q["bid_size"], q["ask"]*q["ask_size"]) if (
             row["status"] == "FRESH" and all(positive(q.get(k)) for k in ("bid_size","ask_size"))) else None
+        row["top_book_quote_depth"] = depth if positive(depth) else None
     return out
 
 class InventoryTests(unittest.TestCase):
@@ -51,6 +55,26 @@ class InventoryTests(unittest.TestCase):
         self.assertEqual(out["rows"]["B-USD"]["status"],"FRESH")
         self.assertEqual(out["rows"]["C-USDC"]["status"],"MISSING")
         self.assertFalse(out["execution_allowed"])
+    def test_invalid_batch_preserves_history(self):
+        state = {}
+        t = 1000000
+        scan_market(state, ["A-EUR"], {"A-EUR": dict(bid=1,ask=1,timestamp_ms=t)}, t,t)
+        before = repr(state)
+        out = scan_market(state, ["B-USD"], None, t,t)
+        self.assertEqual(out["quote_status"], "INVALID_BATCH")
+        self.assertIsNone(out["coverage"])
+        self.assertEqual(repr(state), before)
+        self.assertFalse(out["execution_allowed"])
+
+    def test_depth_overflow_is_json_safe(self):
+        import json
+        t = 1000000
+        q = dict(bid=1e308,ask=1e308,bid_size=1e308,ask_size=1e308,timestamp_ms=t)
+        out = scan_market({}, ["A-EUR","B-USDC"], {"A-EUR":q}, t,t)
+        self.assertIsNone(out["rows"]["A-EUR"]["top_book_quote_depth"])
+        self.assertEqual(out["rows"]["B-USDC"]["status"], "MISSING")
+        json.dumps(out, allow_nan=False)
+
     def test_stale_inventory(self):
         state={}
         out=scan_market(state,["A-EUR"],{},1000000,1)
