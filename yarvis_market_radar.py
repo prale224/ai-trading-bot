@@ -3,7 +3,12 @@ import math
 import unittest
 
 def positive(x):
-    return type(x) in (int, float) and math.isfinite(x) and x > 0
+    if type(x) not in (int, float):
+        return False
+    try:
+        return math.isfinite(x) and x > 0
+    except OverflowError:
+        return False
 
 def scan(state, inventory, quotes, now_ms):
     """Inventory is authoritative; quotes require source timestamp_ms.
@@ -169,6 +174,19 @@ class RadarTests(unittest.TestCase):
         self.assertEqual(out["rows"]["A-EUR"]["relative_volume"], 1)
         self.assertIsNone(out["rows"]["B-USDC"]["relative_volume"])
         self.assertEqual(out["rows"]["A-EUR"]["alarms"], [])
+
+    def test_oversized_integer_does_not_abort_market_scan(self):
+        t = 100000000
+        huge = 10**400
+        symbols = ["A-EUR", "B-USD", "C-USDC"]
+        quotes = {"A-EUR": dict(bid=huge, ask=huge, timestamp_ms=t),
+                  "B-USD": dict(bid=1, ask=1, timestamp_ms=huge),
+                  "C-USDC": dict(bid=2, ask=2, timestamp_ms=t, interval_volume=huge)}
+        out = scan({}, symbols, quotes, t)
+        self.assertEqual(out["counts"], dict(FRESH=1, MISSING=0,
+                             STALE_OR_UNKNOWN=1, INVALID_QUOTE=1))
+        self.assertAlmostEqual(out["coverage"], 1/3)
+        self.assertIsNone(out["rows"]["C-USDC"]["relative_volume"])
 
     def test_bad_quote_and_expired_history(self):
         t = 100000000
