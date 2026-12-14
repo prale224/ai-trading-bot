@@ -4,6 +4,7 @@ import hmac
 import yarvis_adaptive
 import yarvis_fast_quotes
 from yarvis_radar_inventory import scan_market
+from yarvis_market_radar import scan_verified_inventory
 import yarvis_fast_scalp
 import os
 from yarvis_archive import register_archive, publish, relay, load_momentum, save_momentum
@@ -22,6 +23,40 @@ FEE = 0.0009
 HALF_SPREAD = 0.0005
 SLIPPAGE = 0.0005
 COST = FEE + HALF_SPREAD + SLIPPAGE
+
+def parse_public_inventory(raw):
+    if not isinstance(raw, dict) or not raw:
+        raise ValueError("INVALID_PUBLIC_INVENTORY")
+    active = set()
+    seen = set()
+    for key, row in raw.items():
+        if not isinstance(key, str) or not isinstance(row, dict):
+            raise ValueError("INVALID_PUBLIC_INVENTORY")
+        symbol = key.replace("/", "-").upper()
+        if (not re.fullmatch(r"[A-Z0-9]{1,20}-[A-Z0-9]{1,20}", symbol)
+                or symbol in seen or row.get("status") not in ("active", "inactive")
+                or [row.get("base"), row.get("quote")] != symbol.split("-")):
+            raise ValueError("INVALID_PUBLIC_INVENTORY")
+        seen.add(symbol)
+        if row["status"] == "active":
+            active.add(symbol)
+    if not active:
+        raise ValueError("EMPTY_PUBLIC_INVENTORY")
+    return sorted(active)
+
+def inventory_regression_test():
+    raw = {"A%d/EUR" % i: dict(base="A%d" % i, quote="EUR", status="active") for i in range(503)}
+    raw["B/USDC"] = dict(base="B", quote="USDC", status="active")
+    raw["C/USD"] = dict(base="C", quote="USD", status="inactive")
+    assert len(parse_public_inventory(raw)) == 504
+    assert "B-USDC" in parse_public_inventory(raw)
+    assert "C-USD" not in parse_public_inventory(raw)
+    for bad in ({}, {"A/EUR": {}}, {"A/EUR": dict(base="B", quote="EUR", status="active")}):
+        try:
+            parse_public_inventory(bad)
+        except ValueError:
+            continue
+        raise AssertionError("invalid inventory accepted")
 
 def number(x):
     try:
@@ -439,16 +474,14 @@ def register_lab(app, require_token, get, ReadError):
     ticker_cooldown=0.
 
 
-    def get_public_momentum_markets(fast=False,watch=None):
+    def get_public_json(path, params, fast=False):
         nonlocal ticker_started,ticker_cooldown
         import json
         from urllib.request import Request, build_opener
         from urllib.error import HTTPError, URLError
         from yarvis_archive import NoRedirect
         from urllib.parse import urlencode
-        params={"region":"EEA"}
-        if fast and watch:params["symbols"]=",".join(watch)
-        url="https://revx.revolut.com/api/1.0/public/tickers?"+urlencode(params)
+        url="https://revx.revolut.com/api/1.0/public/"+path+"?"+urlencode(params)
         try:
             with ticker_lock:
                 if time.monotonic()<ticker_cooldown:
@@ -466,6 +499,12 @@ def register_lab(app, require_token, get, ReadError):
             raise ReadError("PUBLIC_HTTP_"+str(exc.code)) from None
         except (URLError,TimeoutError,OSError,ValueError):
             raise ReadError("PUBLIC_NETWORK_OR_SCHEMA_ERROR") from None
+        return raw
+
+    def get_public_momentum_markets(fast=False,watch=None):
+        params={"region":"EEA"}
+        if fast and watch:params["symbols"]=",".join(watch)
+        raw=get_public_json("tickers",params,fast)
         stamp=number(raw.get("metadata",{}).get("timestamp")) if isinstance(raw,dict) else None
         age=int(time.time()*1000)-stamp if stamp is not None else None
         if age is None or age < -5000 or age > 120000:
@@ -736,10 +775,21 @@ def register_lab(app, require_token, get, ReadError):
         all_count=0
         radar_state={}
         radar_report=None
+        inventory_symbols=[]
+        inventory_stamp=None
+        inventory_attempt=-float("inf")
         while True:
             started_at=time.monotonic()
             if started_at>=tape.cooldown:
                 try:
+                    if started_at-inventory_attempt>=120:
+                        inventory_attempt=started_at
+                        discovery=attempt(lambda:parse_public_inventory(get_public_json("configuration/pairs",{"region":"EEA"},True)))
+                        if discovery["ok"]:
+                            inventory_symbols=discovery["data"]
+                            inventory_stamp=int(time.time()*1000)
+                        else:
+                            inventory_stamp=None
                     quick=attempt(lambda:get_public_momentum_markets(fast=True))
                     if quick["ok"]:
                         all_count=quick["data"]["count"]
@@ -747,9 +797,10 @@ def register_lab(app, require_token, get, ReadError):
                         now_ms=int(time.time()*1000)
                         stamp=market["as_of_ms"]
                         quotes={r["symbol"]:dict(r,timestamp_ms=stamp) for r in market["tickers"]}
-                        radar_report=scan_market(radar_state,market["observed_inventory"],quotes,now_ms,stamp)
-                        radar_report["inventory_scope"]="OBSERVED_TICKER_RESPONSE"
-                        radar_report["exchange_inventory_verified"]=False
+                        radar_report=scan_verified_inventory(radar_state,inventory_symbols,quotes,now_ms,inventory_stamp,inventory_stamp is not None)
+                        radar_report["inventory_scope"]="EEA_PUBLIC_CONFIGURATION"
+                        radar_report["exchange_inventory_verified"]=radar_report["inventory_status"]=="VERIFIED_BY_CALLER"
+                        radar_report["execution_allowed"]=False
                         tape.select(market)
                         tape.ingest(market)
                     else:tape.fail(quick.get("reason","DATA_UNAVAILABLE"))
