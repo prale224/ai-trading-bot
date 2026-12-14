@@ -1506,6 +1506,272 @@
         "pagination_complete": true
       },
       "evaluated_at": "2026-12-13T03:28:00Z"
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-14T00:23:09Z",
+      "snapshot_at": "2026-12-14T00:19:16.226Z",
+      "snapshot_log_at": "2026-12-14T00:19:20.336026147Z",
+      "snapshot_log_id": "360644c3-9012-4cb3-ae4d-370adb633a84",
+      "eligible_count": 5,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "bid": 44344.43,
+        "ask": 44385.25,
+        "quote_volume_24h": 4152502.44,
+        "spread_bps": 9.2
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "UP",
+      "references": [
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-14T00:19:20.336026147Z"
+        }
+      ],
+      "invalidation": "Missing matching quotes, continuity, verified commit time or snapshot freshness at commit; no retroactive changes.",
+      "status": "PENDING",
+      "id": "gpt-20261214-002309Z-momentum",
+      "family": "momentum",
+      "horizon_minutes": 60,
+      "rationale": "All five rising; PEPE 15m +0.68903%, ETH +0.55227%, but no validated continuation edge or independently verified catalyst."
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-14T00:23:09Z",
+      "snapshot_at": "2026-12-14T00:19:16.226Z",
+      "snapshot_log_at": "2026-12-14T00:19:20.336026147Z",
+      "snapshot_log_id": "360644c3-9012-4cb3-ae4d-370adb633a84",
+      "eligible_count": 5,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "bid": 44344.43,
+        "ask": 44385.25,
+        "quote_volume_24h": 4152502.44,
+        "spread_bps": 9.2
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "UP",
+      "references": [
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-14T00:19:20.336026147Z"
+        }
+      ],
+      "invalidation": "Missing matching quotes, continuity, verified commit time or snapshot freshness at commit; no retroactive changes.",
+      "status": "PENDING",
+      "id": "gpt-20261214-002309Z-mean_reversion",
+      "family": "mean_reversion",
+      "horizon_minutes": 60,
+      "rationale": "UP regime, no confirmed reversal."
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-14T00:23:09Z",
+      "snapshot_at": "2026-12-14T00:19:16.226Z",
+      "snapshot_log_at": "2026-12-14T00:19:20.336026147Z",
+      "snapshot_log_id": "360644c3-9012-4cb3-ae4d-370adb633a84",
+      "eligible_count": 5,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "bid": 44344.43,
+        "ask": 44385.25,
+        "quote_volume_24h": 4152502.44,
+        "spread_bps": 9.2
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "UP",
+      "references": [
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-14T00:19:20.336026147Z"
+        }
+      ],
+      "invalidation": "Missing matching quotes, continuity, verified commit time or snapshot freshness at commit; no retroactive changes.",
+      "status": "PENDING",
+      "id": "gpt-20261214-002309Z-breakout",
+      "family": "breakout",
+      "horizon_minutes": 60,
+      "rationale": "No independently validated resistance break or volume acceleration."
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-14T00:23:09Z",
+      "snapshot_at": "2026-12-14T00:19:16.226Z",
+      "snapshot_log_at": "2026-12-14T00:19:20.336026147Z",
+      "snapshot_log_id": "360644c3-9012-4cb3-ae4d-370adb633a84",
+      "eligible_count": 5,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "bid": 44344.43,
+        "ask": 44385.25,
+        "quote_volume_24h": 4152502.44,
+        "spread_bps": 9.2
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "UP",
+      "references": [
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-14T00:19:20.336026147Z"
+        }
+      ],
+      "invalidation": "Missing matching quotes, continuity, verified commit time or snapshot freshness at commit; no retroactive changes.",
+      "status": "PENDING",
+      "id": "gpt-20261214-002309Z-micro_scalp",
+      "family": "micro_scalp",
+      "horizon_minutes": 5,
+      "rationale": "Snapshot older than 2 minutes and feed cadence approximately 5 minutes; no short-horizon candidate."
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-14T00:23:09Z",
+      "snapshot_at": "2026-12-14T00:19:16.226Z",
+      "snapshot_log_at": "2026-12-14T00:19:20.336026147Z",
+      "snapshot_log_id": "360644c3-9012-4cb3-ae4d-370adb633a84",
+      "eligible_count": 5,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "bid": 44344.43,
+        "ask": 44385.25,
+        "quote_volume_24h": 4152502.44,
+        "spread_bps": 9.2
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "UP",
+      "references": [
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-14T00:19:20.336026147Z"
+        }
+      ],
+      "invalidation": "Missing matching quotes, continuity, verified commit time or snapshot freshness at commit; no retroactive changes.",
+      "status": "PENDING",
+      "id": "gpt-20261214-002309Z-relative_strength",
+      "family": "relative_strength",
+      "horizon_minutes": 60,
+      "rationale": "PEPE leads BTC by 0.14384 percentage points over 15m, insufficient evidence of net forward edge."
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-14T00:23:09Z",
+      "snapshot_at": "2026-12-14T00:19:16.226Z",
+      "snapshot_log_at": "2026-12-14T00:19:20.336026147Z",
+      "snapshot_log_id": "360644c3-9012-4cb3-ae4d-370adb633a84",
+      "eligible_count": 5,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "bid": 44344.43,
+        "ask": 44385.25,
+        "quote_volume_24h": 4152502.44,
+        "spread_bps": 9.2
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "UP",
+      "references": [
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-14T00:19:20.336026147Z"
+        }
+      ],
+      "invalidation": "Missing matching quotes, continuity, verified commit time or snapshot freshness at commit; no retroactive changes.",
+      "status": "PENDING",
+      "id": "gpt-20261214-002309Z-synthetic_short",
+      "family": "synthetic_short",
+      "horizon_minutes": 60,
+      "rationale": "All five positive over 1/5/15m; no confirmed bearish edge."
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-14T00:23:09Z",
+      "snapshot_at": "2026-12-14T00:19:16.226Z",
+      "snapshot_log_at": "2026-12-14T00:19:20.336026147Z",
+      "snapshot_log_id": "360644c3-9012-4cb3-ae4d-370adb633a84",
+      "eligible_count": 5,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "bid": 44344.43,
+        "ask": 44385.25,
+        "quote_volume_24h": 4152502.44,
+        "spread_bps": 9.2
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "UP",
+      "references": [
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-14T00:19:20.336026147Z"
+        }
+      ],
+      "invalidation": "Missing matching quotes, continuity, verified commit time or snapshot freshness at commit; no retroactive changes.",
+      "status": "PENDING",
+      "id": "gpt-20261214-002309Z-arbitrage_observation",
+      "family": "arbitrage_observation",
+      "horizon_minutes": 60,
+      "rationale": "No synchronized independent venue quotes or complete costs."
     }
   ]
 }
