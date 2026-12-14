@@ -517,6 +517,15 @@
       "id": "gpt-20261214-232414Z",
       "horizon_minutes": 60,
       "rationale": "Nine eligible quotes, eight positive 15m but all negative 1m; no validated forward edge after costs. News is context, not a timed directional catalyst."
+    },
+    {
+      "type": "forecast_commit",
+      "forecast_id": "gpt-20261214-232414Z",
+      "commit_sha": "0c2038e7e4d0f55ed32b18051bc8c1a0c9910a75",
+      "commit_timestamp": "2026-12-14T23:24:37Z",
+      "timestamp_source": "fetch_commit.created_at",
+      "snapshot_age_at_commit_seconds": 30.632,
+      "commit_url": "https://github.com/prale224/ai-trading-bot/commit/0c2038e7e4d0f55ed32b18051bc8c1a0c9910a75"
     }
   ]
 }
