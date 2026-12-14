@@ -66,14 +66,25 @@ def rank(rows, *, as_of=None):
             cost = float(row.get("cost", 0))
             if not all(math.isfinite(x) for x in (reward, minutes, cost)) or minutes <= 0 or reward < 0 or cost < 0:
                 raise ValueError()
-            rate = round((reward-cost)*60/minutes, 2)
+            rate = None
+            if all(k in row for k in ("cost", "platform_fee", "withdrawal_fee")):
+                fee, withdrawal = (float(row[k]) for k in ("platform_fee", "withdrawal_fee"))
+                if not all(math.isfinite(x) and x >= 0 for x in (fee, withdrawal)):
+                    raise ValueError()
+                rate = round((reward-cost-fee-withdrawal)*60/minutes, 2)
+                if not math.isfinite(rate):
+                    raise ValueError()
             if "cost" not in row:
                 status = "COST_UNKNOWN"
             elif cost > 0:
                 status = "BLOCKED_COST"
             elif reward <= 0:
                 status = "NO_REWARD"
-        except (KeyError, ValueError, TypeError):
+            elif rate is None:
+                status = "FEES_UNKNOWN"
+            elif rate <= 0:
+                status = "NO_NET_REWARD"
+        except (KeyError, ValueError, TypeError, OverflowError):
             rate = None
             status = "INVALID_ESTIMATE"
         eur_rate, eur_status = net_eur(row, as_of=as_of)
@@ -92,7 +103,7 @@ def rank(rows, *, as_of=None):
 if __name__ == "__main__":
     if "--self-test" in sys.argv:
         r = rank([{"platform":"paidwork","reward":0.9,"minutes":10,"currency":"USD"}])
-        assert r[0]["estimated_hourly_net"] == 5.4
+        assert r[0]["estimated_hourly_net"] is None
         assert r[0]["mode"] == "HUMAN_ONLY"
         assert r[0]["execution"] == "DISABLED"
         cases = rank([
@@ -102,9 +113,9 @@ if __name__ == "__main__":
             {"platform":"youtube","reward":0,"minutes":10,"cost":0},
             {"platform":"shopify","reward":10,"minutes":0,"cost":0},
         ])
-        assert cases[0]["platform"] == "gumroad"
+        assert next(x for x in cases if x["platform"] == "gumroad")["estimated_hourly_net"] is None
         assert {x["platform"]: x["status"] for x in cases} == {
-            "etsy":"BLOCKED_COST", "gumroad":"UNVERIFIED",
+            "etsy":"BLOCKED_COST", "gumroad":"FEES_UNKNOWN",
             "fiverr":"COST_UNKNOWN", "youtube":"NO_REWARD",
             "shopify":"INVALID_ESTIMATE"}
         assert all(x["execution"] == "DISABLED" for x in cases)
@@ -132,6 +143,10 @@ if __name__ == "__main__":
         assert net_eur(fx, as_of=date(2026, 12, 22))[1] == "FX_STALE"
         assert net_eur(fx, as_of=date(2026, 12, 13))[1] == "FX_FUTURE"
         assert rank([fx], as_of=date(2026, 12, 22))[0]["eur_status"] == "FX_STALE"
+        assert rank([base])[0]["estimated_hourly_net"] == 14.0
+        assert rank([dict(base, platform_fee=11)])[0]["status"] == "NO_NET_REWARD"
+        assert rank([dict(base, platform_fee=-1)])[0]["estimated_hourly_net"] is None
+        assert rank([{k:v for k,v in base.items() if k != "withdrawal_fee"}])[0]["status"] == "FEES_UNKNOWN"
         print("PASS")
     else:
         print(json.dumps(rank(json.load(sys.stdin)), ensure_ascii=False, indent=2))
