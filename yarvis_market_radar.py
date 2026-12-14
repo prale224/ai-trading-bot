@@ -218,6 +218,15 @@ class RadarTests(unittest.TestCase):
         self.assertIsNone(out["rows"]["A-EUR"]["changes"]["1"])
         self.assertEqual(out["rows"]["A-EUR"]["alarms"], [])
 
+def safe_depth(q):
+    try:
+        bid_depth = q["bid"] * q["bid_size"]
+        ask_depth = q["ask"] * q["ask_size"]
+        return min(bid_depth, ask_depth) if positive(bid_depth) and positive(ask_depth) else None
+    except (OverflowError, TypeError, KeyError):
+        return None
+
+
 def scan_verified_inventory(state, inventory, quotes, now_ms, inventory_timestamp_ms,
                             inventory_complete=False, max_inventory_age_ms=300000):
     """Fail closed on incomplete discovery; preserve history on discovery failure.
@@ -260,7 +269,7 @@ def scan_verified_inventory(state, inventory, quotes, now_ms, inventory_timestam
     for symbol, row in out["rows"].items():
         raw = quotes.get(symbol)
         q = raw if isinstance(raw, dict) else {}
-        depth = min(q["bid"]*q["bid_size"], q["ask"]*q["ask_size"]) if (
+        depth = safe_depth(q) if (
             row["status"] == "FRESH" and all(positive(q.get(k)) for k in ("bid_size","ask_size"))) else None
         row["top_book_quote_depth"] = depth if positive(depth) else None
         row["liquidity_status"] = ("AVAILABLE" if row["top_book_quote_depth"] is not None
@@ -282,6 +291,14 @@ def scan_verified_inventory(state, inventory, quotes, now_ms, inventory_timestam
 
 
 class VerifiedInventoryTests(unittest.TestCase):
+    def test_one_sided_depth_overflow_is_unknown(self):
+        t = 100000000
+        q = dict(bid=1, ask=1e308, bid_size=2, ask_size=1e308, timestamp_ms=t)
+        out = scan_verified_inventory({}, ["A-EUR"], {"A-EUR": q}, t,t,True)
+        self.assertIsNone(out["rows"]["A-EUR"]["top_book_quote_depth"])
+        self.assertEqual(out["rows"]["A-EUR"]["liquidity_status"], "UNKNOWN_OR_INVALID")
+        self.assertFalse(out["execution_allowed"])
+
     def test_clock_rollback_after_restart_preserves_history(self):
         import json
         t = 100000000
