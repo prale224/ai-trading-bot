@@ -48,7 +48,7 @@ def scan(state, inventory, quotes, now_ms):
             h=history.setdefault(symbol, [])
             h[:]=[p for p in h if now_ms-1020000 <= p[0] <= now_ms]
             is_new = not h or ts > h[-1][0]
-            row["new_sample"] = is_new
+            row["new_sample"] = False
             if not is_new:
                 row["status"] = ("INVALID_QUOTE" if ts == h[-1][0] and mid != h[-1][1]
                                  else "FRESH" if ts == h[-1][0] else "STALE_OR_UNKNOWN")
@@ -56,6 +56,7 @@ def scan(state, inventory, quotes, now_ms):
                 row["paper_gate"] = "PROTECTED" if protected else "NOT_EVALUATED"
                 continue
             if is_new:
+                row["new_sample"] = True
                 v=r.get("interval_volume")
                 h.append([ts,mid,v if positive(v) else None])
             for m in (1,5,15):
@@ -228,7 +229,8 @@ def scan_verified_inventory(state, inventory, quotes, now_ms, inventory_timestam
              and isinstance(inventory, (list, tuple, set))
              and bool(inventory)
              and all(isinstance(s, str) and s.count("-") == 1
-                     and all(s.split("-")) for s in inventory))
+                     and all(s.split("-")) and s == s.upper()
+                     and not any(ch.isspace() for ch in s) for s in inventory))
     if not valid:
         return dict(mode="RESEARCH_ONLY", inventory_status="UNVERIFIED",
                     inventory_age_ms=age, total=None, coverage=None,
@@ -272,6 +274,18 @@ def scan_verified_inventory(state, inventory, quotes, now_ms, inventory_timestam
 
 
 class VerifiedInventoryTests(unittest.TestCase):
+    def test_inventory_aliases_fail_closed(self):
+        t = 100000000
+        state = {}
+        q = dict(bid=100, ask=100, timestamp_ms=t)
+        scan_verified_inventory(state, ["A-EUR"], {"A-EUR": q}, t,t,True)
+        before = repr(state)
+        for symbols in (["A-EUR", "a-eur"], ["XRP -EUR"], ["A- USD"]):
+            out = scan_verified_inventory(state, symbols, {}, t,t,True)
+            self.assertEqual(out["inventory_status"], "UNVERIFIED")
+            self.assertFalse(out["execution_allowed"])
+            self.assertEqual(repr(state), before)
+
     def test_currency_coverage_exposes_missing_market_segment(self):
         t = 100000000
         q = dict(bid=100, ask=101, timestamp_ms=t)
