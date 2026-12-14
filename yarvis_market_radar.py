@@ -223,6 +223,13 @@ def scan_verified_inventory(state, inventory, quotes, now_ms, inventory_timestam
     """Fail closed on incomplete discovery; preserve history on discovery failure.
     Completeness must be asserted by the caller after all exchange pages arrive.
     """
+    previous = state.get("radar_last_scan_ms")
+    if not positive(now_ms) or (previous is not None and
+            (not positive(previous) or now_ms < previous)):
+        return dict(mode="RESEARCH_ONLY", inventory_status="UNVERIFIED",
+                    clock_status="INVALID_OR_ROLLBACK", total=None, coverage=None,
+                    new_sample_coverage=None, rows={}, paper_gate="BLOCKED",
+                    execution_allowed=False)
     age = now_ms-inventory_timestamp_ms if positive(inventory_timestamp_ms) else None
     valid = (inventory_complete is True and age is not None
              and 0 <= age <= max_inventory_age_ms
@@ -243,6 +250,7 @@ def scan_verified_inventory(state, inventory, quotes, now_ms, inventory_timestam
                     new_sample_coverage=None, rows={}, paper_gate="BLOCKED",
                     execution_allowed=False)
     out = scan(state, inventory, quotes, now_ms)
+    state["radar_last_scan_ms"] = now_ms
     out["execution_allowed"] = False
     out["inventory_status"] = "VERIFIED_BY_CALLER"
     out["inventory_age_ms"] = age
@@ -274,6 +282,23 @@ def scan_verified_inventory(state, inventory, quotes, now_ms, inventory_timestam
 
 
 class VerifiedInventoryTests(unittest.TestCase):
+    def test_clock_rollback_after_restart_preserves_history(self):
+        import json
+        t = 100000000
+        state = {}
+        q = dict(bid=100, ask=100, timestamp_ms=t)
+        scan_verified_inventory(state, ["A-EUR"], {"A-EUR": q}, t,t,True)
+        state = json.loads(json.dumps(state))
+        before = repr(state)
+        for now in (t-1, float("nan"), 0):
+            out = scan_verified_inventory(state, ["B-USD"], {}, now,t,True)
+            self.assertEqual(out["clock_status"], "INVALID_OR_ROLLBACK")
+            self.assertFalse(out["execution_allowed"])
+            self.assertEqual(repr(state), before)
+        out = scan_verified_inventory(state, ["A-EUR"], {"A-EUR": q}, t+1,t,True)
+        self.assertEqual(out["coverage"], 1)
+        self.assertEqual(out["new_sample_coverage"], 0)
+
     def test_inventory_aliases_fail_closed(self):
         t = 100000000
         state = {}
