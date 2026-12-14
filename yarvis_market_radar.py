@@ -31,7 +31,7 @@ def scan(state, inventory, quotes, now_ms):
         protected = any(asset.upper() in ("XRP", "XPR") for asset in symbol.split("-"))
         row = dict(age_ms=age, protected=protected, alarms=[], changes={},
                    relative_volume=None, spread_bps=None,
-                   quote_volume_24h=r.get("quote_volume_24h"))
+                   quote_volume_24h=r.get("quote_volume_24h") if positive(r.get("quote_volume_24h")) else None)
         rows[symbol] = row
         if malformed:
             row["status"]="INVALID_QUOTE"
@@ -187,6 +187,18 @@ class RadarTests(unittest.TestCase):
                              STALE_OR_UNKNOWN=1, INVALID_QUOTE=1))
         self.assertAlmostEqual(out["coverage"], 1/3)
         self.assertIsNone(out["rows"]["C-USDC"]["relative_volume"])
+
+    def test_invalid_liquidity_is_json_safe(self):
+        import json
+        t = 100000000
+        symbols = ["A-EUR", "B-USD", "C-USDC", "D-GBP"]
+        quotes = {s: dict(bid=1, ask=1, timestamp_ms=t, quote_volume_24h=v)
+                  for s, v in zip(symbols, [float("nan"), float("inf"), -1, 100])}
+        out = scan({}, symbols, quotes, t)
+        self.assertEqual(out["coverage"], 1)
+        self.assertEqual([out["rows"][s]["quote_volume_24h"] for s in symbols],
+                         [None, None, None, 100])
+        json.dumps(out, allow_nan=False)
 
     def test_bad_quote_and_expired_history(self):
         t = 100000000
