@@ -57,7 +57,15 @@ def net_eur(row, *, as_of=None):
 def rank(rows, *, as_of=None):
     results = []
     for row in rows:
+        if not isinstance(row, dict):
+            results.append({"platform": "", "mode": "VERIFY_RULES", "estimated_hourly_eur": None,
+                            "eur_status": "INVALID_ESTIMATE", "currency": "UNKNOWN",
+                            "estimated_hourly_net": None, "status": "INVALID_ESTIMATE", "execution": "DISABLED"})
+            continue
         platform = str(row.get("platform", "")).strip().lower()
+        currency = str(row.get("currency", "")).strip().upper()
+        if len(currency) != 3 or not currency.isascii() or not currency.isalpha():
+            currency = "UNKNOWN"
         mode = PLATFORMS.get(platform, "VERIFY_RULES")
         status = "UNVERIFIED"
         try:
@@ -90,7 +98,7 @@ def rank(rows, *, as_of=None):
         eur_rate, eur_status = net_eur(row, as_of=as_of)
         results.append({"platform": platform, "mode": mode,
                         "estimated_hourly_eur": eur_rate, "eur_status": eur_status,
-                        "currency": row.get("currency", "UNKNOWN"),
+                        "currency": currency,
                         "estimated_hourly_net": rate,
                         "status": status, "execution": "DISABLED"})
     # Only comparable, positive, zero-upfront-cost EUR estimates lead.
@@ -147,6 +155,12 @@ if __name__ == "__main__":
         assert rank([dict(base, platform_fee=11)])[0]["status"] == "NO_NET_REWARD"
         assert rank([dict(base, platform_fee=-1)])[0]["estimated_hourly_net"] is None
         assert rank([{k:v for k,v in base.items() if k != "withdrawal_fee"}])[0]["status"] == "FEES_UNKNOWN"
+        malformed = rank([dict(base, currency=None), dict(base, currency=123),
+                          dict(base, currency=["EUR"]), dict(base, currency=" eur "), None])
+        assert len(malformed) == 5
+        assert malformed[0]["currency"] == "EUR"
+        assert all(x["currency"] == "UNKNOWN" for x in malformed[1:])
+        assert all(x["execution"] == "DISABLED" for x in malformed)
         print("PASS")
     else:
         print(json.dumps(rank(json.load(sys.stdin)), ensure_ascii=False, indent=2))
