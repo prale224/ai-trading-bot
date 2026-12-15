@@ -3302,6 +3302,328 @@
         "pagination_complete": true
       },
       "evaluated_at": "2026-12-15T08:23:17Z"
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-15T19:28:07.456Z",
+      "snapshot_at": "2026-12-15T19:26:51.284Z",
+      "snapshot_log_at": "2026-12-15T19:26:55.332941629Z",
+      "snapshot_log_id": "b5d66639-8bcc-4bf0-a581-6f86771f9b17",
+      "eligible_count": 9,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 42356.23,
+        "ask": 42390.01,
+        "spread_bps": 7.97,
+        "quote_volume_24h": 11926461.69,
+        "ret_1m_pct": -0.00939,
+        "ret_5m_pct": 0.2069,
+        "ret_15m_pct": 0.33447
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://www.theblock.co/news/markets/2026-12-15-share-bitcoin-supply-held-at-loss-11-year-high-btc-erases-first-weekly-gain-since-october-455632",
+          "published_at": "2026-12-15T16:05:00Z"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-15T19:26:55.332941629Z"
+        }
+      ],
+      "invalidation": "Missing matching quotes, continuity, verified original commit time or snapshot freshness; no retroactive changes.",
+      "status": "PENDING",
+      "id": "gpt-20261215-192807Z-momentum",
+      "family": "momentum",
+      "horizon_minutes": 60,
+      "rationale": "Recent positive returns do not establish persistent forward edge; no calibrated net forecast."
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-15T19:28:07.456Z",
+      "snapshot_at": "2026-12-15T19:26:51.284Z",
+      "snapshot_log_at": "2026-12-15T19:26:55.332941629Z",
+      "snapshot_log_id": "b5d66639-8bcc-4bf0-a581-6f86771f9b17",
+      "eligible_count": 9,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 42356.23,
+        "ask": 42390.01,
+        "spread_bps": 7.97,
+        "quote_volume_24h": 11926461.69,
+        "ret_1m_pct": -0.00939,
+        "ret_5m_pct": 0.2069,
+        "ret_15m_pct": 0.33447
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://www.theblock.co/news/markets/2026-12-15-share-bitcoin-supply-held-at-loss-11-year-high-btc-erases-first-weekly-gain-since-october-455632",
+          "published_at": "2026-12-15T16:05:00Z"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-15T19:26:55.332941629Z"
+        }
+      ],
+      "invalidation": "Missing matching quotes, continuity, verified original commit time or snapshot freshness; no retroactive changes.",
+      "status": "PENDING",
+      "id": "gpt-20261215-192807Z-mean_reversion",
+      "family": "mean_reversion",
+      "horizon_minutes": 60,
+      "rationale": "No verified reversal or calibrated deviation threshold."
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-15T19:28:07.456Z",
+      "snapshot_at": "2026-12-15T19:26:51.284Z",
+      "snapshot_log_at": "2026-12-15T19:26:55.332941629Z",
+      "snapshot_log_id": "b5d66639-8bcc-4bf0-a581-6f86771f9b17",
+      "eligible_count": 9,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 42356.23,
+        "ask": 42390.01,
+        "spread_bps": 7.97,
+        "quote_volume_24h": 11926461.69,
+        "ret_1m_pct": -0.00939,
+        "ret_5m_pct": 0.2069,
+        "ret_15m_pct": 0.33447
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://www.theblock.co/news/markets/2026-12-15-share-bitcoin-supply-held-at-loss-11-year-high-btc-erases-first-weekly-gain-since-october-455632",
+          "published_at": "2026-12-15T16:05:00Z"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-15T19:26:55.332941629Z"
+        }
+      ],
+      "invalidation": "Missing matching quotes, continuity, verified original commit time or snapshot freshness; no retroactive changes.",
+      "status": "PENDING",
+      "id": "gpt-20261215-192807Z-breakout",
+      "family": "breakout",
+      "horizon_minutes": 60,
+      "rationale": "No verified resistance break and sustained confirmation."
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-15T19:28:07.456Z",
+      "snapshot_at": "2026-12-15T19:26:51.284Z",
+      "snapshot_log_at": "2026-12-15T19:26:55.332941629Z",
+      "snapshot_log_id": "b5d66639-8bcc-4bf0-a581-6f86771f9b17",
+      "eligible_count": 9,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 42356.23,
+        "ask": 42390.01,
+        "spread_bps": 7.97,
+        "quote_volume_24h": 11926461.69,
+        "ret_1m_pct": -0.00939,
+        "ret_5m_pct": 0.2069,
+        "ret_15m_pct": 0.33447
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://www.theblock.co/news/markets/2026-12-15-share-bitcoin-supply-held-at-loss-11-year-high-btc-erases-first-weekly-gain-since-october-455632",
+          "published_at": "2026-12-15T16:05:00Z"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-15T19:26:55.332941629Z"
+        }
+      ],
+      "invalidation": "Missing matching quotes, continuity, verified original commit time or snapshot freshness; no retroactive changes.",
+      "status": "PENDING",
+      "id": "gpt-20261215-192807Z-micro_scalp",
+      "family": "micro_scalp",
+      "horizon_minutes": 5,
+      "rationale": "Five-minute snapshot cadence cannot reliably satisfy two-minute entry and exit windows."
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-15T19:28:07.456Z",
+      "snapshot_at": "2026-12-15T19:26:51.284Z",
+      "snapshot_log_at": "2026-12-15T19:26:55.332941629Z",
+      "snapshot_log_id": "b5d66639-8bcc-4bf0-a581-6f86771f9b17",
+      "eligible_count": 9,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 42356.23,
+        "ask": 42390.01,
+        "spread_bps": 7.97,
+        "quote_volume_24h": 11926461.69,
+        "ret_1m_pct": -0.00939,
+        "ret_5m_pct": 0.2069,
+        "ret_15m_pct": 0.33447
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://www.theblock.co/news/markets/2026-12-15-share-bitcoin-supply-held-at-loss-11-year-high-btc-erases-first-weekly-gain-since-october-455632",
+          "published_at": "2026-12-15T16:05:00Z"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-15T19:26:55.332941629Z"
+        }
+      ],
+      "invalidation": "Missing matching quotes, continuity, verified original commit time or snapshot freshness; no retroactive changes.",
+      "status": "PENDING",
+      "id": "gpt-20261215-192807Z-relative_strength",
+      "family": "relative_strength",
+      "horizon_minutes": 60,
+      "rationale": "Relative historical returns do not establish forward net edge."
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-15T19:28:07.456Z",
+      "snapshot_at": "2026-12-15T19:26:51.284Z",
+      "snapshot_log_at": "2026-12-15T19:26:55.332941629Z",
+      "snapshot_log_id": "b5d66639-8bcc-4bf0-a581-6f86771f9b17",
+      "eligible_count": 9,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 42356.23,
+        "ask": 42390.01,
+        "spread_bps": 7.97,
+        "quote_volume_24h": 11926461.69,
+        "ret_1m_pct": -0.00939,
+        "ret_5m_pct": 0.2069,
+        "ret_15m_pct": 0.33447
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://www.theblock.co/news/markets/2026-12-15-share-bitcoin-supply-held-at-loss-11-year-high-btc-erases-first-weekly-gain-since-october-455632",
+          "published_at": "2026-12-15T16:05:00Z"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-15T19:26:55.332941629Z"
+        }
+      ],
+      "invalidation": "Missing matching quotes, continuity, verified original commit time or snapshot freshness; no retroactive changes.",
+      "status": "PENDING",
+      "id": "gpt-20261215-192807Z-synthetic_short",
+      "family": "synthetic_short",
+      "horizon_minutes": 60,
+      "rationale": "No verified downside continuation; mathematical benchmark only."
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-15T19:28:07.456Z",
+      "snapshot_at": "2026-12-15T19:26:51.284Z",
+      "snapshot_log_at": "2026-12-15T19:26:55.332941629Z",
+      "snapshot_log_id": "b5d66639-8bcc-4bf0-a581-6f86771f9b17",
+      "eligible_count": 9,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 42356.23,
+        "ask": 42390.01,
+        "spread_bps": 7.97,
+        "quote_volume_24h": 11926461.69,
+        "ret_1m_pct": -0.00939,
+        "ret_5m_pct": 0.2069,
+        "ret_15m_pct": 0.33447
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://www.theblock.co/news/markets/2026-12-15-share-bitcoin-supply-held-at-loss-11-year-high-btc-erases-first-weekly-gain-since-october-455632",
+          "published_at": "2026-12-15T16:05:00Z"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-15T19:26:55.332941629Z"
+        }
+      ],
+      "invalidation": "Missing matching quotes, continuity, verified original commit time or snapshot freshness; no retroactive changes.",
+      "status": "PENDING",
+      "id": "gpt-20261215-192807Z-arbitrage_observation",
+      "family": "arbitrage_observation",
+      "horizon_minutes": 60,
+      "rationale": "No synchronized independent venue quotes and complete costs."
     }
   ]
 }
