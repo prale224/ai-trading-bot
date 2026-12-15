@@ -1,0 +1,75 @@
+"""Research-only rolling snapshot radar; no execution interface."""
+from collections import deque
+from yarvis_eea_reconcile import reconcile, symbol
+import unittest
+
+class Radar:
+    def __init__(self):
+        self.history = {}
+        self.last_ts = -1
+
+    def scan(self, pairs, tickers, now_ms):
+        report = reconcile(pairs, tickers, now_ms)
+        report['radar'] = {}
+        if report.get('error'):
+            self.history.clear()
+            return report
+        ts = tickers['metadata']['timestamp']
+        if ts <= self.last_ts:
+            report['radar_error'] = 'NON_MONOTONIC_SNAPSHOT'
+            return report
+        self.last_ts = ts
+        rows = {symbol(r['symbol']): r for r in tickers['data'] if r['region'] == 'EEA'}
+        for s in list(self.history):
+            if s not in report['inventory']:
+                del self.history[s]
+        for s in report['inventory']:
+            reason = report['analytical_reasons'][s]
+            result = dict(reason=reason, alarms=[], changes_pct={}, relative_volume=None,
+                          depth=None, protected=bool(set(s.split('-')) & {'XRP','XPR'}))
+            report['radar'][s] = result
+            if reason != 'SNAPSHOT_PRESENT':
+                self.history.pop(s, None)
+                continue
+            row = rows[s]
+            bid, ask = float(row['bid']), float(row['ask'])
+            mid = bid / 2 + ask / 2
+            result['spread_bps'] = (ask-bid)/mid*10000
+            result['quote_volume_24h'] = float(row['quote_volume_24h'])
+            h = self.history.setdefault(s, deque())
+            while h and h[0][0] < ts-915000:
+                h.popleft()
+            for minutes in (1,5,15):
+                target = ts-minutes*60000
+                base = next((p for t,p in reversed(h) if t <= target), None)
+                baseline_ts = next((t for t,p in reversed(h) if t <= target), None)
+                change = None if base is None or target-baseline_ts > 15000 else (mid/base-1)*100
+                result['changes_pct'][minutes] = change
+                if change is not None:
+                    for threshold in (1,3,5):
+                        if abs(change)+1e-9 >= threshold:
+                            result['alarms'].append((minutes, threshold, 'UP' if change > 0 else 'DOWN'))
+            h.append((ts,mid))
+        return report
+
+class Tests(unittest.TestCase):
+    def test_wide_and_moves(self):
+        pairs = {f'A{i}/EUR':dict(base=f'A{i}',quote='EUR',status='active') for i in range(501)}
+        pairs['XRP/USD']=dict(base='XRP',quote='USD',status='active')
+        radar=Radar()
+        def scan(t, a, b):
+            rows=[dict(symbol=s,region='EEA',bid=p,ask=p,last_price=p,quote_volume_24h=100) for s,p in [('A0/EUR',a),('A500/EUR',b),('XRP/USD',100)]]
+            return radar.scan(pairs,dict(metadata=dict(timestamp=t),data=rows),t)
+        for t in range(0,900000,10000):
+            scan(t,100,100)
+        r=scan(900000,106,94)
+        self.assertEqual(len(r['radar']),502)
+        self.assertEqual(len(r['radar']['A0-EUR']['alarms']),9)
+        self.assertIn((15,5,'DOWN'),r['radar']['A500-EUR']['alarms'])
+        self.assertEqual(r['radar']['A1-EUR']['reason'],'MISSING_TICKER')
+        self.assertTrue(r['radar']['XRP-USD']['protected'])
+        self.assertFalse(r['execution_allowed'])
+        self.assertEqual(scan(900000,106,94)['radar_error'],'NON_MONOTONIC_SNAPSHOT')
+
+if __name__ == '__main__':
+    unittest.main()
