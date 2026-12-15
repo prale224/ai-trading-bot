@@ -2672,6 +2672,328 @@
         "pagination_complete": true
       },
       "evaluated_at": "2026-12-15T02:21:29Z"
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-15T04:27:45.051Z",
+      "snapshot_at": "2026-12-15T04:23:21.192Z",
+      "snapshot_log_at": "2026-12-15T04:23:25.203976695Z",
+      "snapshot_log_id": "fc6057fc-4894-466f-a80d-0e99a3622c28",
+      "eligible_count": 10,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 41802.9,
+        "ask": 41848.94,
+        "spread_bps": 11.01,
+        "quote_volume_24h": 6771653.33,
+        "ret_1m_pct": 0.13516,
+        "ret_5m_pct": -0.13309,
+        "ret_15m_pct": 0.5631
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "UP",
+      "references": [
+        {
+          "url": "https://www.coindesk.com/markets/2026/12/14/ethereum-s-glamsterdam-test-central-bank-rate-decisions-crypto-week-ahead",
+          "published_at": "2026-12-14T10:16:00Z"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-15T04:23:25.203976695Z"
+        }
+      ],
+      "invalidation": "Missing matching quotes, continuity, verified original commit time or snapshot freshness; no retroactive changes.",
+      "status": "PENDING",
+      "id": "gpt-20261215-042745Z-momentum",
+      "family": "momentum",
+      "horizon_minutes": 60,
+      "rationale": "Mixed short-term returns after sharp reversal; no validated forward edge net of fees and spread. Scheduled macro and token events do not establish direction."
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-15T04:27:45.051Z",
+      "snapshot_at": "2026-12-15T04:23:21.192Z",
+      "snapshot_log_at": "2026-12-15T04:23:25.203976695Z",
+      "snapshot_log_id": "fc6057fc-4894-466f-a80d-0e99a3622c28",
+      "eligible_count": 10,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 41802.9,
+        "ask": 41848.94,
+        "spread_bps": 11.01,
+        "quote_volume_24h": 6771653.33,
+        "ret_1m_pct": 0.13516,
+        "ret_5m_pct": -0.13309,
+        "ret_15m_pct": 0.5631
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "UP",
+      "references": [
+        {
+          "url": "https://www.coindesk.com/markets/2026/12/14/ethereum-s-glamsterdam-test-central-bank-rate-decisions-crypto-week-ahead",
+          "published_at": "2026-12-14T10:16:00Z"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-15T04:23:25.203976695Z"
+        }
+      ],
+      "invalidation": "Missing matching quotes, continuity, verified original commit time or snapshot freshness; no retroactive changes.",
+      "status": "PENDING",
+      "id": "gpt-20261215-042745Z-mean_reversion",
+      "family": "mean_reversion",
+      "horizon_minutes": 60,
+      "rationale": "Mixed short-term returns after sharp reversal; no validated forward edge net of fees and spread. Scheduled macro and token events do not establish direction."
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-15T04:27:45.051Z",
+      "snapshot_at": "2026-12-15T04:23:21.192Z",
+      "snapshot_log_at": "2026-12-15T04:23:25.203976695Z",
+      "snapshot_log_id": "fc6057fc-4894-466f-a80d-0e99a3622c28",
+      "eligible_count": 10,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 41802.9,
+        "ask": 41848.94,
+        "spread_bps": 11.01,
+        "quote_volume_24h": 6771653.33,
+        "ret_1m_pct": 0.13516,
+        "ret_5m_pct": -0.13309,
+        "ret_15m_pct": 0.5631
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "UP",
+      "references": [
+        {
+          "url": "https://www.coindesk.com/markets/2026/12/14/ethereum-s-glamsterdam-test-central-bank-rate-decisions-crypto-week-ahead",
+          "published_at": "2026-12-14T10:16:00Z"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-15T04:23:25.203976695Z"
+        }
+      ],
+      "invalidation": "Missing matching quotes, continuity, verified original commit time or snapshot freshness; no retroactive changes.",
+      "status": "PENDING",
+      "id": "gpt-20261215-042745Z-breakout",
+      "family": "breakout",
+      "horizon_minutes": 60,
+      "rationale": "Mixed short-term returns after sharp reversal; no validated forward edge net of fees and spread. Scheduled macro and token events do not establish direction."
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-15T04:27:45.051Z",
+      "snapshot_at": "2026-12-15T04:23:21.192Z",
+      "snapshot_log_at": "2026-12-15T04:23:25.203976695Z",
+      "snapshot_log_id": "fc6057fc-4894-466f-a80d-0e99a3622c28",
+      "eligible_count": 10,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 41802.9,
+        "ask": 41848.94,
+        "spread_bps": 11.01,
+        "quote_volume_24h": 6771653.33,
+        "ret_1m_pct": 0.13516,
+        "ret_5m_pct": -0.13309,
+        "ret_15m_pct": 0.5631
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "UP",
+      "references": [
+        {
+          "url": "https://www.coindesk.com/markets/2026/12/14/ethereum-s-glamsterdam-test-central-bank-rate-decisions-crypto-week-ahead",
+          "published_at": "2026-12-14T10:16:00Z"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-15T04:23:25.203976695Z"
+        }
+      ],
+      "invalidation": "Missing matching quotes, continuity, verified original commit time or snapshot freshness; no retroactive changes.",
+      "status": "PENDING",
+      "id": "gpt-20261215-042745Z-micro_scalp",
+      "family": "micro_scalp",
+      "horizon_minutes": 60,
+      "rationale": "ABSTAIN; five-minute sampling cannot reliably support micro-scalp; 60-minute abstention observation only."
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-15T04:27:45.051Z",
+      "snapshot_at": "2026-12-15T04:23:21.192Z",
+      "snapshot_log_at": "2026-12-15T04:23:25.203976695Z",
+      "snapshot_log_id": "fc6057fc-4894-466f-a80d-0e99a3622c28",
+      "eligible_count": 10,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 41802.9,
+        "ask": 41848.94,
+        "spread_bps": 11.01,
+        "quote_volume_24h": 6771653.33,
+        "ret_1m_pct": 0.13516,
+        "ret_5m_pct": -0.13309,
+        "ret_15m_pct": 0.5631
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "UP",
+      "references": [
+        {
+          "url": "https://www.coindesk.com/markets/2026/12/14/ethereum-s-glamsterdam-test-central-bank-rate-decisions-crypto-week-ahead",
+          "published_at": "2026-12-14T10:16:00Z"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-15T04:23:25.203976695Z"
+        }
+      ],
+      "invalidation": "Missing matching quotes, continuity, verified original commit time or snapshot freshness; no retroactive changes.",
+      "status": "PENDING",
+      "id": "gpt-20261215-042745Z-relative_strength",
+      "family": "relative_strength",
+      "horizon_minutes": 60,
+      "rationale": "Mixed short-term returns after sharp reversal; no validated forward edge net of fees and spread. Scheduled macro and token events do not establish direction."
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-15T04:27:45.051Z",
+      "snapshot_at": "2026-12-15T04:23:21.192Z",
+      "snapshot_log_at": "2026-12-15T04:23:25.203976695Z",
+      "snapshot_log_id": "fc6057fc-4894-466f-a80d-0e99a3622c28",
+      "eligible_count": 10,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 41802.9,
+        "ask": 41848.94,
+        "spread_bps": 11.01,
+        "quote_volume_24h": 6771653.33,
+        "ret_1m_pct": 0.13516,
+        "ret_5m_pct": -0.13309,
+        "ret_15m_pct": 0.5631
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "UP",
+      "references": [
+        {
+          "url": "https://www.coindesk.com/markets/2026/12/14/ethereum-s-glamsterdam-test-central-bank-rate-decisions-crypto-week-ahead",
+          "published_at": "2026-12-14T10:16:00Z"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-15T04:23:25.203976695Z"
+        }
+      ],
+      "invalidation": "Missing matching quotes, continuity, verified original commit time or snapshot freshness; no retroactive changes.",
+      "status": "PENDING",
+      "id": "gpt-20261215-042745Z-synthetic_short",
+      "family": "synthetic_short",
+      "horizon_minutes": 60,
+      "rationale": "Mixed short-term returns after sharp reversal; no validated forward edge net of fees and spread. Scheduled macro and token events do not establish direction."
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-15T04:27:45.051Z",
+      "snapshot_at": "2026-12-15T04:23:21.192Z",
+      "snapshot_log_at": "2026-12-15T04:23:25.203976695Z",
+      "snapshot_log_id": "fc6057fc-4894-466f-a80d-0e99a3622c28",
+      "eligible_count": 10,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 41802.9,
+        "ask": 41848.94,
+        "spread_bps": 11.01,
+        "quote_volume_24h": 6771653.33,
+        "ret_1m_pct": 0.13516,
+        "ret_5m_pct": -0.13309,
+        "ret_15m_pct": 0.5631
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "UP",
+      "references": [
+        {
+          "url": "https://www.coindesk.com/markets/2026/12/14/ethereum-s-glamsterdam-test-central-bank-rate-decisions-crypto-week-ahead",
+          "published_at": "2026-12-14T10:16:00Z"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-15T04:23:25.203976695Z"
+        }
+      ],
+      "invalidation": "Missing matching quotes, continuity, verified original commit time or snapshot freshness; no retroactive changes.",
+      "status": "PENDING",
+      "id": "gpt-20261215-042745Z-arbitrage_observation",
+      "family": "arbitrage_observation",
+      "horizon_minutes": 60,
+      "rationale": "No synchronized independent venue quotes or full costs."
     }
   ]
 }
