@@ -1,0 +1,46 @@
+"""Research-only cycle boundary; no network or order interface."""
+from yarvis_snapshot_radar import Radar
+import unittest
+
+class Cycle:
+    def __init__(self):
+        self.radar = Radar()
+
+    def scan(self, pairs, tickers, now_ms):
+        report = self.radar.scan(pairs, tickers, now_ms)
+        failure = report.get('error') or report.get('radar_error')
+        if failure:
+            self.radar = Radar()
+        for s in report.get('inventory', []):
+            row = report.setdefault('radar', {}).setdefault(s, {})
+            if failure:
+                row.update(reason='INVALID_CYCLE', alarms=[], changes_pct={})
+            row.update(protected=bool(set(s.split('-')) & {'XRP','XPR'}),
+                       execution_allowed=False)
+        report['execution_allowed'] = False
+        report['mode'] = 'RESEARCH_ONLY'
+        report['cycle_valid'] = not bool(failure)
+        if failure:
+            report['analytical_coverage'] = 0
+            report['coverage'] = 0
+        return report
+
+class Tests(unittest.TestCase):
+    def test_recovery_and_inventory(self):
+        pairs = {f'A{i}/EUR':dict(base=f'A{i}',quote='EUR',status='active') for i in range(600)}
+        pairs['XPR/USDC'] = dict(base='XPR',quote='USDC',status='active')
+        cycle = Cycle()
+        def scan(t, price):
+            return cycle.scan(pairs, dict(metadata=dict(timestamp=t),data=[
+                dict(symbol='A599/EUR',region='EEA',bid=price,ask=price,last_price=price,quote_volume_24h=100)]),t)
+        self.assertEqual(len(scan(100000,100)['radar']),601)
+        self.assertFalse(scan(100000,100)['cycle_valid'])
+        r=scan(50000,106)
+        self.assertTrue(r['cycle_valid'])
+        self.assertEqual(r['radar']['A599-EUR']['alarms'],[])
+        self.assertTrue(r['radar']['XPR-USDC']['protected'])
+        self.assertFalse(r['execution_allowed'])
+        self.assertIn((1,5,'DOWN'),scan(110000,99)['radar']['A599-EUR']['alarms'])
+
+if __name__ == '__main__':
+    unittest.main()
