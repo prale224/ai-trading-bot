@@ -693,6 +693,15 @@
       "id": "gpt-20261215-192807Z",
       "horizon_minutes": 60,
       "rationale": "Recent rebound and mixed short-term momentum do not establish a calibrated positive forward edge after fees and spread; public risk context is not an hourly directional signal."
+    },
+    {
+      "type": "forecast_commit",
+      "forecast_id": "gpt-20261215-192807Z",
+      "commit_sha": "f01fdbcce0df6f111a44aa5788a872c60a94e135",
+      "commit_timestamp": "2026-12-15T19:28:08Z",
+      "timestamp_source": "fetch_commit",
+      "snapshot_age_at_commit_seconds": 76.716,
+      "commit_url": "https://github.com/prale224/ai-trading-bot/commit/f01fdbcce0df6f111a44aa5788a872c60a94e135"
     }
   ]
 }
