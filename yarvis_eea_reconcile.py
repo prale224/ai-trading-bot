@@ -1,5 +1,6 @@
 """Pure research-only adapter for documented Revolut X EEA REST payloads."""
 import re
+import math
 from collections import Counter
 
 def symbol(value):
@@ -38,13 +39,25 @@ def reconcile(pairs, tickers, now_ms, max_age_ms=15000):
                 raise ValueError('DUPLICATE_TICKER')
             rows[s] = row
         reasons = {s: ('MISSING_TICKER' if s not in rows else 'STALE_SNAPSHOT' if age > max_age_ms else 'SNAPSHOT_PRESENT') for s in active}
-        out.update(snapshot_age_ms=age, reasons=reasons,
+        def usable(row):
+            try:
+                keys = ('last_price', 'bid', 'ask', 'quote_volume_24h')
+                if any(isinstance(row[k], bool) for k in keys):
+                    return False
+                price, bid, ask, volume = (float(row[k]) for k in keys)
+                return all(map(math.isfinite, (price, bid, ask, volume))) and price > 0 and 0 < bid <= ask and volume >= 0
+            except (KeyError, ValueError, TypeError, OverflowError):
+                return False
+        analytical_reasons = {s: ('INVALID_MARKET_FIELDS' if reason == 'SNAPSHOT_PRESENT' and not usable(rows[s]) else reason) for s, reason in reasons.items()}
+        out.update(analytical_reasons=analytical_reasons,
+                   analytical_coverage=sum(v == 'SNAPSHOT_PRESENT' for v in analytical_reasons.values()) / len(active),
+                   snapshot_age_ms=age, reasons=reasons,
                    quote_counts=dict(Counter(s.split('-')[1] for s in active)),
                    coverage=sum(v == 'SNAPSHOT_PRESENT' for v in reasons.values()) / len(active),
                    unexpected=sorted(set(rows)-set(active)),
                    inactive=sorted(set(inventory)-set(active)))
     except (ValueError, TypeError, KeyError, AttributeError) as exc:
-        out.update(coverage=0, error=str(exc), reasons={s:'INVALID_SNAPSHOT' for s in out.get('inventory', [])})
+        out.update(coverage=0, analytical_coverage=0, error=str(exc), reasons={s:'INVALID_SNAPSHOT' for s in out.get('inventory', [])})
     return out
 
 if __name__ == '__main__':
@@ -65,4 +78,14 @@ if __name__ == '__main__':
             self.assertEqual(r['coverage'],0)
         def test_bad(self):
             self.assertFalse(reconcile({}, {}, 100)['inventory_complete'])
+        def test_analytical_coverage(self):
+            p={f'{s}/EUR':dict(base=s,quote='EUR',status='active') for s in ('A','B','C','D','XRP')}
+            good=dict(region='EEA',last_price='2',bid='1.9',ask='2.1',quote_volume_24h='0')
+            rows=[dict(good,symbol='A/EUR'),dict(good,symbol='B/EUR',bid='3'),dict(good,symbol='C/EUR',last_price='NaN'),dict(symbol='D/EUR',region='EEA')]
+            r=reconcile(p,dict(metadata=dict(timestamp=100),data=rows),100)
+            self.assertEqual(r['coverage'],4/5)
+            self.assertEqual(r['analytical_coverage'],1/5)
+            self.assertEqual(r['analytical_reasons']['D-EUR'],'INVALID_MARKET_FIELDS')
+            self.assertEqual(r['analytical_reasons']['XRP-EUR'],'MISSING_TICKER')
+            self.assertFalse(r['execution_allowed'])
     unittest.main()
