@@ -702,6 +702,40 @@
       "timestamp_source": "fetch_commit",
       "snapshot_age_at_commit_seconds": 76.716,
       "commit_url": "https://github.com/prale224/ai-trading-bot/commit/f01fdbcce0df6f111a44aa5788a872c60a94e135"
+    },
+    {
+      "type": "result",
+      "forecast_id": "gpt-20261215-192807Z",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "horizon_minutes": 60,
+      "status": "INVALID",
+      "reason": "Continuity or freshness failed",
+      "forecast_commit_sha": "f01fdbcce0df6f111a44aa5788a872c60a94e135",
+      "forecast_commit_timestamp": "2026-12-15T19:28:08Z",
+      "baseline_symbol": "BTC-EUR",
+      "cash_baseline_pct": 0,
+      "net_theoretical_return_pct": null,
+      "baseline_status": "INVALID",
+      "baseline_net_return_pct": null,
+      "entry": {
+        "snapshot_at": "2026-12-15T19:31:51.267Z",
+        "log_id": "ca960066-5ddf-48f5-9e92-1fef2c52c36b",
+        "bid": 42320.68,
+        "ask": 42354
+      },
+      "exit": {
+        "snapshot_at": "2026-12-15T20:34:51.387Z",
+        "log_id": "363178bb-b332-45e4-ace8-910cfcca01a6",
+        "bid": 42086.56,
+        "ask": 42113.59
+      },
+      "continuity": {
+        "snapshots": 13,
+        "max_gap_seconds": 480.028,
+        "pagination_complete": true
+      },
+      "evaluated_at": "2026-12-15T22:26:14Z"
     }
   ]
 }
