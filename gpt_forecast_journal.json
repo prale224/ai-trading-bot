@@ -605,6 +605,15 @@
       "id": "gpt-20261215-042745Z",
       "horizon_minutes": 60,
       "rationale": "Mixed short-term returns after sharp reversal; no validated forward edge net of fees and spread. Scheduled macro and token events do not establish direction."
+    },
+    {
+      "type": "forecast_commit",
+      "forecast_id": "gpt-20261215-042745Z",
+      "commit_sha": "c7cfea0432f9355b62e45466480a7946b472613c",
+      "commit_timestamp": "2026-12-15T04:27:46Z",
+      "timestamp_source": "fetch_commit.created_at",
+      "snapshot_age_at_commit_seconds": 264.808,
+      "commit_url": "https://github.com/prale224/ai-trading-bot/commit/c7cfea0432f9355b62e45466480a7946b472613c"
     }
   ]
 }
