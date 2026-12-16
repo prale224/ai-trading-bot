@@ -984,6 +984,15 @@
       ],
       "rationale": "Mixed short-term returns, no calibrated forward edge net of fees and spread; scheduled US retail sales 13:30 UTC outside horizon.",
       "id": "gpt-20261216-112957Z"
+    },
+    {
+      "type": "forecast_commit",
+      "forecast_id": "gpt-20261216-112957Z",
+      "commit_sha": "96e46ebeda567bbe727e817be6c6d2d6cdbb8088",
+      "commit_timestamp": "2026-12-16T11:29:58Z",
+      "timestamp_source": "fetch_commit.created_at",
+      "snapshot_age_at_commit_seconds": 276.632,
+      "commit_url": "https://github.com/prale224/ai-trading-bot/commit/96e46ebeda567bbe727e817be6c6d2d6cdbb8088"
     }
   ]
 }
