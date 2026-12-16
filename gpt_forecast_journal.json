@@ -781,6 +781,15 @@
       "horizon_minutes": 60,
       "rationale": "No calibrated forward edge after spread and fees; macro risk context does not establish hourly direction.",
       "id": "gpt-20261216-022904Z"
+    },
+    {
+      "type": "forecast_commit",
+      "forecast_id": "gpt-20261216-022904Z",
+      "commit_sha": "065755c92c24fa7b5804e2281bb5e86619759624",
+      "commit_timestamp": "2026-12-16T02:29:05Z",
+      "timestamp_source": "fetch_commit",
+      "snapshot_age_at_commit_seconds": 298.645,
+      "commit_url": "https://github.com/prale224/ai-trading-bot/commit/065755c92c24fa7b5804e2281bb5e86619759624"
     }
   ]
 }
