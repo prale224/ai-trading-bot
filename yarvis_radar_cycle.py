@@ -1,16 +1,18 @@
 """Research-only cycle boundary; no network or order interface."""
 from yarvis_snapshot_radar import Radar
 import unittest
+from copy import deepcopy
 
 class Cycle:
     def __init__(self):
         self.radar = Radar()
 
     def scan(self, pairs, tickers, now_ms):
-        report = self.radar.scan(pairs, tickers, now_ms)
+        candidate = deepcopy(self.radar)
+        report = candidate.scan(pairs, tickers, now_ms)
         failure = report.get('error') or report.get('radar_error')
-        if failure:
-            self.radar = Radar()
+        if not failure:
+            self.radar = candidate
         for s in report.get('inventory', []):
             row = report.setdefault('radar', {}).setdefault(s, {})
             if failure:
@@ -35,12 +37,13 @@ class Tests(unittest.TestCase):
                 dict(symbol='A599/EUR',region='EEA',bid=price,ask=price,last_price=price,quote_volume_24h=100)]),t)
         self.assertEqual(len(scan(100000,100)['radar']),601)
         self.assertFalse(scan(100000,100)['cycle_valid'])
-        r=scan(50000,106)
+        self.assertFalse(scan(50000,106)['cycle_valid'])
+        r=scan(160000,106)
         self.assertTrue(r['cycle_valid'])
-        self.assertEqual(r['radar']['A599-EUR']['alarms'],[])
+        self.assertIn((1,5,'UP'),r['radar']['A599-EUR']['alarms'])
         self.assertTrue(r['radar']['XPR-USDC']['protected'])
         self.assertFalse(r['execution_allowed'])
-        self.assertIn((1,5,'DOWN'),scan(110000,99)['radar']['A599-EUR']['alarms'])
+        self.assertIn((1,5,'DOWN'),scan(220000,99)['radar']['A599-EUR']['alarms'])
 
 if __name__ == '__main__':
     unittest.main()
