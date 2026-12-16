@@ -43,6 +43,7 @@ class Radar:
             bid, ask = float(row['bid']), float(row['ask'])
             mid = bid + (ask-bid)/2
             result['spread_bps'] = (ask-bid)/mid*10000
+            result['baseline_reasons'] = {}
             result['quote_volume_24h'] = float(row['quote_volume_24h'])
             # Rolling 24h turnover is not interval volume; expose only a proxy.
             result['volume_proxy_kind'] = 'ROLLING_24H_TURNOVER_RATIO'
@@ -63,6 +64,11 @@ class Radar:
                 if change is not None and not math.isfinite(change):
                     change = None
                 result['changes_pct'][minutes] = change
+                result['baseline_reasons'][minutes] = (
+                    'AVAILABLE' if change is not None else
+                    'NO_BASELINE' if base is None else
+                    'STALE_BASELINE' if target-baseline_ts > 15000 else
+                    'NONFINITE_CHANGE')
                 if change is not None:
                     for threshold in (1,3,5):
                         if abs(change)+1e-9 >= threshold:
@@ -109,6 +115,19 @@ class Tests(unittest.TestCase):
         result = scan(60000, 104)
         self.assertIn((1, 3, 'UP'), result['radar']['A-EUR']['alarms'])
         self.assertFalse(result['execution_allowed'])
+
+    def test_baseline_gap_reasons(self):
+        radar = Radar()
+        pairs = {'B/GBP': dict(base='B', quote='GBP', status='active')}
+        def scan(t):
+            row = dict(symbol='B/GBP', region='EEA', bid=100, ask=100,
+                       last_price=100, quote_volume_24h=100)
+            return radar.scan(pairs, dict(metadata=dict(timestamp=t), data=[row]), t)['radar']['B-GBP']
+        self.assertEqual(scan(0)['baseline_reasons'][1], 'NO_BASELINE')
+        result = scan(80000)
+        self.assertEqual(result['baseline_reasons'][1], 'STALE_BASELINE')
+        self.assertEqual(result['alarms'], [])
+        self.assertEqual(scan(140000)['baseline_reasons'][1], 'AVAILABLE')
 
     def test_extreme_positive_prices(self):
         radar = Radar()
