@@ -6001,6 +6001,398 @@
         "pagination_complete": true
       },
       "evaluated_at": "2026-12-16T16:27:00Z"
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-16T18:23:11Z",
+      "snapshot_at": "2026-12-16T18:18:21.504Z",
+      "snapshot_log_at": "2026-12-16T18:18:25.618797368Z",
+      "snapshot_log_id": "91af1ec2-b443-4fd2-92c6-7ba7a800359c",
+      "eligible_count": 8,
+      "examined_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "NEAR-EUR",
+        "PEPE-EUR",
+        "ADA-EUR",
+        "HYPE-EUR",
+        "STRK-EUR"
+      ],
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 39834.77,
+        "ask": 39860.38,
+        "spread_bps": 6.43,
+        "quote_volume_24h": 9796708.59,
+        "ret_1m_pct": -0.13409,
+        "ret_5m_pct": -0.3325,
+        "ret_15m_pct": -0.3073
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://ceoeconomy.com/article/flash-pmi-and-industrial-output-miss-forecasts-deepening-demand-slowdo",
+          "published_at": "2026-12-16T16:29:00Z"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-16T18:18:25.618797368Z"
+        }
+      ],
+      "invalidation": "Missing matching quotes, verified commit time, freshness or continuity; no retroactive changes.",
+      "status": "PENDING",
+      "horizon_minutes": 60,
+      "id": "gpt-20261216-182311Z-momentum",
+      "family": "momentum",
+      "rationale": "Seven of eight pairs negative 5m, mixed 15m; no validated forward edge after costs. Macro reports are context only."
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-16T18:23:11Z",
+      "snapshot_at": "2026-12-16T18:18:21.504Z",
+      "snapshot_log_at": "2026-12-16T18:18:25.618797368Z",
+      "snapshot_log_id": "91af1ec2-b443-4fd2-92c6-7ba7a800359c",
+      "eligible_count": 8,
+      "examined_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "NEAR-EUR",
+        "PEPE-EUR",
+        "ADA-EUR",
+        "HYPE-EUR",
+        "STRK-EUR"
+      ],
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 39834.77,
+        "ask": 39860.38,
+        "spread_bps": 6.43,
+        "quote_volume_24h": 9796708.59,
+        "ret_1m_pct": -0.13409,
+        "ret_5m_pct": -0.3325,
+        "ret_15m_pct": -0.3073
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://ceoeconomy.com/article/flash-pmi-and-industrial-output-miss-forecasts-deepening-demand-slowdo",
+          "published_at": "2026-12-16T16:29:00Z"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-16T18:18:25.618797368Z"
+        }
+      ],
+      "invalidation": "Missing matching quotes, verified commit time, freshness or continuity; no retroactive changes.",
+      "status": "PENDING",
+      "horizon_minutes": 60,
+      "id": "gpt-20261216-182311Z-mean_reversion",
+      "family": "mean_reversion",
+      "rationale": "Seven of eight pairs negative 5m, mixed 15m; no validated forward edge after costs. Macro reports are context only."
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-16T18:23:11Z",
+      "snapshot_at": "2026-12-16T18:18:21.504Z",
+      "snapshot_log_at": "2026-12-16T18:18:25.618797368Z",
+      "snapshot_log_id": "91af1ec2-b443-4fd2-92c6-7ba7a800359c",
+      "eligible_count": 8,
+      "examined_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "NEAR-EUR",
+        "PEPE-EUR",
+        "ADA-EUR",
+        "HYPE-EUR",
+        "STRK-EUR"
+      ],
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 39834.77,
+        "ask": 39860.38,
+        "spread_bps": 6.43,
+        "quote_volume_24h": 9796708.59,
+        "ret_1m_pct": -0.13409,
+        "ret_5m_pct": -0.3325,
+        "ret_15m_pct": -0.3073
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://ceoeconomy.com/article/flash-pmi-and-industrial-output-miss-forecasts-deepening-demand-slowdo",
+          "published_at": "2026-12-16T16:29:00Z"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-16T18:18:25.618797368Z"
+        }
+      ],
+      "invalidation": "Missing matching quotes, verified commit time, freshness or continuity; no retroactive changes.",
+      "status": "PENDING",
+      "horizon_minutes": 60,
+      "id": "gpt-20261216-182311Z-breakout",
+      "family": "breakout",
+      "rationale": "Seven of eight pairs negative 5m, mixed 15m; no validated forward edge after costs. Macro reports are context only."
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-16T18:23:11Z",
+      "snapshot_at": "2026-12-16T18:18:21.504Z",
+      "snapshot_log_at": "2026-12-16T18:18:25.618797368Z",
+      "snapshot_log_id": "91af1ec2-b443-4fd2-92c6-7ba7a800359c",
+      "eligible_count": 8,
+      "examined_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "NEAR-EUR",
+        "PEPE-EUR",
+        "ADA-EUR",
+        "HYPE-EUR",
+        "STRK-EUR"
+      ],
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 39834.77,
+        "ask": 39860.38,
+        "spread_bps": 6.43,
+        "quote_volume_24h": 9796708.59,
+        "ret_1m_pct": -0.13409,
+        "ret_5m_pct": -0.3325,
+        "ret_15m_pct": -0.3073
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://ceoeconomy.com/article/flash-pmi-and-industrial-output-miss-forecasts-deepening-demand-slowdo",
+          "published_at": "2026-12-16T16:29:00Z"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-16T18:18:25.618797368Z"
+        }
+      ],
+      "invalidation": "Missing matching quotes, verified commit time, freshness or continuity; no retroactive changes.",
+      "status": "PENDING",
+      "horizon_minutes": 60,
+      "id": "gpt-20261216-182311Z-micro_scalp",
+      "family": "micro_scalp",
+      "rationale": "Five-minute cadence and snapshot age preclude short horizon; no calibrated edge."
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-16T18:23:11Z",
+      "snapshot_at": "2026-12-16T18:18:21.504Z",
+      "snapshot_log_at": "2026-12-16T18:18:25.618797368Z",
+      "snapshot_log_id": "91af1ec2-b443-4fd2-92c6-7ba7a800359c",
+      "eligible_count": 8,
+      "examined_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "NEAR-EUR",
+        "PEPE-EUR",
+        "ADA-EUR",
+        "HYPE-EUR",
+        "STRK-EUR"
+      ],
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 39834.77,
+        "ask": 39860.38,
+        "spread_bps": 6.43,
+        "quote_volume_24h": 9796708.59,
+        "ret_1m_pct": -0.13409,
+        "ret_5m_pct": -0.3325,
+        "ret_15m_pct": -0.3073
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://ceoeconomy.com/article/flash-pmi-and-industrial-output-miss-forecasts-deepening-demand-slowdo",
+          "published_at": "2026-12-16T16:29:00Z"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-16T18:18:25.618797368Z"
+        }
+      ],
+      "invalidation": "Missing matching quotes, verified commit time, freshness or continuity; no retroactive changes.",
+      "status": "PENDING",
+      "horizon_minutes": 60,
+      "id": "gpt-20261216-182311Z-relative_strength",
+      "family": "relative_strength",
+      "rationale": "Seven of eight pairs negative 5m, mixed 15m; no validated forward edge after costs. Macro reports are context only."
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-16T18:23:11Z",
+      "snapshot_at": "2026-12-16T18:18:21.504Z",
+      "snapshot_log_at": "2026-12-16T18:18:25.618797368Z",
+      "snapshot_log_id": "91af1ec2-b443-4fd2-92c6-7ba7a800359c",
+      "eligible_count": 8,
+      "examined_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "NEAR-EUR",
+        "PEPE-EUR",
+        "ADA-EUR",
+        "HYPE-EUR",
+        "STRK-EUR"
+      ],
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 39834.77,
+        "ask": 39860.38,
+        "spread_bps": 6.43,
+        "quote_volume_24h": 9796708.59,
+        "ret_1m_pct": -0.13409,
+        "ret_5m_pct": -0.3325,
+        "ret_15m_pct": -0.3073
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://ceoeconomy.com/article/flash-pmi-and-industrial-output-miss-forecasts-deepening-demand-slowdo",
+          "published_at": "2026-12-16T16:29:00Z"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-16T18:18:25.618797368Z"
+        }
+      ],
+      "invalidation": "Missing matching quotes, verified commit time, freshness or continuity; no retroactive changes.",
+      "status": "PENDING",
+      "horizon_minutes": 60,
+      "id": "gpt-20261216-182311Z-synthetic_short",
+      "family": "synthetic_short",
+      "rationale": "RANGE regime; prior experimental DOWN threshold 1.2% not met; no validated edge."
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-16T18:23:11Z",
+      "snapshot_at": "2026-12-16T18:18:21.504Z",
+      "snapshot_log_at": "2026-12-16T18:18:25.618797368Z",
+      "snapshot_log_id": "91af1ec2-b443-4fd2-92c6-7ba7a800359c",
+      "eligible_count": 8,
+      "examined_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "NEAR-EUR",
+        "PEPE-EUR",
+        "ADA-EUR",
+        "HYPE-EUR",
+        "STRK-EUR"
+      ],
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 39834.77,
+        "ask": 39860.38,
+        "spread_bps": 6.43,
+        "quote_volume_24h": 9796708.59,
+        "ret_1m_pct": -0.13409,
+        "ret_5m_pct": -0.3325,
+        "ret_15m_pct": -0.3073
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://ceoeconomy.com/article/flash-pmi-and-industrial-output-miss-forecasts-deepening-demand-slowdo",
+          "published_at": "2026-12-16T16:29:00Z"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-16T18:18:25.618797368Z"
+        }
+      ],
+      "invalidation": "Missing matching quotes, verified commit time, freshness or continuity; no retroactive changes.",
+      "status": "PENDING",
+      "horizon_minutes": 60,
+      "id": "gpt-20261216-182311Z-arbitrage_observation",
+      "family": "arbitrage_observation",
+      "rationale": "No synchronized independent venue quotes or all costs."
     }
   ]
 }
