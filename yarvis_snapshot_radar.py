@@ -36,6 +36,20 @@ class Radar:
             mid = bid / 2 + ask / 2
             result['spread_bps'] = (ask-bid)/mid*10000
             result['quote_volume_24h'] = float(row['quote_volume_24h'])
+            # Rolling 24h turnover is not interval volume; expose only a proxy.
+            result['volume_proxy_kind'] = 'ROLLING_24H_TURNOVER_RATIO'
+            result['snapshot_age_ms'] = now_ms-ts
+            volumes = getattr(self, 'volume_history', None)
+            if volumes is None:
+                self.volume_history = volumes = {}
+            previous = volumes.get(s)
+            current = result['quote_volume_24h']
+            result['turnover_ratio'] = (current/previous[1] if previous and previous[1] > 0 and 0 < ts-previous[0] <= 75000 else None)
+            volumes[s] = (ts,current)
+            for old in list(volumes):
+                if ts-volumes[old][0] > 75000:
+                    del volumes[old]
+            result['depth_reason'] = 'ORDER_BOOK_NOT_PROVIDED'
             h = self.history.setdefault(s, deque())
             while h and h[0][0] < ts-915000:
                 h.popleft()
@@ -64,6 +78,10 @@ class Tests(unittest.TestCase):
             scan(t,100,100)
         r=scan(900000,106,94)
         self.assertEqual(len(r['radar']),502)
+        self.assertEqual(r['radar']['A0-EUR']['turnover_ratio'],1)
+        self.assertEqual(r['radar']['A0-EUR']['snapshot_age_ms'],0)
+        self.assertIsNone(r['radar']['A0-EUR']['relative_volume'])
+        self.assertEqual(r['radar']['A0-EUR']['depth_reason'],'ORDER_BOOK_NOT_PROVIDED')
         self.assertEqual(len(r['radar']['A0-EUR']['alarms']),9)
         self.assertIn((15,5,'DOWN'),r['radar']['A500-EUR']['alarms'])
         self.assertEqual(r['radar']['A1-EUR']['reason'],'MISSING_TICKER')
