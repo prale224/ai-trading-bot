@@ -3922,6 +3922,328 @@
         "pagination_complete": true
       },
       "evaluated_at": "2026-12-15T22:26:14Z"
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-16T02:29:22.622Z",
+      "snapshot_at": "2026-12-16T02:29:06.304Z",
+      "snapshot_log_at": "2026-12-16T02:29:10.414945906Z",
+      "snapshot_log_id": "342ff6ab-adc3-47eb-87ca-a69c654b7916",
+      "eligible_count": 9,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 41452.09,
+        "ask": 41481.11,
+        "spread_bps": 7,
+        "quote_volume_24h": 10899082.45,
+        "ret_1m_pct": -0.01437,
+        "ret_5m_pct": -0.22543,
+        "ret_15m_pct": 0.03835
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-ethereum-prices-fall-u-193743182.html",
+          "published_at": "2026-12-15T19:37:00Z"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-16T02:29:10.414945906Z"
+        }
+      ],
+      "invalidation": "Missing matching quotes, continuity, verified original commit time or snapshot freshness.",
+      "status": "PENDING",
+      "horizon_minutes": 60,
+      "rationale": "No calibrated forward edge after spread and fees; macro risk context does not establish hourly direction.",
+      "id": "gpt-20261216-022904Z-momentum",
+      "family": "momentum"
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-16T02:29:22.622Z",
+      "snapshot_at": "2026-12-16T02:29:06.304Z",
+      "snapshot_log_at": "2026-12-16T02:29:10.414945906Z",
+      "snapshot_log_id": "342ff6ab-adc3-47eb-87ca-a69c654b7916",
+      "eligible_count": 9,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 41452.09,
+        "ask": 41481.11,
+        "spread_bps": 7,
+        "quote_volume_24h": 10899082.45,
+        "ret_1m_pct": -0.01437,
+        "ret_5m_pct": -0.22543,
+        "ret_15m_pct": 0.03835
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-ethereum-prices-fall-u-193743182.html",
+          "published_at": "2026-12-15T19:37:00Z"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-16T02:29:10.414945906Z"
+        }
+      ],
+      "invalidation": "Missing matching quotes, continuity, verified original commit time or snapshot freshness.",
+      "status": "PENDING",
+      "horizon_minutes": 60,
+      "rationale": "No calibrated forward edge after spread and fees; macro risk context does not establish hourly direction.",
+      "id": "gpt-20261216-022904Z-mean_reversion",
+      "family": "mean_reversion"
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-16T02:29:22.622Z",
+      "snapshot_at": "2026-12-16T02:29:06.304Z",
+      "snapshot_log_at": "2026-12-16T02:29:10.414945906Z",
+      "snapshot_log_id": "342ff6ab-adc3-47eb-87ca-a69c654b7916",
+      "eligible_count": 9,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 41452.09,
+        "ask": 41481.11,
+        "spread_bps": 7,
+        "quote_volume_24h": 10899082.45,
+        "ret_1m_pct": -0.01437,
+        "ret_5m_pct": -0.22543,
+        "ret_15m_pct": 0.03835
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-ethereum-prices-fall-u-193743182.html",
+          "published_at": "2026-12-15T19:37:00Z"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-16T02:29:10.414945906Z"
+        }
+      ],
+      "invalidation": "Missing matching quotes, continuity, verified original commit time or snapshot freshness.",
+      "status": "PENDING",
+      "horizon_minutes": 60,
+      "rationale": "No calibrated forward edge after spread and fees; macro risk context does not establish hourly direction.",
+      "id": "gpt-20261216-022904Z-breakout",
+      "family": "breakout"
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-16T02:29:22.622Z",
+      "snapshot_at": "2026-12-16T02:29:06.304Z",
+      "snapshot_log_at": "2026-12-16T02:29:10.414945906Z",
+      "snapshot_log_id": "342ff6ab-adc3-47eb-87ca-a69c654b7916",
+      "eligible_count": 9,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 41452.09,
+        "ask": 41481.11,
+        "spread_bps": 7,
+        "quote_volume_24h": 10899082.45,
+        "ret_1m_pct": -0.01437,
+        "ret_5m_pct": -0.22543,
+        "ret_15m_pct": 0.03835
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-ethereum-prices-fall-u-193743182.html",
+          "published_at": "2026-12-15T19:37:00Z"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-16T02:29:10.414945906Z"
+        }
+      ],
+      "invalidation": "Missing matching quotes, continuity, verified original commit time or snapshot freshness.",
+      "status": "PENDING",
+      "horizon_minutes": 60,
+      "rationale": "Five-minute sampling cannot support reliable micro-scalp; 60-minute abstention benchmark only.",
+      "id": "gpt-20261216-022904Z-micro_scalp",
+      "family": "micro_scalp"
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-16T02:29:22.622Z",
+      "snapshot_at": "2026-12-16T02:29:06.304Z",
+      "snapshot_log_at": "2026-12-16T02:29:10.414945906Z",
+      "snapshot_log_id": "342ff6ab-adc3-47eb-87ca-a69c654b7916",
+      "eligible_count": 9,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 41452.09,
+        "ask": 41481.11,
+        "spread_bps": 7,
+        "quote_volume_24h": 10899082.45,
+        "ret_1m_pct": -0.01437,
+        "ret_5m_pct": -0.22543,
+        "ret_15m_pct": 0.03835
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-ethereum-prices-fall-u-193743182.html",
+          "published_at": "2026-12-15T19:37:00Z"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-16T02:29:10.414945906Z"
+        }
+      ],
+      "invalidation": "Missing matching quotes, continuity, verified original commit time or snapshot freshness.",
+      "status": "PENDING",
+      "horizon_minutes": 60,
+      "rationale": "No calibrated forward edge after spread and fees; macro risk context does not establish hourly direction.",
+      "id": "gpt-20261216-022904Z-relative_strength",
+      "family": "relative_strength"
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-16T02:29:22.622Z",
+      "snapshot_at": "2026-12-16T02:29:06.304Z",
+      "snapshot_log_at": "2026-12-16T02:29:10.414945906Z",
+      "snapshot_log_id": "342ff6ab-adc3-47eb-87ca-a69c654b7916",
+      "eligible_count": 9,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 41452.09,
+        "ask": 41481.11,
+        "spread_bps": 7,
+        "quote_volume_24h": 10899082.45,
+        "ret_1m_pct": -0.01437,
+        "ret_5m_pct": -0.22543,
+        "ret_15m_pct": 0.03835
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-ethereum-prices-fall-u-193743182.html",
+          "published_at": "2026-12-15T19:37:00Z"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-16T02:29:10.414945906Z"
+        }
+      ],
+      "invalidation": "Missing matching quotes, continuity, verified original commit time or snapshot freshness.",
+      "status": "PENDING",
+      "horizon_minutes": 60,
+      "rationale": "No calibrated forward edge after spread and fees; macro risk context does not establish hourly direction.",
+      "id": "gpt-20261216-022904Z-synthetic_short",
+      "family": "synthetic_short"
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-16T02:29:22.622Z",
+      "snapshot_at": "2026-12-16T02:29:06.304Z",
+      "snapshot_log_at": "2026-12-16T02:29:10.414945906Z",
+      "snapshot_log_id": "342ff6ab-adc3-47eb-87ca-a69c654b7916",
+      "eligible_count": 9,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 41452.09,
+        "ask": 41481.11,
+        "spread_bps": 7,
+        "quote_volume_24h": 10899082.45,
+        "ret_1m_pct": -0.01437,
+        "ret_5m_pct": -0.22543,
+        "ret_15m_pct": 0.03835
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-ethereum-prices-fall-u-193743182.html",
+          "published_at": "2026-12-15T19:37:00Z"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-16T02:29:10.414945906Z"
+        }
+      ],
+      "invalidation": "Missing matching quotes, continuity, verified original commit time or snapshot freshness.",
+      "status": "PENDING",
+      "horizon_minutes": 60,
+      "rationale": "No synchronized independent quotes and full costs.",
+      "id": "gpt-20261216-022904Z-arbitrage_observation",
+      "family": "arbitrage_observation"
     }
   ]
 }
