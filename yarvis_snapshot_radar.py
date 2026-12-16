@@ -12,7 +12,6 @@ class Radar:
         report = reconcile(pairs, tickers, now_ms)
         report['radar'] = {}
         if report.get('error'):
-            self.history.clear()
             return report
         ts = tickers['metadata']['timestamp']
         if ts <= self.last_ts:
@@ -23,13 +22,17 @@ class Radar:
         for s in list(self.history):
             if s not in report['inventory']:
                 del self.history[s]
+        volumes = getattr(self, 'volume_history', {})
+        self.volume_history = volumes
+        for old in list(volumes):
+            if old not in report['inventory'] or ts-volumes[old][0] > 75000:
+                del volumes[old]
         for s in report['inventory']:
             reason = report['analytical_reasons'][s]
             result = dict(reason=reason, alarms=[], changes_pct={}, relative_volume=None,
                           depth=None, protected=bool(set(s.split('-')) & {'XRP','XPR'}))
             report['radar'][s] = result
             if reason != 'SNAPSHOT_PRESENT':
-                self.history.pop(s, None)
                 continue
             row = rows[s]
             bid, ask = float(row['bid']), float(row['ask'])
@@ -39,16 +42,10 @@ class Radar:
             # Rolling 24h turnover is not interval volume; expose only a proxy.
             result['volume_proxy_kind'] = 'ROLLING_24H_TURNOVER_RATIO'
             result['snapshot_age_ms'] = now_ms-ts
-            volumes = getattr(self, 'volume_history', None)
-            if volumes is None:
-                self.volume_history = volumes = {}
             previous = volumes.get(s)
             current = result['quote_volume_24h']
             result['turnover_ratio'] = (current/previous[1] if previous and previous[1] > 0 and 0 < ts-previous[0] <= 75000 else None)
             volumes[s] = (ts,current)
-            for old in list(volumes):
-                if ts-volumes[old][0] > 75000:
-                    del volumes[old]
             result['depth_reason'] = 'ORDER_BOOK_NOT_PROVIDED'
             h = self.history.setdefault(s, deque())
             while h and h[0][0] < ts-915000:
@@ -88,6 +85,20 @@ class Tests(unittest.TestCase):
         self.assertTrue(r['radar']['XRP-USD']['protected'])
         self.assertFalse(r['execution_allowed'])
         self.assertEqual(scan(900000,106,94)['radar_error'],'NON_MONOTONIC_SNAPSHOT')
+
+    def test_invalid_cycle_preserves_baseline(self):
+        radar = Radar()
+        pairs = {'A/EUR': dict(base='A', quote='EUR', status='active')}
+        def scan(t, price):
+            row = dict(symbol='A/EUR', region='EEA', bid=price, ask=price,
+                       last_price=price, quote_volume_24h=100)
+            return radar.scan(pairs, dict(metadata=dict(timestamp=t), data=[row]), t)
+        scan(0, 100)
+        self.assertIn('error', radar.scan(pairs, {}, 30000))
+        self.assertEqual(list(radar.history['A-EUR']), [(0, 100)])
+        result = scan(60000, 104)
+        self.assertIn((1, 3, 'UP'), result['radar']['A-EUR']['alarms'])
+        self.assertFalse(result['execution_allowed'])
 
 if __name__ == '__main__':
     unittest.main()
