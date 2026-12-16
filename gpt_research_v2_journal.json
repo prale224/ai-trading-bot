@@ -5294,6 +5294,405 @@
         "pagination_complete": true
       },
       "evaluated_at": "2026-12-16T10:25:41Z"
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-16T11:29:57.148Z",
+      "snapshot_at": "2026-12-16T11:25:21.368Z",
+      "snapshot_log_at": "2026-12-16T11:25:25.470164528Z",
+      "snapshot_log_id": "59713442-faf8-4d14-855d-2da2aff2df5a",
+      "eligible_count": 9,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 41038.25,
+        "ask": 41065.61,
+        "spread_bps": 6.66,
+        "quote_volume_24h": 8935489.88,
+        "ret_1m_pct": 0.09196,
+        "ret_5m_pct": 0.28742,
+        "ret_15m_pct": 0.15865
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://www.newyorkfed.org/research/calendars/i-dec26.html",
+          "observed_at": "2026-12-16T11:29:57.148Z"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-16T11:25:25.470164528Z"
+        }
+      ],
+      "invalidation": "Missing matching quotes, continuity, verified original commit time or snapshot freshness.",
+      "status": "PENDING",
+      "horizon_minutes": 60,
+      "examined_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "NEAR-EUR",
+        "HYPE-EUR",
+        "PEPE-EUR",
+        "SUI-EUR",
+        "ADA-EUR",
+        "STRK-EUR"
+      ],
+      "rationale": "Mixed short-term returns, no calibrated forward edge net of fees and spread; scheduled US retail sales 13:30 UTC outside horizon.",
+      "id": "gpt-20261216-112957Z-momentum",
+      "family": "momentum"
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-16T11:29:57.148Z",
+      "snapshot_at": "2026-12-16T11:25:21.368Z",
+      "snapshot_log_at": "2026-12-16T11:25:25.470164528Z",
+      "snapshot_log_id": "59713442-faf8-4d14-855d-2da2aff2df5a",
+      "eligible_count": 9,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 41038.25,
+        "ask": 41065.61,
+        "spread_bps": 6.66,
+        "quote_volume_24h": 8935489.88,
+        "ret_1m_pct": 0.09196,
+        "ret_5m_pct": 0.28742,
+        "ret_15m_pct": 0.15865
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://www.newyorkfed.org/research/calendars/i-dec26.html",
+          "observed_at": "2026-12-16T11:29:57.148Z"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-16T11:25:25.470164528Z"
+        }
+      ],
+      "invalidation": "Missing matching quotes, continuity, verified original commit time or snapshot freshness.",
+      "status": "PENDING",
+      "horizon_minutes": 60,
+      "examined_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "NEAR-EUR",
+        "HYPE-EUR",
+        "PEPE-EUR",
+        "SUI-EUR",
+        "ADA-EUR",
+        "STRK-EUR"
+      ],
+      "rationale": "Mixed short-term returns, no calibrated forward edge net of fees and spread; scheduled US retail sales 13:30 UTC outside horizon.",
+      "id": "gpt-20261216-112957Z-mean_reversion",
+      "family": "mean_reversion"
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-16T11:29:57.148Z",
+      "snapshot_at": "2026-12-16T11:25:21.368Z",
+      "snapshot_log_at": "2026-12-16T11:25:25.470164528Z",
+      "snapshot_log_id": "59713442-faf8-4d14-855d-2da2aff2df5a",
+      "eligible_count": 9,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 41038.25,
+        "ask": 41065.61,
+        "spread_bps": 6.66,
+        "quote_volume_24h": 8935489.88,
+        "ret_1m_pct": 0.09196,
+        "ret_5m_pct": 0.28742,
+        "ret_15m_pct": 0.15865
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://www.newyorkfed.org/research/calendars/i-dec26.html",
+          "observed_at": "2026-12-16T11:29:57.148Z"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-16T11:25:25.470164528Z"
+        }
+      ],
+      "invalidation": "Missing matching quotes, continuity, verified original commit time or snapshot freshness.",
+      "status": "PENDING",
+      "horizon_minutes": 60,
+      "examined_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "NEAR-EUR",
+        "HYPE-EUR",
+        "PEPE-EUR",
+        "SUI-EUR",
+        "ADA-EUR",
+        "STRK-EUR"
+      ],
+      "rationale": "Mixed short-term returns, no calibrated forward edge net of fees and spread; scheduled US retail sales 13:30 UTC outside horizon.",
+      "id": "gpt-20261216-112957Z-breakout",
+      "family": "breakout"
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-16T11:29:57.148Z",
+      "snapshot_at": "2026-12-16T11:25:21.368Z",
+      "snapshot_log_at": "2026-12-16T11:25:25.470164528Z",
+      "snapshot_log_id": "59713442-faf8-4d14-855d-2da2aff2df5a",
+      "eligible_count": 9,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 41038.25,
+        "ask": 41065.61,
+        "spread_bps": 6.66,
+        "quote_volume_24h": 8935489.88,
+        "ret_1m_pct": 0.09196,
+        "ret_5m_pct": 0.28742,
+        "ret_15m_pct": 0.15865
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://www.newyorkfed.org/research/calendars/i-dec26.html",
+          "observed_at": "2026-12-16T11:29:57.148Z"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-16T11:25:25.470164528Z"
+        }
+      ],
+      "invalidation": "Missing matching quotes, continuity, verified original commit time or snapshot freshness.",
+      "status": "PENDING",
+      "horizon_minutes": 60,
+      "examined_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "NEAR-EUR",
+        "HYPE-EUR",
+        "PEPE-EUR",
+        "SUI-EUR",
+        "ADA-EUR",
+        "STRK-EUR"
+      ],
+      "rationale": "Five-minute sampling insufficient; 60-minute cash benchmark only.",
+      "id": "gpt-20261216-112957Z-micro_scalp",
+      "family": "micro_scalp"
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-16T11:29:57.148Z",
+      "snapshot_at": "2026-12-16T11:25:21.368Z",
+      "snapshot_log_at": "2026-12-16T11:25:25.470164528Z",
+      "snapshot_log_id": "59713442-faf8-4d14-855d-2da2aff2df5a",
+      "eligible_count": 9,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 41038.25,
+        "ask": 41065.61,
+        "spread_bps": 6.66,
+        "quote_volume_24h": 8935489.88,
+        "ret_1m_pct": 0.09196,
+        "ret_5m_pct": 0.28742,
+        "ret_15m_pct": 0.15865
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://www.newyorkfed.org/research/calendars/i-dec26.html",
+          "observed_at": "2026-12-16T11:29:57.148Z"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-16T11:25:25.470164528Z"
+        }
+      ],
+      "invalidation": "Missing matching quotes, continuity, verified original commit time or snapshot freshness.",
+      "status": "PENDING",
+      "horizon_minutes": 60,
+      "examined_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "NEAR-EUR",
+        "HYPE-EUR",
+        "PEPE-EUR",
+        "SUI-EUR",
+        "ADA-EUR",
+        "STRK-EUR"
+      ],
+      "rationale": "Mixed short-term returns, no calibrated forward edge net of fees and spread; scheduled US retail sales 13:30 UTC outside horizon.",
+      "id": "gpt-20261216-112957Z-relative_strength",
+      "family": "relative_strength"
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-16T11:29:57.148Z",
+      "snapshot_at": "2026-12-16T11:25:21.368Z",
+      "snapshot_log_at": "2026-12-16T11:25:25.470164528Z",
+      "snapshot_log_id": "59713442-faf8-4d14-855d-2da2aff2df5a",
+      "eligible_count": 9,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 41038.25,
+        "ask": 41065.61,
+        "spread_bps": 6.66,
+        "quote_volume_24h": 8935489.88,
+        "ret_1m_pct": 0.09196,
+        "ret_5m_pct": 0.28742,
+        "ret_15m_pct": 0.15865
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://www.newyorkfed.org/research/calendars/i-dec26.html",
+          "observed_at": "2026-12-16T11:29:57.148Z"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-16T11:25:25.470164528Z"
+        }
+      ],
+      "invalidation": "Missing matching quotes, continuity, verified original commit time or snapshot freshness.",
+      "status": "PENDING",
+      "horizon_minutes": 60,
+      "examined_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "NEAR-EUR",
+        "HYPE-EUR",
+        "PEPE-EUR",
+        "SUI-EUR",
+        "ADA-EUR",
+        "STRK-EUR"
+      ],
+      "rationale": "Mixed short-term returns, no calibrated forward edge net of fees and spread; scheduled US retail sales 13:30 UTC outside horizon.",
+      "id": "gpt-20261216-112957Z-synthetic_short",
+      "family": "synthetic_short"
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-16T11:29:57.148Z",
+      "snapshot_at": "2026-12-16T11:25:21.368Z",
+      "snapshot_log_at": "2026-12-16T11:25:25.470164528Z",
+      "snapshot_log_id": "59713442-faf8-4d14-855d-2da2aff2df5a",
+      "eligible_count": 9,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 41038.25,
+        "ask": 41065.61,
+        "spread_bps": 6.66,
+        "quote_volume_24h": 8935489.88,
+        "ret_1m_pct": 0.09196,
+        "ret_5m_pct": 0.28742,
+        "ret_15m_pct": 0.15865
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://www.newyorkfed.org/research/calendars/i-dec26.html",
+          "observed_at": "2026-12-16T11:29:57.148Z"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-16T11:25:25.470164528Z"
+        }
+      ],
+      "invalidation": "Missing matching quotes, continuity, verified original commit time or snapshot freshness.",
+      "status": "PENDING",
+      "horizon_minutes": 60,
+      "examined_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "NEAR-EUR",
+        "HYPE-EUR",
+        "PEPE-EUR",
+        "SUI-EUR",
+        "ADA-EUR",
+        "STRK-EUR"
+      ],
+      "rationale": "No synchronized independent quotes and full costs.",
+      "id": "gpt-20261216-112957Z-arbitrage_observation",
+      "family": "arbitrage_observation"
     }
   ]
 }
