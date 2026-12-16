@@ -1082,6 +1082,15 @@
       "horizon_minutes": 60,
       "id": "gpt-20261216-182311Z",
       "rationale": "Seven of eight pairs negative 5m, mixed 15m; no validated forward LONG edge after fees and spread. Macro reports are context only."
+    },
+    {
+      "type": "forecast_commit",
+      "forecast_id": "gpt-20261216-182311Z",
+      "commit_sha": "abb77d371e7635a7b20f477fac9281da62792571",
+      "commit_timestamp": "2026-12-16T18:23:38Z",
+      "timestamp_source": "fetch_commit",
+      "snapshot_age_at_commit_seconds": 316.496,
+      "commit_url": "https://github.com/prale224/ai-trading-bot/commit/abb77d371e7635a7b20f477fac9281da62792571"
     }
   ]
 }
