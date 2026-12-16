@@ -1,5 +1,6 @@
 """Research-only rolling snapshot radar; no execution interface."""
 from collections import deque
+import math
 from yarvis_eea_reconcile import reconcile, symbol
 import unittest
 
@@ -40,7 +41,7 @@ class Radar:
             result['relative_volume_reason'] = 'INTERVAL_VOLUME_NOT_PROVIDED'
             row = rows[s]
             bid, ask = float(row['bid']), float(row['ask'])
-            mid = bid / 2 + ask / 2
+            mid = bid + (ask-bid)/2
             result['spread_bps'] = (ask-bid)/mid*10000
             result['quote_volume_24h'] = float(row['quote_volume_24h'])
             # Rolling 24h turnover is not interval volume; expose only a proxy.
@@ -59,6 +60,8 @@ class Radar:
                 base = next((p for t,p in reversed(h) if t <= target), None)
                 baseline_ts = next((t for t,p in reversed(h) if t <= target), None)
                 change = None if base is None or target-baseline_ts > 15000 else (mid/base-1)*100
+                if change is not None and not math.isfinite(change):
+                    change = None
                 result['changes_pct'][minutes] = change
                 if change is not None:
                     for threshold in (1,3,5):
@@ -106,6 +109,19 @@ class Tests(unittest.TestCase):
         result = scan(60000, 104)
         self.assertIn((1, 3, 'UP'), result['radar']['A-EUR']['alarms'])
         self.assertFalse(result['execution_allowed'])
+
+    def test_extreme_positive_prices(self):
+        radar = Radar()
+        pairs = {'A/EUR': dict(base='A', quote='EUR', status='active')}
+        def scan(t, p):
+            row = dict(symbol='A/EUR', region='EEA', bid=p, ask=p,
+                       last_price=p, quote_volume_24h=100)
+            return radar.scan(pairs, dict(metadata=dict(timestamp=t), data=[row]), t)
+        scan(0, 5e-324)
+        result = scan(60000, 1e308)['radar']['A-EUR']
+        self.assertIsNone(result['changes_pct'][1])
+        self.assertEqual(result['alarms'], [])
+        self.assertEqual(result['spread_bps'], 0)
 
 if __name__ == '__main__':
     unittest.main()
