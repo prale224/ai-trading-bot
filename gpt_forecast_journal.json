@@ -824,6 +824,67 @@
         "pagination_complete": true
       },
       "evaluated_at": "2026-12-16T05:27:39Z"
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "id": "gpt-20261216-082115Z",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-16T08:21:15.201Z",
+      "snapshot_at": "2026-12-16T08:20:21.296Z",
+      "snapshot_log_at": "2026-12-16T08:20:25.335928434Z",
+      "snapshot_log_id": "4becdad6-5531-484b-aac5-5385b1d4842f",
+      "eligible_count": 10,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 41395.62,
+        "ask": 41431.08,
+        "spread_bps": 8.56,
+        "quote_volume_24h": 9279171.37,
+        "ret_1m_pct": 0.04543,
+        "ret_5m_pct": 0.20589,
+        "ret_15m_pct": 0.1324
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://centrinocapital.com/insights/live-market-updates/1085-economic-calendar-16-dec-2026-morning",
+          "published_at": "2026-12-16T06:00:00Z"
+        },
+        {
+          "url": "https://www.newyorkfed.org/research/calendars/i-dec26.html",
+          "observed_at": "2026-12-16T08:21:15.201Z"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-16T08:20:25.335928434Z"
+        }
+      ],
+      "invalidation": "Missing matching quotes, continuity, verified original commit time or snapshot freshness.",
+      "status": "PENDING",
+      "horizon_minutes": 60,
+      "rationale": "No calibrated forward edge after fees and spread; scheduled US retail sales outside horizon; observed returns not forecasts.",
+      "examined_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "ALGO-EUR",
+        "PEPE-EUR",
+        "NEAR-EUR",
+        "SUI-EUR",
+        "HYPE-EUR",
+        "SPX-EUR",
+        "ADA-EUR"
+      ]
     }
   ]
 }
