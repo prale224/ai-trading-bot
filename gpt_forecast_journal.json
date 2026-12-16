@@ -1176,6 +1176,15 @@
       "horizon_minutes": 60,
       "id": "gpt-20261216-232535Z",
       "rationale": "Four eligible pairs; three negative 15m, only DOGE positive 15m but negative 5m. No validated net LONG edge. Fed release context only."
+    },
+    {
+      "type": "forecast_commit",
+      "forecast_id": "gpt-20261216-232535Z",
+      "commit_sha": "1782d97a966e2eebaec5b18f5006a5ac3f871dae",
+      "commit_timestamp": "2026-12-16T23:26:00Z",
+      "timestamp_source": "fetch_commit",
+      "snapshot_age_at_commit_seconds": 158.168,
+      "commit_url": "https://github.com/prale224/ai-trading-bot/commit/1782d97a966e2eebaec5b18f5006a5ac3f871dae"
     }
   ]
 }
