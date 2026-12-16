@@ -4307,6 +4307,251 @@
       "timestamp_source": "fetch_commit",
       "snapshot_age_at_commit_seconds": 17.696,
       "commit_url": "https://github.com/prale224/ai-trading-bot/commit/d156f370fef3a61348ed2846bb4a2aca24df51d9"
+    },
+    {
+      "type": "result",
+      "forecast_id": "gpt-20261216-022904Z-momentum",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "family": "momentum",
+      "horizon_minutes": 60,
+      "status": "VALID",
+      "reason": null,
+      "forecast_commit_sha": "d156f370fef3a61348ed2846bb4a2aca24df51d9",
+      "forecast_commit_timestamp": "2026-12-16T02:29:24Z",
+      "baseline_symbol": "BTC-EUR",
+      "cash_baseline_pct": 0,
+      "net_theoretical_return_pct": 0,
+      "baseline_status": "VALID",
+      "baseline_net_return_pct": 0.4787507455621842,
+      "entry": {
+        "snapshot_at": "2026-12-16T02:34:06.299Z",
+        "log_id": "d22f008b-c2dd-486b-844f-8b609c9dea91",
+        "bid": 41350.05,
+        "ask": 41381.45
+      },
+      "exit": {
+        "snapshot_at": "2026-12-16T03:38:21.171Z",
+        "log_id": "10f1e540-2435-4812-9aee-fac7a09085dc",
+        "bid": 41696.15,
+        "ask": 41735.02
+      },
+      "continuity": {
+        "snapshots": 14,
+        "max_gap_seconds": 300.021,
+        "pagination_complete": true
+      },
+      "evaluated_at": "2026-12-16T05:27:39Z"
+    },
+    {
+      "type": "result",
+      "forecast_id": "gpt-20261216-022904Z-mean_reversion",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "family": "mean_reversion",
+      "horizon_minutes": 60,
+      "status": "VALID",
+      "reason": null,
+      "forecast_commit_sha": "d156f370fef3a61348ed2846bb4a2aca24df51d9",
+      "forecast_commit_timestamp": "2026-12-16T02:29:24Z",
+      "baseline_symbol": "BTC-EUR",
+      "cash_baseline_pct": 0,
+      "net_theoretical_return_pct": 0,
+      "baseline_status": "VALID",
+      "baseline_net_return_pct": 0.4787507455621842,
+      "entry": {
+        "snapshot_at": "2026-12-16T02:34:06.299Z",
+        "log_id": "d22f008b-c2dd-486b-844f-8b609c9dea91",
+        "bid": 41350.05,
+        "ask": 41381.45
+      },
+      "exit": {
+        "snapshot_at": "2026-12-16T03:38:21.171Z",
+        "log_id": "10f1e540-2435-4812-9aee-fac7a09085dc",
+        "bid": 41696.15,
+        "ask": 41735.02
+      },
+      "continuity": {
+        "snapshots": 14,
+        "max_gap_seconds": 300.021,
+        "pagination_complete": true
+      },
+      "evaluated_at": "2026-12-16T05:27:39Z"
+    },
+    {
+      "type": "result",
+      "forecast_id": "gpt-20261216-022904Z-breakout",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "family": "breakout",
+      "horizon_minutes": 60,
+      "status": "VALID",
+      "reason": null,
+      "forecast_commit_sha": "d156f370fef3a61348ed2846bb4a2aca24df51d9",
+      "forecast_commit_timestamp": "2026-12-16T02:29:24Z",
+      "baseline_symbol": "BTC-EUR",
+      "cash_baseline_pct": 0,
+      "net_theoretical_return_pct": 0,
+      "baseline_status": "VALID",
+      "baseline_net_return_pct": 0.4787507455621842,
+      "entry": {
+        "snapshot_at": "2026-12-16T02:34:06.299Z",
+        "log_id": "d22f008b-c2dd-486b-844f-8b609c9dea91",
+        "bid": 41350.05,
+        "ask": 41381.45
+      },
+      "exit": {
+        "snapshot_at": "2026-12-16T03:38:21.171Z",
+        "log_id": "10f1e540-2435-4812-9aee-fac7a09085dc",
+        "bid": 41696.15,
+        "ask": 41735.02
+      },
+      "continuity": {
+        "snapshots": 14,
+        "max_gap_seconds": 300.021,
+        "pagination_complete": true
+      },
+      "evaluated_at": "2026-12-16T05:27:39Z"
+    },
+    {
+      "type": "result",
+      "forecast_id": "gpt-20261216-022904Z-micro_scalp",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "family": "micro_scalp",
+      "horizon_minutes": 60,
+      "status": "VALID",
+      "reason": null,
+      "forecast_commit_sha": "d156f370fef3a61348ed2846bb4a2aca24df51d9",
+      "forecast_commit_timestamp": "2026-12-16T02:29:24Z",
+      "baseline_symbol": "BTC-EUR",
+      "cash_baseline_pct": 0,
+      "net_theoretical_return_pct": 0,
+      "baseline_status": "VALID",
+      "baseline_net_return_pct": 0.4787507455621842,
+      "entry": {
+        "snapshot_at": "2026-12-16T02:34:06.299Z",
+        "log_id": "d22f008b-c2dd-486b-844f-8b609c9dea91",
+        "bid": 41350.05,
+        "ask": 41381.45
+      },
+      "exit": {
+        "snapshot_at": "2026-12-16T03:38:21.171Z",
+        "log_id": "10f1e540-2435-4812-9aee-fac7a09085dc",
+        "bid": 41696.15,
+        "ask": 41735.02
+      },
+      "continuity": {
+        "snapshots": 14,
+        "max_gap_seconds": 300.021,
+        "pagination_complete": true
+      },
+      "evaluated_at": "2026-12-16T05:27:39Z"
+    },
+    {
+      "type": "result",
+      "forecast_id": "gpt-20261216-022904Z-relative_strength",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "family": "relative_strength",
+      "horizon_minutes": 60,
+      "status": "VALID",
+      "reason": null,
+      "forecast_commit_sha": "d156f370fef3a61348ed2846bb4a2aca24df51d9",
+      "forecast_commit_timestamp": "2026-12-16T02:29:24Z",
+      "baseline_symbol": "BTC-EUR",
+      "cash_baseline_pct": 0,
+      "net_theoretical_return_pct": 0,
+      "baseline_status": "VALID",
+      "baseline_net_return_pct": 0.4787507455621842,
+      "entry": {
+        "snapshot_at": "2026-12-16T02:34:06.299Z",
+        "log_id": "d22f008b-c2dd-486b-844f-8b609c9dea91",
+        "bid": 41350.05,
+        "ask": 41381.45
+      },
+      "exit": {
+        "snapshot_at": "2026-12-16T03:38:21.171Z",
+        "log_id": "10f1e540-2435-4812-9aee-fac7a09085dc",
+        "bid": 41696.15,
+        "ask": 41735.02
+      },
+      "continuity": {
+        "snapshots": 14,
+        "max_gap_seconds": 300.021,
+        "pagination_complete": true
+      },
+      "evaluated_at": "2026-12-16T05:27:39Z"
+    },
+    {
+      "type": "result",
+      "forecast_id": "gpt-20261216-022904Z-synthetic_short",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "family": "synthetic_short",
+      "horizon_minutes": 60,
+      "status": "VALID",
+      "reason": null,
+      "forecast_commit_sha": "d156f370fef3a61348ed2846bb4a2aca24df51d9",
+      "forecast_commit_timestamp": "2026-12-16T02:29:24Z",
+      "baseline_symbol": "BTC-EUR",
+      "cash_baseline_pct": 0,
+      "net_theoretical_return_pct": 0,
+      "baseline_status": "VALID",
+      "baseline_net_return_pct": 0.4787507455621842,
+      "entry": {
+        "snapshot_at": "2026-12-16T02:34:06.299Z",
+        "log_id": "d22f008b-c2dd-486b-844f-8b609c9dea91",
+        "bid": 41350.05,
+        "ask": 41381.45
+      },
+      "exit": {
+        "snapshot_at": "2026-12-16T03:38:21.171Z",
+        "log_id": "10f1e540-2435-4812-9aee-fac7a09085dc",
+        "bid": 41696.15,
+        "ask": 41735.02
+      },
+      "continuity": {
+        "snapshots": 14,
+        "max_gap_seconds": 300.021,
+        "pagination_complete": true
+      },
+      "evaluated_at": "2026-12-16T05:27:39Z"
+    },
+    {
+      "type": "result",
+      "forecast_id": "gpt-20261216-022904Z-arbitrage_observation",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "family": "arbitrage_observation",
+      "horizon_minutes": 60,
+      "status": "VALID",
+      "reason": null,
+      "forecast_commit_sha": "d156f370fef3a61348ed2846bb4a2aca24df51d9",
+      "forecast_commit_timestamp": "2026-12-16T02:29:24Z",
+      "baseline_symbol": "BTC-EUR",
+      "cash_baseline_pct": 0,
+      "net_theoretical_return_pct": 0,
+      "baseline_status": "VALID",
+      "baseline_net_return_pct": 0.4787507455621842,
+      "entry": {
+        "snapshot_at": "2026-12-16T02:34:06.299Z",
+        "log_id": "d22f008b-c2dd-486b-844f-8b609c9dea91",
+        "bid": 41350.05,
+        "ask": 41381.45
+      },
+      "exit": {
+        "snapshot_at": "2026-12-16T03:38:21.171Z",
+        "log_id": "10f1e540-2435-4812-9aee-fac7a09085dc",
+        "bid": 41696.15,
+        "ask": 41735.02
+      },
+      "continuity": {
+        "snapshots": 14,
+        "max_gap_seconds": 300.021,
+        "pagination_complete": true
+      },
+      "evaluated_at": "2026-12-16T05:27:39Z"
     }
   ]
 }
