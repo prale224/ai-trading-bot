@@ -6701,6 +6701,370 @@
         "pagination_complete": true
       },
       "evaluated_at": "2026-12-16T22:20:31Z"
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-16T23:25:35Z",
+      "snapshot_at": "2026-12-16T23:23:21.832Z",
+      "snapshot_log_at": "2026-12-16T23:23:25.804651845Z",
+      "snapshot_log_id": "5bf082dc-bb26-44ce-adfa-7b27a722e92f",
+      "eligible_count": 4,
+      "examined_symbols": [
+        "BTC-EUR",
+        "HYPE-EUR",
+        "NEAR-EUR",
+        "DOGE-EUR"
+      ],
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 41169.93,
+        "ask": 41170,
+        "spread_bps": 0.02,
+        "quote_volume_24h": 10242598.99,
+        "ret_1m_pct": 0.00001,
+        "ret_5m_pct": 0.01562,
+        "ret_15m_pct": -0.05055
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://www.federalreserve.gov/releases/g17/20261216/default.htm",
+          "published_at": "2026-12-16T14:15:00Z"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-16T23:23:25.804651845Z"
+        }
+      ],
+      "invalidation": "Missing verified commit time, freshness, matching quotes or continuity; no retroactive changes.",
+      "status": "PENDING",
+      "horizon_minutes": 60,
+      "id": "gpt-20261216-232535Z-momentum",
+      "family": "momentum",
+      "rationale": "No pair positive on both 5m and 15m."
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-16T23:25:35Z",
+      "snapshot_at": "2026-12-16T23:23:21.832Z",
+      "snapshot_log_at": "2026-12-16T23:23:25.804651845Z",
+      "snapshot_log_id": "5bf082dc-bb26-44ce-adfa-7b27a722e92f",
+      "eligible_count": 4,
+      "examined_symbols": [
+        "BTC-EUR",
+        "HYPE-EUR",
+        "NEAR-EUR",
+        "DOGE-EUR"
+      ],
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 41169.93,
+        "ask": 41170,
+        "spread_bps": 0.02,
+        "quote_volume_24h": 10242598.99,
+        "ret_1m_pct": 0.00001,
+        "ret_5m_pct": 0.01562,
+        "ret_15m_pct": -0.05055
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://www.federalreserve.gov/releases/g17/20261216/default.htm",
+          "published_at": "2026-12-16T14:15:00Z"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-16T23:23:25.804651845Z"
+        }
+      ],
+      "invalidation": "Missing verified commit time, freshness, matching quotes or continuity; no retroactive changes.",
+      "status": "PENDING",
+      "horizon_minutes": 60,
+      "id": "gpt-20261216-232535Z-mean_reversion",
+      "family": "mean_reversion",
+      "rationale": "HYPE rebound small relative to spread and fees; NEAR still falling."
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-16T23:25:35Z",
+      "snapshot_at": "2026-12-16T23:23:21.832Z",
+      "snapshot_log_at": "2026-12-16T23:23:25.804651845Z",
+      "snapshot_log_id": "5bf082dc-bb26-44ce-adfa-7b27a722e92f",
+      "eligible_count": 4,
+      "examined_symbols": [
+        "BTC-EUR",
+        "HYPE-EUR",
+        "NEAR-EUR",
+        "DOGE-EUR"
+      ],
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 41169.93,
+        "ask": 41170,
+        "spread_bps": 0.02,
+        "quote_volume_24h": 10242598.99,
+        "ret_1m_pct": 0.00001,
+        "ret_5m_pct": 0.01562,
+        "ret_15m_pct": -0.05055
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://www.federalreserve.gov/releases/g17/20261216/default.htm",
+          "published_at": "2026-12-16T14:15:00Z"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-16T23:23:25.804651845Z"
+        }
+      ],
+      "invalidation": "Missing verified commit time, freshness, matching quotes or continuity; no retroactive changes.",
+      "status": "PENDING",
+      "horizon_minutes": 60,
+      "id": "gpt-20261216-232535Z-breakout",
+      "family": "breakout",
+      "rationale": "No verified breakout with positive net edge."
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-16T23:25:35Z",
+      "snapshot_at": "2026-12-16T23:23:21.832Z",
+      "snapshot_log_at": "2026-12-16T23:23:25.804651845Z",
+      "snapshot_log_id": "5bf082dc-bb26-44ce-adfa-7b27a722e92f",
+      "eligible_count": 4,
+      "examined_symbols": [
+        "BTC-EUR",
+        "HYPE-EUR",
+        "NEAR-EUR",
+        "DOGE-EUR"
+      ],
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 41169.93,
+        "ask": 41170,
+        "spread_bps": 0.02,
+        "quote_volume_24h": 10242598.99,
+        "ret_1m_pct": 0.00001,
+        "ret_5m_pct": 0.01562,
+        "ret_15m_pct": -0.05055
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://www.federalreserve.gov/releases/g17/20261216/default.htm",
+          "published_at": "2026-12-16T14:15:00Z"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-16T23:23:25.804651845Z"
+        }
+      ],
+      "invalidation": "Missing verified commit time, freshness, matching quotes or continuity; no retroactive changes.",
+      "status": "PENDING",
+      "horizon_minutes": 60,
+      "id": "gpt-20261216-232535Z-micro_scalp",
+      "family": "micro_scalp",
+      "rationale": "Five-minute cadence and snapshot older than two minutes; 60m cash observation only."
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-16T23:25:35Z",
+      "snapshot_at": "2026-12-16T23:23:21.832Z",
+      "snapshot_log_at": "2026-12-16T23:23:25.804651845Z",
+      "snapshot_log_id": "5bf082dc-bb26-44ce-adfa-7b27a722e92f",
+      "eligible_count": 4,
+      "examined_symbols": [
+        "BTC-EUR",
+        "HYPE-EUR",
+        "NEAR-EUR",
+        "DOGE-EUR"
+      ],
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 41169.93,
+        "ask": 41170,
+        "spread_bps": 0.02,
+        "quote_volume_24h": 10242598.99,
+        "ret_1m_pct": 0.00001,
+        "ret_5m_pct": 0.01562,
+        "ret_15m_pct": -0.05055
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://www.federalreserve.gov/releases/g17/20261216/default.htm",
+          "published_at": "2026-12-16T14:15:00Z"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-16T23:23:25.804651845Z"
+        }
+      ],
+      "invalidation": "Missing verified commit time, freshness, matching quotes or continuity; no retroactive changes.",
+      "status": "PENDING",
+      "horizon_minutes": 60,
+      "id": "gpt-20261216-232535Z-relative_strength",
+      "family": "relative_strength",
+      "rationale": "DOGE leads 15m but negative 5m; no validated edge."
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-16T23:25:35Z",
+      "snapshot_at": "2026-12-16T23:23:21.832Z",
+      "snapshot_log_at": "2026-12-16T23:23:25.804651845Z",
+      "snapshot_log_id": "5bf082dc-bb26-44ce-adfa-7b27a722e92f",
+      "eligible_count": 4,
+      "examined_symbols": [
+        "BTC-EUR",
+        "HYPE-EUR",
+        "NEAR-EUR",
+        "DOGE-EUR"
+      ],
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 41169.93,
+        "ask": 41170,
+        "spread_bps": 0.02,
+        "quote_volume_24h": 10242598.99,
+        "ret_1m_pct": 0.00001,
+        "ret_5m_pct": 0.01562,
+        "ret_15m_pct": -0.05055
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://www.federalreserve.gov/releases/g17/20261216/default.htm",
+          "published_at": "2026-12-16T14:15:00Z"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-16T23:23:25.804651845Z"
+        }
+      ],
+      "invalidation": "Missing verified commit time, freshness, matching quotes or continuity; no retroactive changes.",
+      "status": "PENDING",
+      "horizon_minutes": 60,
+      "id": "gpt-20261216-232535Z-synthetic_short",
+      "family": "synthetic_short",
+      "rationale": "RANGE regime; no pair meets previously researched DOWN and 1.2% decline condition."
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-16T23:25:35Z",
+      "snapshot_at": "2026-12-16T23:23:21.832Z",
+      "snapshot_log_at": "2026-12-16T23:23:25.804651845Z",
+      "snapshot_log_id": "5bf082dc-bb26-44ce-adfa-7b27a722e92f",
+      "eligible_count": 4,
+      "examined_symbols": [
+        "BTC-EUR",
+        "HYPE-EUR",
+        "NEAR-EUR",
+        "DOGE-EUR"
+      ],
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 41169.93,
+        "ask": 41170,
+        "spread_bps": 0.02,
+        "quote_volume_24h": 10242598.99,
+        "ret_1m_pct": 0.00001,
+        "ret_5m_pct": 0.01562,
+        "ret_15m_pct": -0.05055
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://www.federalreserve.gov/releases/g17/20261216/default.htm",
+          "published_at": "2026-12-16T14:15:00Z"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-16T23:23:25.804651845Z"
+        }
+      ],
+      "invalidation": "Missing verified commit time, freshness, matching quotes or continuity; no retroactive changes.",
+      "status": "PENDING",
+      "horizon_minutes": 60,
+      "id": "gpt-20261216-232535Z-arbitrage_observation",
+      "family": "arbitrage_observation",
+      "rationale": "No synchronized independent venue quotes or all costs."
     }
   ]
 }
