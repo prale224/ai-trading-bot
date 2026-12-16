@@ -19,13 +19,14 @@ class Radar:
             return report
         self.last_ts = ts
         rows = {symbol(r['symbol']): r for r in tickers['data'] if r['region'] == 'EEA'}
+        inventory = set(report['inventory'])
         for s in list(self.history):
-            if s not in report['inventory']:
+            if s not in inventory:
                 del self.history[s]
         volumes = getattr(self, 'volume_history', {})
         self.volume_history = volumes
         for old in list(volumes):
-            if old not in report['inventory'] or ts-volumes[old][0] > 75000:
+            if old not in inventory or ts-volumes[old][0] > 75000:
                 del volumes[old]
         for s in report['inventory']:
             reason = report['analytical_reasons'][s]
@@ -33,7 +34,10 @@ class Radar:
                           depth=None, protected=bool(set(s.split('-')) & {'XRP','XPR'}))
             report['radar'][s] = result
             if reason != 'SNAPSHOT_PRESENT':
+                result['relative_volume_reason'] = 'NO_VALID_SNAPSHOT'
+                result['depth_reason'] = 'NO_VALID_SNAPSHOT'
                 continue
+            result['relative_volume_reason'] = 'INTERVAL_VOLUME_NOT_PROVIDED'
             row = rows[s]
             bid, ask = float(row['bid']), float(row['ask'])
             mid = bid / 2 + ask / 2
@@ -78,6 +82,9 @@ class Tests(unittest.TestCase):
         self.assertEqual(r['radar']['A0-EUR']['turnover_ratio'],1)
         self.assertEqual(r['radar']['A0-EUR']['snapshot_age_ms'],0)
         self.assertIsNone(r['radar']['A0-EUR']['relative_volume'])
+        self.assertEqual(r['radar']['A0-EUR']['relative_volume_reason'], 'INTERVAL_VOLUME_NOT_PROVIDED')
+        self.assertEqual(r['radar']['A1-EUR']['relative_volume_reason'], 'NO_VALID_SNAPSHOT')
+        self.assertEqual(r['radar']['A1-EUR']['depth_reason'], 'NO_VALID_SNAPSHOT')
         self.assertEqual(r['radar']['A0-EUR']['depth_reason'],'ORDER_BOOK_NOT_PROVIDED')
         self.assertEqual(len(r['radar']['A0-EUR']['alarms']),9)
         self.assertIn((15,5,'DOWN'),r['radar']['A500-EUR']['alarms'])
