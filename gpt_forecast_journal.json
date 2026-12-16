@@ -885,6 +885,15 @@
         "SPX-EUR",
         "ADA-EUR"
       ]
+    },
+    {
+      "type": "forecast_commit",
+      "forecast_id": "gpt-20261216-082115Z",
+      "commit_sha": "021546f71915825ac4c66eb53f59508cabe815df",
+      "commit_timestamp": "2026-12-16T08:21:17Z",
+      "timestamp_source": "fetch_commit",
+      "snapshot_age_at_commit_seconds": 55.704,
+      "commit_url": "https://github.com/prale224/ai-trading-bot/commit/021546f71915825ac4c66eb53f59508cabe815df"
     }
   ]
 }
