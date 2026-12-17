@@ -151,10 +151,10 @@ class Radar:
                 result['turnover_ratio_reason'] = 'AVAILABLE' if result['turnover_ratio'] is not None else 'NO_VALID_BASELINE'
             volumes[s] = (ts,current)
             if candles is not None and s in candles:
-                result['relative_volume'], result['relative_volume_reason'] = relative_volume(candles[s], ts)
+                result['relative_volume'], result['relative_volume_reason'] = relative_volume(candles[s], now_ms)
             result['depth_reason'] = 'ORDER_BOOK_NOT_PROVIDED'
             if books is not None and s in books:
-                result['depth'], result['depth_reason'] = book_depth(books[s], ts)
+                result['depth'], result['depth_reason'] = book_depth(books[s], now_ms)
             h = self.history.setdefault(s, deque())
             while h and h[0][0] < ts-915000:
                 h.popleft()
@@ -185,6 +185,27 @@ class Radar:
         return report
 
 class Tests(unittest.TestCase):
+    def test_enrichment_clock_is_observation_time(self):
+        ts = 4200000
+        pairs = {'B/GBP': dict(base='B', quote='GBP', status='active')}
+        row = dict(symbol='B/GBP', region='EEA', bid=100, ask=101,
+                   last_price=100, quote_volume_24h=100)
+        candles = dict(metadata=dict(region='EEA', timestamp=ts+1000),
+                       data=[dict(start=t, volume=10) for t in range(300000, ts, 300000)])
+        book = dict(metadata=dict(region='EEA', timestamp=ts+1000),
+                    data=dict(bids=[dict(price=100, quantity=2)],
+                              asks=[dict(price=101, quantity=3)]))
+        report = Radar().scan(pairs, dict(metadata=dict(timestamp=ts), data=[row]),
+                              ts+2000, {'B-GBP': candles}, {'B-GBP': book})
+        result = report['radar']['B-GBP']
+        self.assertEqual(result['relative_volume'], 1)
+        self.assertEqual(result['depth']['age_ms'], 1000)
+        self.assertFalse(report['execution_allowed'])
+        book['metadata']['timestamp'] = ts+3000
+        report = Radar().scan(pairs, dict(metadata=dict(timestamp=ts), data=[row]),
+                              ts+2000, books={'B-GBP': book})
+        self.assertEqual(report['radar']['B-GBP']['depth_reason'], 'STALE_BOOK')
+
     def test_visible_depth(self):
         ts = 100000
         payload = dict(metadata=dict(region='EEA', timestamp=ts),
