@@ -22,6 +22,11 @@ class Radar:
         ts = tickers['metadata']['timestamp']
         if ts <= self.last_ts:
             report['radar_error'] = 'NON_MONOTONIC_SNAPSHOT'
+            for s in report['inventory']:
+                report['radar'][s] = dict(reason='NON_MONOTONIC_SNAPSHOT', alarms=[], changes_pct={},
+                    relative_volume=None, relative_volume_reason='NO_VALID_SNAPSHOT',
+                    depth=None, depth_reason='NO_VALID_SNAPSHOT',
+                    protected=bool(set(s.split('-')) & {'XRP','XPR'}))
             return report
         self.last_ts = ts
         rows = {symbol(r['symbol']): r for r in tickers['data'] if r['region'] == 'EEA'}
@@ -105,7 +110,13 @@ class Tests(unittest.TestCase):
         self.assertEqual(r['radar']['A1-EUR']['reason'],'MISSING_TICKER')
         self.assertTrue(r['radar']['XRP-USD']['protected'])
         self.assertFalse(r['execution_allowed'])
-        self.assertEqual(scan(900000,106,94)['radar_error'],'NON_MONOTONIC_SNAPSHOT')
+        replay = scan(900000,106,94)
+        self.assertEqual(replay['radar_error'],'NON_MONOTONIC_SNAPSHOT')
+        self.assertEqual(len(replay['radar']),502)
+        self.assertTrue(all(v['reason'] == 'NON_MONOTONIC_SNAPSHOT' and not v['alarms'] for v in replay['radar'].values()))
+        self.assertTrue(replay['radar']['XRP-USD']['protected'])
+        self.assertFalse(replay['execution_allowed'])
+        self.assertEqual(radar.last_ts,900000)
 
     def test_invalid_cycle_preserves_baseline(self):
         radar = Radar()
