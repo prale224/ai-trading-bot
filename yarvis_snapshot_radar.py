@@ -61,6 +61,11 @@ class Radar:
             previous = volumes.get(s)
             current = result['quote_volume_24h']
             result['turnover_ratio'] = (current/previous[1] if previous and previous[1] > 0 and 0 < ts-previous[0] <= 75000 else None)
+            if result['turnover_ratio'] is not None and not math.isfinite(result['turnover_ratio']):
+                result['turnover_ratio'] = None
+                result['turnover_ratio_reason'] = 'NONFINITE_RATIO'
+            else:
+                result['turnover_ratio_reason'] = 'AVAILABLE' if result['turnover_ratio'] is not None else 'NO_VALID_BASELINE'
             volumes[s] = (ts,current)
             result['depth_reason'] = 'ORDER_BOOK_NOT_PROVIDED'
             h = self.history.setdefault(s, deque())
@@ -156,6 +161,22 @@ class Tests(unittest.TestCase):
         self.assertEqual(result['baseline_reasons'][1], 'STALE_BASELINE')
         self.assertEqual(result['alarms'], [])
         self.assertEqual(scan(140000)['baseline_reasons'][1], 'AVAILABLE')
+
+    def test_turnover_proxy_overflow(self):
+        radar = Radar()
+        pairs = {'B/GBP': dict(base='B', quote='GBP', status='active')}
+        def scan(t, v):
+            row = dict(symbol='B/GBP', region='EEA', bid=100, ask=100,
+                       last_price=100, quote_volume_24h=v)
+            return radar.scan(pairs, dict(metadata=dict(timestamp=t), data=[row]), t)
+        scan(0, 5e-324)
+        result = scan(10000, 1e308)
+        row = result['radar']['B-GBP']
+        self.assertIsNone(row['turnover_ratio'])
+        self.assertEqual(row['turnover_ratio_reason'], 'NONFINITE_RATIO')
+        self.assertFalse(result['execution_allowed'])
+        import json
+        json.dumps(result, allow_nan=False)
 
     def test_extreme_positive_prices(self):
         radar = Radar()
