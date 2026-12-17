@@ -1816,6 +1816,16 @@
       ],
       "invalidation": "Missing verified commit time, freshness, matching quotes or continuity.",
       "rationale": "RANGE; PEPE 15m rise 0.55% but negative 1m and modeled friction ~0.41%; no calibrated forward net edge. Macro surprise is context only."
+    },
+    {
+      "type": "forecast_commit",
+      "forecast_id": "gpt-20261217T162117946Z",
+      "mode": "RESEARCH_ONLY",
+      "forecast_commit_sha": "37396f311a28ab42f6a6d4cce6b4ce441a769614",
+      "forecast_commit_timestamp": "2026-12-17T16:21:19Z",
+      "snapshot_age_seconds_at_commit": 214.095,
+      "verified_at": "2026-12-17T16:21:28.089Z",
+      "timestamp_source": "fetch_commit"
     }
   ]
 }
