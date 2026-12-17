@@ -1344,6 +1344,15 @@
       "horizon_minutes": 60,
       "id": "gpt-20261217-012638Z",
       "rationale": "RANGE; HYPE only positive 5m and 15m but 15m move below friction; no independently validated net edge. Reuters dollar strength is context, not a directional signal."
+    },
+    {
+      "type": "forecast_commit",
+      "forecast_id": "gpt-20261217-012638Z",
+      "commit_sha": "7863892430e395f90cfdd48a1ec97fd4d6dc89bc",
+      "commit_timestamp": "2026-12-17T01:27:22Z",
+      "timestamp_source": "fetch_commit",
+      "snapshot_age_at_commit_seconds": 240.216,
+      "commit_url": "https://github.com/prale224/ai-trading-bot/commit/7863892430e395f90cfdd48a1ec97fd4d6dc89bc"
     }
   ]
 }
