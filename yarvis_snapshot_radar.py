@@ -123,6 +123,12 @@ class Radar:
         for old in list(volumes):
             if old not in inventory or ts-volumes[old][0] > 75000:
                 del volumes[old]
+        # Prune histories even when an instrument has no usable quote this cycle.
+        for s, h in list(self.history.items()):
+            while h and h[0][0] < ts-915000:
+                h.popleft()
+            if not h:
+                del self.history[s]
         for s in report['inventory']:
             reason = report['analytical_reasons'][s]
             result = dict(reason=reason, alarms=[], changes_pct={}, relative_volume=None,
@@ -190,6 +196,18 @@ class Radar:
         return report
 
 class Tests(unittest.TestCase):
+    def test_missing_pairs_expire_history(self):
+        radar = Radar()
+        pairs = {f'A{i}/EUR': dict(base=f'A{i}', quote='EUR', status='active') for i in range(600)}
+        row = dict(symbol='A599/EUR', region='EEA', bid=100, ask=100,
+                   last_price=100, quote_volume_24h=100)
+        radar.scan(pairs, dict(metadata=dict(timestamp=0), data=[row]), 0)
+        report = radar.scan(pairs, dict(metadata=dict(timestamp=916000), data=[]), 916000)
+        self.assertNotIn('A599-EUR', radar.history)
+        self.assertEqual(len(report['radar']), 600)
+        self.assertEqual(report['radar']['A599-EUR']['reason'], 'MISSING_TICKER')
+        self.assertFalse(report['execution_allowed'])
+
     def test_empty_inventory(self):
         report = Radar().scan({}, dict(metadata=dict(timestamp=100), data=[]), 100)
         self.assertEqual(report['window_coverage'], {1: 0, 5: 0, 15: 0})
