@@ -180,16 +180,22 @@ class Radar:
         # A fresh quote alone does not establish a usable return window.
         report['window_coverage'] = {
             minutes: sum(row['changes_pct'].get(minutes) is not None
-                         for row in report['radar'].values()) / len(inventory)
+                         for row in report['radar'].values()) / max(1, len(inventory))
             for minutes in (1, 5, 15)
         }
         report['enrichment_coverage'] = {
-            field: sum(row[field] is not None for row in report['radar'].values()) / len(inventory)
+            field: sum(row[field] is not None for row in report['radar'].values()) / max(1, len(inventory))
             for field in ('relative_volume', 'depth')
         }
         return report
 
 class Tests(unittest.TestCase):
+    def test_empty_inventory(self):
+        report = Radar().scan({}, dict(metadata=dict(timestamp=100), data=[]), 100)
+        self.assertEqual(report['window_coverage'], {1: 0, 5: 0, 15: 0})
+        self.assertEqual(report['enrichment_coverage'], {'relative_volume': 0, 'depth': 0})
+        self.assertFalse(report['execution_allowed'])
+
     def test_enrichment_coverage(self):
         ts = 4200000
         pairs = {f'A{i}/EUR': dict(base=f'A{i}', quote='EUR', status='active') for i in range(600)}
