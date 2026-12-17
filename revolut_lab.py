@@ -420,6 +420,20 @@ def momentum_self_test():
         restored.observe(market(i,103 if i==15 else 100))
     assert len(restored.events)==1 and restored.status=="OBSERVING"
 
+def log_radar_moves(report, previous, stamp):
+    """Emit new threshold crossings immediately, before narrower PAPER filters."""
+    import json
+    for symbol, row in report.get("rows", {}).items():
+        if not row.get("new_sample"):
+            continue
+        active = set(map(tuple, row["alarms"]))
+        new = active - previous.get(symbol, set())
+        previous[symbol] = active
+        if new:
+            print("YARVIS_MOVE: "+json.dumps(dict(symbol=symbol, source_ms=stamp,
+                  crossings=sorted(new), changes_pct=row["changes"],
+                  spread_bps=row["spread_bps"], mode="RESEARCH_ONLY")), flush=True)
+
 def register_lab(app, require_token, get, ReadError):
     register_archive(app)
     lock = threading.Lock()
@@ -773,6 +787,8 @@ def register_lab(app, require_token, get, ReadError):
         threading.Thread(target=replay_worker,daemon=True,name="yarvis-fast-replay").start()
         last_summary=0.
         all_count=0
+        fallback_state={}
+        previous_moves={}
         radar_state={}
         radar_report=None
         inventory_symbols=[]
@@ -797,10 +813,19 @@ def register_lab(app, require_token, get, ReadError):
                         now_ms=int(time.time()*1000)
                         stamp=market["as_of_ms"]
                         quotes={r["symbol"]:dict(r,timestamp_ms=stamp) for r in market["tickers"]}
+                        from yarvis_market_radar import scan as scan_observed
                         radar_report=scan_verified_inventory(radar_state,inventory_symbols,quotes,now_ms,inventory_stamp,inventory_stamp is not None)
-                        radar_report["inventory_scope"]="EEA_PUBLIC_CONFIGURATION"
-                        radar_report["exchange_inventory_verified"]=radar_report["inventory_status"]=="VERIFIED_BY_CALLER"
+                        confirmed=radar_report["inventory_status"]=="VERIFIED_BY_CALLER"
+                        if not confirmed or set(market["observed_inventory"])-set(inventory_symbols):
+                            universe=sorted(set(inventory_symbols).union(market["observed_inventory"]))
+                            radar_report=scan_observed(fallback_state,universe,quotes,now_ms)
+                            radar_report.update(inventory_status="UNVERIFIED",paper_gate="BLOCKED",
+                                                inventory_scope="EEA_OBSERVED_AND_CONFIGURED",
+                                                exchange_inventory_verified=False,configured_count=len(inventory_symbols))
+                        else:
+                            radar_report.update(inventory_scope="EEA_PUBLIC_CONFIGURATION",exchange_inventory_verified=True)
                         radar_report["execution_allowed"]=False
+                        log_radar_moves(radar_report,previous_moves,stamp)
                         tape.select(market)
                         tape.ingest(market)
                     else:tape.fail(quick.get("reason","DATA_UNAVAILABLE"))
@@ -808,7 +833,11 @@ def register_lab(app, require_token, get, ReadError):
                         fast_report={**tape.summary(),"source_pairs":all_count,
                                      "market_radar":radar_report if quick["ok"] else {"mode":"RESEARCH_ONLY","inventory_status":"UNAVAILABLE","coverage":None,"execution_allowed":False},
                                      "status":"COLLECTING" if tape.last and time.time()*1000-tape.last<=15000 else "NO_FRESH_DATA"}
-                        print("YARVIS_FAST_QUOTES: "+__import__("json").dumps(fast_report,separators=(",",":")),flush=True)
+                        compact=dict(fast_report)
+                        detail=compact["market_radar"]
+                        compact["market_radar"]={k:v for k,v in detail.items() if k!="rows"}
+                        compact["market_radar"]["notcoin"]={s:r["status"] for s,r in detail.get("rows",{}).items() if s.startswith("NOT-")}
+                        print("YARVIS_FAST_QUOTES: "+__import__("json").dumps(compact,separators=(",",":")),flush=True)
                         last_summary=started_at
                 except Exception as exc:
                     print("YARVIS_FAST_QUOTES: COLLECTION_FAILED "+type(exc).__name__,flush=True)
