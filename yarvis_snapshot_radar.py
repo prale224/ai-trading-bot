@@ -13,6 +13,11 @@ class Radar:
         report = reconcile(pairs, tickers, now_ms)
         report['radar'] = {}
         if report.get('error'):
+            for s in report.get('inventory', []):
+                report['radar'][s] = dict(reason='INVALID_SNAPSHOT', alarms=[], changes_pct={},
+                    relative_volume=None, relative_volume_reason='NO_VALID_SNAPSHOT',
+                    depth=None, depth_reason='NO_VALID_SNAPSHOT',
+                    protected=bool(set(s.split('-')) & {'XRP','XPR'}))
             return report
         ts = tickers['metadata']['timestamp']
         if ts <= self.last_ts:
@@ -115,6 +120,18 @@ class Tests(unittest.TestCase):
         result = scan(60000, 104)
         self.assertIn((1, 3, 'UP'), result['radar']['A-EUR']['alarms'])
         self.assertFalse(result['execution_allowed'])
+
+    def test_invalid_snapshot_reports_entire_inventory(self):
+        radar = Radar()
+        pairs = {f'A{i}/GBP': dict(base=f'A{i}', quote='GBP', status='active') for i in range(600)}
+        pairs['XPR/USDC'] = dict(base='XPR', quote='USDC', status='active')
+        report = radar.scan(pairs, {}, 100)
+        self.assertEqual(len(report['radar']), 601)
+        self.assertTrue(report['radar']['XPR-USDC']['protected'])
+        self.assertTrue(all(r['reason'] == 'INVALID_SNAPSHOT' and not r['alarms']
+                            for r in report['radar'].values()))
+        self.assertEqual(radar.last_ts, -1)
+        self.assertFalse(report['execution_allowed'])
 
     def test_baseline_gap_reasons(self):
         radar = Radar()
