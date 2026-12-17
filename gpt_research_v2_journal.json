@@ -10621,6 +10621,1000 @@
       "forecast_commit_timestamp": "2026-12-17T15:21:50Z",
       "snapshot_age_seconds_at_commit": 245.063,
       "verified_at": "2026-12-17T15:21:51.791Z"
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "id": "gpt-20261217T162120862Z-momentum",
+      "family": "momentum",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-17T16:21:20.862Z",
+      "snapshot_at": "2026-12-17T16:17:44.905Z",
+      "snapshot_log_at": "2026-12-17T16:17:50.347553081Z",
+      "snapshot_log_id": "df448666-0dd7-4dcd-94b6-50964316e4b0",
+      "eligible_count": 7,
+      "examined_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "PEPE-EUR",
+        "HYPE-EUR",
+        "ADA-EUR",
+        "DOGE-EUR"
+      ],
+      "examined_window_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "PEPE-EUR",
+        "HYPE-EUR",
+        "DOGE-EUR",
+        "ADA-EUR",
+        "STRK-EUR"
+      ],
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 42479.99,
+        "ask": 42506.59,
+        "spread_bps": 6.26,
+        "quote_volume_24h": 8818908.32,
+        "ret_1m_pct": 0.00141,
+        "ret_5m_pct": 0.02037,
+        "ret_15m_pct": -0.09065
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "horizon_minutes": 60,
+      "status": "PENDING",
+      "observed_quotes": [
+        {
+          "symbol": "BTC-EUR",
+          "bid": 42479.99,
+          "ask": 42506.59,
+          "spread_bps": 6.26,
+          "quote_volume_24h": 8818908.32,
+          "ret_1m_pct": 0.00141,
+          "ret_5m_pct": 0.02037,
+          "ret_15m_pct": -0.09065
+        },
+        {
+          "symbol": "ETH-EUR",
+          "bid": 1370.36,
+          "ask": 1371.18,
+          "spread_bps": 5.98,
+          "quote_volume_24h": 3566152.93,
+          "ret_1m_pct": -0.00401,
+          "ret_5m_pct": 0.05876,
+          "ret_15m_pct": 0.02408
+        },
+        {
+          "symbol": "SOL-EUR",
+          "bid": 53.441,
+          "ask": 53.478,
+          "spread_bps": 6.92,
+          "quote_volume_24h": 1895095.78,
+          "ret_1m_pct": 0.0393,
+          "ret_5m_pct": 0.14049,
+          "ret_15m_pct": 0.18459
+        },
+        {
+          "symbol": "PEPE-EUR",
+          "bid": 0.0000035551,
+          "ask": 0.0000035597,
+          "spread_bps": 12.93,
+          "quote_volume_24h": 487946.43,
+          "ret_1m_pct": -0.00703,
+          "ret_5m_pct": 0.24375,
+          "ret_15m_pct": 0.54975
+        },
+        {
+          "symbol": "HYPE-EUR",
+          "bid": 61.4996,
+          "ask": 61.6292,
+          "spread_bps": 21.05,
+          "quote_volume_24h": 258093.65,
+          "ret_1m_pct": 0.10203,
+          "ret_5m_pct": 0.00382,
+          "ret_15m_pct": 0.31472
+        },
+        {
+          "symbol": "ADA-EUR",
+          "bid": 0.12018,
+          "ask": 0.12036,
+          "spread_bps": 14.97,
+          "quote_volume_24h": 180288.14,
+          "ret_1m_pct": 0.04575,
+          "ret_5m_pct": 0.04575,
+          "ret_15m_pct": 0.25424
+        },
+        {
+          "symbol": "DOGE-EUR",
+          "bid": 0.04357,
+          "ask": 0.04362,
+          "spread_bps": 11.47,
+          "quote_volume_24h": 175211.24,
+          "ret_1m_pct": -0.02293,
+          "ret_5m_pct": 0,
+          "ret_15m_pct": 0.03442
+        }
+      ],
+      "references": [
+        {
+          "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm",
+          "scheduled_release_at": "2026-12-17T13:30:00Z"
+        },
+        {
+          "url": "https://www.reuters.com/markets/us/us-import-prices-unexpectedly-rise-november-2026-12-17/",
+          "observed_at": "2026-12-17T16:21:20.862Z",
+          "note": "November imports +0.8%; BLS release scheduled 13:30 UTC; macro context only"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-17T16:17:50.347553081Z"
+        }
+      ],
+      "invalidation": "Missing verified commit time, freshness, matching quotes or continuity.",
+      "rationale": "RANGE; PEPE 15m rise 0.55% but negative 1m and modeled friction ~0.41%; no calibrated forward net edge. Macro surprise is context only."
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "id": "gpt-20261217T162120862Z-mean_reversion",
+      "family": "mean_reversion",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-17T16:21:20.862Z",
+      "snapshot_at": "2026-12-17T16:17:44.905Z",
+      "snapshot_log_at": "2026-12-17T16:17:50.347553081Z",
+      "snapshot_log_id": "df448666-0dd7-4dcd-94b6-50964316e4b0",
+      "eligible_count": 7,
+      "examined_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "PEPE-EUR",
+        "HYPE-EUR",
+        "ADA-EUR",
+        "DOGE-EUR"
+      ],
+      "examined_window_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "PEPE-EUR",
+        "HYPE-EUR",
+        "DOGE-EUR",
+        "ADA-EUR",
+        "STRK-EUR"
+      ],
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 42479.99,
+        "ask": 42506.59,
+        "spread_bps": 6.26,
+        "quote_volume_24h": 8818908.32,
+        "ret_1m_pct": 0.00141,
+        "ret_5m_pct": 0.02037,
+        "ret_15m_pct": -0.09065
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "horizon_minutes": 60,
+      "status": "PENDING",
+      "observed_quotes": [
+        {
+          "symbol": "BTC-EUR",
+          "bid": 42479.99,
+          "ask": 42506.59,
+          "spread_bps": 6.26,
+          "quote_volume_24h": 8818908.32,
+          "ret_1m_pct": 0.00141,
+          "ret_5m_pct": 0.02037,
+          "ret_15m_pct": -0.09065
+        },
+        {
+          "symbol": "ETH-EUR",
+          "bid": 1370.36,
+          "ask": 1371.18,
+          "spread_bps": 5.98,
+          "quote_volume_24h": 3566152.93,
+          "ret_1m_pct": -0.00401,
+          "ret_5m_pct": 0.05876,
+          "ret_15m_pct": 0.02408
+        },
+        {
+          "symbol": "SOL-EUR",
+          "bid": 53.441,
+          "ask": 53.478,
+          "spread_bps": 6.92,
+          "quote_volume_24h": 1895095.78,
+          "ret_1m_pct": 0.0393,
+          "ret_5m_pct": 0.14049,
+          "ret_15m_pct": 0.18459
+        },
+        {
+          "symbol": "PEPE-EUR",
+          "bid": 0.0000035551,
+          "ask": 0.0000035597,
+          "spread_bps": 12.93,
+          "quote_volume_24h": 487946.43,
+          "ret_1m_pct": -0.00703,
+          "ret_5m_pct": 0.24375,
+          "ret_15m_pct": 0.54975
+        },
+        {
+          "symbol": "HYPE-EUR",
+          "bid": 61.4996,
+          "ask": 61.6292,
+          "spread_bps": 21.05,
+          "quote_volume_24h": 258093.65,
+          "ret_1m_pct": 0.10203,
+          "ret_5m_pct": 0.00382,
+          "ret_15m_pct": 0.31472
+        },
+        {
+          "symbol": "ADA-EUR",
+          "bid": 0.12018,
+          "ask": 0.12036,
+          "spread_bps": 14.97,
+          "quote_volume_24h": 180288.14,
+          "ret_1m_pct": 0.04575,
+          "ret_5m_pct": 0.04575,
+          "ret_15m_pct": 0.25424
+        },
+        {
+          "symbol": "DOGE-EUR",
+          "bid": 0.04357,
+          "ask": 0.04362,
+          "spread_bps": 11.47,
+          "quote_volume_24h": 175211.24,
+          "ret_1m_pct": -0.02293,
+          "ret_5m_pct": 0,
+          "ret_15m_pct": 0.03442
+        }
+      ],
+      "references": [
+        {
+          "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm",
+          "scheduled_release_at": "2026-12-17T13:30:00Z"
+        },
+        {
+          "url": "https://www.reuters.com/markets/us/us-import-prices-unexpectedly-rise-november-2026-12-17/",
+          "observed_at": "2026-12-17T16:21:20.862Z",
+          "note": "November imports +0.8%; BLS release scheduled 13:30 UTC; macro context only"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-17T16:17:50.347553081Z"
+        }
+      ],
+      "invalidation": "Missing verified commit time, freshness, matching quotes or continuity.",
+      "rationale": "RANGE; PEPE 15m rise 0.55% but negative 1m and modeled friction ~0.41%; no calibrated forward net edge. Macro surprise is context only."
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "id": "gpt-20261217T162120862Z-breakout",
+      "family": "breakout",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-17T16:21:20.862Z",
+      "snapshot_at": "2026-12-17T16:17:44.905Z",
+      "snapshot_log_at": "2026-12-17T16:17:50.347553081Z",
+      "snapshot_log_id": "df448666-0dd7-4dcd-94b6-50964316e4b0",
+      "eligible_count": 7,
+      "examined_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "PEPE-EUR",
+        "HYPE-EUR",
+        "ADA-EUR",
+        "DOGE-EUR"
+      ],
+      "examined_window_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "PEPE-EUR",
+        "HYPE-EUR",
+        "DOGE-EUR",
+        "ADA-EUR",
+        "STRK-EUR"
+      ],
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 42479.99,
+        "ask": 42506.59,
+        "spread_bps": 6.26,
+        "quote_volume_24h": 8818908.32,
+        "ret_1m_pct": 0.00141,
+        "ret_5m_pct": 0.02037,
+        "ret_15m_pct": -0.09065
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "horizon_minutes": 60,
+      "status": "PENDING",
+      "observed_quotes": [
+        {
+          "symbol": "BTC-EUR",
+          "bid": 42479.99,
+          "ask": 42506.59,
+          "spread_bps": 6.26,
+          "quote_volume_24h": 8818908.32,
+          "ret_1m_pct": 0.00141,
+          "ret_5m_pct": 0.02037,
+          "ret_15m_pct": -0.09065
+        },
+        {
+          "symbol": "ETH-EUR",
+          "bid": 1370.36,
+          "ask": 1371.18,
+          "spread_bps": 5.98,
+          "quote_volume_24h": 3566152.93,
+          "ret_1m_pct": -0.00401,
+          "ret_5m_pct": 0.05876,
+          "ret_15m_pct": 0.02408
+        },
+        {
+          "symbol": "SOL-EUR",
+          "bid": 53.441,
+          "ask": 53.478,
+          "spread_bps": 6.92,
+          "quote_volume_24h": 1895095.78,
+          "ret_1m_pct": 0.0393,
+          "ret_5m_pct": 0.14049,
+          "ret_15m_pct": 0.18459
+        },
+        {
+          "symbol": "PEPE-EUR",
+          "bid": 0.0000035551,
+          "ask": 0.0000035597,
+          "spread_bps": 12.93,
+          "quote_volume_24h": 487946.43,
+          "ret_1m_pct": -0.00703,
+          "ret_5m_pct": 0.24375,
+          "ret_15m_pct": 0.54975
+        },
+        {
+          "symbol": "HYPE-EUR",
+          "bid": 61.4996,
+          "ask": 61.6292,
+          "spread_bps": 21.05,
+          "quote_volume_24h": 258093.65,
+          "ret_1m_pct": 0.10203,
+          "ret_5m_pct": 0.00382,
+          "ret_15m_pct": 0.31472
+        },
+        {
+          "symbol": "ADA-EUR",
+          "bid": 0.12018,
+          "ask": 0.12036,
+          "spread_bps": 14.97,
+          "quote_volume_24h": 180288.14,
+          "ret_1m_pct": 0.04575,
+          "ret_5m_pct": 0.04575,
+          "ret_15m_pct": 0.25424
+        },
+        {
+          "symbol": "DOGE-EUR",
+          "bid": 0.04357,
+          "ask": 0.04362,
+          "spread_bps": 11.47,
+          "quote_volume_24h": 175211.24,
+          "ret_1m_pct": -0.02293,
+          "ret_5m_pct": 0,
+          "ret_15m_pct": 0.03442
+        }
+      ],
+      "references": [
+        {
+          "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm",
+          "scheduled_release_at": "2026-12-17T13:30:00Z"
+        },
+        {
+          "url": "https://www.reuters.com/markets/us/us-import-prices-unexpectedly-rise-november-2026-12-17/",
+          "observed_at": "2026-12-17T16:21:20.862Z",
+          "note": "November imports +0.8%; BLS release scheduled 13:30 UTC; macro context only"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-17T16:17:50.347553081Z"
+        }
+      ],
+      "invalidation": "Missing verified commit time, freshness, matching quotes or continuity.",
+      "rationale": "RANGE; PEPE 15m rise 0.55% but negative 1m and modeled friction ~0.41%; no calibrated forward net edge. Macro surprise is context only."
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "id": "gpt-20261217T162120862Z-micro_scalp",
+      "family": "micro_scalp",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-17T16:21:20.862Z",
+      "snapshot_at": "2026-12-17T16:17:44.905Z",
+      "snapshot_log_at": "2026-12-17T16:17:50.347553081Z",
+      "snapshot_log_id": "df448666-0dd7-4dcd-94b6-50964316e4b0",
+      "eligible_count": 7,
+      "examined_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "PEPE-EUR",
+        "HYPE-EUR",
+        "ADA-EUR",
+        "DOGE-EUR"
+      ],
+      "examined_window_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "PEPE-EUR",
+        "HYPE-EUR",
+        "DOGE-EUR",
+        "ADA-EUR",
+        "STRK-EUR"
+      ],
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 42479.99,
+        "ask": 42506.59,
+        "spread_bps": 6.26,
+        "quote_volume_24h": 8818908.32,
+        "ret_1m_pct": 0.00141,
+        "ret_5m_pct": 0.02037,
+        "ret_15m_pct": -0.09065
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "horizon_minutes": 60,
+      "status": "PENDING",
+      "observed_quotes": [
+        {
+          "symbol": "BTC-EUR",
+          "bid": 42479.99,
+          "ask": 42506.59,
+          "spread_bps": 6.26,
+          "quote_volume_24h": 8818908.32,
+          "ret_1m_pct": 0.00141,
+          "ret_5m_pct": 0.02037,
+          "ret_15m_pct": -0.09065
+        },
+        {
+          "symbol": "ETH-EUR",
+          "bid": 1370.36,
+          "ask": 1371.18,
+          "spread_bps": 5.98,
+          "quote_volume_24h": 3566152.93,
+          "ret_1m_pct": -0.00401,
+          "ret_5m_pct": 0.05876,
+          "ret_15m_pct": 0.02408
+        },
+        {
+          "symbol": "SOL-EUR",
+          "bid": 53.441,
+          "ask": 53.478,
+          "spread_bps": 6.92,
+          "quote_volume_24h": 1895095.78,
+          "ret_1m_pct": 0.0393,
+          "ret_5m_pct": 0.14049,
+          "ret_15m_pct": 0.18459
+        },
+        {
+          "symbol": "PEPE-EUR",
+          "bid": 0.0000035551,
+          "ask": 0.0000035597,
+          "spread_bps": 12.93,
+          "quote_volume_24h": 487946.43,
+          "ret_1m_pct": -0.00703,
+          "ret_5m_pct": 0.24375,
+          "ret_15m_pct": 0.54975
+        },
+        {
+          "symbol": "HYPE-EUR",
+          "bid": 61.4996,
+          "ask": 61.6292,
+          "spread_bps": 21.05,
+          "quote_volume_24h": 258093.65,
+          "ret_1m_pct": 0.10203,
+          "ret_5m_pct": 0.00382,
+          "ret_15m_pct": 0.31472
+        },
+        {
+          "symbol": "ADA-EUR",
+          "bid": 0.12018,
+          "ask": 0.12036,
+          "spread_bps": 14.97,
+          "quote_volume_24h": 180288.14,
+          "ret_1m_pct": 0.04575,
+          "ret_5m_pct": 0.04575,
+          "ret_15m_pct": 0.25424
+        },
+        {
+          "symbol": "DOGE-EUR",
+          "bid": 0.04357,
+          "ask": 0.04362,
+          "spread_bps": 11.47,
+          "quote_volume_24h": 175211.24,
+          "ret_1m_pct": -0.02293,
+          "ret_5m_pct": 0,
+          "ret_15m_pct": 0.03442
+        }
+      ],
+      "references": [
+        {
+          "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm",
+          "scheduled_release_at": "2026-12-17T13:30:00Z"
+        },
+        {
+          "url": "https://www.reuters.com/markets/us/us-import-prices-unexpectedly-rise-november-2026-12-17/",
+          "observed_at": "2026-12-17T16:21:20.862Z",
+          "note": "November imports +0.8%; BLS release scheduled 13:30 UTC; macro context only"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-17T16:17:50.347553081Z"
+        }
+      ],
+      "invalidation": "Missing verified commit time, freshness, matching quotes or continuity.",
+      "rationale": "Five-minute sampling insufficient for short-horizon micro-scalp."
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "id": "gpt-20261217T162120862Z-relative_strength",
+      "family": "relative_strength",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-17T16:21:20.862Z",
+      "snapshot_at": "2026-12-17T16:17:44.905Z",
+      "snapshot_log_at": "2026-12-17T16:17:50.347553081Z",
+      "snapshot_log_id": "df448666-0dd7-4dcd-94b6-50964316e4b0",
+      "eligible_count": 7,
+      "examined_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "PEPE-EUR",
+        "HYPE-EUR",
+        "ADA-EUR",
+        "DOGE-EUR"
+      ],
+      "examined_window_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "PEPE-EUR",
+        "HYPE-EUR",
+        "DOGE-EUR",
+        "ADA-EUR",
+        "STRK-EUR"
+      ],
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 42479.99,
+        "ask": 42506.59,
+        "spread_bps": 6.26,
+        "quote_volume_24h": 8818908.32,
+        "ret_1m_pct": 0.00141,
+        "ret_5m_pct": 0.02037,
+        "ret_15m_pct": -0.09065
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "horizon_minutes": 60,
+      "status": "PENDING",
+      "observed_quotes": [
+        {
+          "symbol": "BTC-EUR",
+          "bid": 42479.99,
+          "ask": 42506.59,
+          "spread_bps": 6.26,
+          "quote_volume_24h": 8818908.32,
+          "ret_1m_pct": 0.00141,
+          "ret_5m_pct": 0.02037,
+          "ret_15m_pct": -0.09065
+        },
+        {
+          "symbol": "ETH-EUR",
+          "bid": 1370.36,
+          "ask": 1371.18,
+          "spread_bps": 5.98,
+          "quote_volume_24h": 3566152.93,
+          "ret_1m_pct": -0.00401,
+          "ret_5m_pct": 0.05876,
+          "ret_15m_pct": 0.02408
+        },
+        {
+          "symbol": "SOL-EUR",
+          "bid": 53.441,
+          "ask": 53.478,
+          "spread_bps": 6.92,
+          "quote_volume_24h": 1895095.78,
+          "ret_1m_pct": 0.0393,
+          "ret_5m_pct": 0.14049,
+          "ret_15m_pct": 0.18459
+        },
+        {
+          "symbol": "PEPE-EUR",
+          "bid": 0.0000035551,
+          "ask": 0.0000035597,
+          "spread_bps": 12.93,
+          "quote_volume_24h": 487946.43,
+          "ret_1m_pct": -0.00703,
+          "ret_5m_pct": 0.24375,
+          "ret_15m_pct": 0.54975
+        },
+        {
+          "symbol": "HYPE-EUR",
+          "bid": 61.4996,
+          "ask": 61.6292,
+          "spread_bps": 21.05,
+          "quote_volume_24h": 258093.65,
+          "ret_1m_pct": 0.10203,
+          "ret_5m_pct": 0.00382,
+          "ret_15m_pct": 0.31472
+        },
+        {
+          "symbol": "ADA-EUR",
+          "bid": 0.12018,
+          "ask": 0.12036,
+          "spread_bps": 14.97,
+          "quote_volume_24h": 180288.14,
+          "ret_1m_pct": 0.04575,
+          "ret_5m_pct": 0.04575,
+          "ret_15m_pct": 0.25424
+        },
+        {
+          "symbol": "DOGE-EUR",
+          "bid": 0.04357,
+          "ask": 0.04362,
+          "spread_bps": 11.47,
+          "quote_volume_24h": 175211.24,
+          "ret_1m_pct": -0.02293,
+          "ret_5m_pct": 0,
+          "ret_15m_pct": 0.03442
+        }
+      ],
+      "references": [
+        {
+          "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm",
+          "scheduled_release_at": "2026-12-17T13:30:00Z"
+        },
+        {
+          "url": "https://www.reuters.com/markets/us/us-import-prices-unexpectedly-rise-november-2026-12-17/",
+          "observed_at": "2026-12-17T16:21:20.862Z",
+          "note": "November imports +0.8%; BLS release scheduled 13:30 UTC; macro context only"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-17T16:17:50.347553081Z"
+        }
+      ],
+      "invalidation": "Missing verified commit time, freshness, matching quotes or continuity.",
+      "rationale": "RANGE; PEPE 15m rise 0.55% but negative 1m and modeled friction ~0.41%; no calibrated forward net edge. Macro surprise is context only."
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "id": "gpt-20261217T162120862Z-synthetic_short",
+      "family": "synthetic_short",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-17T16:21:20.862Z",
+      "snapshot_at": "2026-12-17T16:17:44.905Z",
+      "snapshot_log_at": "2026-12-17T16:17:50.347553081Z",
+      "snapshot_log_id": "df448666-0dd7-4dcd-94b6-50964316e4b0",
+      "eligible_count": 7,
+      "examined_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "PEPE-EUR",
+        "HYPE-EUR",
+        "ADA-EUR",
+        "DOGE-EUR"
+      ],
+      "examined_window_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "PEPE-EUR",
+        "HYPE-EUR",
+        "DOGE-EUR",
+        "ADA-EUR",
+        "STRK-EUR"
+      ],
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 42479.99,
+        "ask": 42506.59,
+        "spread_bps": 6.26,
+        "quote_volume_24h": 8818908.32,
+        "ret_1m_pct": 0.00141,
+        "ret_5m_pct": 0.02037,
+        "ret_15m_pct": -0.09065
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "horizon_minutes": 60,
+      "status": "PENDING",
+      "observed_quotes": [
+        {
+          "symbol": "BTC-EUR",
+          "bid": 42479.99,
+          "ask": 42506.59,
+          "spread_bps": 6.26,
+          "quote_volume_24h": 8818908.32,
+          "ret_1m_pct": 0.00141,
+          "ret_5m_pct": 0.02037,
+          "ret_15m_pct": -0.09065
+        },
+        {
+          "symbol": "ETH-EUR",
+          "bid": 1370.36,
+          "ask": 1371.18,
+          "spread_bps": 5.98,
+          "quote_volume_24h": 3566152.93,
+          "ret_1m_pct": -0.00401,
+          "ret_5m_pct": 0.05876,
+          "ret_15m_pct": 0.02408
+        },
+        {
+          "symbol": "SOL-EUR",
+          "bid": 53.441,
+          "ask": 53.478,
+          "spread_bps": 6.92,
+          "quote_volume_24h": 1895095.78,
+          "ret_1m_pct": 0.0393,
+          "ret_5m_pct": 0.14049,
+          "ret_15m_pct": 0.18459
+        },
+        {
+          "symbol": "PEPE-EUR",
+          "bid": 0.0000035551,
+          "ask": 0.0000035597,
+          "spread_bps": 12.93,
+          "quote_volume_24h": 487946.43,
+          "ret_1m_pct": -0.00703,
+          "ret_5m_pct": 0.24375,
+          "ret_15m_pct": 0.54975
+        },
+        {
+          "symbol": "HYPE-EUR",
+          "bid": 61.4996,
+          "ask": 61.6292,
+          "spread_bps": 21.05,
+          "quote_volume_24h": 258093.65,
+          "ret_1m_pct": 0.10203,
+          "ret_5m_pct": 0.00382,
+          "ret_15m_pct": 0.31472
+        },
+        {
+          "symbol": "ADA-EUR",
+          "bid": 0.12018,
+          "ask": 0.12036,
+          "spread_bps": 14.97,
+          "quote_volume_24h": 180288.14,
+          "ret_1m_pct": 0.04575,
+          "ret_5m_pct": 0.04575,
+          "ret_15m_pct": 0.25424
+        },
+        {
+          "symbol": "DOGE-EUR",
+          "bid": 0.04357,
+          "ask": 0.04362,
+          "spread_bps": 11.47,
+          "quote_volume_24h": 175211.24,
+          "ret_1m_pct": -0.02293,
+          "ret_5m_pct": 0,
+          "ret_15m_pct": 0.03442
+        }
+      ],
+      "references": [
+        {
+          "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm",
+          "scheduled_release_at": "2026-12-17T13:30:00Z"
+        },
+        {
+          "url": "https://www.reuters.com/markets/us/us-import-prices-unexpectedly-rise-november-2026-12-17/",
+          "observed_at": "2026-12-17T16:21:20.862Z",
+          "note": "November imports +0.8%; BLS release scheduled 13:30 UTC; macro context only"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-17T16:17:50.347553081Z"
+        }
+      ],
+      "invalidation": "Missing verified commit time, freshness, matching quotes or continuity.",
+      "rationale": "RANGE; PEPE 15m rise 0.55% but negative 1m and modeled friction ~0.41%; no calibrated forward net edge. Macro surprise is context only."
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "id": "gpt-20261217T162120862Z-arbitrage_observation",
+      "family": "arbitrage_observation",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-17T16:21:20.862Z",
+      "snapshot_at": "2026-12-17T16:17:44.905Z",
+      "snapshot_log_at": "2026-12-17T16:17:50.347553081Z",
+      "snapshot_log_id": "df448666-0dd7-4dcd-94b6-50964316e4b0",
+      "eligible_count": 7,
+      "examined_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "PEPE-EUR",
+        "HYPE-EUR",
+        "ADA-EUR",
+        "DOGE-EUR"
+      ],
+      "examined_window_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "PEPE-EUR",
+        "HYPE-EUR",
+        "DOGE-EUR",
+        "ADA-EUR",
+        "STRK-EUR"
+      ],
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 42479.99,
+        "ask": 42506.59,
+        "spread_bps": 6.26,
+        "quote_volume_24h": 8818908.32,
+        "ret_1m_pct": 0.00141,
+        "ret_5m_pct": 0.02037,
+        "ret_15m_pct": -0.09065
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "horizon_minutes": 60,
+      "status": "PENDING",
+      "observed_quotes": [
+        {
+          "symbol": "BTC-EUR",
+          "bid": 42479.99,
+          "ask": 42506.59,
+          "spread_bps": 6.26,
+          "quote_volume_24h": 8818908.32,
+          "ret_1m_pct": 0.00141,
+          "ret_5m_pct": 0.02037,
+          "ret_15m_pct": -0.09065
+        },
+        {
+          "symbol": "ETH-EUR",
+          "bid": 1370.36,
+          "ask": 1371.18,
+          "spread_bps": 5.98,
+          "quote_volume_24h": 3566152.93,
+          "ret_1m_pct": -0.00401,
+          "ret_5m_pct": 0.05876,
+          "ret_15m_pct": 0.02408
+        },
+        {
+          "symbol": "SOL-EUR",
+          "bid": 53.441,
+          "ask": 53.478,
+          "spread_bps": 6.92,
+          "quote_volume_24h": 1895095.78,
+          "ret_1m_pct": 0.0393,
+          "ret_5m_pct": 0.14049,
+          "ret_15m_pct": 0.18459
+        },
+        {
+          "symbol": "PEPE-EUR",
+          "bid": 0.0000035551,
+          "ask": 0.0000035597,
+          "spread_bps": 12.93,
+          "quote_volume_24h": 487946.43,
+          "ret_1m_pct": -0.00703,
+          "ret_5m_pct": 0.24375,
+          "ret_15m_pct": 0.54975
+        },
+        {
+          "symbol": "HYPE-EUR",
+          "bid": 61.4996,
+          "ask": 61.6292,
+          "spread_bps": 21.05,
+          "quote_volume_24h": 258093.65,
+          "ret_1m_pct": 0.10203,
+          "ret_5m_pct": 0.00382,
+          "ret_15m_pct": 0.31472
+        },
+        {
+          "symbol": "ADA-EUR",
+          "bid": 0.12018,
+          "ask": 0.12036,
+          "spread_bps": 14.97,
+          "quote_volume_24h": 180288.14,
+          "ret_1m_pct": 0.04575,
+          "ret_5m_pct": 0.04575,
+          "ret_15m_pct": 0.25424
+        },
+        {
+          "symbol": "DOGE-EUR",
+          "bid": 0.04357,
+          "ask": 0.04362,
+          "spread_bps": 11.47,
+          "quote_volume_24h": 175211.24,
+          "ret_1m_pct": -0.02293,
+          "ret_5m_pct": 0,
+          "ret_15m_pct": 0.03442
+        }
+      ],
+      "references": [
+        {
+          "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm",
+          "scheduled_release_at": "2026-12-17T13:30:00Z"
+        },
+        {
+          "url": "https://www.reuters.com/markets/us/us-import-prices-unexpectedly-rise-november-2026-12-17/",
+          "observed_at": "2026-12-17T16:21:20.862Z",
+          "note": "November imports +0.8%; BLS release scheduled 13:30 UTC; macro context only"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-17T16:17:50.347553081Z"
+        }
+      ],
+      "invalidation": "Missing verified commit time, freshness, matching quotes or continuity.",
+      "rationale": "No synchronized independent venue quotes or complete costs."
     }
   ]
 }
