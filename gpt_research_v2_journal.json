@@ -9627,6 +9627,937 @@
         "all_matching": true
       },
       "evaluated_at": "2026-12-17T14:22:29Z"
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-17T15:21:48.755Z",
+      "snapshot_at": "2026-12-17T15:17:44.937Z",
+      "snapshot_log_at": "2026-12-17T15:17:48.933839919Z",
+      "snapshot_log_id": "e5c22a59-b783-4d8a-936e-d28b98cb733d",
+      "eligible_count": 6,
+      "examined_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "PEPE-EUR",
+        "DOGE-EUR",
+        "ADA-EUR"
+      ],
+      "examined_window_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "PEPE-EUR",
+        "HYPE-EUR",
+        "DOGE-EUR",
+        "ADA-EUR",
+        "STRK-EUR",
+        "NEAR-EUR"
+      ],
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 42617.44,
+        "ask": 42648.52,
+        "spread_bps": 7.29,
+        "quote_volume_24h": 10097502.43,
+        "ret_1m_pct": -0.24453,
+        "ret_5m_pct": -0.33925,
+        "ret_15m_pct": -1.2586
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "DOWN",
+      "references": [
+        {
+          "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm",
+          "scheduled_release_at": "2026-12-17T13:30:00Z",
+          "observed_at": "2026-12-17T15:21:48.755Z"
+        },
+        {
+          "url": "https://www.bls.gov/mxp/",
+          "observed_at": "2026-12-17T15:21:48.755Z",
+          "note": "November result not verified; page still October"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-17T15:17:48.933839919Z"
+        }
+      ],
+      "invalidation": "Missing verified commit time, freshness, matching quotes or continuity; no retroactive changes.",
+      "status": "PENDING",
+      "horizon_minutes": 60,
+      "observed_quotes": [
+        {
+          "symbol": "BTC-EUR",
+          "bid": 42617.44,
+          "ask": 42648.52,
+          "spread_bps": 7.29,
+          "quote_volume_24h": 10097502.43,
+          "ret_1m_pct": -0.24453,
+          "ret_5m_pct": -0.33925,
+          "ret_15m_pct": -1.2586
+        },
+        {
+          "symbol": "ETH-EUR",
+          "bid": 1374.57,
+          "ask": 1375.36,
+          "spread_bps": 5.75,
+          "quote_volume_24h": 3869899.6,
+          "ret_1m_pct": -0.21626,
+          "ret_5m_pct": -0.62158,
+          "ret_15m_pct": -1.17657
+        },
+        {
+          "symbol": "SOL-EUR",
+          "bid": 53.743,
+          "ask": 53.778,
+          "spread_bps": 6.51,
+          "quote_volume_24h": 1985180.5,
+          "ret_1m_pct": -0.1189,
+          "ret_5m_pct": -0.23845,
+          "ret_15m_pct": -0.64407
+        },
+        {
+          "symbol": "PEPE-EUR",
+          "bid": 0.0000036026,
+          "ask": 0.0000036099,
+          "spread_bps": 20.24,
+          "quote_volume_24h": 486966.32,
+          "ret_1m_pct": -0.24757,
+          "ret_5m_pct": -0.15643,
+          "ret_15m_pct": -0.53508
+        },
+        {
+          "symbol": "DOGE-EUR",
+          "bid": 0.04375,
+          "ask": 0.0438,
+          "spread_bps": 11.42,
+          "quote_volume_24h": 220291.21,
+          "ret_1m_pct": -0.14827,
+          "ret_5m_pct": -0.07989,
+          "ret_15m_pct": -0.56786
+        },
+        {
+          "symbol": "ADA-EUR",
+          "bid": 0.12105,
+          "ask": 0.12118,
+          "spread_bps": 10.73,
+          "quote_volume_24h": 159907.72,
+          "ret_1m_pct": -0.0825,
+          "ret_5m_pct": 0.0537,
+          "ret_15m_pct": -0.34148
+        }
+      ],
+      "id": "gpt-20261217T152148Z-momentum",
+      "family": "momentum",
+      "rationale": "Broad short-term decline after reversal; no calibrated forward net edge, observed returns not forecasts; November BLS release values unverified."
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-17T15:21:48.755Z",
+      "snapshot_at": "2026-12-17T15:17:44.937Z",
+      "snapshot_log_at": "2026-12-17T15:17:48.933839919Z",
+      "snapshot_log_id": "e5c22a59-b783-4d8a-936e-d28b98cb733d",
+      "eligible_count": 6,
+      "examined_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "PEPE-EUR",
+        "DOGE-EUR",
+        "ADA-EUR"
+      ],
+      "examined_window_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "PEPE-EUR",
+        "HYPE-EUR",
+        "DOGE-EUR",
+        "ADA-EUR",
+        "STRK-EUR",
+        "NEAR-EUR"
+      ],
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 42617.44,
+        "ask": 42648.52,
+        "spread_bps": 7.29,
+        "quote_volume_24h": 10097502.43,
+        "ret_1m_pct": -0.24453,
+        "ret_5m_pct": -0.33925,
+        "ret_15m_pct": -1.2586
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "DOWN",
+      "references": [
+        {
+          "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm",
+          "scheduled_release_at": "2026-12-17T13:30:00Z",
+          "observed_at": "2026-12-17T15:21:48.755Z"
+        },
+        {
+          "url": "https://www.bls.gov/mxp/",
+          "observed_at": "2026-12-17T15:21:48.755Z",
+          "note": "November result not verified; page still October"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-17T15:17:48.933839919Z"
+        }
+      ],
+      "invalidation": "Missing verified commit time, freshness, matching quotes or continuity; no retroactive changes.",
+      "status": "PENDING",
+      "horizon_minutes": 60,
+      "observed_quotes": [
+        {
+          "symbol": "BTC-EUR",
+          "bid": 42617.44,
+          "ask": 42648.52,
+          "spread_bps": 7.29,
+          "quote_volume_24h": 10097502.43,
+          "ret_1m_pct": -0.24453,
+          "ret_5m_pct": -0.33925,
+          "ret_15m_pct": -1.2586
+        },
+        {
+          "symbol": "ETH-EUR",
+          "bid": 1374.57,
+          "ask": 1375.36,
+          "spread_bps": 5.75,
+          "quote_volume_24h": 3869899.6,
+          "ret_1m_pct": -0.21626,
+          "ret_5m_pct": -0.62158,
+          "ret_15m_pct": -1.17657
+        },
+        {
+          "symbol": "SOL-EUR",
+          "bid": 53.743,
+          "ask": 53.778,
+          "spread_bps": 6.51,
+          "quote_volume_24h": 1985180.5,
+          "ret_1m_pct": -0.1189,
+          "ret_5m_pct": -0.23845,
+          "ret_15m_pct": -0.64407
+        },
+        {
+          "symbol": "PEPE-EUR",
+          "bid": 0.0000036026,
+          "ask": 0.0000036099,
+          "spread_bps": 20.24,
+          "quote_volume_24h": 486966.32,
+          "ret_1m_pct": -0.24757,
+          "ret_5m_pct": -0.15643,
+          "ret_15m_pct": -0.53508
+        },
+        {
+          "symbol": "DOGE-EUR",
+          "bid": 0.04375,
+          "ask": 0.0438,
+          "spread_bps": 11.42,
+          "quote_volume_24h": 220291.21,
+          "ret_1m_pct": -0.14827,
+          "ret_5m_pct": -0.07989,
+          "ret_15m_pct": -0.56786
+        },
+        {
+          "symbol": "ADA-EUR",
+          "bid": 0.12105,
+          "ask": 0.12118,
+          "spread_bps": 10.73,
+          "quote_volume_24h": 159907.72,
+          "ret_1m_pct": -0.0825,
+          "ret_5m_pct": 0.0537,
+          "ret_15m_pct": -0.34148
+        }
+      ],
+      "id": "gpt-20261217T152148Z-mean_reversion",
+      "family": "mean_reversion",
+      "rationale": "Broad short-term decline after reversal; no calibrated forward net edge, observed returns not forecasts; November BLS release values unverified."
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-17T15:21:48.755Z",
+      "snapshot_at": "2026-12-17T15:17:44.937Z",
+      "snapshot_log_at": "2026-12-17T15:17:48.933839919Z",
+      "snapshot_log_id": "e5c22a59-b783-4d8a-936e-d28b98cb733d",
+      "eligible_count": 6,
+      "examined_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "PEPE-EUR",
+        "DOGE-EUR",
+        "ADA-EUR"
+      ],
+      "examined_window_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "PEPE-EUR",
+        "HYPE-EUR",
+        "DOGE-EUR",
+        "ADA-EUR",
+        "STRK-EUR",
+        "NEAR-EUR"
+      ],
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 42617.44,
+        "ask": 42648.52,
+        "spread_bps": 7.29,
+        "quote_volume_24h": 10097502.43,
+        "ret_1m_pct": -0.24453,
+        "ret_5m_pct": -0.33925,
+        "ret_15m_pct": -1.2586
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "DOWN",
+      "references": [
+        {
+          "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm",
+          "scheduled_release_at": "2026-12-17T13:30:00Z",
+          "observed_at": "2026-12-17T15:21:48.755Z"
+        },
+        {
+          "url": "https://www.bls.gov/mxp/",
+          "observed_at": "2026-12-17T15:21:48.755Z",
+          "note": "November result not verified; page still October"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-17T15:17:48.933839919Z"
+        }
+      ],
+      "invalidation": "Missing verified commit time, freshness, matching quotes or continuity; no retroactive changes.",
+      "status": "PENDING",
+      "horizon_minutes": 60,
+      "observed_quotes": [
+        {
+          "symbol": "BTC-EUR",
+          "bid": 42617.44,
+          "ask": 42648.52,
+          "spread_bps": 7.29,
+          "quote_volume_24h": 10097502.43,
+          "ret_1m_pct": -0.24453,
+          "ret_5m_pct": -0.33925,
+          "ret_15m_pct": -1.2586
+        },
+        {
+          "symbol": "ETH-EUR",
+          "bid": 1374.57,
+          "ask": 1375.36,
+          "spread_bps": 5.75,
+          "quote_volume_24h": 3869899.6,
+          "ret_1m_pct": -0.21626,
+          "ret_5m_pct": -0.62158,
+          "ret_15m_pct": -1.17657
+        },
+        {
+          "symbol": "SOL-EUR",
+          "bid": 53.743,
+          "ask": 53.778,
+          "spread_bps": 6.51,
+          "quote_volume_24h": 1985180.5,
+          "ret_1m_pct": -0.1189,
+          "ret_5m_pct": -0.23845,
+          "ret_15m_pct": -0.64407
+        },
+        {
+          "symbol": "PEPE-EUR",
+          "bid": 0.0000036026,
+          "ask": 0.0000036099,
+          "spread_bps": 20.24,
+          "quote_volume_24h": 486966.32,
+          "ret_1m_pct": -0.24757,
+          "ret_5m_pct": -0.15643,
+          "ret_15m_pct": -0.53508
+        },
+        {
+          "symbol": "DOGE-EUR",
+          "bid": 0.04375,
+          "ask": 0.0438,
+          "spread_bps": 11.42,
+          "quote_volume_24h": 220291.21,
+          "ret_1m_pct": -0.14827,
+          "ret_5m_pct": -0.07989,
+          "ret_15m_pct": -0.56786
+        },
+        {
+          "symbol": "ADA-EUR",
+          "bid": 0.12105,
+          "ask": 0.12118,
+          "spread_bps": 10.73,
+          "quote_volume_24h": 159907.72,
+          "ret_1m_pct": -0.0825,
+          "ret_5m_pct": 0.0537,
+          "ret_15m_pct": -0.34148
+        }
+      ],
+      "id": "gpt-20261217T152148Z-breakout",
+      "family": "breakout",
+      "rationale": "Broad short-term decline after reversal; no calibrated forward net edge, observed returns not forecasts; November BLS release values unverified."
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-17T15:21:48.755Z",
+      "snapshot_at": "2026-12-17T15:17:44.937Z",
+      "snapshot_log_at": "2026-12-17T15:17:48.933839919Z",
+      "snapshot_log_id": "e5c22a59-b783-4d8a-936e-d28b98cb733d",
+      "eligible_count": 6,
+      "examined_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "PEPE-EUR",
+        "DOGE-EUR",
+        "ADA-EUR"
+      ],
+      "examined_window_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "PEPE-EUR",
+        "HYPE-EUR",
+        "DOGE-EUR",
+        "ADA-EUR",
+        "STRK-EUR",
+        "NEAR-EUR"
+      ],
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 42617.44,
+        "ask": 42648.52,
+        "spread_bps": 7.29,
+        "quote_volume_24h": 10097502.43,
+        "ret_1m_pct": -0.24453,
+        "ret_5m_pct": -0.33925,
+        "ret_15m_pct": -1.2586
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "DOWN",
+      "references": [
+        {
+          "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm",
+          "scheduled_release_at": "2026-12-17T13:30:00Z",
+          "observed_at": "2026-12-17T15:21:48.755Z"
+        },
+        {
+          "url": "https://www.bls.gov/mxp/",
+          "observed_at": "2026-12-17T15:21:48.755Z",
+          "note": "November result not verified; page still October"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-17T15:17:48.933839919Z"
+        }
+      ],
+      "invalidation": "Missing verified commit time, freshness, matching quotes or continuity; no retroactive changes.",
+      "status": "PENDING",
+      "horizon_minutes": 60,
+      "observed_quotes": [
+        {
+          "symbol": "BTC-EUR",
+          "bid": 42617.44,
+          "ask": 42648.52,
+          "spread_bps": 7.29,
+          "quote_volume_24h": 10097502.43,
+          "ret_1m_pct": -0.24453,
+          "ret_5m_pct": -0.33925,
+          "ret_15m_pct": -1.2586
+        },
+        {
+          "symbol": "ETH-EUR",
+          "bid": 1374.57,
+          "ask": 1375.36,
+          "spread_bps": 5.75,
+          "quote_volume_24h": 3869899.6,
+          "ret_1m_pct": -0.21626,
+          "ret_5m_pct": -0.62158,
+          "ret_15m_pct": -1.17657
+        },
+        {
+          "symbol": "SOL-EUR",
+          "bid": 53.743,
+          "ask": 53.778,
+          "spread_bps": 6.51,
+          "quote_volume_24h": 1985180.5,
+          "ret_1m_pct": -0.1189,
+          "ret_5m_pct": -0.23845,
+          "ret_15m_pct": -0.64407
+        },
+        {
+          "symbol": "PEPE-EUR",
+          "bid": 0.0000036026,
+          "ask": 0.0000036099,
+          "spread_bps": 20.24,
+          "quote_volume_24h": 486966.32,
+          "ret_1m_pct": -0.24757,
+          "ret_5m_pct": -0.15643,
+          "ret_15m_pct": -0.53508
+        },
+        {
+          "symbol": "DOGE-EUR",
+          "bid": 0.04375,
+          "ask": 0.0438,
+          "spread_bps": 11.42,
+          "quote_volume_24h": 220291.21,
+          "ret_1m_pct": -0.14827,
+          "ret_5m_pct": -0.07989,
+          "ret_15m_pct": -0.56786
+        },
+        {
+          "symbol": "ADA-EUR",
+          "bid": 0.12105,
+          "ask": 0.12118,
+          "spread_bps": 10.73,
+          "quote_volume_24h": 159907.72,
+          "ret_1m_pct": -0.0825,
+          "ret_5m_pct": 0.0537,
+          "ret_15m_pct": -0.34148
+        }
+      ],
+      "id": "gpt-20261217T152148Z-micro_scalp",
+      "family": "micro_scalp",
+      "rationale": "Five-minute sampling insufficient; 60-minute abstention only."
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-17T15:21:48.755Z",
+      "snapshot_at": "2026-12-17T15:17:44.937Z",
+      "snapshot_log_at": "2026-12-17T15:17:48.933839919Z",
+      "snapshot_log_id": "e5c22a59-b783-4d8a-936e-d28b98cb733d",
+      "eligible_count": 6,
+      "examined_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "PEPE-EUR",
+        "DOGE-EUR",
+        "ADA-EUR"
+      ],
+      "examined_window_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "PEPE-EUR",
+        "HYPE-EUR",
+        "DOGE-EUR",
+        "ADA-EUR",
+        "STRK-EUR",
+        "NEAR-EUR"
+      ],
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 42617.44,
+        "ask": 42648.52,
+        "spread_bps": 7.29,
+        "quote_volume_24h": 10097502.43,
+        "ret_1m_pct": -0.24453,
+        "ret_5m_pct": -0.33925,
+        "ret_15m_pct": -1.2586
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "DOWN",
+      "references": [
+        {
+          "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm",
+          "scheduled_release_at": "2026-12-17T13:30:00Z",
+          "observed_at": "2026-12-17T15:21:48.755Z"
+        },
+        {
+          "url": "https://www.bls.gov/mxp/",
+          "observed_at": "2026-12-17T15:21:48.755Z",
+          "note": "November result not verified; page still October"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-17T15:17:48.933839919Z"
+        }
+      ],
+      "invalidation": "Missing verified commit time, freshness, matching quotes or continuity; no retroactive changes.",
+      "status": "PENDING",
+      "horizon_minutes": 60,
+      "observed_quotes": [
+        {
+          "symbol": "BTC-EUR",
+          "bid": 42617.44,
+          "ask": 42648.52,
+          "spread_bps": 7.29,
+          "quote_volume_24h": 10097502.43,
+          "ret_1m_pct": -0.24453,
+          "ret_5m_pct": -0.33925,
+          "ret_15m_pct": -1.2586
+        },
+        {
+          "symbol": "ETH-EUR",
+          "bid": 1374.57,
+          "ask": 1375.36,
+          "spread_bps": 5.75,
+          "quote_volume_24h": 3869899.6,
+          "ret_1m_pct": -0.21626,
+          "ret_5m_pct": -0.62158,
+          "ret_15m_pct": -1.17657
+        },
+        {
+          "symbol": "SOL-EUR",
+          "bid": 53.743,
+          "ask": 53.778,
+          "spread_bps": 6.51,
+          "quote_volume_24h": 1985180.5,
+          "ret_1m_pct": -0.1189,
+          "ret_5m_pct": -0.23845,
+          "ret_15m_pct": -0.64407
+        },
+        {
+          "symbol": "PEPE-EUR",
+          "bid": 0.0000036026,
+          "ask": 0.0000036099,
+          "spread_bps": 20.24,
+          "quote_volume_24h": 486966.32,
+          "ret_1m_pct": -0.24757,
+          "ret_5m_pct": -0.15643,
+          "ret_15m_pct": -0.53508
+        },
+        {
+          "symbol": "DOGE-EUR",
+          "bid": 0.04375,
+          "ask": 0.0438,
+          "spread_bps": 11.42,
+          "quote_volume_24h": 220291.21,
+          "ret_1m_pct": -0.14827,
+          "ret_5m_pct": -0.07989,
+          "ret_15m_pct": -0.56786
+        },
+        {
+          "symbol": "ADA-EUR",
+          "bid": 0.12105,
+          "ask": 0.12118,
+          "spread_bps": 10.73,
+          "quote_volume_24h": 159907.72,
+          "ret_1m_pct": -0.0825,
+          "ret_5m_pct": 0.0537,
+          "ret_15m_pct": -0.34148
+        }
+      ],
+      "id": "gpt-20261217T152148Z-relative_strength",
+      "family": "relative_strength",
+      "rationale": "Broad short-term decline after reversal; no calibrated forward net edge, observed returns not forecasts; November BLS release values unverified."
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-17T15:21:48.755Z",
+      "snapshot_at": "2026-12-17T15:17:44.937Z",
+      "snapshot_log_at": "2026-12-17T15:17:48.933839919Z",
+      "snapshot_log_id": "e5c22a59-b783-4d8a-936e-d28b98cb733d",
+      "eligible_count": 6,
+      "examined_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "PEPE-EUR",
+        "DOGE-EUR",
+        "ADA-EUR"
+      ],
+      "examined_window_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "PEPE-EUR",
+        "HYPE-EUR",
+        "DOGE-EUR",
+        "ADA-EUR",
+        "STRK-EUR",
+        "NEAR-EUR"
+      ],
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 42617.44,
+        "ask": 42648.52,
+        "spread_bps": 7.29,
+        "quote_volume_24h": 10097502.43,
+        "ret_1m_pct": -0.24453,
+        "ret_5m_pct": -0.33925,
+        "ret_15m_pct": -1.2586
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "DOWN",
+      "references": [
+        {
+          "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm",
+          "scheduled_release_at": "2026-12-17T13:30:00Z",
+          "observed_at": "2026-12-17T15:21:48.755Z"
+        },
+        {
+          "url": "https://www.bls.gov/mxp/",
+          "observed_at": "2026-12-17T15:21:48.755Z",
+          "note": "November result not verified; page still October"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-17T15:17:48.933839919Z"
+        }
+      ],
+      "invalidation": "Missing verified commit time, freshness, matching quotes or continuity; no retroactive changes.",
+      "status": "PENDING",
+      "horizon_minutes": 60,
+      "observed_quotes": [
+        {
+          "symbol": "BTC-EUR",
+          "bid": 42617.44,
+          "ask": 42648.52,
+          "spread_bps": 7.29,
+          "quote_volume_24h": 10097502.43,
+          "ret_1m_pct": -0.24453,
+          "ret_5m_pct": -0.33925,
+          "ret_15m_pct": -1.2586
+        },
+        {
+          "symbol": "ETH-EUR",
+          "bid": 1374.57,
+          "ask": 1375.36,
+          "spread_bps": 5.75,
+          "quote_volume_24h": 3869899.6,
+          "ret_1m_pct": -0.21626,
+          "ret_5m_pct": -0.62158,
+          "ret_15m_pct": -1.17657
+        },
+        {
+          "symbol": "SOL-EUR",
+          "bid": 53.743,
+          "ask": 53.778,
+          "spread_bps": 6.51,
+          "quote_volume_24h": 1985180.5,
+          "ret_1m_pct": -0.1189,
+          "ret_5m_pct": -0.23845,
+          "ret_15m_pct": -0.64407
+        },
+        {
+          "symbol": "PEPE-EUR",
+          "bid": 0.0000036026,
+          "ask": 0.0000036099,
+          "spread_bps": 20.24,
+          "quote_volume_24h": 486966.32,
+          "ret_1m_pct": -0.24757,
+          "ret_5m_pct": -0.15643,
+          "ret_15m_pct": -0.53508
+        },
+        {
+          "symbol": "DOGE-EUR",
+          "bid": 0.04375,
+          "ask": 0.0438,
+          "spread_bps": 11.42,
+          "quote_volume_24h": 220291.21,
+          "ret_1m_pct": -0.14827,
+          "ret_5m_pct": -0.07989,
+          "ret_15m_pct": -0.56786
+        },
+        {
+          "symbol": "ADA-EUR",
+          "bid": 0.12105,
+          "ask": 0.12118,
+          "spread_bps": 10.73,
+          "quote_volume_24h": 159907.72,
+          "ret_1m_pct": -0.0825,
+          "ret_5m_pct": 0.0537,
+          "ret_15m_pct": -0.34148
+        }
+      ],
+      "id": "gpt-20261217T152148Z-synthetic_short",
+      "family": "synthetic_short",
+      "rationale": "Broad short-term decline after reversal; no calibrated forward net edge, observed returns not forecasts; November BLS release values unverified."
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-17T15:21:48.755Z",
+      "snapshot_at": "2026-12-17T15:17:44.937Z",
+      "snapshot_log_at": "2026-12-17T15:17:48.933839919Z",
+      "snapshot_log_id": "e5c22a59-b783-4d8a-936e-d28b98cb733d",
+      "eligible_count": 6,
+      "examined_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "PEPE-EUR",
+        "DOGE-EUR",
+        "ADA-EUR"
+      ],
+      "examined_window_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "PEPE-EUR",
+        "HYPE-EUR",
+        "DOGE-EUR",
+        "ADA-EUR",
+        "STRK-EUR",
+        "NEAR-EUR"
+      ],
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 42617.44,
+        "ask": 42648.52,
+        "spread_bps": 7.29,
+        "quote_volume_24h": 10097502.43,
+        "ret_1m_pct": -0.24453,
+        "ret_5m_pct": -0.33925,
+        "ret_15m_pct": -1.2586
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "DOWN",
+      "references": [
+        {
+          "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm",
+          "scheduled_release_at": "2026-12-17T13:30:00Z",
+          "observed_at": "2026-12-17T15:21:48.755Z"
+        },
+        {
+          "url": "https://www.bls.gov/mxp/",
+          "observed_at": "2026-12-17T15:21:48.755Z",
+          "note": "November result not verified; page still October"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-17T15:17:48.933839919Z"
+        }
+      ],
+      "invalidation": "Missing verified commit time, freshness, matching quotes or continuity; no retroactive changes.",
+      "status": "PENDING",
+      "horizon_minutes": 60,
+      "observed_quotes": [
+        {
+          "symbol": "BTC-EUR",
+          "bid": 42617.44,
+          "ask": 42648.52,
+          "spread_bps": 7.29,
+          "quote_volume_24h": 10097502.43,
+          "ret_1m_pct": -0.24453,
+          "ret_5m_pct": -0.33925,
+          "ret_15m_pct": -1.2586
+        },
+        {
+          "symbol": "ETH-EUR",
+          "bid": 1374.57,
+          "ask": 1375.36,
+          "spread_bps": 5.75,
+          "quote_volume_24h": 3869899.6,
+          "ret_1m_pct": -0.21626,
+          "ret_5m_pct": -0.62158,
+          "ret_15m_pct": -1.17657
+        },
+        {
+          "symbol": "SOL-EUR",
+          "bid": 53.743,
+          "ask": 53.778,
+          "spread_bps": 6.51,
+          "quote_volume_24h": 1985180.5,
+          "ret_1m_pct": -0.1189,
+          "ret_5m_pct": -0.23845,
+          "ret_15m_pct": -0.64407
+        },
+        {
+          "symbol": "PEPE-EUR",
+          "bid": 0.0000036026,
+          "ask": 0.0000036099,
+          "spread_bps": 20.24,
+          "quote_volume_24h": 486966.32,
+          "ret_1m_pct": -0.24757,
+          "ret_5m_pct": -0.15643,
+          "ret_15m_pct": -0.53508
+        },
+        {
+          "symbol": "DOGE-EUR",
+          "bid": 0.04375,
+          "ask": 0.0438,
+          "spread_bps": 11.42,
+          "quote_volume_24h": 220291.21,
+          "ret_1m_pct": -0.14827,
+          "ret_5m_pct": -0.07989,
+          "ret_15m_pct": -0.56786
+        },
+        {
+          "symbol": "ADA-EUR",
+          "bid": 0.12105,
+          "ask": 0.12118,
+          "spread_bps": 10.73,
+          "quote_volume_24h": 159907.72,
+          "ret_1m_pct": -0.0825,
+          "ret_5m_pct": 0.0537,
+          "ret_15m_pct": -0.34148
+        }
+      ],
+      "id": "gpt-20261217T152148Z-arbitrage_observation",
+      "family": "arbitrage_observation",
+      "rationale": "No synchronized independent venue quotes or complete costs."
     }
   ]
 }
