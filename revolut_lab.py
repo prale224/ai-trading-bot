@@ -420,6 +420,64 @@ def momentum_self_test():
         restored.observe(market(i,103 if i==15 else 100))
     assert len(restored.events)==1 and restored.status=="OBSERVING"
 
+class TrialLearner:
+    """Prequential bucket means. Only completed, independent-base PAPER observations."""
+    def __init__(self, data):
+        self.state=data.setdefault("learner_v1",dict(active={},bins={},scores={},gaps=0,duplicates=0))
+        if not self.state.get("initialized"):
+            self.update(data["recent"])
+            self.state["initialized"]=True
+
+    def update(self, events):
+        st=self.state
+        for e in events:
+            symbol=e["symbol"]
+            base=symbol.split("-")[0]
+            key=[symbol,e["entry_ms"]]
+            active=st["active"]
+            if e["reason"]=="OPEN":
+                if base in active:
+                    st["duplicates"]+=1
+                    continue
+                rise=e["rise_pct"]
+                group="early" if rise<1 else "medium" if rise<2 else "fast"
+                n,total=st["bins"].get(group,[0,0.])
+                # Freeze prediction before the outcome, shrink small samples toward zero.
+                prediction=total/(n+10)
+                arms=["baseline",group]
+                if n>=20:
+                    arms.append("eligible")
+                    if prediction>0:
+                        arms.append("adaptive")
+                if e.get("spread_bps",999)<=30:
+                    arms.append("tight")
+                active[base]=dict(key=key,group=group,arms=arms,estimate=prediction)
+                continue
+            if active.get(base,{}).get("key")!=key:
+                continue
+            saved=active.pop(base)
+            if e["reason"]=="GAP" or e.get("net_pct") is None:
+                st["gaps"]+=1
+                continue
+            ret=e["net_pct"]
+            bucket=st["bins"].setdefault(saved["group"],[0,0.])
+            bucket[0]+=1
+            bucket[1]+=ret
+            for arm in saved["arms"]:
+                score=st["scores"].setdefault(arm,[0,0,0.])
+                score[0]+=1
+                score[1]+=int(ret>0)
+                score[2]+=ret
+
+    def report(self):
+        st=self.state
+        return dict(mode="PAPER_ONLY",execution_allowed=False,duplicates=st["duplicates"],
+                    gaps=st["gaps"],active=len(st["active"]),
+                    scores={k:dict(n=n,wins=w,mean_pct=round(s/n,5))
+                            for k,(n,w,s) in st["scores"].items()},
+                    estimates={k:round(s/(n+10),5) for k,(n,s) in st["bins"].items()})
+
+
 class BreakoutTrials:
     """Independent forward observations only. No account, orders or capital."""
     def __init__(self, path="/var/data/yarvis_breakouts_v1.json"):
@@ -433,6 +491,7 @@ class BreakoutTrials:
         if os.path.isfile(path):
             with open(path) as f:
                 self.data=json.load(f)
+        self.learner=TrialLearner(self.data)
 
     def save(self):
         import json
@@ -493,7 +552,7 @@ class BreakoutTrials:
             if prior and 0<stamp-prior[0]<=15000 and prior[1]<=b<=prior[1]*1.03:
                 d["open"][s]=dict(ask=a,entry=stamp,seen=stamp)
                 events.append(dict(symbol=s,reason="OPEN",entry_ms=stamp,ask=a,
-                                   signal_ms=prior[0],rise_pct=prior[2]))
+                                   signal_ms=prior[0],rise_pct=prior[2],spread_bps=round(10000*(a/b-1),3)))
                 continue
             for window,minimum in ((20000,.6),(60000,1.)):
                 reference=next((v for t,v in reversed(h) if window<=stamp-t<=window+8000),None)
@@ -506,6 +565,7 @@ class BreakoutTrials:
         self.last=stamp
         if events:
             self.dirty=True
+            self.learner.update(events)
             d["recent"]=(d["recent"]+events)[-500:]
         if self.dirty or d["open"]:
             self.save()
@@ -926,6 +986,7 @@ def register_lab(app, require_token, get, ReadError):
                                 trials=BreakoutTrials()
                             trials.tick(quotes,stamp,now_ms)
                             trial_summary=trials.summary()
+                            trial_summary["learning"]=trials.learner.report()
                         except Exception as exc:
                             trial_summary={"mode":"PAPER_ONLY","status":"FAILED","error":type(exc).__name__}
                             print("YARVIS_BREAKOUT_ERROR: "+type(exc).__name__,flush=True)
