@@ -13,6 +13,7 @@ class Radar:
         report = reconcile(pairs, tickers, now_ms)
         report['radar'] = {}
         if report.get('error'):
+            report['radar_coverage'] = 0.0
             for s in report.get('inventory', []):
                 report['radar'][s] = dict(reason='INVALID_SNAPSHOT', alarms=[], changes_pct={},
                     relative_volume=None, relative_volume_reason='NO_VALID_SNAPSHOT',
@@ -22,6 +23,8 @@ class Radar:
         ts = tickers['metadata']['timestamp']
         if ts <= self.last_ts:
             report['radar_error'] = 'NON_MONOTONIC_SNAPSHOT'
+            # Transport coverage is not usable radar coverage on a replay.
+            report['radar_coverage'] = 0.0
             for s in report['inventory']:
                 report['radar'][s] = dict(reason='NON_MONOTONIC_SNAPSHOT', alarms=[], changes_pct={},
                     relative_volume=None, relative_volume_reason='NO_VALID_SNAPSHOT',
@@ -29,6 +32,7 @@ class Radar:
                     protected=bool(set(s.split('-')) & {'XRP','XPR'}))
             return report
         self.last_ts = ts
+        report['radar_coverage'] = report['analytical_coverage']
         rows = {symbol(r['symbol']): r for r in tickers['data'] if r['region'] == 'EEA'}
         inventory = set(report['inventory'])
         for s in list(self.history):
@@ -118,6 +122,8 @@ class Tests(unittest.TestCase):
         replay = scan(900000,106,94)
         self.assertEqual(replay['radar_error'],'NON_MONOTONIC_SNAPSHOT')
         self.assertEqual(len(replay['radar']),502)
+        self.assertEqual(replay['radar_coverage'], 0)
+        self.assertEqual(r['radar_coverage'], 3/502)
         self.assertTrue(all(v['reason'] == 'NON_MONOTONIC_SNAPSHOT' and not v['alarms'] for v in replay['radar'].values()))
         self.assertTrue(replay['radar']['XRP-USD']['protected'])
         self.assertFalse(replay['execution_allowed'])
@@ -143,6 +149,7 @@ class Tests(unittest.TestCase):
         pairs['XPR/USDC'] = dict(base='XPR', quote='USDC', status='active')
         report = radar.scan(pairs, {}, 100)
         self.assertEqual(len(report['radar']), 601)
+        self.assertEqual(report['radar_coverage'], 0)
         self.assertTrue(report['radar']['XPR-USDC']['protected'])
         self.assertTrue(all(r['reason'] == 'INVALID_SNAPSHOT' and not r['alarms']
                             for r in report['radar'].values()))
