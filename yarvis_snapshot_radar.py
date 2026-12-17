@@ -12,6 +12,7 @@ class Radar:
     def scan(self, pairs, tickers, now_ms):
         report = reconcile(pairs, tickers, now_ms)
         report['radar'] = {}
+        report['window_coverage'] = {1: 0.0, 5: 0.0, 15: 0.0}
         if report.get('error'):
             report['radar_coverage'] = 0.0
             for s in report.get('inventory', []):
@@ -93,6 +94,12 @@ class Radar:
                         if abs(change)+1e-9 >= threshold:
                             result['alarms'].append((minutes, threshold, 'UP' if change > 0 else 'DOWN'))
             h.append((ts,mid))
+        # A fresh quote alone does not establish a usable return window.
+        report['window_coverage'] = {
+            minutes: sum(row['changes_pct'].get(minutes) is not None
+                         for row in report['radar'].values()) / len(inventory)
+            for minutes in (1, 5, 15)
+        }
         return report
 
 class Tests(unittest.TestCase):
@@ -124,6 +131,8 @@ class Tests(unittest.TestCase):
         self.assertEqual(len(replay['radar']),502)
         self.assertEqual(replay['radar_coverage'], 0)
         self.assertEqual(r['radar_coverage'], 3/502)
+        self.assertEqual(r['window_coverage'], {1: 3/502, 5: 3/502, 15: 3/502})
+        self.assertEqual(replay['window_coverage'], {1: 0, 5: 0, 15: 0})
         self.assertTrue(all(v['reason'] == 'NON_MONOTONIC_SNAPSHOT' and not v['alarms'] for v in replay['radar'].values()))
         self.assertTrue(replay['radar']['XRP-USD']['protected'])
         self.assertFalse(replay['execution_allowed'])
@@ -136,11 +145,13 @@ class Tests(unittest.TestCase):
             row = dict(symbol='A/EUR', region='EEA', bid=price, ask=price,
                        last_price=price, quote_volume_24h=100)
             return radar.scan(pairs, dict(metadata=dict(timestamp=t), data=[row]), t)
-        scan(0, 100)
+        first = scan(0, 100)
+        self.assertEqual(first['window_coverage'], {1: 0, 5: 0, 15: 0})
         self.assertIn('error', radar.scan(pairs, {}, 30000))
         self.assertEqual(list(radar.history['A-EUR']), [(0, 100)])
         result = scan(60000, 104)
         self.assertIn((1, 3, 'UP'), result['radar']['A-EUR']['alarms'])
+        self.assertEqual(result['window_coverage'], {1: 1, 5: 0, 15: 0})
         self.assertFalse(result['execution_allowed'])
 
     def test_invalid_snapshot_reports_entire_inventory(self):
