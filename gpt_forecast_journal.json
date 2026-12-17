@@ -2058,6 +2058,16 @@
       ],
       "invalidation": "Missing verified commit time, freshness, matching quotes or continuity.",
       "rationale": "RANGE; PEPE leads 15m but continuation after costs not calibrated; no clear forward net edge."
+    },
+    {
+      "type": "forecast_commit",
+      "forecast_id": "gpt-20261217T192559985Z",
+      "mode": "RESEARCH_ONLY",
+      "forecast_commit_sha": "c6891a1982d5961b9fd94bef0d5f9f25db4a4685",
+      "forecast_commit_timestamp": "2026-12-17T19:26:01Z",
+      "snapshot_age_seconds_at_commit": 230.894,
+      "verified_at": "2026-12-17T19:26:09.537Z",
+      "timestamp_source": "fetch_commit"
     }
   ]
 }
