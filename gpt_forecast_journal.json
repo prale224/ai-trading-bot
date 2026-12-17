@@ -1353,6 +1353,74 @@
       "timestamp_source": "fetch_commit",
       "snapshot_age_at_commit_seconds": 240.216,
       "commit_url": "https://github.com/prale224/ai-trading-bot/commit/7863892430e395f90cfdd48a1ec97fd4d6dc89bc"
+    },
+    {
+      "type": "result",
+      "forecast_id": "gpt-20261217-002334Z",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "horizon_minutes": 60,
+      "status": "VALID",
+      "reason": null,
+      "forecast_commit_sha": "6f02411bb2cf3105c8bc2cf472177f54230f05a6",
+      "forecast_commit_timestamp": "2026-12-17T00:24:07Z",
+      "baseline_symbol": "BTC-EUR",
+      "cash_baseline_pct": 0,
+      "net_theoretical_return_pct": 0,
+      "baseline_status": "VALID",
+      "baseline_net_return_pct": 0.7691784816869163,
+      "entry": {
+        "snapshot_at": "2026-12-17T00:28:21.729Z",
+        "log_id": "dafc964d-9673-49be-bc98-459d8d5fd0e8",
+        "bid": 41353.27,
+        "ask": 41379.53
+      },
+      "exit": {
+        "snapshot_at": "2026-12-17T01:28:21.757Z",
+        "log_id": "5d076771-bc10-4110-9247-6282594ea5a7",
+        "bid": 41814.73,
+        "ask": 41837.13
+      },
+      "continuity": {
+        "snapshots": 13,
+        "max_gap_seconds": 300.043,
+        "pagination_complete": true
+      },
+      "evaluated_at": "2026-12-17T04:22:53Z"
+    },
+    {
+      "type": "result",
+      "forecast_id": "gpt-20261217-012638Z",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "horizon_minutes": 60,
+      "status": "VALID",
+      "reason": null,
+      "forecast_commit_sha": "7863892430e395f90cfdd48a1ec97fd4d6dc89bc",
+      "forecast_commit_timestamp": "2026-12-17T01:27:22Z",
+      "baseline_symbol": "BTC-EUR",
+      "cash_baseline_pct": 0,
+      "net_theoretical_return_pct": 0,
+      "baseline_status": "VALID",
+      "baseline_net_return_pct": -0.049239595051686624,
+      "entry": {
+        "snapshot_at": "2026-12-17T01:28:21.757Z",
+        "log_id": "5d076771-bc10-4110-9247-6282594ea5a7",
+        "bid": 41814.73,
+        "ask": 41837.13
+      },
+      "exit": {
+        "snapshot_at": "2026-12-17T02:28:21.766Z",
+        "log_id": "2cae8b69-f96d-4e3f-a395-7cabbace75f9",
+        "bid": 41933.78,
+        "ask": 41970.38
+      },
+      "continuity": {
+        "snapshots": 13,
+        "max_gap_seconds": 300.024,
+        "pagination_complete": true
+      },
+      "evaluated_at": "2026-12-17T04:22:53Z"
     }
   ]
 }
