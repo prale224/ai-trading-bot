@@ -135,6 +135,8 @@ class Radar:
                           depth=None, protected=bool(set(s.split('-')) & {'XRP','XPR'}))
             report['radar'][s] = result
             if reason != 'SNAPSHOT_PRESENT':
+                self.history.pop(s, None)
+                volumes.pop(s, None)
                 result['relative_volume_reason'] = 'NO_VALID_SNAPSHOT'
                 result['depth_reason'] = 'NO_VALID_SNAPSHOT'
                 continue
@@ -142,6 +144,8 @@ class Radar:
             row = rows[s]
             bid, ask = float(row['bid']), float(row['ask'])
             mid = bid + (ask-bid)/2
+            # Compare prices only across uninterrupted usable observations.
+            # Missing quotes invalidate the baseline rather than hiding a feed gap.
             result['spread_bps'] = ((ask-bid)/ask)/((1+bid/ask)/2)*10000
             result['baseline_reasons'] = {}
             result['quote_volume_24h'] = float(row['quote_volume_24h'])
@@ -207,6 +211,19 @@ class Tests(unittest.TestCase):
         self.assertEqual(len(report['radar']), 600)
         self.assertEqual(report['radar']['A599-EUR']['reason'], 'MISSING_TICKER')
         self.assertFalse(report['execution_allowed'])
+
+    def test_missing_quote_breaks_baseline(self):
+        radar = Radar()
+        pairs = {'A/EUR': dict(base='A', quote='EUR', status='active')}
+        row = dict(symbol='A/EUR', region='EEA', bid=100, ask=100,
+                   last_price=100, quote_volume_24h=100)
+        radar.scan(pairs, dict(metadata=dict(timestamp=0), data=[row]), 0)
+        radar.scan(pairs, dict(metadata=dict(timestamp=30000), data=[]), 30000)
+        row.update(bid=106, ask=106, last_price=106)
+        result = radar.scan(pairs, dict(metadata=dict(timestamp=60000), data=[row]), 60000)
+        self.assertEqual(result['radar']['A-EUR']['alarms'], [])
+        self.assertIsNone(result['radar']['A-EUR']['turnover_ratio'])
+        self.assertFalse(result['execution_allowed'])
 
     def test_empty_inventory(self):
         report = Radar().scan({}, dict(metadata=dict(timestamp=100), data=[]), 100)
