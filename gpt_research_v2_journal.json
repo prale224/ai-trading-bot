@@ -9312,6 +9312,69 @@
       "id": "gpt-20261217-102205Z-arbitrage_observation",
       "rationale": "No synchronized independent venue quotes or complete costs.",
       "family": "arbitrage_observation"
+    },
+    {
+      "type": "forecast_commit",
+      "forecast_id": "gpt-20261217-102205Z-momentum",
+      "mode": "RESEARCH_ONLY",
+      "forecast_commit_sha": "0b4f92947d24d3240d37bd696336a216bac29632",
+      "forecast_commit_timestamp": "2026-12-17T10:22:27Z",
+      "snapshot_age_seconds_at_commit": 18.777,
+      "verified_at": "2026-12-17T10:22:29.429Z"
+    },
+    {
+      "type": "forecast_commit",
+      "forecast_id": "gpt-20261217-102205Z-mean_reversion",
+      "mode": "RESEARCH_ONLY",
+      "forecast_commit_sha": "0b4f92947d24d3240d37bd696336a216bac29632",
+      "forecast_commit_timestamp": "2026-12-17T10:22:27Z",
+      "snapshot_age_seconds_at_commit": 18.777,
+      "verified_at": "2026-12-17T10:22:29.429Z"
+    },
+    {
+      "type": "forecast_commit",
+      "forecast_id": "gpt-20261217-102205Z-breakout",
+      "mode": "RESEARCH_ONLY",
+      "forecast_commit_sha": "0b4f92947d24d3240d37bd696336a216bac29632",
+      "forecast_commit_timestamp": "2026-12-17T10:22:27Z",
+      "snapshot_age_seconds_at_commit": 18.777,
+      "verified_at": "2026-12-17T10:22:29.429Z"
+    },
+    {
+      "type": "forecast_commit",
+      "forecast_id": "gpt-20261217-102205Z-micro_scalp",
+      "mode": "RESEARCH_ONLY",
+      "forecast_commit_sha": "0b4f92947d24d3240d37bd696336a216bac29632",
+      "forecast_commit_timestamp": "2026-12-17T10:22:27Z",
+      "snapshot_age_seconds_at_commit": 18.777,
+      "verified_at": "2026-12-17T10:22:29.429Z"
+    },
+    {
+      "type": "forecast_commit",
+      "forecast_id": "gpt-20261217-102205Z-relative_strength",
+      "mode": "RESEARCH_ONLY",
+      "forecast_commit_sha": "0b4f92947d24d3240d37bd696336a216bac29632",
+      "forecast_commit_timestamp": "2026-12-17T10:22:27Z",
+      "snapshot_age_seconds_at_commit": 18.777,
+      "verified_at": "2026-12-17T10:22:29.429Z"
+    },
+    {
+      "type": "forecast_commit",
+      "forecast_id": "gpt-20261217-102205Z-synthetic_short",
+      "mode": "RESEARCH_ONLY",
+      "forecast_commit_sha": "0b4f92947d24d3240d37bd696336a216bac29632",
+      "forecast_commit_timestamp": "2026-12-17T10:22:27Z",
+      "snapshot_age_seconds_at_commit": 18.777,
+      "verified_at": "2026-12-17T10:22:29.429Z"
+    },
+    {
+      "type": "forecast_commit",
+      "forecast_id": "gpt-20261217-102205Z-arbitrage_observation",
+      "mode": "RESEARCH_ONLY",
+      "forecast_commit_sha": "0b4f92947d24d3240d37bd696336a216bac29632",
+      "forecast_commit_timestamp": "2026-12-17T10:22:27Z",
+      "snapshot_age_seconds_at_commit": 18.777,
+      "verified_at": "2026-12-17T10:22:29.429Z"
     }
   ]
 }
