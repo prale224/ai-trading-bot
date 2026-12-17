@@ -1499,6 +1499,41 @@
       "forecast_commit_timestamp": "2026-12-17T10:22:06Z",
       "snapshot_age_seconds_at_commit": 297.761,
       "verified_at": "2026-12-17T10:22:23.127Z"
+    },
+    {
+      "type": "result",
+      "forecast_id": "gpt-20261217-102205Z",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "horizon_minutes": 60,
+      "status": "INVALID",
+      "reason": "Missing continuity or quote/freshness requirement",
+      "forecast_commit_sha": "fc2c78afa0caafdc2127df88c4ad45b5b71ce841",
+      "forecast_commit_timestamp": "2026-12-17T10:22:06Z",
+      "baseline_symbol": "BTC-EUR",
+      "cash_baseline_pct": 0,
+      "net_theoretical_return_pct": null,
+      "baseline_status": "INVALID",
+      "baseline_net_return_pct": null,
+      "entry": {
+        "snapshot_at": "2026-12-17T10:22:08.223Z",
+        "log_id": "46ba1868-3aa5-4640-ac9f-138542082139",
+        "bid": 42190.02,
+        "ask": 42212.35
+      },
+      "exit": {
+        "snapshot_at": "2026-12-17T11:22:44.739Z",
+        "log_id": "f33a12e8-a10a-4517-bbb6-70e1a3a0c9bc",
+        "bid": 42719.3,
+        "ask": 42750.32
+      },
+      "continuity": {
+        "snapshots": 13,
+        "max_gap_seconds": 336.511,
+        "pagination_complete": true,
+        "all_matching": true
+      },
+      "evaluated_at": "2026-12-17T14:22:29Z"
     }
   ]
 }
