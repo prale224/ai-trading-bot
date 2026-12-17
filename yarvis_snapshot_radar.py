@@ -32,6 +32,15 @@ class Radar:
                     depth=None, depth_reason='NO_VALID_SNAPSHOT',
                     protected=bool(set(s.split('-')) & {'XRP','XPR'}))
             return report
+        # Stale transport must not advance the replay watermark or mutate history.
+        if report['snapshot_age_ms'] > 15000:
+            report['radar_coverage'] = 0.0
+            for s in report['inventory']:
+                report['radar'][s] = dict(reason=report['analytical_reasons'][s], alarms=[], changes_pct={},
+                    relative_volume=None, relative_volume_reason='NO_VALID_SNAPSHOT',
+                    depth=None, depth_reason='NO_VALID_SNAPSHOT',
+                    protected=bool(set(s.split('-')) & {'XRP','XPR'}))
+            return report
         self.last_ts = ts
         report['radar_coverage'] = report['analytical_coverage']
         rows = {symbol(r['symbol']): r for r in tickers['data'] if r['region'] == 'EEA'}
@@ -166,6 +175,20 @@ class Tests(unittest.TestCase):
                             for r in report['radar'].values()))
         self.assertEqual(radar.last_ts, -1)
         self.assertFalse(report['execution_allowed'])
+
+    def test_stale_cycle_does_not_mutate_state(self):
+        radar = Radar()
+        pairs = {'A/EUR': dict(base='A', quote='EUR', status='active')}
+        row = dict(symbol='A/EUR', region='EEA', bid=100, ask=100,
+                   last_price=100, quote_volume_24h=100)
+        radar.scan(pairs, dict(metadata=dict(timestamp=0), data=[row]), 0)
+        stale = radar.scan(pairs, dict(metadata=dict(timestamp=60000), data=[row]), 80000)
+        self.assertEqual(stale['radar']['A-EUR']['reason'], 'STALE_SNAPSHOT')
+        self.assertEqual(stale['radar_coverage'], 0)
+        self.assertEqual(radar.last_ts, 0)
+        self.assertEqual(list(radar.history['A-EUR']), [(0, 100)])
+        self.assertEqual(radar.volume_history['A-EUR'], (0, 100))
+        self.assertFalse(stale['execution_allowed'])
 
     def test_baseline_gap_reasons(self):
         radar = Radar()
