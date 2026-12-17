@@ -8815,6 +8815,503 @@
         "pagination_complete": true
       },
       "evaluated_at": "2026-12-17T04:22:53Z"
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-17T10:22:26.693Z",
+      "snapshot_at": "2026-12-17T10:22:08.223Z",
+      "snapshot_log_at": "2026-12-17T10:22:19.755917305Z",
+      "snapshot_log_id": "46ba1868-3aa5-4640-ac9f-138542082139",
+      "eligible_count": 9,
+      "examined_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "PEPE-EUR",
+        "HYPE-EUR",
+        "DOGE-EUR",
+        "ADA-EUR",
+        "NEAR-EUR",
+        "VVV-EUR"
+      ],
+      "examined_window_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "PEPE-EUR",
+        "HYPE-EUR",
+        "ADA-EUR",
+        "DOGE-EUR",
+        "STRK-EUR",
+        "LINK-EUR",
+        "NEAR-EUR",
+        "VVV-EUR"
+      ],
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 42190.02,
+        "ask": 42212.35,
+        "spread_bps": 5.29,
+        "quote_volume_24h": 8963690.81,
+        "ret_1m_pct": -0.02492,
+        "ret_5m_pct": -0.04028,
+        "ret_15m_pct": 0.19318
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm",
+          "scheduled_release_at": "2026-12-17T13:30:00Z",
+          "observed_at": "2026-12-17T10:22:26.693Z"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-17T10:22:19.755917305Z"
+        }
+      ],
+      "invalidation": "Missing verified commit time, freshness, matching quotes or continuity; no retroactive changes.",
+      "status": "PENDING",
+      "horizon_minutes": 60,
+      "id": "gpt-20261217-102205Z-momentum",
+      "rationale": "No independently validated forward net edge; observed 15m returns are not forecasts. BLS scheduled release is context only. Coverage limited to logged quotes.",
+      "family": "momentum"
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-17T10:22:26.693Z",
+      "snapshot_at": "2026-12-17T10:22:08.223Z",
+      "snapshot_log_at": "2026-12-17T10:22:19.755917305Z",
+      "snapshot_log_id": "46ba1868-3aa5-4640-ac9f-138542082139",
+      "eligible_count": 9,
+      "examined_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "PEPE-EUR",
+        "HYPE-EUR",
+        "DOGE-EUR",
+        "ADA-EUR",
+        "NEAR-EUR",
+        "VVV-EUR"
+      ],
+      "examined_window_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "PEPE-EUR",
+        "HYPE-EUR",
+        "ADA-EUR",
+        "DOGE-EUR",
+        "STRK-EUR",
+        "LINK-EUR",
+        "NEAR-EUR",
+        "VVV-EUR"
+      ],
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 42190.02,
+        "ask": 42212.35,
+        "spread_bps": 5.29,
+        "quote_volume_24h": 8963690.81,
+        "ret_1m_pct": -0.02492,
+        "ret_5m_pct": -0.04028,
+        "ret_15m_pct": 0.19318
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm",
+          "scheduled_release_at": "2026-12-17T13:30:00Z",
+          "observed_at": "2026-12-17T10:22:26.693Z"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-17T10:22:19.755917305Z"
+        }
+      ],
+      "invalidation": "Missing verified commit time, freshness, matching quotes or continuity; no retroactive changes.",
+      "status": "PENDING",
+      "horizon_minutes": 60,
+      "id": "gpt-20261217-102205Z-mean_reversion",
+      "rationale": "No independently validated forward net edge; observed 15m returns are not forecasts. BLS scheduled release is context only. Coverage limited to logged quotes.",
+      "family": "mean_reversion"
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-17T10:22:26.693Z",
+      "snapshot_at": "2026-12-17T10:22:08.223Z",
+      "snapshot_log_at": "2026-12-17T10:22:19.755917305Z",
+      "snapshot_log_id": "46ba1868-3aa5-4640-ac9f-138542082139",
+      "eligible_count": 9,
+      "examined_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "PEPE-EUR",
+        "HYPE-EUR",
+        "DOGE-EUR",
+        "ADA-EUR",
+        "NEAR-EUR",
+        "VVV-EUR"
+      ],
+      "examined_window_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "PEPE-EUR",
+        "HYPE-EUR",
+        "ADA-EUR",
+        "DOGE-EUR",
+        "STRK-EUR",
+        "LINK-EUR",
+        "NEAR-EUR",
+        "VVV-EUR"
+      ],
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 42190.02,
+        "ask": 42212.35,
+        "spread_bps": 5.29,
+        "quote_volume_24h": 8963690.81,
+        "ret_1m_pct": -0.02492,
+        "ret_5m_pct": -0.04028,
+        "ret_15m_pct": 0.19318
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm",
+          "scheduled_release_at": "2026-12-17T13:30:00Z",
+          "observed_at": "2026-12-17T10:22:26.693Z"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-17T10:22:19.755917305Z"
+        }
+      ],
+      "invalidation": "Missing verified commit time, freshness, matching quotes or continuity; no retroactive changes.",
+      "status": "PENDING",
+      "horizon_minutes": 60,
+      "id": "gpt-20261217-102205Z-breakout",
+      "rationale": "No independently validated forward net edge; observed 15m returns are not forecasts. BLS scheduled release is context only. Coverage limited to logged quotes.",
+      "family": "breakout"
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-17T10:22:26.693Z",
+      "snapshot_at": "2026-12-17T10:22:08.223Z",
+      "snapshot_log_at": "2026-12-17T10:22:19.755917305Z",
+      "snapshot_log_id": "46ba1868-3aa5-4640-ac9f-138542082139",
+      "eligible_count": 9,
+      "examined_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "PEPE-EUR",
+        "HYPE-EUR",
+        "DOGE-EUR",
+        "ADA-EUR",
+        "NEAR-EUR",
+        "VVV-EUR"
+      ],
+      "examined_window_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "PEPE-EUR",
+        "HYPE-EUR",
+        "ADA-EUR",
+        "DOGE-EUR",
+        "STRK-EUR",
+        "LINK-EUR",
+        "NEAR-EUR",
+        "VVV-EUR"
+      ],
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 42190.02,
+        "ask": 42212.35,
+        "spread_bps": 5.29,
+        "quote_volume_24h": 8963690.81,
+        "ret_1m_pct": -0.02492,
+        "ret_5m_pct": -0.04028,
+        "ret_15m_pct": 0.19318
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm",
+          "scheduled_release_at": "2026-12-17T13:30:00Z",
+          "observed_at": "2026-12-17T10:22:26.693Z"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-17T10:22:19.755917305Z"
+        }
+      ],
+      "invalidation": "Missing verified commit time, freshness, matching quotes or continuity; no retroactive changes.",
+      "status": "PENDING",
+      "horizon_minutes": 60,
+      "id": "gpt-20261217-102205Z-micro_scalp",
+      "rationale": "Five-minute cadence cannot support reliable short horizons; 60-minute abstention only.",
+      "family": "micro_scalp"
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-17T10:22:26.693Z",
+      "snapshot_at": "2026-12-17T10:22:08.223Z",
+      "snapshot_log_at": "2026-12-17T10:22:19.755917305Z",
+      "snapshot_log_id": "46ba1868-3aa5-4640-ac9f-138542082139",
+      "eligible_count": 9,
+      "examined_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "PEPE-EUR",
+        "HYPE-EUR",
+        "DOGE-EUR",
+        "ADA-EUR",
+        "NEAR-EUR",
+        "VVV-EUR"
+      ],
+      "examined_window_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "PEPE-EUR",
+        "HYPE-EUR",
+        "ADA-EUR",
+        "DOGE-EUR",
+        "STRK-EUR",
+        "LINK-EUR",
+        "NEAR-EUR",
+        "VVV-EUR"
+      ],
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 42190.02,
+        "ask": 42212.35,
+        "spread_bps": 5.29,
+        "quote_volume_24h": 8963690.81,
+        "ret_1m_pct": -0.02492,
+        "ret_5m_pct": -0.04028,
+        "ret_15m_pct": 0.19318
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm",
+          "scheduled_release_at": "2026-12-17T13:30:00Z",
+          "observed_at": "2026-12-17T10:22:26.693Z"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-17T10:22:19.755917305Z"
+        }
+      ],
+      "invalidation": "Missing verified commit time, freshness, matching quotes or continuity; no retroactive changes.",
+      "status": "PENDING",
+      "horizon_minutes": 60,
+      "id": "gpt-20261217-102205Z-relative_strength",
+      "rationale": "No independently validated forward net edge; observed 15m returns are not forecasts. BLS scheduled release is context only. Coverage limited to logged quotes.",
+      "family": "relative_strength"
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-17T10:22:26.693Z",
+      "snapshot_at": "2026-12-17T10:22:08.223Z",
+      "snapshot_log_at": "2026-12-17T10:22:19.755917305Z",
+      "snapshot_log_id": "46ba1868-3aa5-4640-ac9f-138542082139",
+      "eligible_count": 9,
+      "examined_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "PEPE-EUR",
+        "HYPE-EUR",
+        "DOGE-EUR",
+        "ADA-EUR",
+        "NEAR-EUR",
+        "VVV-EUR"
+      ],
+      "examined_window_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "PEPE-EUR",
+        "HYPE-EUR",
+        "ADA-EUR",
+        "DOGE-EUR",
+        "STRK-EUR",
+        "LINK-EUR",
+        "NEAR-EUR",
+        "VVV-EUR"
+      ],
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 42190.02,
+        "ask": 42212.35,
+        "spread_bps": 5.29,
+        "quote_volume_24h": 8963690.81,
+        "ret_1m_pct": -0.02492,
+        "ret_5m_pct": -0.04028,
+        "ret_15m_pct": 0.19318
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm",
+          "scheduled_release_at": "2026-12-17T13:30:00Z",
+          "observed_at": "2026-12-17T10:22:26.693Z"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-17T10:22:19.755917305Z"
+        }
+      ],
+      "invalidation": "Missing verified commit time, freshness, matching quotes or continuity; no retroactive changes.",
+      "status": "PENDING",
+      "horizon_minutes": 60,
+      "id": "gpt-20261217-102205Z-synthetic_short",
+      "rationale": "No independently validated forward net edge; observed 15m returns are not forecasts. BLS scheduled release is context only. Coverage limited to logged quotes.",
+      "family": "synthetic_short"
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-17T10:22:26.693Z",
+      "snapshot_at": "2026-12-17T10:22:08.223Z",
+      "snapshot_log_at": "2026-12-17T10:22:19.755917305Z",
+      "snapshot_log_id": "46ba1868-3aa5-4640-ac9f-138542082139",
+      "eligible_count": 9,
+      "examined_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "PEPE-EUR",
+        "HYPE-EUR",
+        "DOGE-EUR",
+        "ADA-EUR",
+        "NEAR-EUR",
+        "VVV-EUR"
+      ],
+      "examined_window_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "PEPE-EUR",
+        "HYPE-EUR",
+        "ADA-EUR",
+        "DOGE-EUR",
+        "STRK-EUR",
+        "LINK-EUR",
+        "NEAR-EUR",
+        "VVV-EUR"
+      ],
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 42190.02,
+        "ask": 42212.35,
+        "spread_bps": 5.29,
+        "quote_volume_24h": 8963690.81,
+        "ret_1m_pct": -0.02492,
+        "ret_5m_pct": -0.04028,
+        "ret_15m_pct": 0.19318
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm",
+          "scheduled_release_at": "2026-12-17T13:30:00Z",
+          "observed_at": "2026-12-17T10:22:26.693Z"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-17T10:22:19.755917305Z"
+        }
+      ],
+      "invalidation": "Missing verified commit time, freshness, matching quotes or continuity; no retroactive changes.",
+      "status": "PENDING",
+      "horizon_minutes": 60,
+      "id": "gpt-20261217-102205Z-arbitrage_observation",
+      "rationale": "No synchronized independent venue quotes or complete costs.",
+      "family": "arbitrage_observation"
     }
   ]
 }
