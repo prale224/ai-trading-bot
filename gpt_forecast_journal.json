@@ -1185,6 +1185,62 @@
       "timestamp_source": "fetch_commit",
       "snapshot_age_at_commit_seconds": 158.168,
       "commit_url": "https://github.com/prale224/ai-trading-bot/commit/1782d97a966e2eebaec5b18f5006a5ac3f871dae"
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-17T00:23:34Z",
+      "snapshot_at": "2026-12-17T00:23:21.733Z",
+      "snapshot_log_at": "2026-12-17T00:23:25.571326026Z",
+      "snapshot_log_id": "e2b4ec23-e434-465a-acd0-064656c71a11",
+      "eligible_count": 8,
+      "examined_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "PEPE-EUR",
+        "HYPE-EUR",
+        "NEAR-EUR",
+        "ADA-EUR",
+        "DOGE-EUR"
+      ],
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 41111.44,
+        "ask": 41134.84,
+        "spread_bps": 5.69,
+        "quote_volume_24h": 9994819.85,
+        "ret_1m_pct": -0.04939,
+        "ret_5m_pct": 0.00303,
+        "ret_15m_pct": -0.05196
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://www.newyorkfed.org/research/calendars/i-dec26.html",
+          "observed_at": "2026-12-17T00:23:34Z",
+          "scheduled_release_at": "2026-12-17T13:30:00Z"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-17T00:23:25.571326026Z"
+        }
+      ],
+      "invalidation": "Missing verified commit time, freshness, matching quotes or continuity; no retroactive changes.",
+      "status": "PENDING",
+      "horizon_minutes": 60,
+      "id": "gpt-20261217-002334Z",
+      "rationale": "Seven of eight pairs negative 15m; only SOL positive 5m and 15m, below friction. No validated net LONG edge. US scheduled releases outside horizon."
     }
   ]
 }
