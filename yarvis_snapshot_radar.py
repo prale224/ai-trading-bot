@@ -81,6 +81,7 @@ class Radar:
     def scan(self, pairs, tickers, now_ms, candles=None, books=None):
         report = reconcile(pairs, tickers, now_ms)
         report['radar'] = {}
+        report['enrichment_coverage'] = {'relative_volume': 0.0, 'depth': 0.0}
         report['window_coverage'] = {1: 0.0, 5: 0.0, 15: 0.0}
         if report.get('error'):
             report['radar_coverage'] = 0.0
@@ -182,9 +183,28 @@ class Radar:
                          for row in report['radar'].values()) / len(inventory)
             for minutes in (1, 5, 15)
         }
+        report['enrichment_coverage'] = {
+            field: sum(row[field] is not None for row in report['radar'].values()) / len(inventory)
+            for field in ('relative_volume', 'depth')
+        }
         return report
 
 class Tests(unittest.TestCase):
+    def test_enrichment_coverage(self):
+        ts = 4200000
+        pairs = {f'A{i}/EUR': dict(base=f'A{i}', quote='EUR', status='active') for i in range(600)}
+        row = dict(symbol='A599/EUR', region='EEA', bid=100, ask=101,
+                   last_price=100, quote_volume_24h=100)
+        candles = dict(metadata=dict(region='EEA', timestamp=ts),
+                       data=[dict(start=t, volume=10) for t in range(300000, ts, 300000)])
+        radar = Radar()
+        snapshot = dict(metadata=dict(timestamp=ts), data=[row])
+        report = radar.scan(pairs, snapshot, ts, {'A599-EUR': candles})
+        self.assertEqual(report['enrichment_coverage'], {'relative_volume': 1/600, 'depth': 0})
+        self.assertEqual(radar.scan(pairs, snapshot, ts)['enrichment_coverage'],
+                         {'relative_volume': 0, 'depth': 0})
+        self.assertFalse(report['execution_allowed'])
+
     def test_enrichment_clock_is_observation_time(self):
         ts = 4200000
         pairs = {'B/GBP': dict(base='B', quote='GBP', status='active')}
