@@ -4,12 +4,46 @@ import math
 from yarvis_eea_reconcile import reconcile, symbol
 import unittest
 
+def relative_volume(payload, ts):
+    """Last closed 5m volume / mean of previous 12 contiguous closed bars."""
+    try:
+        meta = payload['metadata']
+        if meta['region'] != 'EEA':
+            return None, 'WRONG_REGION'
+        stamp = meta['timestamp']
+        if type(stamp) is not int or not 0 <= ts-stamp <= 15000:
+            return None, 'STALE_CANDLES'
+        end = ts // 300000 * 300000
+        expected = set(range(end-13*300000, end, 300000))
+        bars = {}
+        for row in payload['data']:
+            start = row['start']
+            if type(start) is not int:
+                return None, 'INVALID_CANDLES'
+            if start not in expected:
+                continue
+            if start in bars or isinstance(row['volume'], bool):
+                return None, 'INVALID_CANDLES'
+            v = float(row['volume'])
+            if not math.isfinite(v) or v < 0:
+                return None, 'INVALID_CANDLES'
+            bars[start] = v
+        if set(bars) != expected:
+            return None, 'MISSING_CANDLES'
+        baseline = math.fsum(bars[t]/12 for t in expected if t != end-300000)
+        if baseline <= 0:
+            return None, 'ZERO_BASELINE'
+        ratio = bars[end-300000]/baseline
+        return (ratio, 'AVAILABLE') if math.isfinite(ratio) else (None, 'INVALID_CANDLES')
+    except (KeyError, TypeError, ValueError, OverflowError):
+        return None, 'INVALID_CANDLES'
+
 class Radar:
     def __init__(self):
         self.history = {}
         self.last_ts = -1
 
-    def scan(self, pairs, tickers, now_ms):
+    def scan(self, pairs, tickers, now_ms, candles=None):
         report = reconcile(pairs, tickers, now_ms)
         report['radar'] = {}
         report['window_coverage'] = {1: 0.0, 5: 0.0, 15: 0.0}
@@ -81,6 +115,8 @@ class Radar:
             else:
                 result['turnover_ratio_reason'] = 'AVAILABLE' if result['turnover_ratio'] is not None else 'NO_VALID_BASELINE'
             volumes[s] = (ts,current)
+            if candles is not None and s in candles:
+                result['relative_volume'], result['relative_volume_reason'] = relative_volume(candles[s], ts)
             result['depth_reason'] = 'ORDER_BOOK_NOT_PROVIDED'
             h = self.history.setdefault(s, deque())
             while h and h[0][0] < ts-915000:
@@ -112,6 +148,24 @@ class Radar:
         return report
 
 class Tests(unittest.TestCase):
+    def test_closed_interval_volume(self):
+        ts = 4200000
+        payload = dict(metadata=dict(region='EEA', timestamp=ts),
+                       data=[dict(start=t, volume=10) for t in range(300000, ts, 300000)])
+        payload['data'][-1]['volume'] = 40
+        payload['data'].append(dict(start=ts, volume=99999))
+        self.assertEqual(relative_volume(payload, ts), (4, 'AVAILABLE'))
+        pairs = {'B/GBP': dict(base='B', quote='GBP', status='active')}
+        row = dict(symbol='B/GBP', region='EEA', bid=100, ask=100,
+                   last_price=100, quote_volume_24h=100)
+        report = Radar().scan(pairs, dict(metadata=dict(timestamp=ts), data=[row]),
+                              ts, {'B-GBP': payload})
+        self.assertEqual(report['radar']['B-GBP']['relative_volume'], 4)
+        self.assertFalse(report['execution_allowed'])
+        payload['data'].pop(0)
+        self.assertEqual(relative_volume(payload, ts), (None, 'MISSING_CANDLES'))
+        self.assertEqual(relative_volume(payload, ts+20000), (None, 'STALE_CANDLES'))
+
     def test_wide_and_moves(self):
         pairs = {f'A{i}/EUR':dict(base=f'A{i}',quote='EUR',status='active') for i in range(501)}
         pairs['XRP/USD']=dict(base='XRP',quote='USD',status='active')
