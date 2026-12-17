@@ -7590,6 +7590,678 @@
       "timestamp_source": "fetch_commit",
       "snapshot_age_at_commit_seconds": 50.267,
       "commit_url": "https://github.com/prale224/ai-trading-bot/commit/a726c3870b872f7931ebb43fa49ebc96df887b7a"
+    },
+    {
+      "type": "result",
+      "forecast_id": "gpt-20261216-232535Z-momentum",
+      "mode": "RESEARCH_ONLY",
+      "family": "momentum",
+      "decision": "ABSTAIN",
+      "horizon_minutes": 60,
+      "status": "VALID",
+      "reason": null,
+      "forecast_commit_sha": "19590a2f715051c8ae9b9fc45a52db5abc316e2c",
+      "forecast_commit_timestamp": "2026-12-16T23:26:05Z",
+      "baseline_symbol": "BTC-EUR",
+      "cash_baseline_pct": 0,
+      "net_theoretical_return_pct": 0,
+      "baseline_status": "VALID",
+      "baseline_net_return_pct": -0.14008134498723068,
+      "entry": {
+        "snapshot_at": "2026-12-16T23:28:21.698Z",
+        "log_id": "23337809-c392-484d-9216-c2468118a530",
+        "bid": 41231.83,
+        "ask": 41295.49
+      },
+      "exit": {
+        "snapshot_at": "2026-12-17T00:28:21.729Z",
+        "log_id": "dafc964d-9673-49be-bc98-459d8d5fd0e8",
+        "bid": 41353.27,
+        "ask": 41379.53
+      },
+      "continuity": {
+        "snapshots": 13,
+        "max_gap_seconds": 300.027,
+        "pagination_complete": true
+      },
+      "evaluated_at": "2026-12-17T01:26:38.000Z"
+    },
+    {
+      "type": "result",
+      "forecast_id": "gpt-20261216-232535Z-mean_reversion",
+      "mode": "RESEARCH_ONLY",
+      "family": "mean_reversion",
+      "decision": "ABSTAIN",
+      "horizon_minutes": 60,
+      "status": "VALID",
+      "reason": null,
+      "forecast_commit_sha": "19590a2f715051c8ae9b9fc45a52db5abc316e2c",
+      "forecast_commit_timestamp": "2026-12-16T23:26:05Z",
+      "baseline_symbol": "BTC-EUR",
+      "cash_baseline_pct": 0,
+      "net_theoretical_return_pct": 0,
+      "baseline_status": "VALID",
+      "baseline_net_return_pct": -0.14008134498723068,
+      "entry": {
+        "snapshot_at": "2026-12-16T23:28:21.698Z",
+        "log_id": "23337809-c392-484d-9216-c2468118a530",
+        "bid": 41231.83,
+        "ask": 41295.49
+      },
+      "exit": {
+        "snapshot_at": "2026-12-17T00:28:21.729Z",
+        "log_id": "dafc964d-9673-49be-bc98-459d8d5fd0e8",
+        "bid": 41353.27,
+        "ask": 41379.53
+      },
+      "continuity": {
+        "snapshots": 13,
+        "max_gap_seconds": 300.027,
+        "pagination_complete": true
+      },
+      "evaluated_at": "2026-12-17T01:26:38.000Z"
+    },
+    {
+      "type": "result",
+      "forecast_id": "gpt-20261216-232535Z-breakout",
+      "mode": "RESEARCH_ONLY",
+      "family": "breakout",
+      "decision": "ABSTAIN",
+      "horizon_minutes": 60,
+      "status": "VALID",
+      "reason": null,
+      "forecast_commit_sha": "19590a2f715051c8ae9b9fc45a52db5abc316e2c",
+      "forecast_commit_timestamp": "2026-12-16T23:26:05Z",
+      "baseline_symbol": "BTC-EUR",
+      "cash_baseline_pct": 0,
+      "net_theoretical_return_pct": 0,
+      "baseline_status": "VALID",
+      "baseline_net_return_pct": -0.14008134498723068,
+      "entry": {
+        "snapshot_at": "2026-12-16T23:28:21.698Z",
+        "log_id": "23337809-c392-484d-9216-c2468118a530",
+        "bid": 41231.83,
+        "ask": 41295.49
+      },
+      "exit": {
+        "snapshot_at": "2026-12-17T00:28:21.729Z",
+        "log_id": "dafc964d-9673-49be-bc98-459d8d5fd0e8",
+        "bid": 41353.27,
+        "ask": 41379.53
+      },
+      "continuity": {
+        "snapshots": 13,
+        "max_gap_seconds": 300.027,
+        "pagination_complete": true
+      },
+      "evaluated_at": "2026-12-17T01:26:38.000Z"
+    },
+    {
+      "type": "result",
+      "forecast_id": "gpt-20261216-232535Z-micro_scalp",
+      "mode": "RESEARCH_ONLY",
+      "family": "micro_scalp",
+      "decision": "ABSTAIN",
+      "horizon_minutes": 60,
+      "status": "VALID",
+      "reason": null,
+      "forecast_commit_sha": "19590a2f715051c8ae9b9fc45a52db5abc316e2c",
+      "forecast_commit_timestamp": "2026-12-16T23:26:05Z",
+      "baseline_symbol": "BTC-EUR",
+      "cash_baseline_pct": 0,
+      "net_theoretical_return_pct": 0,
+      "baseline_status": "VALID",
+      "baseline_net_return_pct": -0.14008134498723068,
+      "entry": {
+        "snapshot_at": "2026-12-16T23:28:21.698Z",
+        "log_id": "23337809-c392-484d-9216-c2468118a530",
+        "bid": 41231.83,
+        "ask": 41295.49
+      },
+      "exit": {
+        "snapshot_at": "2026-12-17T00:28:21.729Z",
+        "log_id": "dafc964d-9673-49be-bc98-459d8d5fd0e8",
+        "bid": 41353.27,
+        "ask": 41379.53
+      },
+      "continuity": {
+        "snapshots": 13,
+        "max_gap_seconds": 300.027,
+        "pagination_complete": true
+      },
+      "evaluated_at": "2026-12-17T01:26:38.000Z"
+    },
+    {
+      "type": "result",
+      "forecast_id": "gpt-20261216-232535Z-relative_strength",
+      "mode": "RESEARCH_ONLY",
+      "family": "relative_strength",
+      "decision": "ABSTAIN",
+      "horizon_minutes": 60,
+      "status": "VALID",
+      "reason": null,
+      "forecast_commit_sha": "19590a2f715051c8ae9b9fc45a52db5abc316e2c",
+      "forecast_commit_timestamp": "2026-12-16T23:26:05Z",
+      "baseline_symbol": "BTC-EUR",
+      "cash_baseline_pct": 0,
+      "net_theoretical_return_pct": 0,
+      "baseline_status": "VALID",
+      "baseline_net_return_pct": -0.14008134498723068,
+      "entry": {
+        "snapshot_at": "2026-12-16T23:28:21.698Z",
+        "log_id": "23337809-c392-484d-9216-c2468118a530",
+        "bid": 41231.83,
+        "ask": 41295.49
+      },
+      "exit": {
+        "snapshot_at": "2026-12-17T00:28:21.729Z",
+        "log_id": "dafc964d-9673-49be-bc98-459d8d5fd0e8",
+        "bid": 41353.27,
+        "ask": 41379.53
+      },
+      "continuity": {
+        "snapshots": 13,
+        "max_gap_seconds": 300.027,
+        "pagination_complete": true
+      },
+      "evaluated_at": "2026-12-17T01:26:38.000Z"
+    },
+    {
+      "type": "result",
+      "forecast_id": "gpt-20261216-232535Z-synthetic_short",
+      "mode": "RESEARCH_ONLY",
+      "family": "synthetic_short",
+      "decision": "ABSTAIN",
+      "horizon_minutes": 60,
+      "status": "VALID",
+      "reason": null,
+      "forecast_commit_sha": "19590a2f715051c8ae9b9fc45a52db5abc316e2c",
+      "forecast_commit_timestamp": "2026-12-16T23:26:05Z",
+      "baseline_symbol": "BTC-EUR",
+      "cash_baseline_pct": 0,
+      "net_theoretical_return_pct": 0,
+      "baseline_status": "VALID",
+      "baseline_net_return_pct": -0.14008134498723068,
+      "entry": {
+        "snapshot_at": "2026-12-16T23:28:21.698Z",
+        "log_id": "23337809-c392-484d-9216-c2468118a530",
+        "bid": 41231.83,
+        "ask": 41295.49
+      },
+      "exit": {
+        "snapshot_at": "2026-12-17T00:28:21.729Z",
+        "log_id": "dafc964d-9673-49be-bc98-459d8d5fd0e8",
+        "bid": 41353.27,
+        "ask": 41379.53
+      },
+      "continuity": {
+        "snapshots": 13,
+        "max_gap_seconds": 300.027,
+        "pagination_complete": true
+      },
+      "evaluated_at": "2026-12-17T01:26:38.000Z"
+    },
+    {
+      "type": "result",
+      "forecast_id": "gpt-20261216-232535Z-arbitrage_observation",
+      "mode": "RESEARCH_ONLY",
+      "family": "arbitrage_observation",
+      "decision": "ABSTAIN",
+      "horizon_minutes": 60,
+      "status": "VALID",
+      "reason": null,
+      "forecast_commit_sha": "19590a2f715051c8ae9b9fc45a52db5abc316e2c",
+      "forecast_commit_timestamp": "2026-12-16T23:26:05Z",
+      "baseline_symbol": "BTC-EUR",
+      "cash_baseline_pct": 0,
+      "net_theoretical_return_pct": 0,
+      "baseline_status": "VALID",
+      "baseline_net_return_pct": -0.14008134498723068,
+      "entry": {
+        "snapshot_at": "2026-12-16T23:28:21.698Z",
+        "log_id": "23337809-c392-484d-9216-c2468118a530",
+        "bid": 41231.83,
+        "ask": 41295.49
+      },
+      "exit": {
+        "snapshot_at": "2026-12-17T00:28:21.729Z",
+        "log_id": "dafc964d-9673-49be-bc98-459d8d5fd0e8",
+        "bid": 41353.27,
+        "ask": 41379.53
+      },
+      "continuity": {
+        "snapshots": 13,
+        "max_gap_seconds": 300.027,
+        "pagination_complete": true
+      },
+      "evaluated_at": "2026-12-17T01:26:38.000Z"
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-17T01:26:38.000Z",
+      "snapshot_at": "2026-12-17T01:23:21.784Z",
+      "snapshot_log_at": "2026-12-17T01:23:25.79239917Z",
+      "snapshot_log_id": "d3c7f596-f27f-44c1-ad09-53f10032ced6",
+      "eligible_count": 8,
+      "examined_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "PEPE-EUR",
+        "HYPE-EUR",
+        "NEAR-EUR",
+        "ADA-EUR",
+        "DOGE-EUR"
+      ],
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 41713.49,
+        "ask": 41732.5,
+        "spread_bps": 4.56,
+        "quote_volume_24h": 10139475.18,
+        "ret_1m_pct": 0.06747,
+        "ret_5m_pct": -0.01839,
+        "ret_15m_pct": -0.19498
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://www.livemint.com/market/dollar-scales-new-highs-on-hawkish-fed-projections-fresh-us-data-11797453458839.html",
+          "published_at": "2026-12-16T20:37:00Z"
+        },
+        {
+          "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm",
+          "scheduled_release_at": "2026-12-17T13:30:00Z",
+          "observed_at": "2026-12-17T01:26:38.000Z"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-17T01:23:25.79239917Z"
+        }
+      ],
+      "invalidation": "Missing verified commit time, freshness, matching quotes or continuity; no retroactive changes.",
+      "status": "PENDING",
+      "horizon_minutes": 60,
+      "id": "gpt-20261217-012638Z-momentum",
+      "family": "momentum",
+      "rationale": "RANGE; no independently validated net edge after spread and fees; HYPE 15m move below friction."
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-17T01:26:38.000Z",
+      "snapshot_at": "2026-12-17T01:23:21.784Z",
+      "snapshot_log_at": "2026-12-17T01:23:25.79239917Z",
+      "snapshot_log_id": "d3c7f596-f27f-44c1-ad09-53f10032ced6",
+      "eligible_count": 8,
+      "examined_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "PEPE-EUR",
+        "HYPE-EUR",
+        "NEAR-EUR",
+        "ADA-EUR",
+        "DOGE-EUR"
+      ],
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 41713.49,
+        "ask": 41732.5,
+        "spread_bps": 4.56,
+        "quote_volume_24h": 10139475.18,
+        "ret_1m_pct": 0.06747,
+        "ret_5m_pct": -0.01839,
+        "ret_15m_pct": -0.19498
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://www.livemint.com/market/dollar-scales-new-highs-on-hawkish-fed-projections-fresh-us-data-11797453458839.html",
+          "published_at": "2026-12-16T20:37:00Z"
+        },
+        {
+          "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm",
+          "scheduled_release_at": "2026-12-17T13:30:00Z",
+          "observed_at": "2026-12-17T01:26:38.000Z"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-17T01:23:25.79239917Z"
+        }
+      ],
+      "invalidation": "Missing verified commit time, freshness, matching quotes or continuity; no retroactive changes.",
+      "status": "PENDING",
+      "horizon_minutes": 60,
+      "id": "gpt-20261217-012638Z-mean_reversion",
+      "family": "mean_reversion",
+      "rationale": "RANGE; no independently validated net edge after spread and fees; HYPE 15m move below friction."
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-17T01:26:38.000Z",
+      "snapshot_at": "2026-12-17T01:23:21.784Z",
+      "snapshot_log_at": "2026-12-17T01:23:25.79239917Z",
+      "snapshot_log_id": "d3c7f596-f27f-44c1-ad09-53f10032ced6",
+      "eligible_count": 8,
+      "examined_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "PEPE-EUR",
+        "HYPE-EUR",
+        "NEAR-EUR",
+        "ADA-EUR",
+        "DOGE-EUR"
+      ],
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 41713.49,
+        "ask": 41732.5,
+        "spread_bps": 4.56,
+        "quote_volume_24h": 10139475.18,
+        "ret_1m_pct": 0.06747,
+        "ret_5m_pct": -0.01839,
+        "ret_15m_pct": -0.19498
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://www.livemint.com/market/dollar-scales-new-highs-on-hawkish-fed-projections-fresh-us-data-11797453458839.html",
+          "published_at": "2026-12-16T20:37:00Z"
+        },
+        {
+          "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm",
+          "scheduled_release_at": "2026-12-17T13:30:00Z",
+          "observed_at": "2026-12-17T01:26:38.000Z"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-17T01:23:25.79239917Z"
+        }
+      ],
+      "invalidation": "Missing verified commit time, freshness, matching quotes or continuity; no retroactive changes.",
+      "status": "PENDING",
+      "horizon_minutes": 60,
+      "id": "gpt-20261217-012638Z-breakout",
+      "family": "breakout",
+      "rationale": "RANGE; no independently validated net edge after spread and fees; HYPE 15m move below friction."
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-17T01:26:38.000Z",
+      "snapshot_at": "2026-12-17T01:23:21.784Z",
+      "snapshot_log_at": "2026-12-17T01:23:25.79239917Z",
+      "snapshot_log_id": "d3c7f596-f27f-44c1-ad09-53f10032ced6",
+      "eligible_count": 8,
+      "examined_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "PEPE-EUR",
+        "HYPE-EUR",
+        "NEAR-EUR",
+        "ADA-EUR",
+        "DOGE-EUR"
+      ],
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 41713.49,
+        "ask": 41732.5,
+        "spread_bps": 4.56,
+        "quote_volume_24h": 10139475.18,
+        "ret_1m_pct": 0.06747,
+        "ret_5m_pct": -0.01839,
+        "ret_15m_pct": -0.19498
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://www.livemint.com/market/dollar-scales-new-highs-on-hawkish-fed-projections-fresh-us-data-11797453458839.html",
+          "published_at": "2026-12-16T20:37:00Z"
+        },
+        {
+          "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm",
+          "scheduled_release_at": "2026-12-17T13:30:00Z",
+          "observed_at": "2026-12-17T01:26:38.000Z"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-17T01:23:25.79239917Z"
+        }
+      ],
+      "invalidation": "Missing verified commit time, freshness, matching quotes or continuity; no retroactive changes.",
+      "status": "PENDING",
+      "horizon_minutes": 60,
+      "id": "gpt-20261217-012638Z-micro_scalp",
+      "family": "micro_scalp",
+      "rationale": "Five-minute sampling insufficient for micro-scalp."
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-17T01:26:38.000Z",
+      "snapshot_at": "2026-12-17T01:23:21.784Z",
+      "snapshot_log_at": "2026-12-17T01:23:25.79239917Z",
+      "snapshot_log_id": "d3c7f596-f27f-44c1-ad09-53f10032ced6",
+      "eligible_count": 8,
+      "examined_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "PEPE-EUR",
+        "HYPE-EUR",
+        "NEAR-EUR",
+        "ADA-EUR",
+        "DOGE-EUR"
+      ],
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 41713.49,
+        "ask": 41732.5,
+        "spread_bps": 4.56,
+        "quote_volume_24h": 10139475.18,
+        "ret_1m_pct": 0.06747,
+        "ret_5m_pct": -0.01839,
+        "ret_15m_pct": -0.19498
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://www.livemint.com/market/dollar-scales-new-highs-on-hawkish-fed-projections-fresh-us-data-11797453458839.html",
+          "published_at": "2026-12-16T20:37:00Z"
+        },
+        {
+          "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm",
+          "scheduled_release_at": "2026-12-17T13:30:00Z",
+          "observed_at": "2026-12-17T01:26:38.000Z"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-17T01:23:25.79239917Z"
+        }
+      ],
+      "invalidation": "Missing verified commit time, freshness, matching quotes or continuity; no retroactive changes.",
+      "status": "PENDING",
+      "horizon_minutes": 60,
+      "id": "gpt-20261217-012638Z-relative_strength",
+      "family": "relative_strength",
+      "rationale": "RANGE; no independently validated net edge after spread and fees; HYPE 15m move below friction."
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-17T01:26:38.000Z",
+      "snapshot_at": "2026-12-17T01:23:21.784Z",
+      "snapshot_log_at": "2026-12-17T01:23:25.79239917Z",
+      "snapshot_log_id": "d3c7f596-f27f-44c1-ad09-53f10032ced6",
+      "eligible_count": 8,
+      "examined_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "PEPE-EUR",
+        "HYPE-EUR",
+        "NEAR-EUR",
+        "ADA-EUR",
+        "DOGE-EUR"
+      ],
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 41713.49,
+        "ask": 41732.5,
+        "spread_bps": 4.56,
+        "quote_volume_24h": 10139475.18,
+        "ret_1m_pct": 0.06747,
+        "ret_5m_pct": -0.01839,
+        "ret_15m_pct": -0.19498
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://www.livemint.com/market/dollar-scales-new-highs-on-hawkish-fed-projections-fresh-us-data-11797453458839.html",
+          "published_at": "2026-12-16T20:37:00Z"
+        },
+        {
+          "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm",
+          "scheduled_release_at": "2026-12-17T13:30:00Z",
+          "observed_at": "2026-12-17T01:26:38.000Z"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-17T01:23:25.79239917Z"
+        }
+      ],
+      "invalidation": "Missing verified commit time, freshness, matching quotes or continuity; no retroactive changes.",
+      "status": "PENDING",
+      "horizon_minutes": 60,
+      "id": "gpt-20261217-012638Z-synthetic_short",
+      "family": "synthetic_short",
+      "rationale": "RANGE; no independently validated net edge after spread and fees; HYPE 15m move below friction."
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-17T01:26:38.000Z",
+      "snapshot_at": "2026-12-17T01:23:21.784Z",
+      "snapshot_log_at": "2026-12-17T01:23:25.79239917Z",
+      "snapshot_log_id": "d3c7f596-f27f-44c1-ad09-53f10032ced6",
+      "eligible_count": 8,
+      "examined_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "PEPE-EUR",
+        "HYPE-EUR",
+        "NEAR-EUR",
+        "ADA-EUR",
+        "DOGE-EUR"
+      ],
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 41713.49,
+        "ask": 41732.5,
+        "spread_bps": 4.56,
+        "quote_volume_24h": 10139475.18,
+        "ret_1m_pct": 0.06747,
+        "ret_5m_pct": -0.01839,
+        "ret_15m_pct": -0.19498
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://www.livemint.com/market/dollar-scales-new-highs-on-hawkish-fed-projections-fresh-us-data-11797453458839.html",
+          "published_at": "2026-12-16T20:37:00Z"
+        },
+        {
+          "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm",
+          "scheduled_release_at": "2026-12-17T13:30:00Z",
+          "observed_at": "2026-12-17T01:26:38.000Z"
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-17T01:23:25.79239917Z"
+        }
+      ],
+      "invalidation": "Missing verified commit time, freshness, matching quotes or continuity; no retroactive changes.",
+      "status": "PENDING",
+      "horizon_minutes": 60,
+      "id": "gpt-20261217-012638Z-arbitrage_observation",
+      "family": "arbitrage_observation",
+      "rationale": "No synchronized independent venue quotes or complete costs."
     }
   ]
 }
