@@ -420,6 +420,99 @@ def momentum_self_test():
         restored.observe(market(i,103 if i==15 else 100))
     assert len(restored.events)==1 and restored.status=="OBSERVING"
 
+class BreakoutTrials:
+    """Independent forward observations only. No account, orders or capital."""
+    def __init__(self, path="/var/data/yarvis_breakouts_v1.json"):
+        import json
+        self.path=path
+        self.history={}
+        self.pending={}
+        self.last=0
+        self.dirty=False
+        self.data=dict(open={},cool={},closed=0,wins=0,gaps=0,sum_pct=0.,recent=[])
+        if os.path.isfile(path):
+            with open(path) as f:
+                self.data=json.load(f)
+
+    def save(self):
+        import json
+        with open(self.path+".tmp","w") as f:
+            json.dump(self.data,f,allow_nan=False)
+        os.replace(self.path+".tmp",self.path)
+        self.dirty=False
+
+    def summary(self):
+        d=self.data
+        return dict(mode="PAPER_ONLY",execution_allowed=False,as_of_ms=self.last,
+                    observed=len(self.history),pending=len(self.pending),open=len(d["open"]),
+                    closed=d["closed"],wins=d["wins"],gaps=d["gaps"],
+                    mean_net_pct=round(d["sum_pct"]/d["closed"],4) if d["closed"] else None)
+
+    def tick(self, quotes, stamp, now):
+        import json
+        if not 0<=now-stamp<=15000 or stamp<=self.last:
+            return
+        d=self.data
+        events=[]
+        for s,p in list(d["open"].items()):
+            if stamp<=p["seen"]:
+                continue
+            if stamp-p["seen"]>15000:
+                reason="GAP"
+                net=None
+                d["gaps"]+=1
+            elif s not in quotes:
+                continue
+            else:
+                p["seen"]=stamp
+                net=100*(quotes[s]["bid"]*.9986/(p["ask"]*1.0014)-1)
+                reason=("TARGET" if net>=2 else "STOP" if net<=-1.5 else
+                        "TIME" if stamp-p["entry"]>=900000 else None)
+                if not reason:
+                    continue
+                d["closed"]+=1
+                d["wins"]+=int(net>0)
+                d["sum_pct"]+=net
+            events.append(dict(symbol=s,reason=reason,entry_ms=p["entry"],exit_ms=stamp,
+                               net_pct=round(net,5) if net is not None else None))
+            del d["open"][s]
+            d["cool"][s]=stamp+300000
+        self.history={s:h for s,h in self.history.items() if s in quotes}
+        candidates={}
+        for s,q in quotes.items():
+            b,a=q["bid"],q["ask"]
+            h=self.history.setdefault(s,[])
+            if h and stamp-h[-1][0]>15000:
+                h.clear()
+            h[:]=[(t,v) for t,v in h if stamp-t<=68000]
+            h.append((stamp,b))
+            if (any(x in ("XRP","XPR") for x in s.split("-")) or
+                s in d["open"] or stamp<d["cool"].get(s,0) or a/b>1.01):
+                continue
+            prior=self.pending.get(s)
+            if prior and 0<stamp-prior[0]<=15000 and prior[1]<=b<=prior[1]*1.03:
+                d["open"][s]=dict(ask=a,entry=stamp,seen=stamp)
+                events.append(dict(symbol=s,reason="OPEN",entry_ms=stamp,ask=a,
+                                   signal_ms=prior[0],rise_pct=prior[2]))
+                continue
+            for window,minimum in ((20000,.6),(60000,1.)):
+                reference=next((v for t,v in reversed(h) if window<=stamp-t<=window+8000),None)
+                if reference:
+                    rise=100*(b/reference-1)
+                    if minimum-1e-9<=rise<=8:
+                        candidates[s]=(stamp,b,round(rise,4))
+                        break
+        self.pending=candidates
+        self.last=stamp
+        if events:
+            self.dirty=True
+            d["recent"]=(d["recent"]+events)[-500:]
+        if self.dirty or d["open"]:
+            self.save()
+        for event in events:
+            print("YARVIS_BREAKOUT_PAPER: "+json.dumps(event),flush=True)
+
+
 def log_radar_moves(report, previous, stamp):
     """Emit new threshold crossings immediately, before narrower PAPER filters."""
     import json
@@ -788,6 +881,8 @@ def register_lab(app, require_token, get, ReadError):
         last_summary=0.
         all_count=0
         fallback_state={}
+        trials=None
+        trial_summary={"mode":"PAPER_ONLY","status":"WARMUP"}
         previous_moves={}
         radar_state={}
         radar_report=None
@@ -826,13 +921,22 @@ def register_lab(app, require_token, get, ReadError):
                             radar_report.update(inventory_scope="EEA_PUBLIC_CONFIGURATION",exchange_inventory_verified=True)
                         radar_report["execution_allowed"]=False
                         log_radar_moves(radar_report,previous_moves,stamp)
+                        try:
+                            if trials is None:
+                                trials=BreakoutTrials()
+                            trials.tick(quotes,stamp,now_ms)
+                            trial_summary=trials.summary()
+                        except Exception as exc:
+                            trial_summary={"mode":"PAPER_ONLY","status":"FAILED","error":type(exc).__name__}
+                            print("YARVIS_BREAKOUT_ERROR: "+type(exc).__name__,flush=True)
                         tape.select(market)
                         tape.ingest(market)
                     else:tape.fail(quick.get("reason","DATA_UNAVAILABLE"))
                     if started_at-last_summary>=60:
-                        fast_report={**tape.summary(),"source_pairs":all_count,
+                        fast_report={**tape.summary(),"source_pairs":all_count,"breakout_trials":trial_summary,
                                      "market_radar":radar_report if quick["ok"] else {"mode":"RESEARCH_ONLY","inventory_status":"UNAVAILABLE","coverage":None,"execution_allowed":False},
                                      "status":"COLLECTING" if tape.last and time.time()*1000-tape.last<=15000 else "NO_FRESH_DATA"}
+                        print("YARVIS_TRIAL_STATUS: "+__import__("json").dumps(trial_summary),flush=True)
                         compact=dict(fast_report)
                         detail=compact["market_radar"]
                         compact["market_radar"]={k:v for k,v in detail.items() if k!="rows"}
