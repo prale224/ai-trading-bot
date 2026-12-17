@@ -111,6 +111,11 @@ class Radar:
                     depth=None, depth_reason='NO_VALID_SNAPSHOT',
                     protected=bool(set(s.split('-')) & {'XRP','XPR'}))
             return report
+        # A transport gap longer than the baseline tolerance invalidates continuity.
+        if self.last_ts >= 0 and ts - self.last_ts > 75000:
+            self.history.clear()
+            self.volume_history = {}
+            report['continuity_reset'] = 'TRANSPORT_GAP'
         self.last_ts = ts
         report['radar_coverage'] = report['analytical_coverage']
         rows = {symbol(r['symbol']): r for r in tickers['data'] if r['region'] == 'EEA'}
@@ -389,9 +394,25 @@ class Tests(unittest.TestCase):
             return radar.scan(pairs, dict(metadata=dict(timestamp=t), data=[row]), t)['radar']['B-GBP']
         self.assertEqual(scan(0)['baseline_reasons'][1], 'NO_BASELINE')
         result = scan(80000)
-        self.assertEqual(result['baseline_reasons'][1], 'STALE_BASELINE')
+        self.assertEqual(result['baseline_reasons'][1], 'NO_BASELINE')
         self.assertEqual(result['alarms'], [])
         self.assertEqual(scan(140000)['baseline_reasons'][1], 'AVAILABLE')
+
+    def test_transport_gap_resets_all_pairs(self):
+        radar = Radar()
+        pairs = {f'A{i}/EUR': dict(base=f'A{i}', quote='EUR', status='active') for i in range(600)}
+        def scan(t, p):
+            rows = [dict(symbol=s, region='EEA', bid=p, ask=p, last_price=p,
+                         quote_volume_24h=100) for s in pairs]
+            return radar.scan(pairs, dict(metadata=dict(timestamp=t), data=rows), t)
+        scan(0, 100)
+        scan(60000, 100)
+        result = scan(360000, 106)
+        self.assertEqual(result['continuity_reset'], 'TRANSPORT_GAP')
+        self.assertEqual(len(result['radar']), 600)
+        self.assertTrue(all(not r['alarms'] for r in result['radar'].values()))
+        self.assertEqual(result['window_coverage'], {1: 0, 5: 0, 15: 0})
+        self.assertFalse(result['execution_allowed'])
 
     def test_turnover_proxy_overflow(self):
         radar = Radar()
