@@ -1666,6 +1666,15 @@
       ],
       "id": "gpt-20261217T152143Z",
       "rationale": "Broad short-term decline after reversal; no calibrated forward net edge, observed returns not forecasts; November BLS release values unverified."
+    },
+    {
+      "type": "forecast_commit",
+      "forecast_id": "gpt-20261217T152143Z",
+      "mode": "RESEARCH_ONLY",
+      "forecast_commit_sha": "f43d085c0d1b6bf18b20fc6abc8519ea5c8678a4",
+      "forecast_commit_timestamp": "2026-12-17T15:21:44Z",
+      "snapshot_age_seconds_at_commit": 239.063,
+      "verified_at": "2026-12-17T15:21:45.505Z"
     }
   ]
 }
