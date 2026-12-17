@@ -1241,6 +1241,15 @@
       "horizon_minutes": 60,
       "id": "gpt-20261217-002334Z",
       "rationale": "Seven of eight pairs negative 15m; only SOL positive 5m and 15m, below friction. No validated net LONG edge. US scheduled releases outside horizon."
+    },
+    {
+      "type": "forecast_commit",
+      "forecast_id": "gpt-20261217-002334Z",
+      "commit_sha": "6f02411bb2cf3105c8bc2cf472177f54230f05a6",
+      "commit_timestamp": "2026-12-17T00:24:07Z",
+      "timestamp_source": "fetch_commit",
+      "snapshot_age_at_commit_seconds": 45.267,
+      "commit_url": "https://github.com/prale224/ai-trading-bot/commit/6f02411bb2cf3105c8bc2cf472177f54230f05a6"
     }
   ]
 }
