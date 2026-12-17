@@ -1826,6 +1826,76 @@
       "snapshot_age_seconds_at_commit": 214.095,
       "verified_at": "2026-12-17T16:21:28.089Z",
       "timestamp_source": "fetch_commit"
+    },
+    {
+      "type": "result",
+      "forecast_id": "gpt-20261217T152143Z",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "horizon_minutes": 60,
+      "status": "VALID",
+      "reason": null,
+      "forecast_commit_sha": "f43d085c0d1b6bf18b20fc6abc8519ea5c8678a4",
+      "forecast_commit_timestamp": "2026-12-17T15:21:44Z",
+      "baseline_symbol": "BTC-EUR",
+      "cash_baseline_pct": 0,
+      "net_theoretical_return_pct": 0,
+      "baseline_status": "VALID",
+      "baseline_net_return_pct": -0.009676467094288377,
+      "entry": {
+        "snapshot_at": "2026-12-17T15:22:44.915Z",
+        "log_id": "00ad1bc1-0e11-40e7-aabb-1aaa9559b989",
+        "bid": 42403.83,
+        "ask": 42443.55
+      },
+      "exit": {
+        "snapshot_at": "2026-12-17T16:22:44.923Z",
+        "log_id": "ea6ca6c5-361a-4699-af16-c984c43db1e7",
+        "bid": 42558.44,
+        "ask": 42575.3
+      },
+      "continuity": {
+        "snapshots": 13,
+        "max_gap_seconds": 300.109,
+        "pagination_complete": true,
+        "all_matching": true
+      },
+      "evaluated_at": "2026-12-17T17:28:00Z"
+    },
+    {
+      "type": "result",
+      "forecast_id": "gpt-20261217T162117946Z",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "horizon_minutes": 60,
+      "status": "VALID",
+      "reason": null,
+      "forecast_commit_sha": "37396f311a28ab42f6a6d4cce6b4ce441a769614",
+      "forecast_commit_timestamp": "2026-12-17T16:21:19Z",
+      "baseline_symbol": "BTC-EUR",
+      "cash_baseline_pct": 0,
+      "net_theoretical_return_pct": 0,
+      "baseline_status": "VALID",
+      "baseline_net_return_pct": 1.1436133355916311,
+      "entry": {
+        "snapshot_at": "2026-12-17T16:22:44.923Z",
+        "log_id": "ea6ca6c5-361a-4699-af16-c984c43db1e7",
+        "bid": 42558.44,
+        "ask": 42575.3
+      },
+      "exit": {
+        "snapshot_at": "2026-12-17T17:27:09.728Z",
+        "log_id": "a26621ef-dd65-4cbf-b0ff-8e5dbc814942",
+        "bid": 43182.94,
+        "ask": 43211.71
+      },
+      "continuity": {
+        "snapshots": 14,
+        "max_gap_seconds": 300.084,
+        "pagination_complete": true,
+        "all_matching": true
+      },
+      "evaluated_at": "2026-12-17T17:28:00Z"
     }
   ]
 }
