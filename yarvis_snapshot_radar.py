@@ -57,7 +57,7 @@ class Radar:
             row = rows[s]
             bid, ask = float(row['bid']), float(row['ask'])
             mid = bid + (ask-bid)/2
-            result['spread_bps'] = (ask-bid)/mid*10000
+            result['spread_bps'] = ((ask-bid)/ask)/((1+bid/ask)/2)*10000
             result['baseline_reasons'] = {}
             result['quote_volume_24h'] = float(row['quote_volume_24h'])
             # Rolling 24h turnover is not interval volume; expose only a proxy.
@@ -195,6 +195,15 @@ class Tests(unittest.TestCase):
         self.assertFalse(result['execution_allowed'])
         import json
         json.dumps(result, allow_nan=False)
+
+    def test_subnormal_spread_is_bounded(self):
+        radar = Radar()
+        pairs = {'A/EUR': dict(base='A', quote='EUR', status='active')}
+        row = dict(symbol='A/EUR', region='EEA', bid=5e-324, ask=1e-323,
+                   last_price=5e-324, quote_volume_24h=100)
+        result = radar.scan(pairs, dict(metadata=dict(timestamp=0), data=[row]), 0)
+        self.assertAlmostEqual(result['radar']['A-EUR']['spread_bps'], 6666.666666666667)
+        self.assertFalse(result['execution_allowed'])
 
     def test_extreme_positive_prices(self):
         radar = Radar()
