@@ -2103,6 +2103,146 @@
         "all_matching": true
       },
       "evaluated_at": "2026-12-17T21:27:22Z"
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-17T22:26:12Z",
+      "snapshot_at": "2026-12-17T22:22:10.221Z",
+      "snapshot_log_at": "2026-12-17T22:22:19.339503484Z",
+      "snapshot_log_id": "a5f5ec1c-897e-4ccc-ac69-d4c7419c0d53",
+      "eligible_count": 7,
+      "examined_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "PEPE-EUR",
+        "ADA-EUR",
+        "DOGE-EUR",
+        "SUI-EUR"
+      ],
+      "examined_window_symbols": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR",
+        "PEPE-EUR",
+        "HYPE-EUR",
+        "STRK-EUR",
+        "ADA-EUR",
+        "DOGE-EUR",
+        "SUI-EUR",
+        "ALGO-EUR",
+        "TON-EUR"
+      ],
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 42535.75,
+        "ask": 42554.98,
+        "spread_bps": 4.52,
+        "quote_volume_24h": 8074789.68,
+        "ret_1m_pct": -0.05077,
+        "ret_5m_pct": -0.50142,
+        "ret_15m_pct": -0.33273
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "horizon_minutes": 60,
+      "status": "PENDING",
+      "observed_quotes": [
+        {
+          "symbol": "BTC-EUR",
+          "bid": 42535.75,
+          "ask": 42554.98,
+          "spread_bps": 4.52,
+          "quote_volume_24h": 8074789.68,
+          "ret_1m_pct": -0.05077,
+          "ret_5m_pct": -0.50142,
+          "ret_15m_pct": -0.33273
+        },
+        {
+          "symbol": "ETH-EUR",
+          "bid": 1373,
+          "ask": 1373.53,
+          "spread_bps": 3.86,
+          "quote_volume_24h": 3514533.96,
+          "ret_1m_pct": -0.27486,
+          "ret_5m_pct": -0.91812,
+          "ret_15m_pct": -0.96063
+        },
+        {
+          "symbol": "SOL-EUR",
+          "bid": 53.346,
+          "ask": 53.365,
+          "spread_bps": 3.56,
+          "quote_volume_24h": 1824110.1,
+          "ret_1m_pct": -0.19547,
+          "ret_5m_pct": -0.76073,
+          "ret_15m_pct": -0.84372
+        },
+        {
+          "symbol": "PEPE-EUR",
+          "bid": 0.0000036073,
+          "ask": 0.0000036123,
+          "spread_bps": 13.85,
+          "quote_volume_24h": 474525.67,
+          "ret_1m_pct": -0.03738,
+          "ret_5m_pct": -0.08995,
+          "ret_15m_pct": -0.07336
+        },
+        {
+          "symbol": "ADA-EUR",
+          "bid": 0.12046,
+          "ask": 0.12066,
+          "spread_bps": 16.59,
+          "quote_volume_24h": 165599.11,
+          "ret_1m_pct": -0.13667,
+          "ret_5m_pct": -0.44591,
+          "ret_15m_pct": -0.36775
+        },
+        {
+          "symbol": "DOGE-EUR",
+          "bid": 0.04351,
+          "ask": 0.04357,
+          "spread_bps": 13.78,
+          "quote_volume_24h": 129383.35,
+          "ret_1m_pct": -0.17196,
+          "ret_5m_pct": -0.72959,
+          "ret_15m_pct": -0.71828
+        },
+        {
+          "symbol": "SUI-EUR",
+          "bid": 0.533,
+          "ask": 0.5335,
+          "spread_bps": 9.38,
+          "quote_volume_24h": 101358.61,
+          "ret_1m_pct": -0.26185,
+          "ret_5m_pct": -0.70757,
+          "ret_15m_pct": -0.55017
+        }
+      ],
+      "references": [
+        {
+          "url": "https://www.bls.gov/news.release/ximpim.htm",
+          "scheduled_release_at": "2026-12-17T13:30:00Z",
+          "note": "Imports +0.8%, exports -0.7% monthly; context only."
+        },
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-17T22:22:19.339503484Z"
+        }
+      ],
+      "invalidation": "Missing verified commit time, freshness, matching quotes or continuity.",
+      "id": "gpt-20261217T222612000Z",
+      "rationale": "All latest eligible pairs negative over 5m; no confirmed long edge after costs."
     }
   ]
 }
