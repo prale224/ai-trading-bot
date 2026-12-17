@@ -38,12 +38,47 @@ def relative_volume(payload, ts):
     except (KeyError, TypeError, ValueError, OverflowError):
         return None, 'INVALID_CANDLES'
 
+def book_depth(payload, ts):
+    """Visible quote notional within 1% of each best price; not executable liquidity."""
+    try:
+        meta = payload['metadata']
+        if meta['region'] != 'EEA':
+            return None, 'WRONG_REGION'
+        stamp = meta['timestamp']
+        if type(stamp) is not int or not 0 <= ts-stamp <= 15000:
+            return None, 'STALE_BOOK'
+        sides = {}
+        for side in ('bids', 'asks'):
+            levels = []
+            for row in payload['data'][side]:
+                if isinstance(row['price'], bool) or isinstance(row['quantity'], bool):
+                    return None, 'INVALID_BOOK'
+                p, q = float(row['price']), float(row['quantity'])
+                if not math.isfinite(p) or not math.isfinite(q) or p <= 0 or q <= 0:
+                    return None, 'INVALID_BOOK'
+                levels.append((p,q))
+            if not levels or len({p for p,q in levels}) != len(levels):
+                return None, 'INVALID_BOOK'
+            sides[side] = levels
+        bid = max(p for p,q in sides['bids'])
+        ask = min(p for p,q in sides['asks'])
+        if bid >= ask:
+            return None, 'INVALID_BOOK'
+        depth = dict(bid_quote=math.fsum(p*q for p,q in sides['bids'] if p/bid >= .99),
+                     ask_quote=math.fsum(p*q for p,q in sides['asks'] if p/ask <= 1.01),
+                     age_ms=ts-stamp)
+        if not all(math.isfinite(v) for v in depth.values()):
+            return None, 'INVALID_BOOK'
+        return depth, 'AVAILABLE'
+    except (KeyError, TypeError, ValueError, OverflowError):
+        return None, 'INVALID_BOOK'
+
 class Radar:
     def __init__(self):
         self.history = {}
         self.last_ts = -1
 
-    def scan(self, pairs, tickers, now_ms, candles=None):
+    def scan(self, pairs, tickers, now_ms, candles=None, books=None):
         report = reconcile(pairs, tickers, now_ms)
         report['radar'] = {}
         report['window_coverage'] = {1: 0.0, 5: 0.0, 15: 0.0}
@@ -118,6 +153,8 @@ class Radar:
             if candles is not None and s in candles:
                 result['relative_volume'], result['relative_volume_reason'] = relative_volume(candles[s], ts)
             result['depth_reason'] = 'ORDER_BOOK_NOT_PROVIDED'
+            if books is not None and s in books:
+                result['depth'], result['depth_reason'] = book_depth(books[s], ts)
             h = self.history.setdefault(s, deque())
             while h and h[0][0] < ts-915000:
                 h.popleft()
@@ -148,6 +185,23 @@ class Radar:
         return report
 
 class Tests(unittest.TestCase):
+    def test_visible_depth(self):
+        ts = 100000
+        payload = dict(metadata=dict(region='EEA', timestamp=ts),
+                       data=dict(bids=[dict(price=100, quantity=2), dict(price=90, quantity=9)],
+                                 asks=[dict(price=101, quantity=3)]))
+        self.assertEqual(book_depth(payload, ts), (dict(bid_quote=200, ask_quote=303, age_ms=0), 'AVAILABLE'))
+        self.assertEqual(book_depth(payload, ts+16000), (None, 'STALE_BOOK'))
+        pairs = {'B/GBP': dict(base='B', quote='GBP', status='active')}
+        row = dict(symbol='B/GBP', region='EEA', bid=100, ask=101,
+                   last_price=100, quote_volume_24h=100)
+        report = Radar().scan(pairs, dict(metadata=dict(timestamp=ts), data=[row]),
+                              ts, books={'B-GBP': payload})
+        self.assertEqual(report['radar']['B-GBP']['depth']['ask_quote'], 303)
+        self.assertFalse(report['execution_allowed'])
+        payload['metadata']['region'] = 'UK'
+        self.assertEqual(book_depth(payload, ts), (None, 'WRONG_REGION'))
+
     def test_closed_interval_volume(self):
         ts = 4200000
         payload = dict(metadata=dict(region='EEA', timestamp=ts),
