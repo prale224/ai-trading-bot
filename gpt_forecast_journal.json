@@ -2243,6 +2243,15 @@
       "invalidation": "Missing verified commit time, freshness, matching quotes or continuity.",
       "id": "gpt-20261217T222612000Z",
       "rationale": "All latest eligible pairs negative over 5m; no confirmed long edge after costs."
+    },
+    {
+      "type": "forecast_commit",
+      "forecast_id": "gpt-20261217T222612000Z",
+      "mode": "RESEARCH_ONLY",
+      "forecast_commit_sha": "18ebe37b40dbd9e7a181b54d56addc5a066a7f98",
+      "forecast_commit_timestamp": "2026-12-17T22:26:43Z",
+      "commit_timestamp_source": "fetch_commit.created_at",
+      "snapshot_age_seconds": 272.779
     }
   ]
 }
