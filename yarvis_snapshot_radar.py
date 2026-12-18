@@ -300,9 +300,13 @@ class Tests(unittest.TestCase):
         self.assertEqual(result['depth']['age_ms'], 1000)
         self.assertFalse(report['execution_allowed'])
         book['metadata']['timestamp'] = ts+3000
+        # A fresh radar isolates future-dated enrichment from replay rejection.
         report = Radar().scan(pairs, dict(metadata=dict(timestamp=ts), data=[row]),
                               ts+2000, books={'B-GBP': book})
         self.assertEqual(report['radar']['B-GBP']['depth_reason'], 'STALE_BOOK')
+        self.assertIsNone(report['radar']['B-GBP']['depth'])
+        self.assertEqual(report['enrichment_coverage']['depth'], 0)
+        self.assertFalse(report['execution_allowed'])
 
     def test_visible_depth(self):
         ts = 100000
