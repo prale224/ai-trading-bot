@@ -84,6 +84,9 @@ class Radar:
         report['enrichment_coverage'] = {'relative_volume': 0.0, 'depth': 0.0}
         report['window_coverage'] = {1: 0.0, 5: 0.0, 15: 0.0}
         if report.get('error'):
+            self.history.clear()
+            self.volume_history = {}
+            report['continuity_reset'] = 'INVALID_SNAPSHOT'
             report['radar_coverage'] = 0.0
             for s in report.get('inventory', []):
                 report['radar'][s] = dict(reason='INVALID_SNAPSHOT', alarms=[], changes_pct={},
@@ -102,8 +105,11 @@ class Radar:
                     depth=None, depth_reason='NO_VALID_SNAPSHOT',
                     protected=bool(set(s.split('-')) & {'XRP','XPR'}))
             return report
-        # Stale transport must not advance the replay watermark or mutate history.
+        # Stale transport must not advance the replay watermark.
         if report['snapshot_age_ms'] > 15000:
+            self.history.clear()
+            self.volume_history = {}
+            report['continuity_reset'] = 'STALE_SNAPSHOT'
             report['radar_coverage'] = 0.0
             for s in report['inventory']:
                 report['radar'][s] = dict(reason=report['analytical_reasons'][s], alarms=[], changes_pct={},
@@ -342,7 +348,7 @@ class Tests(unittest.TestCase):
         self.assertFalse(replay['execution_allowed'])
         self.assertEqual(radar.last_ts,900000)
 
-    def test_invalid_cycle_preserves_baseline(self):
+    def test_invalid_cycle_breaks_baseline(self):
         radar = Radar()
         pairs = {'A/EUR': dict(base='A', quote='EUR', status='active')}
         def scan(t, price):
@@ -352,10 +358,10 @@ class Tests(unittest.TestCase):
         first = scan(0, 100)
         self.assertEqual(first['window_coverage'], {1: 0, 5: 0, 15: 0})
         self.assertIn('error', radar.scan(pairs, {}, 30000))
-        self.assertEqual(list(radar.history['A-EUR']), [(0, 100)])
+        self.assertFalse(radar.history)
         result = scan(60000, 104)
-        self.assertIn((1, 3, 'UP'), result['radar']['A-EUR']['alarms'])
-        self.assertEqual(result['window_coverage'], {1: 1, 5: 0, 15: 0})
+        self.assertEqual(result['radar']['A-EUR']['alarms'], [])
+        self.assertEqual(result['window_coverage'], {1: 0, 5: 0, 15: 0})
         self.assertFalse(result['execution_allowed'])
 
     def test_invalid_snapshot_reports_entire_inventory(self):
@@ -371,7 +377,7 @@ class Tests(unittest.TestCase):
         self.assertEqual(radar.last_ts, -1)
         self.assertFalse(report['execution_allowed'])
 
-    def test_stale_cycle_does_not_mutate_state(self):
+    def test_stale_cycle_clears_baseline_not_watermark(self):
         radar = Radar()
         pairs = {'A/EUR': dict(base='A', quote='EUR', status='active')}
         row = dict(symbol='A/EUR', region='EEA', bid=100, ask=100,
@@ -381,8 +387,10 @@ class Tests(unittest.TestCase):
         self.assertEqual(stale['radar']['A-EUR']['reason'], 'STALE_SNAPSHOT')
         self.assertEqual(stale['radar_coverage'], 0)
         self.assertEqual(radar.last_ts, 0)
-        self.assertEqual(list(radar.history['A-EUR']), [(0, 100)])
-        self.assertEqual(radar.volume_history['A-EUR'], (0, 100))
+        self.assertFalse(radar.history)
+        self.assertFalse(radar.volume_history)
+        recovered = radar.scan(pairs, dict(metadata=dict(timestamp=80000), data=[row]), 80000)
+        self.assertEqual(recovered['radar']['A-EUR']['alarms'], [])
         self.assertFalse(stale['execution_allowed'])
 
     def test_baseline_gap_reasons(self):
