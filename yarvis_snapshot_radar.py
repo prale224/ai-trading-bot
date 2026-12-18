@@ -19,7 +19,10 @@ def relative_volume(payload, ts):
         stamp = meta['timestamp']
         if type(stamp) is not int or not 0 <= ts-stamp <= 15000:
             return None, 'STALE_CANDLES'
+        # Only bars closed when the provider generated the payload are eligible.
         end = ts // 300000 * 300000
+        if stamp < end:
+            return None, 'CANDLES_BEFORE_WINDOW_CLOSE'
         expected = set(range(end-13*300000, end, 300000))
         bars = {}
         for row in payload['data']:
@@ -574,6 +577,14 @@ class Tests(unittest.TestCase):
             self.assertIn((1, 5, 'UP'), row['alarms'])
         self.assertTrue(report['radar']['XRP-USDC']['protected'])
         self.assertFalse(report['execution_allowed'])
+
+    def test_candles_fetched_before_close_not_final(self):
+        ts = 4200000
+        payload = dict(metadata=dict(region='EEA', timestamp=ts-1000),
+                       data=[dict(start=t, volume=10) for t in range(300000, ts, 300000)])
+        self.assertEqual(relative_volume(payload, ts), (None, 'CANDLES_BEFORE_WINDOW_CLOSE'))
+        payload['metadata']['timestamp'] = ts
+        self.assertEqual(relative_volume(payload, ts), (1, 'AVAILABLE'))
 
 if __name__ == '__main__':
     unittest.main()
