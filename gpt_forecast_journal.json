@@ -2334,6 +2334,50 @@
       "id": "gpt-20261218T092129Z",
       "horizon_minutes": 60,
       "rationale": "All nine eligible snapshot pairs negative over 5m; STRK alone positive over 15m but reverses over 5m and spread plus fees exceeds its 15m rise. No verified forward edge; BEA release scheduled later."
+    },
+    {
+      "type": "forecast_commit",
+      "forecast_id": "gpt-20261218T092129Z",
+      "mode": "RESEARCH_ONLY",
+      "forecast_commit_sha": "c5a42c0106504e47439fd01e0babd12334cc5a5c",
+      "forecast_commit_timestamp": "2026-12-18T09:22:11Z",
+      "timestamp_source": "fetch_commit.result.commit.created_at",
+      "snapshot_age_seconds_at_commit": 70.621
+    },
+    {
+      "type": "result",
+      "forecast_id": "gpt-20261218T092129Z",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "horizon_minutes": 60,
+      "status": "VALID",
+      "reason": null,
+      "forecast_commit_sha": "c5a42c0106504e47439fd01e0babd12334cc5a5c",
+      "forecast_commit_timestamp": "2026-12-18T09:22:11Z",
+      "cash_baseline_pct": 0,
+      "net_theoretical_return_pct": 0,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_status": "VALID",
+      "baseline_net_return_pct": -1.0083584568143178,
+      "entry": {
+        "snapshot_at": "2026-12-18T09:26:00.370Z",
+        "log_id": "1fe1fc26-93e6-4194-a041-bc7ca48f0de1",
+        "bid": 41586.77,
+        "ask": 41600
+      },
+      "exit": {
+        "snapshot_at": "2026-12-18T10:31:00.365Z",
+        "log_id": "dc594b94-3a6e-4654-998c-04bb0c3301a3",
+        "bid": 41295.99,
+        "ask": 41308.88
+      },
+      "continuity": {
+        "snapshots": 14,
+        "max_gap_seconds": 300.024,
+        "all_matching": true,
+        "pagination_complete": true
+      },
+      "evaluated_at": "2026-12-18T13:23:34Z"
     }
   ]
 }
