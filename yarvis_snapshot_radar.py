@@ -172,11 +172,22 @@ class Radar:
             else:
                 result['turnover_ratio_reason'] = 'AVAILABLE' if result['turnover_ratio'] is not None else 'NO_VALID_BASELINE'
             volumes[s] = (ts,current)
+            # Enrichment must never be attributed to another instrument.
             if candles is not None and s in candles:
-                result['relative_volume'], result['relative_volume_reason'] = relative_volume(candles[s], now_ms)
+                payload = candles[s]
+                declared = payload.get('metadata', {}).get('symbol') if isinstance(payload, dict) else None
+                if declared is not None and symbol(declared) != s:
+                    result['relative_volume_reason'] = 'WRONG_SYMBOL'
+                else:
+                    result['relative_volume'], result['relative_volume_reason'] = relative_volume(payload, now_ms)
             result['depth_reason'] = 'ORDER_BOOK_NOT_PROVIDED'
             if books is not None and s in books:
-                result['depth'], result['depth_reason'] = book_depth(books[s], now_ms)
+                payload = books[s]
+                declared = payload.get('metadata', {}).get('symbol') if isinstance(payload, dict) else None
+                if declared is not None and symbol(declared) != s:
+                    result['depth_reason'] = 'WRONG_SYMBOL'
+                else:
+                    result['depth'], result['depth_reason'] = book_depth(payload, now_ms)
             h = self.history.setdefault(s, deque())
             while h and h[0][0] < ts-915000:
                 h.popleft()
@@ -459,6 +470,24 @@ class Tests(unittest.TestCase):
         self.assertIsNone(result['changes_pct'][1])
         self.assertEqual(result['alarms'], [])
         self.assertEqual(result['spread_bps'], 0)
+
+    def test_wrong_enrichment_symbol(self):
+        ts = 4200000
+        pairs = {'B/GBP': dict(base='B', quote='GBP', status='active')}
+        row = dict(symbol='B/GBP', region='EEA', bid=100, ask=101,
+                   last_price=100, quote_volume_24h=100)
+        meta = dict(region='EEA', timestamp=ts, symbol='C/GBP')
+        candles = dict(metadata=meta, data=[dict(start=t, volume=10)
+                       for t in range(300000, ts, 300000)])
+        book = dict(metadata=meta, data=dict(bids=[dict(price=100, quantity=2)],
+                                            asks=[dict(price=101, quantity=3)]))
+        report = Radar().scan(pairs, dict(metadata=dict(timestamp=ts), data=[row]),
+                              ts, {'B-GBP': candles}, {'B-GBP': book})
+        result = report['radar']['B-GBP']
+        self.assertEqual(result['relative_volume_reason'], 'WRONG_SYMBOL')
+        self.assertEqual(result['depth_reason'], 'WRONG_SYMBOL')
+        self.assertEqual(report['enrichment_coverage'], {'relative_volume': 0, 'depth': 0})
+        self.assertFalse(report['execution_allowed'])
 
 if __name__ == '__main__':
     unittest.main()
