@@ -4,6 +4,12 @@ import math
 from yarvis_eea_reconcile import reconcile, symbol
 import unittest
 
+def matches_symbol(declared, expected):
+    try:
+        return symbol(declared) == expected
+    except (ValueError, TypeError):
+        return False
+
 def relative_volume(payload, ts):
     """Last closed 5m volume / mean of previous 12 contiguous closed bars."""
     try:
@@ -177,7 +183,7 @@ class Radar:
                 payload = candles[s]
                 meta = payload.get('metadata') if isinstance(payload, dict) else None
                 declared = meta.get('symbol') if isinstance(meta, dict) else None
-                if declared is not None and symbol(declared) != s:
+                if declared is not None and not matches_symbol(declared, s):
                     result['relative_volume_reason'] = 'WRONG_SYMBOL'
                 else:
                     result['relative_volume'], result['relative_volume_reason'] = relative_volume(payload, now_ms)
@@ -186,7 +192,7 @@ class Radar:
                 payload = books[s]
                 meta = payload.get('metadata') if isinstance(payload, dict) else None
                 declared = meta.get('symbol') if isinstance(meta, dict) else None
-                if declared is not None and symbol(declared) != s:
+                if declared is not None and not matches_symbol(declared, s):
                     result['depth_reason'] = 'WRONG_SYMBOL'
                 else:
                     result['depth'], result['depth_reason'] = book_depth(payload, now_ms)
@@ -522,6 +528,27 @@ class Tests(unittest.TestCase):
         self.assertTrue(all(not row['alarms'] for row in recovered['radar'].values()))
         self.assertEqual(recovered['window_coverage'][1], 0)
         self.assertFalse(recovered['execution_allowed'])
+
+    def test_invalid_enrichment_symbol_isolated(self):
+        ts = 4200000
+        pairs = {f'A{i}/EUR': dict(base=f'A{i}', quote='EUR', status='active') for i in range(600)}
+        pairs['XPR/USDC'] = dict(base='XPR', quote='USDC', status='active')
+        rows = [dict(symbol=s, region='EEA', bid=100, ask=101,
+                     last_price=100, quote_volume_24h=100) for s in pairs]
+        radar = Radar()
+        radar.scan(pairs, dict(metadata=dict(timestamp=ts-60000), data=rows), ts-60000)
+        for row in rows:
+            row.update(bid=106, ask=107.06, last_price=106)
+        bad = dict(metadata=dict(region='EEA', timestamp=ts, symbol=[]), data=[])
+        report = radar.scan(pairs, dict(metadata=dict(timestamp=ts), data=rows),
+                            ts, {'A0-EUR': bad}, {'A0-EUR': bad})
+        self.assertEqual(len(report['radar']), 601)
+        self.assertEqual(report['radar']['A0-EUR']['relative_volume_reason'], 'WRONG_SYMBOL')
+        self.assertEqual(report['radar']['A0-EUR']['depth_reason'], 'WRONG_SYMBOL')
+        self.assertIn((1, 5, 'UP'), report['radar']['A599-EUR']['alarms'])
+        self.assertTrue(report['radar']['XPR-USDC']['protected'])
+        self.assertEqual(report['radar_coverage'], 1)
+        self.assertFalse(report['execution_allowed'])
 
 if __name__ == '__main__':
     unittest.main()
