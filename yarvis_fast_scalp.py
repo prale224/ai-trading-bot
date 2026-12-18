@@ -55,7 +55,7 @@ def signal(history, kind):
     return trough / first - 1 <= -.003 and last / trough - 1 >= .002 and last > prices[-2]
 
 
-def replay(rows, kind, begin_ms, end_ms, target=TARGET, hold_ms=HOLD_MS, wide=False):
+def replay(rows, kind, begin_ms, end_ms, target=TARGET, hold_ms=HOLD_MS, wide=False, ranked=False):
     """One position at a time; signal then next eligible quote, never same tick."""
     hist = {}
     pending = pos = None
@@ -123,6 +123,14 @@ def replay(rows, kind, begin_ms, end_ms, target=TARGET, hold_ms=HOLD_MS, wide=Fa
             candidates = [s for s in sorted(hist) if signal(hist[s], kind)]
             if candidates:
                 signals += 1
+                if ranked:
+                    def score(sym):
+                        h = hist[sym]
+                        mids = [(b+a)/2 for _, b, a in h]
+                        baseline = mids[0] if kind == "momentum" else min(mids[:-1])
+                        bid, ask = observed[sym]
+                        return mids[-1]/baseline - 1 - (ask-bid)/mids[-1]
+                    candidates.sort(key=lambda sym: (-score(sym), sym))
                 pending = (candidates[0], stamp)
     # Missing observations cannot be treated as a profitable close or a zero loss.
     # Any incomplete trade remains separately counted, including at the boundary.
@@ -153,7 +161,12 @@ def report(rows, now_ms):
     for p in PROFILES:
         name=f"{p}_wide_net2pct_300s"
         forward[name]=replay(rows,p,max(start,WIDE_START_MS),now_ms+1,target=.02,hold_ms=300000,wide=True)
-    return dict(mode="PAPER_ONLY", version=2, as_of_ms=now_ms, wide_start_ms=WIDE_START_MS,
+    ranked_start = int(datetime(2026, 12, 18, 19, 0, tzinfo=timezone.utc).timestamp()*1000)
+    for p in PROFILES:
+        for ranked in (False, True):
+            name = f"{p}_matched_{'ranked' if ranked else 'alphabetical'}"
+            forward[name] = replay(rows, p, max(start, ranked_start), now_ms+1, ranked=ranked)
+    return dict(mode="PAPER_ONLY", version=3, ranked_start_ms=ranked_start, as_of_ms=now_ms, wide_start_ms=WIDE_START_MS,
                 archive_start_ms=start, forward_start_ms=FORWARD_START_MS, percent2_forward_start_ms=PERCENT2_START_MS,
                 samples=len(rows), notional_eur=NOTIONAL, per_side_fee=FEE,
                 per_side_slippage=SLIPPAGE, cash_baseline_eur=0,
