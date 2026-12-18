@@ -175,7 +175,8 @@ class Radar:
             # Enrichment must never be attributed to another instrument.
             if candles is not None and s in candles:
                 payload = candles[s]
-                declared = payload.get('metadata', {}).get('symbol') if isinstance(payload, dict) else None
+                meta = payload.get('metadata') if isinstance(payload, dict) else None
+                declared = meta.get('symbol') if isinstance(meta, dict) else None
                 if declared is not None and symbol(declared) != s:
                     result['relative_volume_reason'] = 'WRONG_SYMBOL'
                 else:
@@ -183,7 +184,8 @@ class Radar:
             result['depth_reason'] = 'ORDER_BOOK_NOT_PROVIDED'
             if books is not None and s in books:
                 payload = books[s]
-                declared = payload.get('metadata', {}).get('symbol') if isinstance(payload, dict) else None
+                meta = payload.get('metadata') if isinstance(payload, dict) else None
+                declared = meta.get('symbol') if isinstance(meta, dict) else None
                 if declared is not None and symbol(declared) != s:
                     result['depth_reason'] = 'WRONG_SYMBOL'
                 else:
@@ -487,6 +489,20 @@ class Tests(unittest.TestCase):
         self.assertEqual(result['relative_volume_reason'], 'WRONG_SYMBOL')
         self.assertEqual(result['depth_reason'], 'WRONG_SYMBOL')
         self.assertEqual(report['enrichment_coverage'], {'relative_volume': 0, 'depth': 0})
+        self.assertFalse(report['execution_allowed'])
+
+    def test_malformed_enrichment_does_not_abort_market(self):
+        ts = 4200000
+        pairs = {f'A{i}/EUR': dict(base=f'A{i}', quote='EUR', status='active') for i in range(600)}
+        rows = [dict(symbol=s, region='EEA', bid=100, ask=101,
+                     last_price=100, quote_volume_24h=100) for s in pairs]
+        bad = dict(metadata=None, data=[])
+        report = Radar().scan(pairs, dict(metadata=dict(timestamp=ts), data=rows),
+                              ts, {'A0-EUR': bad}, {'A0-EUR': bad})
+        self.assertEqual(len(report['radar']), 600)
+        self.assertEqual(report['radar']['A0-EUR']['relative_volume_reason'], 'INVALID_CANDLES')
+        self.assertEqual(report['radar']['A0-EUR']['depth_reason'], 'INVALID_BOOK')
+        self.assertEqual(report['radar_coverage'], 1)
         self.assertFalse(report['execution_allowed'])
 
 if __name__ == '__main__':
