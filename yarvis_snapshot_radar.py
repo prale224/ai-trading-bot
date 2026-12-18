@@ -179,7 +179,9 @@ class Radar:
                 result['turnover_ratio_reason'] = 'AVAILABLE' if result['turnover_ratio'] is not None else 'NO_VALID_BASELINE'
             volumes[s] = (ts,current)
             # Enrichment must never be attributed to another instrument.
-            if candles is not None and s in candles:
+            if candles is not None and not isinstance(candles, dict):
+                result['relative_volume_reason'] = 'INVALID_CANDLES_CONTAINER'
+            elif candles is not None and s in candles:
                 payload = candles[s]
                 meta = payload.get('metadata') if isinstance(payload, dict) else None
                 declared = meta.get('symbol') if isinstance(meta, dict) else None
@@ -188,7 +190,9 @@ class Radar:
                 else:
                     result['relative_volume'], result['relative_volume_reason'] = relative_volume(payload, now_ms)
             result['depth_reason'] = 'ORDER_BOOK_NOT_PROVIDED'
-            if books is not None and s in books:
+            if books is not None and not isinstance(books, dict):
+                result['depth_reason'] = 'INVALID_BOOK_CONTAINER'
+            elif books is not None and s in books:
                 payload = books[s]
                 meta = payload.get('metadata') if isinstance(payload, dict) else None
                 declared = meta.get('symbol') if isinstance(meta, dict) else None
@@ -548,6 +552,27 @@ class Tests(unittest.TestCase):
         self.assertIn((1, 5, 'UP'), report['radar']['A599-EUR']['alarms'])
         self.assertTrue(report['radar']['XPR-USDC']['protected'])
         self.assertEqual(report['radar_coverage'], 1)
+        self.assertFalse(report['execution_allowed'])
+
+    def test_invalid_enrichment_containers(self):
+        pairs = {f'A{i}/EUR': dict(base=f'A{i}', quote='EUR', status='active') for i in range(600)}
+        pairs['XRP/USDC'] = dict(base='XRP', quote='USDC', status='active')
+        radar = Radar()
+        def scan(t, price, candles=None, books=None):
+            rows = [dict(symbol=s, region='EEA', bid=price, ask=price,
+                         last_price=price, quote_volume_24h=100) for s in pairs]
+            return radar.scan(pairs, dict(metadata=dict(timestamp=t), data=rows),
+                              t, candles, books)
+        scan(0, 100)
+        report = scan(60000, 106, 42, ['A0-EUR'])
+        self.assertEqual(len(report['radar']), 601)
+        self.assertEqual(report['radar_coverage'], 1)
+        self.assertEqual(report['enrichment_coverage'], {'relative_volume': 0, 'depth': 0})
+        for row in report['radar'].values():
+            self.assertEqual(row['relative_volume_reason'], 'INVALID_CANDLES_CONTAINER')
+            self.assertEqual(row['depth_reason'], 'INVALID_BOOK_CONTAINER')
+            self.assertIn((1, 5, 'UP'), row['alarms'])
+        self.assertTrue(report['radar']['XRP-USDC']['protected'])
         self.assertFalse(report['execution_allowed'])
 
 if __name__ == '__main__':
