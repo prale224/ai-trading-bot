@@ -96,3 +96,15 @@ def test_minute_scalper_has_independent_two_percent_arms():
     p = state["scalp"]["portfolios"]["exit_percent2_100_5m"]
     assert p["positions"][symbol]["target_eur"] == .50
     assert yarvis_scalp.report(state)["portfolios"]["exit_percent2_100_5m"]["target_rule"] == "NET_2_PERCENT"
+
+
+def test_ranked_selection_prefers_stronger_net_signal():
+    rows = path()
+    for i, r in enumerate(rows):
+        p = 100 + i * .12 if i < 8 else 102
+        r["quotes"]["ZZZ-EUR"] = [p*.9995, p*1.0005, 10]
+    end = rows[-1]["stamp"]+1
+    baseline = replay(rows, "momentum", FORWARD_START_MS, end)
+    ranked = replay(rows, "momentum", FORWARD_START_MS, end, ranked=True)
+    assert baseline["recent"][0]["symbol"] == "ABC-EUR"
+    assert ranked["recent"][0]["symbol"] == "ZZZ-EUR"
