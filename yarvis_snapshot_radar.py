@@ -95,16 +95,6 @@ class Radar:
                     protected=bool(set(s.split('-')) & {'XRP','XPR'}))
             return report
         ts = tickers['metadata']['timestamp']
-        if ts <= self.last_ts:
-            report['radar_error'] = 'NON_MONOTONIC_SNAPSHOT'
-            # Transport coverage is not usable radar coverage on a replay.
-            report['radar_coverage'] = 0.0
-            for s in report['inventory']:
-                report['radar'][s] = dict(reason='NON_MONOTONIC_SNAPSHOT', alarms=[], changes_pct={},
-                    relative_volume=None, relative_volume_reason='NO_VALID_SNAPSHOT',
-                    depth=None, depth_reason='NO_VALID_SNAPSHOT',
-                    protected=bool(set(s.split('-')) & {'XRP','XPR'}))
-            return report
         # Stale transport must not advance the replay watermark.
         if report['snapshot_age_ms'] > 15000:
             self.history.clear()
@@ -113,6 +103,16 @@ class Radar:
             report['radar_coverage'] = 0.0
             for s in report['inventory']:
                 report['radar'][s] = dict(reason=report['analytical_reasons'][s], alarms=[], changes_pct={},
+                    relative_volume=None, relative_volume_reason='NO_VALID_SNAPSHOT',
+                    depth=None, depth_reason='NO_VALID_SNAPSHOT',
+                    protected=bool(set(s.split('-')) & {'XRP','XPR'}))
+            return report
+        if ts <= self.last_ts:
+            report['radar_error'] = 'NON_MONOTONIC_SNAPSHOT'
+            # Transport coverage is not usable radar coverage on a replay.
+            report['radar_coverage'] = 0.0
+            for s in report['inventory']:
+                report['radar'][s] = dict(reason='NON_MONOTONIC_SNAPSHOT', alarms=[], changes_pct={},
                     relative_volume=None, relative_volume_reason='NO_VALID_SNAPSHOT',
                     depth=None, depth_reason='NO_VALID_SNAPSHOT',
                     protected=bool(set(s.split('-')) & {'XRP','XPR'}))
@@ -504,6 +504,24 @@ class Tests(unittest.TestCase):
         self.assertEqual(report['radar']['A0-EUR']['depth_reason'], 'INVALID_BOOK')
         self.assertEqual(report['radar_coverage'], 1)
         self.assertFalse(report['execution_allowed'])
+
+    def test_stale_replay_breaks_continuity(self):
+        radar = Radar()
+        pairs = {'A/EUR': dict(base='A', quote='EUR', status='active'),
+                 'B/USDC': dict(base='B', quote='USDC', status='active')}
+        def scan(t, now, price):
+            rows = [dict(symbol=s, region='EEA', bid=price, ask=price,
+                         last_price=price, quote_volume_24h=100) for s in pairs]
+            return radar.scan(pairs, dict(metadata=dict(timestamp=t), data=rows), now)
+        scan(0, 0, 100)
+        stale = scan(0, 20000, 100)
+        self.assertEqual(stale['continuity_reset'], 'STALE_SNAPSHOT')
+        self.assertEqual(radar.last_ts, 0)
+        self.assertFalse(radar.history)
+        recovered = scan(60000, 60000, 106)
+        self.assertTrue(all(not row['alarms'] for row in recovered['radar'].values()))
+        self.assertEqual(recovered['window_coverage'][1], 0)
+        self.assertFalse(recovered['execution_allowed'])
 
 if __name__ == '__main__':
     unittest.main()
