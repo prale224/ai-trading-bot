@@ -188,6 +188,57 @@ def raw_bid(value):
     return None
 
 
+
+class Paired:
+    """Independent paper events, possibly overlapping across symbols."""
+    def __init__(self):
+        self.active, self.cool, self.done = {}, {}, []
+        self.invalid = self.cancel = 0
+
+    def tick(self,t,tape,gap,choice):
+        for sym,event in list(self.active.items()):
+            v = tape.get(sym)
+            if event is None:
+                p = quote(v)
+                if gap or not p:
+                    self.cancel += 1
+                    del self.active[sym]
+                else:
+                    self.active[sym] = (t,p[1],0.,{})
+                continue
+            start,ask,peak,exits = event
+            bid = raw_bid(v)
+            if gap or bid is None:
+                self.invalid += 1
+            else:
+                net = net_return(ask,bid)
+                peak = max(peak,net)
+                common = net <= -.008 or t-start >= 1800000
+                triggers = dict(fast=net <= -STOP or net >= TARGET or t-start >= HOLD_MS,
+                                fixed=common,trail=common or (peak >= .006 and net <= peak-.003))
+                for k,hit in triggers.items():
+                    if hit and k not in exits:
+                        exits[k] = (bid/ask-1,net)
+                if len(exits)<3:
+                    self.active[sym] = (start,ask,peak,exits)
+                    continue
+                self.done.append(exits)
+            del self.active[sym]
+            self.cool[sym] = t+60000
+        if choice and not gap:
+            sym = choice[1]
+            if sym not in self.active and t >= self.cool.get(sym,0):
+                self.active[sym] = None
+
+    def summary(self):
+        n = len(self.done)
+        out = dict(n=n,invalid=self.invalid,canceled=self.cancel,unfinished=len(self.active))
+        for k in ('fast','fixed','trail'):
+            out[k] = dict(wins=sum(x[k][1]>0 for x in self.done))
+            for i,label in enumerate(('gross_pct','net_pct')):
+                out[k][label] = round(100*sum(x[k][i] for x in self.done)/n,5) if n else None
+        return out
+
 def swing_study(rows, now_ms):
     """Disjoint chronological blocks. One 25 EUR paper position per rule."""
     names = ('fast_60', 'fast_trail', 'pullback', 'rebound')
@@ -199,6 +250,7 @@ def swing_study(rows, now_ms):
         books = {k:dict(pos=None, pending=None, cool=0, trades=[], gaps=0,
                         canceled=0, stops=0, trails=0, wide=0) for k in names}
         history = {}
+        paired = Paired()
         last = 0
         for row in data:
             t = row['stamp']
@@ -272,6 +324,7 @@ def swing_study(rows, now_ms):
                     consider('pullback',mid/start-ask/bid)
                 if low/start<=.99 and mid/low>=1.002 and mid/start<=.996:
                     consider('rebound',mid/low-ask/bid)
+            paired.tick(t,tape,gap,choices.get('fast_60'))
             for k,(_,s) in choices.items():
                 book=books[k]
                 if not book['pos'] and t>=book['cool']:
@@ -289,6 +342,6 @@ def swing_study(rows, now_ms):
                            marked_eur=round(sum(vals)+mark,5),invalid=b['gaps'],
                            wide_exits=b['wide'],trails=b['trails'],stops=b['stops'],
                            canceled=b['canceled'])
-        out[block]=dict(samples=len(data),start=data[0]['stamp'] if data else None,
+        out[block]=dict(paired=paired.summary(),samples=len(data),start=data[0]['stamp'] if data else None,
                         end=last,results=result)
     return out
