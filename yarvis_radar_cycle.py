@@ -8,11 +8,13 @@ class Cycle:
         self.radar = Radar()
 
     def scan(self, pairs, tickers, now_ms, candles=None, books=None):
-        candidate = deepcopy(self.radar)
         try:
+            candidate = deepcopy(self.radar)
             report = candidate.scan(pairs, tickers, now_ms, candles=candles, books=books)
         except Exception as exc:
-            # Never publish partial state or allow execution after a failed scan.
+            # Preserve the replay watermark but invalidate price continuity.
+            self.radar.history.clear()
+            self.radar.volume_history = {}
             return dict(mode='RESEARCH_ONLY', execution_allowed=False,
                         cycle_valid=False, error='SCAN_EXCEPTION',
                         error_type=type(exc).__name__, inventory=None,
@@ -48,6 +50,24 @@ class Tests(unittest.TestCase):
         self.assertFalse(result['execution_allowed'])
         self.assertIsNone(result['coverage'])
         self.assertEqual(result['error'], 'SCAN_EXCEPTION')
+
+    def test_exception_breaks_price_continuity(self):
+        from unittest.mock import patch
+        cycle = Cycle()
+        pairs = {'A/EUR': dict(base='A', quote='EUR', status='active'),
+                 'XRP/USDC': dict(base='XRP', quote='USDC', status='active')}
+        def scan(t, price):
+            rows = [dict(symbol=s, region='EEA', bid=price, ask=price,
+                         last_price=price, quote_volume_24h=100) for s in pairs]
+            return cycle.scan(pairs, dict(metadata=dict(timestamp=t), data=rows), t)
+        scan(0, 100)
+        with patch.object(Radar, 'scan', side_effect=ValueError('bad batch')):
+            self.assertFalse(scan(30000, 100)['cycle_valid'])
+        self.assertEqual(cycle.radar.last_ts, 0)
+        result = scan(60000, 106)
+        self.assertTrue(all(not row['alarms'] for row in result['radar'].values()))
+        self.assertTrue(result['radar']['XRP-USDC']['protected'])
+        self.assertFalse(result['execution_allowed'])
 
     def test_stale_cycle_breaks_continuity(self):
         cycle = Cycle()
