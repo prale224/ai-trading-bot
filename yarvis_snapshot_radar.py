@@ -188,7 +188,9 @@ class Radar:
                 payload = candles[s]
                 meta = payload.get('metadata') if isinstance(payload, dict) else None
                 declared = meta.get('symbol') if isinstance(meta, dict) else None
-                if declared is not None and not matches_symbol(declared, s):
+                if isinstance(meta, dict) and declared is None:
+                    result['relative_volume_reason'] = 'MISSING_SYMBOL'
+                elif declared is not None and not matches_symbol(declared, s):
                     result['relative_volume_reason'] = 'WRONG_SYMBOL'
                 else:
                     result['relative_volume'], result['relative_volume_reason'] = relative_volume(payload, now_ms)
@@ -199,7 +201,9 @@ class Radar:
                 payload = books[s]
                 meta = payload.get('metadata') if isinstance(payload, dict) else None
                 declared = meta.get('symbol') if isinstance(meta, dict) else None
-                if declared is not None and not matches_symbol(declared, s):
+                if isinstance(meta, dict) and declared is None:
+                    result['depth_reason'] = 'MISSING_SYMBOL'
+                elif declared is not None and not matches_symbol(declared, s):
                     result['depth_reason'] = 'WRONG_SYMBOL'
                 else:
                     result['depth'], result['depth_reason'] = book_depth(payload, now_ms)
@@ -275,6 +279,7 @@ class Tests(unittest.TestCase):
                    last_price=100, quote_volume_24h=100)
         candles = dict(metadata=dict(region='EEA', timestamp=ts),
                        data=[dict(start=t, volume=10) for t in range(300000, ts, 300000)])
+        candles['metadata']['symbol'] = 'A599/EUR'
         radar = Radar()
         snapshot = dict(metadata=dict(timestamp=ts), data=[row])
         report = radar.scan(pairs, snapshot, ts, {'A599-EUR': candles})
@@ -293,6 +298,7 @@ class Tests(unittest.TestCase):
         book = dict(metadata=dict(region='EEA', timestamp=ts+1000),
                     data=dict(bids=[dict(price=100, quantity=2)],
                               asks=[dict(price=101, quantity=3)]))
+        candles['metadata']['symbol'] = book['metadata']['symbol'] = 'B/GBP'
         report = Radar().scan(pairs, dict(metadata=dict(timestamp=ts), data=[row]),
                               ts+2000, {'B-GBP': candles}, {'B-GBP': book})
         result = report['radar']['B-GBP']
@@ -319,7 +325,7 @@ class Tests(unittest.TestCase):
         row = dict(symbol='B/GBP', region='EEA', bid=100, ask=101,
                    last_price=100, quote_volume_24h=100)
         report = Radar().scan(pairs, dict(metadata=dict(timestamp=ts), data=[row]),
-                              ts, books={'B-GBP': payload})
+                              ts, books={'B-GBP': dict(payload, metadata=dict(payload['metadata'], symbol='B/GBP'))})
         self.assertEqual(report['radar']['B-GBP']['depth']['ask_quote'], 303)
         self.assertFalse(report['execution_allowed'])
         payload['metadata']['region'] = 'UK'
@@ -336,7 +342,7 @@ class Tests(unittest.TestCase):
         row = dict(symbol='B/GBP', region='EEA', bid=100, ask=100,
                    last_price=100, quote_volume_24h=100)
         report = Radar().scan(pairs, dict(metadata=dict(timestamp=ts), data=[row]),
-                              ts, {'B-GBP': payload})
+                              ts, {'B-GBP': dict(payload, metadata=dict(payload['metadata'], symbol='B/GBP'))})
         self.assertEqual(report['radar']['B-GBP']['relative_volume'], 4)
         self.assertFalse(report['execution_allowed'])
         payload['data'].pop(0)
@@ -589,6 +595,26 @@ class Tests(unittest.TestCase):
         self.assertEqual(relative_volume(payload, ts), (None, 'CANDLES_BEFORE_WINDOW_CLOSE'))
         payload['metadata']['timestamp'] = ts
         self.assertEqual(relative_volume(payload, ts), (1, 'AVAILABLE'))
+
+    def test_missing_enrichment_symbol(self):
+        ts = 4200000
+        pairs = {'A/EUR': dict(base='A', quote='EUR', status='active'),
+                 'XRP/USDC': dict(base='XRP', quote='USDC', status='active')}
+        rows = [dict(symbol=s, region='EEA', bid=100, ask=101,
+                     last_price=100, quote_volume_24h=100) for s in pairs]
+        meta = dict(region='EEA', timestamp=ts)
+        candles = dict(metadata=meta, data=[dict(start=t, volume=10)
+                       for t in range(300000, ts, 300000)])
+        book = dict(metadata=meta, data=dict(bids=[dict(price=100, quantity=2)],
+                                            asks=[dict(price=101, quantity=3)]))
+        report = Radar().scan(pairs, dict(metadata=dict(timestamp=ts), data=rows),
+                              ts, {'A-EUR': candles}, {'A-EUR': book})
+        self.assertEqual(report['radar']['A-EUR']['relative_volume_reason'], 'MISSING_SYMBOL')
+        self.assertEqual(report['radar']['A-EUR']['depth_reason'], 'MISSING_SYMBOL')
+        self.assertEqual(report['enrichment_coverage'], {'relative_volume': 0, 'depth': 0})
+        self.assertEqual(report['radar_coverage'], 1)
+        self.assertTrue(report['radar']['XRP-USDC']['protected'])
+        self.assertFalse(report['execution_allowed'])
 
 if __name__ == '__main__':
     unittest.main()
