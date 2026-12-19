@@ -948,6 +948,9 @@ def register_lab(app, require_token, get, ReadError):
         all_count=0
         fallback_state={}
         early=None
+        grid_engine=None
+        grid_report=None
+        grid_log_at=0
         trials=None
         trial_summary={"mode":"PAPER_ONLY","status":"WARMUP"}
         previous_moves={}
@@ -997,6 +1000,17 @@ def register_lab(app, require_token, get, ReadError):
                         except Exception as exc:
                             trial_summary={"mode":"PAPER_ONLY","status":"FAILED","error":type(exc).__name__}
                             print("YARVIS_BREAKOUT_ERROR: "+type(exc).__name__,flush=True)
+                        try:
+                            if grid_engine is None:
+                                from yarvis_forward_grid import PaperGrid
+                                grid_engine=PaperGrid()
+                            grid_report=grid_engine.tick(quotes,stamp,now_ms)
+                            if now_ms-grid_log_at>=60000:
+                                print("YARVIS_GRID_FORWARD: "+__import__("json").dumps(grid_report,allow_nan=False),flush=True)
+                                grid_log_at=now_ms
+                        except Exception as exc:
+                            grid_report={"mode":"PAPER_ONLY","status":"ERROR","error":type(exc).__name__}
+                            print("GRID_FORWARD_ERROR: "+type(exc).__name__,flush=True)
                         tape.select(market)
                         tape.ingest(market)
                         try:
@@ -1014,7 +1028,7 @@ def register_lab(app, require_token, get, ReadError):
                         if reason=="PUBLIC_HTTP_429" and ticker_cooldown>time.monotonic():
                             tape.cooldown=ticker_cooldown
                     if started_at-last_summary>=60:
-                        fast_report={**tape.summary(),"source_pairs":all_count,"breakout_trials":trial_summary,
+                        fast_report={**tape.summary(),"grid_forward":grid_report,"source_pairs":all_count,"breakout_trials":trial_summary,
                                      "market_radar":radar_report if quick["ok"] else {"mode":"RESEARCH_ONLY","inventory_status":"UNAVAILABLE","coverage":None,"execution_allowed":False},
                                      "status":"COLLECTING" if tape.last and time.time()*1000-tape.last<=15000 else "NO_FRESH_DATA"}
                         print("YARVIS_TRIAL_STATUS: "+__import__("json").dumps(trial_summary),flush=True)
@@ -1189,6 +1203,13 @@ autoScalp.onclick=()=>{if(scalpTimer!==null){stopAuto();return}if(!token.value.t
 function scalpView(d){
  const study=d.candle_study;
  if(study?.experiments){const title=document.createElement("h2");title.textContent="Istorijska validacija 2% neto · odvojeni periodi";output.append(title);for(const e of study.experiments){const p=document.createElement("p");p.textContent=e.interval_minutes+" min · "+e.candles+" sveća · kandidati: "+e.candidates.length;output.append(p);table(Object.entries(e.results).map(([name,v])=>({name,development:v.development.net_eur,validation:v.validation.net_eur,holdout:v.holdout.net_eur,stress:v.holdout_stress.net_eur,targets:v.holdout.targets,status:v.status})),["name","development","validation","holdout","stress","targets","status"]);}}
+ const grid=d.fast_quotes?.grid_forward;
+ if(grid?.pairs){
+   const h=document.createElement("h2");
+   h.textContent="Spot Grid · simulacija od pokretanja · 25 € po paru · korak 0,5%";
+   output.append(h);
+   table(Object.entries(grid.pairs).map(([par,p])=>({par,stanje:p.status,otvoreno:p.open_lots,ciklusi:p.cycles,stop:p.stopped_lots,neto_EUR:p.net_eur})),["par","stanje","otvoreno","ciklusi","stop","neto_EUR"]);
+ }
  const fast=d.fast_quotes?.fast_scalp;
  if(fast){const title=document.createElement("h2");title.textContent="5-sekundni PAPER test · istorijski i budući odvojeno";output.append(title);const results=[];for(const cohort of ["historical_replay","forward"]){for(const [name,v] of Object.entries(fast[cohort]||{}))results.push({cohort,name,...v})}table(results,["cohort","name","target_net_pct","max_hold_seconds","target_hits","target_hits_last_hour","target_hit_pct","closed","wins","net_eur","invalid_trades","status"]);}
  const s=d.adaptive?.scalp_research;
