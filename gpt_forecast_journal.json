@@ -2822,6 +2822,16 @@
           "ret_15m_pct": -0.00759
         }
       ]
+    },
+    {
+      "type": "forecast_commit",
+      "forecast_id": "gpt-20261219T162348Z",
+      "mode": "RESEARCH_ONLY",
+      "forecast_commit_sha": "6c6257377c78287a69b6cd28af80cbc9a4274d91",
+      "forecast_commit_timestamp": "2026-12-19T16:23:49Z",
+      "timestamp_source": "fetch_commit",
+      "snapshot_age_at_commit_seconds": 109.861,
+      "source_url": "https://github.com/prale224/ai-trading-bot/commit/6c6257377c78287a69b6cd28af80cbc9a4274d91"
     }
   ]
 }
