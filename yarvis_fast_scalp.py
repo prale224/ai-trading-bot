@@ -189,6 +189,55 @@ def raw_bid(value):
 
 
 
+class Rotation:
+    """Independent 25 EUR books. Rank every ten UTC minutes, fill next tick."""
+    def __init__(self):
+        self.slot = None
+        self.books = {k:dict(pos=None, pending=None, pnl=[], invalid=0,
+                             canceled=0, mark=0.) for k in ('leader','laggard')}
+
+    def tick(self,t,tape,gap,history):
+        slot = t//600000
+        boundary = slot != self.slot
+        self.slot = slot
+        ranks = []
+        if boundary and not gap:
+            for s,h in history.items():
+                if eligible(s) and 600000 <= t-h[0][0] <= 615000:
+                    ranks.append((h[-1][1]/h[0][1]-1,s))
+        for key,b in self.books.items():
+            if b['pos']:
+                sym,ask = b['pos']
+                bid = raw_bid(tape.get(sym))
+                if gap or bid is None:
+                    b['invalid'] += 1
+                    b.update(pos=None,mark=0.)
+                else:
+                    b['mark'] = NOTIONAL*net_return(ask,bid)
+                    if boundary or b['mark'] <= -.008*NOTIONAL:
+                        b['pnl'].append(b['mark'])
+                        b.update(pos=None,mark=0.)
+            sym = b['pending']
+            if sym:
+                b['pending'] = None
+                p = quote(tape.get(sym))
+                if gap or not p or boundary:
+                    b['canceled'] += 1
+                else:
+                    b.update(pos=(sym,p[1]),mark=NOTIONAL*net_return(p[1],p[0]))
+            if len(ranks)>=3:
+                score,s = (max if key=='leader' else min)(ranks)
+                if (score if key=='leader' else -score) >= .003:
+                    b['pending'] = s
+
+    def summary(self):
+        return {k:dict(closed=len(b['pnl']),wins=sum(v>0 for v in b['pnl']),
+                       net_eur=round(sum(b['pnl']),5),invalid=b['invalid'],
+                       canceled=b['canceled'],open=int(bool(b['pos'])),
+                       pending=int(bool(b['pending'])),marked_eur=round(sum(b['pnl'])+b['mark'],5))
+                for k,b in self.books.items()}
+
+
 class Paired:
     """Independent paper events, possibly overlapping across symbols."""
     def __init__(self):
@@ -250,6 +299,7 @@ def swing_study(rows, now_ms):
         books = {k:dict(pos=None, pending=None, cool=0, trades=[], gaps=0,
                         canceled=0, stops=0, trails=0, wide=0) for k in names}
         history = {}
+        rotation = Rotation()
         paired = Paired()
         last = 0
         for row in data:
@@ -324,6 +374,7 @@ def swing_study(rows, now_ms):
                     consider('pullback',mid/start-ask/bid)
                 if low/start<=.99 and mid/low>=1.002 and mid/start<=.996:
                     consider('rebound',mid/low-ask/bid)
+            rotation.tick(t,tape,gap,history)
             paired.tick(t,tape,gap,choices.get('fast_60'))
             for k,(_,s) in choices.items():
                 book=books[k]
@@ -342,6 +393,7 @@ def swing_study(rows, now_ms):
                            marked_eur=round(sum(vals)+mark,5),invalid=b['gaps'],
                            wide_exits=b['wide'],trails=b['trails'],stops=b['stops'],
                            canceled=b['canceled'])
-        out[block]=dict(paired=paired.summary(),samples=len(data),start=data[0]['stamp'] if data else None,
+        out[block]=dict(rotation=rotation.summary(),paired=paired.summary(),samples=len(data),start=data[0]['stamp'] if data else None,
                         end=last,results=result)
     return out
+
