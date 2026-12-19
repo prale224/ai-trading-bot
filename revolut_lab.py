@@ -1002,7 +1002,7 @@ def register_lab(app, require_token, get, ReadError):
                         try:
                             if early is None:
                                 from yarvis_early_study import EarlyStudy
-                                early=EarlyStudy()
+                                early=EarlyStudy("/var/data/early_study_v2.json")
                             if radar_report.get("exchange_inventory_verified"):
                                 early.tick(quotes,stamp,int(time.time()*1000),get_public_json)
                             trial_summary["early_study"]=early.report()

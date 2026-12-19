@@ -1,12 +1,12 @@
 """Forward-only observation of quiet markets. No account or order interface."""
 from collections import Counter, deque
-import time
+import time, json, os
 from yarvis_snapshot_radar import book_depth, relative_volume, matches_symbol
 from yarvis_research import STABLE, PROTECTED
 
 
 class EarlyStudy:
-    def __init__(self):
+    def __init__(self, path=None):
         self.history = {}
         self.pending = {}
         self.open = {}
@@ -16,6 +16,40 @@ class EarlyStudy:
         self.groups = {}
         self.latest = {}
         self.rotation = deque()
+        self.path = path
+        self.last_exit = {}
+        self.saved = None
+        self.counts = Counter()
+        if path and os.path.isfile(path):
+            with open(path, encoding='utf8') as stream:
+                snapshot = json.load(stream)
+            self.groups = {k:Counter(v) for k,v in snapshot['groups'].items()}
+            self.last_exit = snapshot['last_exit']
+            self.counts.update(snapshot['counts'])
+            self.open.update(snapshot['open'])
+            self.pending.update(snapshot['pending'])
+            self.cool.update(snapshot['cool'])
+            self.last = snapshot['last']
+            self.next_probe = snapshot['next_probe']
+            self.rotation.extend(snapshot['rotation'])
+            self.saved = True
+
+    def checkpoint(self):
+        if not self.path:
+            return
+        try:
+            with open(self.path+'.tmp','w',encoding='utf8') as out:
+                json.dump(dict(groups=self.groups, counts=self.counts, last_exit=self.last_exit,
+                               open=self.open, pending=self.pending, cool=self.cool,
+                               last=self.last, next_probe=self.next_probe, rotation=list(self.rotation)),
+                          out,allow_nan=False)
+            os.replace(self.path+'.tmp',self.path)
+            self.saved = True
+        except (OSError,ValueError):
+            self.saved = False
+
+    def invalidate(self, record):
+        self.counts[record[-1]+'_invalid'] += 1
 
     def probe(self, symbol, stamp, fetch):
         end = stamp // 300000 * 300000
@@ -58,12 +92,16 @@ class EarlyStudy:
             return
         if stamp-self.last > 15000:
             self.stats['gaps'] += len(self.open)+len(self.pending)
+            for record in [*self.open.values(), *self.pending.values()]:
+                self.invalidate(record)
             self.history.clear()
             self.open.clear()
             self.pending.clear()
         self.last = stamp
         for pool in (self.pending, self.open, self.history):
             for s in pool.keys()-quotes.keys():
+                if pool is not self.history:
+                    self.invalidate(pool[s])
                 del pool[s]
                 if pool is not self.history:
                     self.stats['gaps'] += 1
@@ -82,12 +120,20 @@ class EarlyStudy:
                     g['closed'] += 1
                     g['wins'] += int(net > 0)
                     g['net_sum_pct'] += net
+                    g['gain'] += max(0,net)
+                    g['loss'] += max(0,-net)
+                    reason = 'target' if net>=2 else 'stop' if net<=-1.5 else 'timeout'
+                    g[reason] += 1
+                    self.last_exit[group] = dict(symbol=s,entry_ms=start,exit_ms=stamp,
+                        ask=ask,bid=q['bid'],net_pct=round(net,5),reason=reason)
+                    print('YARVIS_EARLY_EXIT',group,json.dumps(self.last_exit[group]),flush=True)
             if s in self.pending:
                 ready, group = self.pending[s]
                 if stamp > ready:
                     del self.pending[s]
                     if stamp-ready <= 15000 and q['spread_bps'] <= 15:
                         self.open[s] = (stamp, q['ask'], group)
+                        self.counts[group+'_entries'] += 1
                     else:
                         self.stats['skipped'] += 1
             h = self.history.setdefault(s, deque(maxlen=80))
@@ -99,6 +145,7 @@ class EarlyStudy:
                     and stamp >= self.cool.get(s,0)):
                 quiet.add(s)
         self.stats['quiet_now'] = len(quiet)
+        self.checkpoint()
         if stamp < self.next_probe or not quiet:
             return
         self.next_probe = stamp+60000
@@ -112,12 +159,18 @@ class EarlyStudy:
             self.stats['incomplete'] += 1
             return
         group = 'pressure' if vol >= 1.5 and depth['bid_quote'] >= 1.5*depth['ask_quote'] else 'control'
+        self.latest['group'] = group
+        self.counts[group+'_observations'] += 1
         ready = int(time.time()*1000)
         if 0 <= ready-stamp <= 15000:
             self.pending[s] = (ready, group)
+        self.checkpoint()
 
     def report(self):
         return dict(mode='PAPER_ONLY', execution_allowed=False, as_of_ms=self.last,
+                    checkpoint_ok=self.saved, counts=dict(self.counts), last_exit=self.last_exit,
+                    open_by_group={key:sum(rec[-1]==key for rec in self.open.values())
+                                   for key in ('pressure','control')},
                     stats=dict(self.stats), latest=self.latest, pending=len(self.pending),
-                    open=len(self.open), groups={k:dict(v,mean_net_pct=v['net_sum_pct']/v['closed'])
+                    open=len(self.open), groups={k:dict(v,profit_factor=v['gain']/v['loss'] if v['loss'] else None,mean_net_pct=v['net_sum_pct']/v['closed'])
                                                 for k,v in self.groups.items()})

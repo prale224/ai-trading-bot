@@ -65,3 +65,45 @@ class TestEarly(unittest.TestCase):
         self.q = dict.fromkeys(['XPR-USD','XRP-EUR'],self.q['ETH-USD'])
         self.advance(14)
         self.assertFalse(self.study.history)
+
+    def test_control_is_separate(self):
+        original=self.fetch
+        def quiet(path,params,fast):
+            data=original(path,params,fast)
+            if path.startswith('candles/'):
+                data['data'][0]['volume']=0
+            return data
+        self.fetch=quiet
+        self.advance(14)
+        self.assertEqual(self.study.report()['open_by_group'],{'control':1,'pressure':0})
+        self.advance(180)
+        self.assertNotIn('pressure',self.study.groups)
+        self.assertEqual(self.study.groups['control']['timeout'],1)
+        self.assertLess(self.study.last_exit['control']['net_pct'],0)
+
+    def test_persistent_results_and_restart(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            path=d+'/test.json'
+            self.study=EarlyStudy(path)
+            self.advance(14)
+            self.study=EarlyStudy(path)
+            self.q['ETH-USD'].update(bid=98,ask=98.1)
+            self.advance()
+            saved=EarlyStudy(path)
+            self.assertEqual(saved.groups['pressure']['stop'],1)
+            self.assertEqual(saved.report()['groups']['pressure']['profit_factor'],0)
+            self.assertFalse(saved.open)
+            self.assertEqual(saved.counts['pressure_entries'],1)
+
+    def test_restart_gap(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            path=d+'/test.json'
+            self.study=EarlyStudy(path)
+            self.advance(14)
+            self.study=EarlyStudy(path)
+            self.t+=20000
+            self.advance()
+            self.assertFalse(self.study.groups)
+            self.assertEqual(EarlyStudy(path).counts['pressure_invalid'],1)
