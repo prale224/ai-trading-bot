@@ -153,6 +153,11 @@ def report(rows, now_ms):
     if len(rows)>=100:
         import json
         try:
+            from yarvis_lead_lag import study
+            print("YARVIS_LEAD_LAG_V1: "+json.dumps(study(rows,now_ms),allow_nan=False),flush=True)
+        except Exception as exc:
+            print("YARVIS_LEAD_LAG_ERROR",type(exc).__name__,flush=True)
+        try:
             from yarvis_grid import replay_grid
             print("YARVIS_GRID_V1: "+json.dumps(replay_grid(rows,now_ms),allow_nan=False),flush=True)
         except Exception as exc:
