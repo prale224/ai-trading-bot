@@ -87,12 +87,13 @@ def replay(rows, kind, begin_ms, end_ms, target=TARGET, hold_ms=HOLD_MS, wide=Fa
                 h.popleft()
         if pos:
             sym, opened, ask = pos
-            if gap or sym not in observed:
+            exit_bid = raw_bid(row["quotes"].get(sym))
+            if gap or exit_bid is None:
                 invalid += 1
                 pos = None
                 last_exit = stamp
             else:
-                r = net_return(ask, observed[sym][0])
+                r = net_return(ask, exit_bid)
                 reason = "TARGET" if r >= target else "STOP" if r <= -STOP else "TIME" if stamp-opened >= hold_ms else None
                 if reason:
                     value = NOTIONAL * r
@@ -149,6 +150,9 @@ def replay(rows, kind, begin_ms, end_ms, target=TARGET, hold_ms=HOLD_MS, wide=Fa
 
 def report(rows, now_ms):
     rows = list(rows)
+    if len(rows)>=100:
+        import json
+        print("YARVIS_SWING_V1: "+json.dumps(swing_study(rows,now_ms),separators=(",",":"),allow_nan=False),flush=True)
     start = rows[0]["stamp"] if rows else now_ms
     historical = {p: replay(rows, p, start, min(FORWARD_START_MS, now_ms+1)) for p in PROFILES}
     forward = {p: replay(rows, p, max(start, FORWARD_START_MS), now_ms+1) for p in PROFILES}
@@ -172,3 +176,119 @@ def report(rows, now_ms):
                 per_side_slippage=SLIPPAGE, cash_baseline_eur=0,
                 historical_replay=historical, forward=forward,
                 note="Rolling retained quote archive, not actual fills. Fixed 30s signal, next quote entry, 0.5% reference target (60s), alongside 2% net targets (60s/300s), modeled 0.4% stop. Gap/vanished quotes invalidate the trade; net excludes invalid/open trades, never qualifies if coverage is poor. Historical data and post-freeze observations are distinct. Wide forward cohort allows 25k quoted volume and 50bps spread; legacy cohorts retain stricter limits. No orders." )
+
+def raw_bid(value):
+    """Liquidation uses a valid bid even if entry liquidity has disappeared."""
+    try:
+        b, a = value[:2]
+        if math.isfinite(b) and math.isfinite(a) and 0 < b <= a:
+            return b
+    except (TypeError, ValueError):
+        pass
+    return None
+
+
+def swing_study(rows, now_ms):
+    """Disjoint chronological blocks. One 25 EUR paper position per rule."""
+    names = ('fast_60', 'fast_trail', 'pullback', 'rebound')
+    out = dict(mode='PAPER_ONLY', execution_allowed=False, notional_eur=NOTIONAL,
+               version=1, per_side_cost=FEE+SLIPPAGE)
+    rows = [r for r in rows if r['stamp'] <= now_ms]
+    cut = len(rows)*7//10
+    for block, data in [('early', rows[:cut]), ('late', rows[cut:])]:
+        books = {k:dict(pos=None, pending=None, cool=0, trades=[], gaps=0,
+                        canceled=0, stops=0, trails=0, wide=0) for k in names}
+        history = {}
+        last = 0
+        for row in data:
+            t = row['stamp']
+            if t <= last:
+                continue
+            gap = row.get('gap') or (last and t-last > MAX_GAP_MS)
+            last = t
+            tape = row['quotes']
+            if gap:
+                history.clear()
+            for key, book in books.items():
+                if book['pos']:
+                    sym, opened, ask, peak = book['pos']
+                    bid = raw_bid(tape.get(sym))
+                    if gap or bid is None:
+                        book['gaps'] += 1
+                        book.update(pos=None, cool=t+60000)
+                        continue
+                    net = net_return(ask,bid)
+                    peak = max(peak,net)
+                    book['pos'] = sym, opened, ask, peak
+                    fast = key == 'fast_60'
+                    stop = net <= (-STOP if fast else -.008)
+                    trail = not fast and peak >= .006 and net <= peak-.003
+                    if stop or trail or (fast and net >= TARGET) or t-opened >= (60000 if fast else 1800000):
+                        book['trades'].append(NOTIONAL*net)
+                        book['stops'] += int(stop)
+                        book['trails'] += int(trail and not stop)
+                        book['wide'] += int(quote(tape[sym]) is None)
+                        book.update(pos=None, cool=t+60000)
+                if book['pending']:
+                    sym = book['pending']
+                    book['pending'] = None
+                    price = quote(tape.get(sym))
+                    if not gap and price:
+                        book['pos'] = sym,t,price[1],0.
+                    else:
+                        book['canceled'] += 1
+            q = {s:p for s,v in tape.items() if eligible(s) and (p:=quote(v))}
+            for s in history.keys()-q.keys():
+                del history[s]
+            choices = {}
+            for s,(bid,ask) in q.items():
+                h = history.setdefault(s,deque(maxlen=150))
+                mid = (bid+ask)/2
+                h.append((t,mid))
+                while len(h)>1 and h[1][0]<=t-600000:
+                    h.popleft()
+                if gap or len(h)<4:
+                    continue
+                def consider(k,score):
+                    if k not in choices or (score,s)>choices[k]:
+                        choices[k]=(score,s)
+                if t-h[0][0] >= 30000:
+                    small = []
+                    for ts,p in reversed(h):
+                        small.append(p)
+                        if ts<=t-30000:
+                            break
+                    if len(small)>=4 and mid/small[-1]>=1.003 and mid>max(small[1:]):
+                        for k in names[:2]:
+                            consider(k,mid/small[-1]-ask/bid)
+                if t-h[0][0]<600000 or ask/bid>1.0015:
+                    continue
+                start = h[0][1]
+                hi = max(p for ts,p in h if ts<t-60000)
+                low = min(p for ts,p in h if ts>=t-60000)
+                if mid<=h[-2][1] or mid/low<1.001:
+                    continue
+                if hi/start>=1.006 and .992<=mid/hi<=.998 and mid>start:
+                    consider('pullback',mid/start-ask/bid)
+                if low/start<=.99 and mid/low>=1.002 and mid/start<=.996:
+                    consider('rebound',mid/low-ask/bid)
+            for k,(_,s) in choices.items():
+                book=books[k]
+                if not book['pos'] and t>=book['cool']:
+                    book['pending']=s
+        result={}
+        for k,b in books.items():
+            pos=b['pos']
+            mark=0.
+            if pos:
+                s,_,ask,_=pos
+                mark=NOTIONAL*net_return(ask,raw_bid(data[-1]['quotes'][s]))
+            vals=b['trades']
+            result[k]=dict(closed=len(vals),wins=sum(x>0 for x in vals),
+                           realized_eur=round(sum(vals),5),open=int(bool(pos)),
+                           marked_eur=round(sum(vals)+mark,5),invalid=b['gaps'],
+                           wide_exits=b['wide'],trails=b['trails'],stops=b['stops'],
+                           canceled=b['canceled'])
+        out[block]=dict(samples=len(data),start=data[0]['stamp'] if data else None,
+                        end=last,results=result)
+    return out
