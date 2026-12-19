@@ -931,7 +931,7 @@ def register_lab(app, require_token, get, ReadError):
             nonlocal fast_scalp_report
             while True:
                 try:
-                    fast_scalp_report=yarvis_fast_scalp.report(tape.replay_rows(),int(time.time()*1000))
+                    fast_scalp_report=yarvis_fast_scalp.report(tape.replay_rows(compact=True),int(time.time()*1000))
                     print("YARVIS_FAST_SCALP: "+__import__("json").dumps(fast_scalp_report,separators=(",",":"),allow_nan=False),flush=True)
                 except Exception as exc:
                     fast_scalp_report={"mode":"PAPER_ONLY","status":"REPLAY_FAILED"}

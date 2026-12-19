@@ -106,11 +106,22 @@ class Tape:
                     gap_samples_last_hour=sum(r["gap"] for r in rows),median_interval_seconds=round(intervals[len(intervals)//2]/1000,2) if intervals else None,
                     attempts_session=self.attempts,rejections_session=self.errors.copy(),target_interval_seconds=INTERVAL,
                     note="Public bid/ask snapshots only; not trades, candles, order depth or executable fills. Broad EUR capture, refreshed every minute; simulated entry filters are separate. Shared request limiter; no orders.")
-    def replay_rows(self):
+    def replay_rows(self, compact=False):
         """Read a bounded chronological slice of the retained public quote tape."""
         with sqlite3.connect(self.path, timeout=5) as conn:
-            rows=conn.execute("SELECT payload FROM quotes ORDER BY stamp DESC LIMIT 5000").fetchall()
-        return [json.loads(row[0]) for row in reversed(rows)]
+            from array import array
+            rows = []
+            names = {}
+            for payload, in conn.execute("SELECT payload FROM quotes ORDER BY stamp DESC LIMIT 5000"):
+                row = json.loads(payload)
+                if compact:
+                    # Only fields consumed by replay. Keep the public full-row API unchanged.
+                    row = dict(stamp=row["stamp"], gap=row.get("gap", False),
+                               quotes={names.setdefault(s,s):array("d",v)
+                                       for s,v in row["quotes"].items()})
+                rows.append(row)
+        rows.reverse()
+        return rows
 
     def maybe_log(self):
         now=time.monotonic()
