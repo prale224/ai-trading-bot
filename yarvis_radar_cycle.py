@@ -30,7 +30,10 @@ class Cycle:
         for s in report.get('inventory', []):
             row = report.setdefault('radar', {}).setdefault(s, {})
             if failure:
-                row.update(reason='INVALID_CYCLE', alarms=[], changes_pct={})
+                row.update(reason='INVALID_CYCLE', alarms=[], changes_pct={},
+                           relative_volume=None, depth=None, turnover_ratio=None,
+                           relative_volume_reason='INVALID_CYCLE', depth_reason='INVALID_CYCLE',
+                           turnover_ratio_reason='INVALID_CYCLE', baseline_reasons={})
             row.update(protected=bool(set(s.split('-')) & {'XRP','XPR'}),
                        execution_allowed=False)
         report['execution_allowed'] = False
@@ -48,7 +51,7 @@ class Tests(unittest.TestCase):
     def test_invalid_cycle_zeroes_all_coverage(self):
         from unittest.mock import patch
         cycle = Cycle()
-        fake = dict(error='INVALID', inventory=['XRP-EUR'], radar={},
+        fake = dict(error='INVALID', inventory=['XRP-EUR'], radar={'XRP-EUR': dict(relative_volume=4, depth={'bid_quote': 100}, turnover_ratio=2)},
                     radar_coverage=1, window_coverage={1: 1, 5: 1, 15: 1},
                     enrichment_coverage={'relative_volume': 1, 'depth': 1})
         with patch.object(Radar, 'scan', return_value=fake):
@@ -56,6 +59,9 @@ class Tests(unittest.TestCase):
         self.assertEqual(result['radar_coverage'], 0)
         self.assertEqual(result['window_coverage'], {1: 0, 5: 0, 15: 0})
         self.assertEqual(result['enrichment_coverage'], {'relative_volume': 0, 'depth': 0})
+        self.assertIsNone(result['radar']['XRP-EUR']['relative_volume'])
+        self.assertIsNone(result['radar']['XRP-EUR']['depth'])
+        self.assertIsNone(result['radar']['XRP-EUR']['turnover_ratio'])
         self.assertTrue(result['radar']['XRP-EUR']['protected'])
         self.assertFalse(result['execution_allowed'])
 
