@@ -14947,6 +14947,909 @@
         "all_matching": true
       },
       "evaluated_at": "2026-12-19T11:24:00Z"
+    },
+    {
+      "type": "forecast",
+      "id": "gpt-20261219T122055Z-momentum",
+      "mode": "RESEARCH_ONLY",
+      "family": "momentum",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-19T12:20:55.727Z",
+      "forecast_time_basis": "original GitHub commit timestamp to be fetched and appended separately",
+      "snapshot_at": "2026-12-19T12:16:58.798Z",
+      "snapshot_log_at": "2026-12-19T12:17:05.489873588Z",
+      "snapshot_log_id": "e5deefef-ca16-485e-920b-d18df01667b5",
+      "snapshot_age_seconds": 236.929,
+      "regime": "RANGE",
+      "eligible_count": 11,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_selection": "highest reported 24h quote volume among eligible snapshot pairs",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 44232.07,
+        "ask": 44267.77,
+        "spread_bps": 8.07,
+        "quote_volume_24h": 11361398.41,
+        "ret_1m_pct": -0.00357,
+        "ret_5m_pct": 0.1098,
+        "ret_15m_pct": 0.14738
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "horizon_minutes": 60,
+      "status": "PENDING",
+      "references": [
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-19T12:17:05.489873588Z"
+        },
+        {
+          "url": "https://economictimes.indiatimes.com/markets/cryptocurrency/crypto-news/bitcoin-trades-at-47k-after-rallying-over-5-in-a-day-as-us-stock-gains-fuel-crypto-recovery-and-short-liquidations/articleshow/136873072.cms",
+          "published_at": "2026-12-19T09:23:29Z",
+          "observed_at": "2026-12-19T12:20:55.727Z"
+        }
+      ],
+      "invalidation": "Missing verified commit time, freshness, matching quotes or continuity invalidates evaluation; no retroactive changes.",
+      "rationale": "RANGE; VVV strongest 15m move in observed snapshot but spread and fees consume much of past move; no independently validated forward edge for this family. Public rebound news is context only.",
+      "observed_quotes": [
+        {
+          "symbol": "BTC-EUR",
+          "ret_1m_pct": -0.00357,
+          "ret_5m_pct": 0.1098,
+          "ret_15m_pct": 0.14738,
+          "spread_bps": 8.07
+        },
+        {
+          "symbol": "ETH-EUR",
+          "ret_1m_pct": 0.00853,
+          "ret_5m_pct": 0.04436,
+          "ret_15m_pct": 0.17526,
+          "spread_bps": 10.16
+        },
+        {
+          "symbol": "SOL-EUR",
+          "ret_1m_pct": 0.04679,
+          "ret_5m_pct": 0.09185,
+          "ret_15m_pct": -0.00441,
+          "spread_bps": 6.53
+        },
+        {
+          "symbol": "PEPE-EUR",
+          "ret_1m_pct": 0.03183,
+          "ret_5m_pct": 0.0981,
+          "ret_15m_pct": 0.21045,
+          "spread_bps": 20.11
+        },
+        {
+          "symbol": "HYPE-EUR",
+          "ret_1m_pct": -0.00242,
+          "ret_5m_pct": 0.00483,
+          "ret_15m_pct": 0.04254,
+          "spread_bps": 18.12
+        },
+        {
+          "symbol": "AAVE-EUR",
+          "ret_1m_pct": -0.01499,
+          "ret_5m_pct": -0.01499,
+          "ret_15m_pct": 0.07055,
+          "spread_bps": 22.87
+        },
+        {
+          "symbol": "ADA-EUR",
+          "ret_1m_pct": 0,
+          "ret_5m_pct": 0.06326,
+          "ret_15m_pct": -0.19718,
+          "spread_bps": 19.76
+        },
+        {
+          "symbol": "SUI-EUR",
+          "ret_1m_pct": 0.01732,
+          "ret_5m_pct": 0.03464,
+          "ret_15m_pct": -0.1901,
+          "spread_bps": 5.19
+        },
+        {
+          "symbol": "DOGE-EUR",
+          "ret_1m_pct": 0.02129,
+          "ret_5m_pct": -0.04255,
+          "ret_15m_pct": -0.08506,
+          "spread_bps": 6.39
+        },
+        {
+          "symbol": "VVV-EUR",
+          "ret_1m_pct": 0.04146,
+          "ret_5m_pct": 0.42942,
+          "ret_15m_pct": 0.59688,
+          "spread_bps": 28.25
+        },
+        {
+          "symbol": "LINK-EUR",
+          "ret_1m_pct": -0.03345,
+          "ret_5m_pct": 0.14743,
+          "ret_15m_pct": 0,
+          "spread_bps": 21.41
+        }
+      ]
+    },
+    {
+      "type": "forecast",
+      "id": "gpt-20261219T122055Z-mean_reversion",
+      "mode": "RESEARCH_ONLY",
+      "family": "mean_reversion",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-19T12:20:55.727Z",
+      "forecast_time_basis": "original GitHub commit timestamp to be fetched and appended separately",
+      "snapshot_at": "2026-12-19T12:16:58.798Z",
+      "snapshot_log_at": "2026-12-19T12:17:05.489873588Z",
+      "snapshot_log_id": "e5deefef-ca16-485e-920b-d18df01667b5",
+      "snapshot_age_seconds": 236.929,
+      "regime": "RANGE",
+      "eligible_count": 11,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_selection": "highest reported 24h quote volume among eligible snapshot pairs",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 44232.07,
+        "ask": 44267.77,
+        "spread_bps": 8.07,
+        "quote_volume_24h": 11361398.41,
+        "ret_1m_pct": -0.00357,
+        "ret_5m_pct": 0.1098,
+        "ret_15m_pct": 0.14738
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "horizon_minutes": 60,
+      "status": "PENDING",
+      "references": [
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-19T12:17:05.489873588Z"
+        },
+        {
+          "url": "https://economictimes.indiatimes.com/markets/cryptocurrency/crypto-news/bitcoin-trades-at-47k-after-rallying-over-5-in-a-day-as-us-stock-gains-fuel-crypto-recovery-and-short-liquidations/articleshow/136873072.cms",
+          "published_at": "2026-12-19T09:23:29Z",
+          "observed_at": "2026-12-19T12:20:55.727Z"
+        }
+      ],
+      "invalidation": "Missing verified commit time, freshness, matching quotes or continuity invalidates evaluation; no retroactive changes.",
+      "rationale": "RANGE; VVV strongest 15m move in observed snapshot but spread and fees consume much of past move; no independently validated forward edge for this family. Public rebound news is context only.",
+      "observed_quotes": [
+        {
+          "symbol": "BTC-EUR",
+          "ret_1m_pct": -0.00357,
+          "ret_5m_pct": 0.1098,
+          "ret_15m_pct": 0.14738,
+          "spread_bps": 8.07
+        },
+        {
+          "symbol": "ETH-EUR",
+          "ret_1m_pct": 0.00853,
+          "ret_5m_pct": 0.04436,
+          "ret_15m_pct": 0.17526,
+          "spread_bps": 10.16
+        },
+        {
+          "symbol": "SOL-EUR",
+          "ret_1m_pct": 0.04679,
+          "ret_5m_pct": 0.09185,
+          "ret_15m_pct": -0.00441,
+          "spread_bps": 6.53
+        },
+        {
+          "symbol": "PEPE-EUR",
+          "ret_1m_pct": 0.03183,
+          "ret_5m_pct": 0.0981,
+          "ret_15m_pct": 0.21045,
+          "spread_bps": 20.11
+        },
+        {
+          "symbol": "HYPE-EUR",
+          "ret_1m_pct": -0.00242,
+          "ret_5m_pct": 0.00483,
+          "ret_15m_pct": 0.04254,
+          "spread_bps": 18.12
+        },
+        {
+          "symbol": "AAVE-EUR",
+          "ret_1m_pct": -0.01499,
+          "ret_5m_pct": -0.01499,
+          "ret_15m_pct": 0.07055,
+          "spread_bps": 22.87
+        },
+        {
+          "symbol": "ADA-EUR",
+          "ret_1m_pct": 0,
+          "ret_5m_pct": 0.06326,
+          "ret_15m_pct": -0.19718,
+          "spread_bps": 19.76
+        },
+        {
+          "symbol": "SUI-EUR",
+          "ret_1m_pct": 0.01732,
+          "ret_5m_pct": 0.03464,
+          "ret_15m_pct": -0.1901,
+          "spread_bps": 5.19
+        },
+        {
+          "symbol": "DOGE-EUR",
+          "ret_1m_pct": 0.02129,
+          "ret_5m_pct": -0.04255,
+          "ret_15m_pct": -0.08506,
+          "spread_bps": 6.39
+        },
+        {
+          "symbol": "VVV-EUR",
+          "ret_1m_pct": 0.04146,
+          "ret_5m_pct": 0.42942,
+          "ret_15m_pct": 0.59688,
+          "spread_bps": 28.25
+        },
+        {
+          "symbol": "LINK-EUR",
+          "ret_1m_pct": -0.03345,
+          "ret_5m_pct": 0.14743,
+          "ret_15m_pct": 0,
+          "spread_bps": 21.41
+        }
+      ]
+    },
+    {
+      "type": "forecast",
+      "id": "gpt-20261219T122055Z-breakout",
+      "mode": "RESEARCH_ONLY",
+      "family": "breakout",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-19T12:20:55.727Z",
+      "forecast_time_basis": "original GitHub commit timestamp to be fetched and appended separately",
+      "snapshot_at": "2026-12-19T12:16:58.798Z",
+      "snapshot_log_at": "2026-12-19T12:17:05.489873588Z",
+      "snapshot_log_id": "e5deefef-ca16-485e-920b-d18df01667b5",
+      "snapshot_age_seconds": 236.929,
+      "regime": "RANGE",
+      "eligible_count": 11,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_selection": "highest reported 24h quote volume among eligible snapshot pairs",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 44232.07,
+        "ask": 44267.77,
+        "spread_bps": 8.07,
+        "quote_volume_24h": 11361398.41,
+        "ret_1m_pct": -0.00357,
+        "ret_5m_pct": 0.1098,
+        "ret_15m_pct": 0.14738
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "horizon_minutes": 60,
+      "status": "PENDING",
+      "references": [
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-19T12:17:05.489873588Z"
+        },
+        {
+          "url": "https://economictimes.indiatimes.com/markets/cryptocurrency/crypto-news/bitcoin-trades-at-47k-after-rallying-over-5-in-a-day-as-us-stock-gains-fuel-crypto-recovery-and-short-liquidations/articleshow/136873072.cms",
+          "published_at": "2026-12-19T09:23:29Z",
+          "observed_at": "2026-12-19T12:20:55.727Z"
+        }
+      ],
+      "invalidation": "Missing verified commit time, freshness, matching quotes or continuity invalidates evaluation; no retroactive changes.",
+      "rationale": "RANGE; VVV strongest 15m move in observed snapshot but spread and fees consume much of past move; no independently validated forward edge for this family. Public rebound news is context only.",
+      "observed_quotes": [
+        {
+          "symbol": "BTC-EUR",
+          "ret_1m_pct": -0.00357,
+          "ret_5m_pct": 0.1098,
+          "ret_15m_pct": 0.14738,
+          "spread_bps": 8.07
+        },
+        {
+          "symbol": "ETH-EUR",
+          "ret_1m_pct": 0.00853,
+          "ret_5m_pct": 0.04436,
+          "ret_15m_pct": 0.17526,
+          "spread_bps": 10.16
+        },
+        {
+          "symbol": "SOL-EUR",
+          "ret_1m_pct": 0.04679,
+          "ret_5m_pct": 0.09185,
+          "ret_15m_pct": -0.00441,
+          "spread_bps": 6.53
+        },
+        {
+          "symbol": "PEPE-EUR",
+          "ret_1m_pct": 0.03183,
+          "ret_5m_pct": 0.0981,
+          "ret_15m_pct": 0.21045,
+          "spread_bps": 20.11
+        },
+        {
+          "symbol": "HYPE-EUR",
+          "ret_1m_pct": -0.00242,
+          "ret_5m_pct": 0.00483,
+          "ret_15m_pct": 0.04254,
+          "spread_bps": 18.12
+        },
+        {
+          "symbol": "AAVE-EUR",
+          "ret_1m_pct": -0.01499,
+          "ret_5m_pct": -0.01499,
+          "ret_15m_pct": 0.07055,
+          "spread_bps": 22.87
+        },
+        {
+          "symbol": "ADA-EUR",
+          "ret_1m_pct": 0,
+          "ret_5m_pct": 0.06326,
+          "ret_15m_pct": -0.19718,
+          "spread_bps": 19.76
+        },
+        {
+          "symbol": "SUI-EUR",
+          "ret_1m_pct": 0.01732,
+          "ret_5m_pct": 0.03464,
+          "ret_15m_pct": -0.1901,
+          "spread_bps": 5.19
+        },
+        {
+          "symbol": "DOGE-EUR",
+          "ret_1m_pct": 0.02129,
+          "ret_5m_pct": -0.04255,
+          "ret_15m_pct": -0.08506,
+          "spread_bps": 6.39
+        },
+        {
+          "symbol": "VVV-EUR",
+          "ret_1m_pct": 0.04146,
+          "ret_5m_pct": 0.42942,
+          "ret_15m_pct": 0.59688,
+          "spread_bps": 28.25
+        },
+        {
+          "symbol": "LINK-EUR",
+          "ret_1m_pct": -0.03345,
+          "ret_5m_pct": 0.14743,
+          "ret_15m_pct": 0,
+          "spread_bps": 21.41
+        }
+      ]
+    },
+    {
+      "type": "forecast",
+      "id": "gpt-20261219T122055Z-micro_scalp",
+      "mode": "RESEARCH_ONLY",
+      "family": "micro_scalp",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-19T12:20:55.727Z",
+      "forecast_time_basis": "original GitHub commit timestamp to be fetched and appended separately",
+      "snapshot_at": "2026-12-19T12:16:58.798Z",
+      "snapshot_log_at": "2026-12-19T12:17:05.489873588Z",
+      "snapshot_log_id": "e5deefef-ca16-485e-920b-d18df01667b5",
+      "snapshot_age_seconds": 236.929,
+      "regime": "RANGE",
+      "eligible_count": 11,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_selection": "highest reported 24h quote volume among eligible snapshot pairs",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 44232.07,
+        "ask": 44267.77,
+        "spread_bps": 8.07,
+        "quote_volume_24h": 11361398.41,
+        "ret_1m_pct": -0.00357,
+        "ret_5m_pct": 0.1098,
+        "ret_15m_pct": 0.14738
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "horizon_minutes": 60,
+      "status": "PENDING",
+      "references": [
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-19T12:17:05.489873588Z"
+        },
+        {
+          "url": "https://economictimes.indiatimes.com/markets/cryptocurrency/crypto-news/bitcoin-trades-at-47k-after-rallying-over-5-in-a-day-as-us-stock-gains-fuel-crypto-recovery-and-short-liquidations/articleshow/136873072.cms",
+          "published_at": "2026-12-19T09:23:29Z",
+          "observed_at": "2026-12-19T12:20:55.727Z"
+        }
+      ],
+      "invalidation": "Missing verified commit time, freshness, matching quotes or continuity invalidates evaluation; no retroactive changes.",
+      "rationale": "Five-minute sampling and snapshot age preclude short horizons; no validated 60-minute edge.",
+      "observed_quotes": [
+        {
+          "symbol": "BTC-EUR",
+          "ret_1m_pct": -0.00357,
+          "ret_5m_pct": 0.1098,
+          "ret_15m_pct": 0.14738,
+          "spread_bps": 8.07
+        },
+        {
+          "symbol": "ETH-EUR",
+          "ret_1m_pct": 0.00853,
+          "ret_5m_pct": 0.04436,
+          "ret_15m_pct": 0.17526,
+          "spread_bps": 10.16
+        },
+        {
+          "symbol": "SOL-EUR",
+          "ret_1m_pct": 0.04679,
+          "ret_5m_pct": 0.09185,
+          "ret_15m_pct": -0.00441,
+          "spread_bps": 6.53
+        },
+        {
+          "symbol": "PEPE-EUR",
+          "ret_1m_pct": 0.03183,
+          "ret_5m_pct": 0.0981,
+          "ret_15m_pct": 0.21045,
+          "spread_bps": 20.11
+        },
+        {
+          "symbol": "HYPE-EUR",
+          "ret_1m_pct": -0.00242,
+          "ret_5m_pct": 0.00483,
+          "ret_15m_pct": 0.04254,
+          "spread_bps": 18.12
+        },
+        {
+          "symbol": "AAVE-EUR",
+          "ret_1m_pct": -0.01499,
+          "ret_5m_pct": -0.01499,
+          "ret_15m_pct": 0.07055,
+          "spread_bps": 22.87
+        },
+        {
+          "symbol": "ADA-EUR",
+          "ret_1m_pct": 0,
+          "ret_5m_pct": 0.06326,
+          "ret_15m_pct": -0.19718,
+          "spread_bps": 19.76
+        },
+        {
+          "symbol": "SUI-EUR",
+          "ret_1m_pct": 0.01732,
+          "ret_5m_pct": 0.03464,
+          "ret_15m_pct": -0.1901,
+          "spread_bps": 5.19
+        },
+        {
+          "symbol": "DOGE-EUR",
+          "ret_1m_pct": 0.02129,
+          "ret_5m_pct": -0.04255,
+          "ret_15m_pct": -0.08506,
+          "spread_bps": 6.39
+        },
+        {
+          "symbol": "VVV-EUR",
+          "ret_1m_pct": 0.04146,
+          "ret_5m_pct": 0.42942,
+          "ret_15m_pct": 0.59688,
+          "spread_bps": 28.25
+        },
+        {
+          "symbol": "LINK-EUR",
+          "ret_1m_pct": -0.03345,
+          "ret_5m_pct": 0.14743,
+          "ret_15m_pct": 0,
+          "spread_bps": 21.41
+        }
+      ]
+    },
+    {
+      "type": "forecast",
+      "id": "gpt-20261219T122055Z-relative_strength",
+      "mode": "RESEARCH_ONLY",
+      "family": "relative_strength",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-19T12:20:55.727Z",
+      "forecast_time_basis": "original GitHub commit timestamp to be fetched and appended separately",
+      "snapshot_at": "2026-12-19T12:16:58.798Z",
+      "snapshot_log_at": "2026-12-19T12:17:05.489873588Z",
+      "snapshot_log_id": "e5deefef-ca16-485e-920b-d18df01667b5",
+      "snapshot_age_seconds": 236.929,
+      "regime": "RANGE",
+      "eligible_count": 11,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_selection": "highest reported 24h quote volume among eligible snapshot pairs",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 44232.07,
+        "ask": 44267.77,
+        "spread_bps": 8.07,
+        "quote_volume_24h": 11361398.41,
+        "ret_1m_pct": -0.00357,
+        "ret_5m_pct": 0.1098,
+        "ret_15m_pct": 0.14738
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "horizon_minutes": 60,
+      "status": "PENDING",
+      "references": [
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-19T12:17:05.489873588Z"
+        },
+        {
+          "url": "https://economictimes.indiatimes.com/markets/cryptocurrency/crypto-news/bitcoin-trades-at-47k-after-rallying-over-5-in-a-day-as-us-stock-gains-fuel-crypto-recovery-and-short-liquidations/articleshow/136873072.cms",
+          "published_at": "2026-12-19T09:23:29Z",
+          "observed_at": "2026-12-19T12:20:55.727Z"
+        }
+      ],
+      "invalidation": "Missing verified commit time, freshness, matching quotes or continuity invalidates evaluation; no retroactive changes.",
+      "rationale": "RANGE; VVV strongest 15m move in observed snapshot but spread and fees consume much of past move; no independently validated forward edge for this family. Public rebound news is context only.",
+      "observed_quotes": [
+        {
+          "symbol": "BTC-EUR",
+          "ret_1m_pct": -0.00357,
+          "ret_5m_pct": 0.1098,
+          "ret_15m_pct": 0.14738,
+          "spread_bps": 8.07
+        },
+        {
+          "symbol": "ETH-EUR",
+          "ret_1m_pct": 0.00853,
+          "ret_5m_pct": 0.04436,
+          "ret_15m_pct": 0.17526,
+          "spread_bps": 10.16
+        },
+        {
+          "symbol": "SOL-EUR",
+          "ret_1m_pct": 0.04679,
+          "ret_5m_pct": 0.09185,
+          "ret_15m_pct": -0.00441,
+          "spread_bps": 6.53
+        },
+        {
+          "symbol": "PEPE-EUR",
+          "ret_1m_pct": 0.03183,
+          "ret_5m_pct": 0.0981,
+          "ret_15m_pct": 0.21045,
+          "spread_bps": 20.11
+        },
+        {
+          "symbol": "HYPE-EUR",
+          "ret_1m_pct": -0.00242,
+          "ret_5m_pct": 0.00483,
+          "ret_15m_pct": 0.04254,
+          "spread_bps": 18.12
+        },
+        {
+          "symbol": "AAVE-EUR",
+          "ret_1m_pct": -0.01499,
+          "ret_5m_pct": -0.01499,
+          "ret_15m_pct": 0.07055,
+          "spread_bps": 22.87
+        },
+        {
+          "symbol": "ADA-EUR",
+          "ret_1m_pct": 0,
+          "ret_5m_pct": 0.06326,
+          "ret_15m_pct": -0.19718,
+          "spread_bps": 19.76
+        },
+        {
+          "symbol": "SUI-EUR",
+          "ret_1m_pct": 0.01732,
+          "ret_5m_pct": 0.03464,
+          "ret_15m_pct": -0.1901,
+          "spread_bps": 5.19
+        },
+        {
+          "symbol": "DOGE-EUR",
+          "ret_1m_pct": 0.02129,
+          "ret_5m_pct": -0.04255,
+          "ret_15m_pct": -0.08506,
+          "spread_bps": 6.39
+        },
+        {
+          "symbol": "VVV-EUR",
+          "ret_1m_pct": 0.04146,
+          "ret_5m_pct": 0.42942,
+          "ret_15m_pct": 0.59688,
+          "spread_bps": 28.25
+        },
+        {
+          "symbol": "LINK-EUR",
+          "ret_1m_pct": -0.03345,
+          "ret_5m_pct": 0.14743,
+          "ret_15m_pct": 0,
+          "spread_bps": 21.41
+        }
+      ]
+    },
+    {
+      "type": "forecast",
+      "id": "gpt-20261219T122055Z-synthetic_short",
+      "mode": "RESEARCH_ONLY",
+      "family": "synthetic_short",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-19T12:20:55.727Z",
+      "forecast_time_basis": "original GitHub commit timestamp to be fetched and appended separately",
+      "snapshot_at": "2026-12-19T12:16:58.798Z",
+      "snapshot_log_at": "2026-12-19T12:17:05.489873588Z",
+      "snapshot_log_id": "e5deefef-ca16-485e-920b-d18df01667b5",
+      "snapshot_age_seconds": 236.929,
+      "regime": "RANGE",
+      "eligible_count": 11,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_selection": "highest reported 24h quote volume among eligible snapshot pairs",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 44232.07,
+        "ask": 44267.77,
+        "spread_bps": 8.07,
+        "quote_volume_24h": 11361398.41,
+        "ret_1m_pct": -0.00357,
+        "ret_5m_pct": 0.1098,
+        "ret_15m_pct": 0.14738
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "horizon_minutes": 60,
+      "status": "PENDING",
+      "references": [
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-19T12:17:05.489873588Z"
+        },
+        {
+          "url": "https://economictimes.indiatimes.com/markets/cryptocurrency/crypto-news/bitcoin-trades-at-47k-after-rallying-over-5-in-a-day-as-us-stock-gains-fuel-crypto-recovery-and-short-liquidations/articleshow/136873072.cms",
+          "published_at": "2026-12-19T09:23:29Z",
+          "observed_at": "2026-12-19T12:20:55.727Z"
+        }
+      ],
+      "invalidation": "Missing verified commit time, freshness, matching quotes or continuity invalidates evaluation; no retroactive changes.",
+      "rationale": "RANGE; VVV strongest 15m move in observed snapshot but spread and fees consume much of past move; no independently validated forward edge for this family. Public rebound news is context only.",
+      "observed_quotes": [
+        {
+          "symbol": "BTC-EUR",
+          "ret_1m_pct": -0.00357,
+          "ret_5m_pct": 0.1098,
+          "ret_15m_pct": 0.14738,
+          "spread_bps": 8.07
+        },
+        {
+          "symbol": "ETH-EUR",
+          "ret_1m_pct": 0.00853,
+          "ret_5m_pct": 0.04436,
+          "ret_15m_pct": 0.17526,
+          "spread_bps": 10.16
+        },
+        {
+          "symbol": "SOL-EUR",
+          "ret_1m_pct": 0.04679,
+          "ret_5m_pct": 0.09185,
+          "ret_15m_pct": -0.00441,
+          "spread_bps": 6.53
+        },
+        {
+          "symbol": "PEPE-EUR",
+          "ret_1m_pct": 0.03183,
+          "ret_5m_pct": 0.0981,
+          "ret_15m_pct": 0.21045,
+          "spread_bps": 20.11
+        },
+        {
+          "symbol": "HYPE-EUR",
+          "ret_1m_pct": -0.00242,
+          "ret_5m_pct": 0.00483,
+          "ret_15m_pct": 0.04254,
+          "spread_bps": 18.12
+        },
+        {
+          "symbol": "AAVE-EUR",
+          "ret_1m_pct": -0.01499,
+          "ret_5m_pct": -0.01499,
+          "ret_15m_pct": 0.07055,
+          "spread_bps": 22.87
+        },
+        {
+          "symbol": "ADA-EUR",
+          "ret_1m_pct": 0,
+          "ret_5m_pct": 0.06326,
+          "ret_15m_pct": -0.19718,
+          "spread_bps": 19.76
+        },
+        {
+          "symbol": "SUI-EUR",
+          "ret_1m_pct": 0.01732,
+          "ret_5m_pct": 0.03464,
+          "ret_15m_pct": -0.1901,
+          "spread_bps": 5.19
+        },
+        {
+          "symbol": "DOGE-EUR",
+          "ret_1m_pct": 0.02129,
+          "ret_5m_pct": -0.04255,
+          "ret_15m_pct": -0.08506,
+          "spread_bps": 6.39
+        },
+        {
+          "symbol": "VVV-EUR",
+          "ret_1m_pct": 0.04146,
+          "ret_5m_pct": 0.42942,
+          "ret_15m_pct": 0.59688,
+          "spread_bps": 28.25
+        },
+        {
+          "symbol": "LINK-EUR",
+          "ret_1m_pct": -0.03345,
+          "ret_5m_pct": 0.14743,
+          "ret_15m_pct": 0,
+          "spread_bps": 21.41
+        }
+      ]
+    },
+    {
+      "type": "forecast",
+      "id": "gpt-20261219T122055Z-arbitrage_observation",
+      "mode": "RESEARCH_ONLY",
+      "family": "arbitrage_observation",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-19T12:20:55.727Z",
+      "forecast_time_basis": "original GitHub commit timestamp to be fetched and appended separately",
+      "snapshot_at": "2026-12-19T12:16:58.798Z",
+      "snapshot_log_at": "2026-12-19T12:17:05.489873588Z",
+      "snapshot_log_id": "e5deefef-ca16-485e-920b-d18df01667b5",
+      "snapshot_age_seconds": 236.929,
+      "regime": "RANGE",
+      "eligible_count": 11,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_selection": "highest reported 24h quote volume among eligible snapshot pairs",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 44232.07,
+        "ask": 44267.77,
+        "spread_bps": 8.07,
+        "quote_volume_24h": 11361398.41,
+        "ret_1m_pct": -0.00357,
+        "ret_5m_pct": 0.1098,
+        "ret_15m_pct": 0.14738
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "horizon_minutes": 60,
+      "status": "PENDING",
+      "references": [
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-19T12:17:05.489873588Z"
+        },
+        {
+          "url": "https://economictimes.indiatimes.com/markets/cryptocurrency/crypto-news/bitcoin-trades-at-47k-after-rallying-over-5-in-a-day-as-us-stock-gains-fuel-crypto-recovery-and-short-liquidations/articleshow/136873072.cms",
+          "published_at": "2026-12-19T09:23:29Z",
+          "observed_at": "2026-12-19T12:20:55.727Z"
+        }
+      ],
+      "invalidation": "Missing verified commit time, freshness, matching quotes or continuity invalidates evaluation; no retroactive changes.",
+      "rationale": "No synchronized independent venue quotes or verified all-in costs.",
+      "observed_quotes": [
+        {
+          "symbol": "BTC-EUR",
+          "ret_1m_pct": -0.00357,
+          "ret_5m_pct": 0.1098,
+          "ret_15m_pct": 0.14738,
+          "spread_bps": 8.07
+        },
+        {
+          "symbol": "ETH-EUR",
+          "ret_1m_pct": 0.00853,
+          "ret_5m_pct": 0.04436,
+          "ret_15m_pct": 0.17526,
+          "spread_bps": 10.16
+        },
+        {
+          "symbol": "SOL-EUR",
+          "ret_1m_pct": 0.04679,
+          "ret_5m_pct": 0.09185,
+          "ret_15m_pct": -0.00441,
+          "spread_bps": 6.53
+        },
+        {
+          "symbol": "PEPE-EUR",
+          "ret_1m_pct": 0.03183,
+          "ret_5m_pct": 0.0981,
+          "ret_15m_pct": 0.21045,
+          "spread_bps": 20.11
+        },
+        {
+          "symbol": "HYPE-EUR",
+          "ret_1m_pct": -0.00242,
+          "ret_5m_pct": 0.00483,
+          "ret_15m_pct": 0.04254,
+          "spread_bps": 18.12
+        },
+        {
+          "symbol": "AAVE-EUR",
+          "ret_1m_pct": -0.01499,
+          "ret_5m_pct": -0.01499,
+          "ret_15m_pct": 0.07055,
+          "spread_bps": 22.87
+        },
+        {
+          "symbol": "ADA-EUR",
+          "ret_1m_pct": 0,
+          "ret_5m_pct": 0.06326,
+          "ret_15m_pct": -0.19718,
+          "spread_bps": 19.76
+        },
+        {
+          "symbol": "SUI-EUR",
+          "ret_1m_pct": 0.01732,
+          "ret_5m_pct": 0.03464,
+          "ret_15m_pct": -0.1901,
+          "spread_bps": 5.19
+        },
+        {
+          "symbol": "DOGE-EUR",
+          "ret_1m_pct": 0.02129,
+          "ret_5m_pct": -0.04255,
+          "ret_15m_pct": -0.08506,
+          "spread_bps": 6.39
+        },
+        {
+          "symbol": "VVV-EUR",
+          "ret_1m_pct": 0.04146,
+          "ret_5m_pct": 0.42942,
+          "ret_15m_pct": 0.59688,
+          "spread_bps": 28.25
+        },
+        {
+          "symbol": "LINK-EUR",
+          "ret_1m_pct": -0.03345,
+          "ret_5m_pct": 0.14743,
+          "ret_15m_pct": 0,
+          "spread_bps": 21.41
+        }
+      ]
     }
   ]
 }
