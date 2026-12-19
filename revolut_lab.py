@@ -653,14 +653,20 @@ def register_lab(app, require_token, get, ReadError):
             with ticker_lock:
                 if time.monotonic()<ticker_cooldown:
                     raise ReadError("PUBLIC_HTTP_429")
-                time.sleep(max(0,1.1-(time.monotonic()-ticker_started)))
+                time.sleep(max(0,1.6-(time.monotonic()-ticker_started)))
                 ticker_started=time.monotonic()
                 try:
                     with build_opener(NoRedirect()).open(Request(url,headers={"Accept":"application/json"}),timeout=4 if fast else 12) as res:
                         raw=json.loads(res.read(2_000_000))
                 except HTTPError as exc:
                     if exc.code==429:
-                        ticker_cooldown=time.monotonic()+120
+                        try:
+                            retry_ms = float(exc.headers.get("Retry-After", "nan"))
+                        except (TypeError, ValueError, AttributeError):
+                            retry_ms = math.nan
+                        delay = max(5.,retry_ms/1000.+.5) if math.isfinite(retry_ms) and retry_ms>=0 else 120.
+                        ticker_cooldown=time.monotonic()+delay
+                        print("YARVIS_PUBLIC_BACKOFF_SECONDS",round(delay,2),flush=True)
                     raise
         except HTTPError as exc:
             raise ReadError("PUBLIC_HTTP_"+str(exc.code)) from None
@@ -1002,7 +1008,11 @@ def register_lab(app, require_token, get, ReadError):
                             trial_summary["early_study"]=early.report()
                         except Exception as exc:
                             trial_summary["early_study"]={"status":"UNAVAILABLE","error":type(exc).__name__}
-                    else:tape.fail(quick.get("reason","DATA_UNAVAILABLE"))
+                    else:
+                        reason=quick.get("reason","DATA_UNAVAILABLE")
+                        tape.fail(reason)
+                        if reason=="PUBLIC_HTTP_429" and ticker_cooldown>time.monotonic():
+                            tape.cooldown=ticker_cooldown
                     if started_at-last_summary>=60:
                         fast_report={**tape.summary(),"source_pairs":all_count,"breakout_trials":trial_summary,
                                      "market_radar":radar_report if quick["ok"] else {"mode":"RESEARCH_ONLY","inventory_status":"UNAVAILABLE","coverage":None,"execution_allowed":False},
