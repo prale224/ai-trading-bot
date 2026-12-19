@@ -16,6 +16,9 @@ class EarlyStudy:
         self.groups = {}
         self.latest = {}
         self.rotation = deque()
+        self.turnover = {}
+        self.scanned = {}
+        self.priority = {}
         self.path = path
         self.last_exit = {}
         self.saved = None
@@ -95,6 +98,7 @@ class EarlyStudy:
             for record in [*self.open.values(), *self.pending.values()]:
                 self.invalidate(record)
             self.history.clear()
+            self.turnover.clear()
             self.open.clear()
             self.pending.clear()
         self.last = stamp
@@ -106,6 +110,9 @@ class EarlyStudy:
                 if pool is not self.history:
                     self.stats['gaps'] += 1
         quiet = set()
+        scores = {}
+        self.turnover = {s:v for s,v in self.turnover.items() if s in quotes}
+        self.scanned = {s:t for s,t in self.scanned.items() if stamp-t<600000}
         for s,q in quotes.items():
             base, currency = s.split('-')
             if base in STABLE | PROTECTED or currency not in ('USD','EUR') or q.get('excluded_from_strategy'):
@@ -138,27 +145,63 @@ class EarlyStudy:
                         self.stats['skipped'] += 1
             h = self.history.setdefault(s, deque(maxlen=80))
             h.append((stamp,q['bid']))
+            volume = q.get('quote_volume_24h')
+            if not q.get('volume_estimated') and isinstance(volume,(int,float)) and volume>0:
+                vol = self.turnover.setdefault(s,deque(maxlen=32))
+                vol.append((stamp,volume))
+                while vol and stamp-vol[0][0]>70000:
+                    vol.popleft()
+            else:
+                self.turnover.pop(s,None)
             while h and stamp-h[0][0] > 70000:
                 h.popleft()
             if (h and stamp-h[0][0] >= 60000 and 1 <= q['bid']/h[0][1] <= 1.003
                     and q['spread_bps'] <= 15 and s not in self.open and s not in self.pending
                     and stamp >= self.cool.get(s,0)):
                 quiet.add(s)
+                # Change in rolling turnover is a proxy, never a substitute for closed candles.
+                vol = self.turnover.get(s)
+                change = ((vol[-1][1]/vol[0][1]-1)*10000 if vol and
+                          stamp-vol[0][0]>=60000 else 0)
+                ticks = [y[1]-x[1] for x,y in zip(h,list(h)[1:])]
+                up = sum(t>0 for t in ticks)
+                down = sum(t<0 for t in ticks)
+                score = min(20,max(change,0)) + 2*min(4,up) - 2*down - q['spread_bps']/2
+                scores[s] = (score,up,down,change)
         self.stats['quiet_now'] = len(quiet)
         self.checkpoint()
         if stamp < self.next_probe or not quiet:
             return
-        self.next_probe = stamp+60000
+        self.next_probe = stamp+20000
         self.rotation = deque(s for s in self.rotation if s in quiet)
         self.rotation.extend(sorted(quiet-set(self.rotation)))
-        s = self.rotation.popleft()
+        choices = [s for s in self.rotation if stamp-self.scanned.get(s,-600000)>=120000]
+        if not choices:
+            return
+        self.counts['rounds_v3'] += 1
+        ranked = self.counts['rounds_v3'] % 4 != 0
+        s = max(choices,key=lambda sym:scores[sym][0]) if ranked else choices[0]
+        self.rotation.remove(s)
+        self.scanned[s] = stamp
+        score, up, down, change = scores[s]
+        self.priority = dict(symbol=s,ranked=ranked,up_ticks=up,down_ticks=down,
+                             turnover_change_bps=round(change,4),score=round(score,4))
         self.latest = self.probe(s, stamp, fetch)
         vol = self.latest.get('candles_value')
         depth = self.latest.get('order-book_value')
+        if 'PUBLIC_HTTP_429' in self.latest.values():
+            self.next_probe = stamp+120000
+            self.stats['backoffs'] += 1
         if vol is None or not depth:
             self.stats['incomplete'] += 1
+            self.checkpoint()
             return
         group = 'pressure' if vol >= 1.5 and depth['bid_quote'] >= 1.5*depth['ask_quote'] else 'control'
+        if group=='pressure':
+            # New cohort. Reject dust books, keep legacy outcomes separate.
+            group = 'pressure_v3' if min(depth['bid_quote'],depth['ask_quote'])>=100 and depth['age_ms']<=3000 else 'thin'
+        else:
+            group = 'control_v3'
         self.latest['group'] = group
         self.counts[group+'_observations'] += 1
         ready = int(time.time()*1000)
@@ -168,9 +211,9 @@ class EarlyStudy:
 
     def report(self):
         return dict(mode='PAPER_ONLY', execution_allowed=False, as_of_ms=self.last,
-                    checkpoint_ok=self.saved, counts=dict(self.counts), last_exit=self.last_exit,
+                    selection=self.priority,version=3,checkpoint_ok=self.saved, counts=dict(self.counts), last_exit=self.last_exit,
                     open_by_group={key:sum(rec[-1]==key for rec in self.open.values())
-                                   for key in ('pressure','control')},
+                                   for key in ('pressure_v3','control_v3','thin','pressure','control')},
                     stats=dict(self.stats), latest=self.latest, pending=len(self.pending),
                     open=len(self.open), groups={k:dict(v,profit_factor=v['gain']/v['loss'] if v['loss'] else None,mean_net_pct=v['net_sum_pct']/v['closed'])
                                                 for k,v in self.groups.items()})

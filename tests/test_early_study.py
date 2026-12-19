@@ -31,7 +31,7 @@ class TestEarly(unittest.TestCase):
         self.advance()
         self.q['ETH-USD'].update(bid=103,ask=103.1)
         self.advance()
-        self.assertEqual(self.study.groups['pressure']['wins'],1)
+        self.assertEqual(self.study.groups['pressure_v3']['wins'],1)
         self.assertFalse(self.study.report()['execution_allowed'])
 
     def test_public_book(self):
@@ -75,11 +75,11 @@ class TestEarly(unittest.TestCase):
             return data
         self.fetch=quiet
         self.advance(14)
-        self.assertEqual(self.study.report()['open_by_group'],{'control':1,'pressure':0})
+        self.assertEqual(self.study.report()['open_by_group'],{'control_v3':1,'pressure_v3':0,'control':0,'pressure':0,'thin':0})
         self.advance(180)
-        self.assertNotIn('pressure',self.study.groups)
-        self.assertEqual(self.study.groups['control']['timeout'],1)
-        self.assertLess(self.study.last_exit['control']['net_pct'],0)
+        self.assertNotIn('pressure_v3',self.study.groups)
+        self.assertEqual(self.study.groups['control_v3']['timeout'],1)
+        self.assertLess(self.study.last_exit['control_v3']['net_pct'],0)
 
     def test_persistent_results_and_restart(self):
         import tempfile
@@ -91,10 +91,10 @@ class TestEarly(unittest.TestCase):
             self.q['ETH-USD'].update(bid=98,ask=98.1)
             self.advance()
             saved=EarlyStudy(path)
-            self.assertEqual(saved.groups['pressure']['stop'],1)
-            self.assertEqual(saved.report()['groups']['pressure']['profit_factor'],0)
+            self.assertEqual(saved.groups['pressure_v3']['stop'],1)
+            self.assertEqual(saved.report()['groups']['pressure_v3']['profit_factor'],0)
             self.assertFalse(saved.open)
-            self.assertEqual(saved.counts['pressure_entries'],1)
+            self.assertEqual(saved.counts['pressure_v3_entries'],1)
 
     def test_restart_gap(self):
         import tempfile
@@ -106,4 +106,26 @@ class TestEarly(unittest.TestCase):
             self.t+=20000
             self.advance()
             self.assertFalse(self.study.groups)
-            self.assertEqual(EarlyStudy(path).counts['pressure_invalid'],1)
+            self.assertEqual(EarlyStudy(path).counts['pressure_v3_invalid'],1)
+
+    def test_priority_uses_recent_activity(self):
+        self.q['AAA-USD']=dict(self.q['ETH-USD'])
+        for j in range(13):
+            self.q['ETH-USD']['bid']=100+j*.005
+            self.advance()
+        self.assertEqual(self.study.priority['symbol'],'ETH-USD')
+        self.assertEqual(self.study.priority['up_ticks'],12)
+        self.advance(4)
+        self.assertEqual(self.study.priority['symbol'],'AAA-USD')
+
+    def test_thin_book_never_counts_as_pressure(self):
+        original=self.fetch
+        def thin(path,params,fast):
+            data=original(path,params,fast)
+            if path.startswith('order-book/'):
+                data['data']['asks'][0]['quantity']=.01
+            return data
+        self.fetch=thin
+        self.advance(14)
+        self.assertEqual(self.study.report()['open_by_group']['thin'],1)
+        self.assertEqual(self.study.report()['open_by_group']['pressure_v3'],0)
