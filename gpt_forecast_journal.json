@@ -2641,6 +2641,187 @@
         "all_matching": true
       },
       "evaluated_at": "2026-12-19T14:25:00Z"
+    },
+    {
+      "type": "forecast",
+      "id": "gpt-20261219T162348Z",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-19T16:23:48.058Z",
+      "forecast_time_basis": "original GitHub commit timestamp to be fetched and appended separately",
+      "snapshot_at": "2026-12-19T16:21:59.139Z",
+      "snapshot_log_at": "2026-12-19T16:22:03.158058517Z",
+      "snapshot_log_id": "049d6370-eb30-4216-8e11-d108fcc9b360",
+      "snapshot_age_seconds": 108.919,
+      "regime": "RANGE",
+      "eligible_count": 13,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_selection": "highest reported 24h quote volume among eligible snapshot pairs",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 44191.68,
+        "ask": 44246.19,
+        "spread_bps": 12.33,
+        "quote_volume_24h": 8205425.74,
+        "ret_1m_pct": -0.03003,
+        "ret_5m_pct": 0.02256,
+        "ret_15m_pct": -0.00576
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "horizon_minutes": 60,
+      "status": "PENDING",
+      "references": [
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-19T16:22:03.158058517Z"
+        },
+        {
+          "url": "https://ca.finance.yahoo.com/news/bitcoin-trades-above-47k-custody-062606052.html",
+          "published_at": "2026-12-19T06:26:00Z",
+          "observed_at": "2026-12-19T16:23:48.058Z"
+        }
+      ],
+      "invalidation": "Missing verified commit time, freshness, matching quotes or continuity invalidates evaluation; no retroactive changes.",
+      "rationale": "RANGE; no validated forward edge after fees and spread; public BTC rebound and dormant-wallet transfers are context, not a directional trigger. Use 60m horizon; five-minute logging cadence limits short horizons.",
+      "observed_quotes": [
+        {
+          "symbol": "BTC-EUR",
+          "bid": 44191.68,
+          "ask": 44246.19,
+          "spread_bps": 12.33,
+          "quote_volume_24h": 8205425.74,
+          "ret_1m_pct": -0.03003,
+          "ret_5m_pct": 0.02256,
+          "ret_15m_pct": -0.00576
+        },
+        {
+          "symbol": "ETH-EUR",
+          "bid": 1465.51,
+          "ask": 1466.4,
+          "spread_bps": 6.07,
+          "quote_volume_24h": 3885978.55,
+          "ret_1m_pct": 0.00853,
+          "ret_5m_pct": 0.15475,
+          "ret_15m_pct": 0.17083
+        },
+        {
+          "symbol": "SOL-EUR",
+          "bid": 56.498,
+          "ask": 56.545,
+          "spread_bps": 8.32,
+          "quote_volume_24h": 1575754.53,
+          "ret_1m_pct": -0.0168,
+          "ret_5m_pct": 0.17457,
+          "ret_15m_pct": 0.1799
+        },
+        {
+          "symbol": "PEPE-EUR",
+          "bid": 0.0000038968,
+          "ask": 0.0000039043,
+          "spread_bps": 19.23,
+          "quote_volume_24h": 594561.99,
+          "ret_1m_pct": 0.11422,
+          "ret_5m_pct": 0.01795,
+          "ret_15m_pct": 0.44421
+        },
+        {
+          "symbol": "AAVE-EUR",
+          "bid": 89.459,
+          "ask": 89.696,
+          "spread_bps": 26.46,
+          "quote_volume_24h": 328215.82,
+          "ret_1m_pct": -0.00056,
+          "ret_5m_pct": 0.0067,
+          "ret_15m_pct": -0.07028
+        },
+        {
+          "symbol": "HYPE-EUR",
+          "bid": 61.596,
+          "ask": 61.6703,
+          "spread_bps": 12.06,
+          "quote_volume_24h": 290282.27,
+          "ret_1m_pct": -0.00073,
+          "ret_5m_pct": -0.01736,
+          "ret_15m_pct": -0.06729
+        },
+        {
+          "symbol": "SPX-EUR",
+          "bid": 0.2377,
+          "ask": 0.2384,
+          "spread_bps": 29.41,
+          "quote_volume_24h": 206033.44,
+          "ret_1m_pct": 0,
+          "ret_5m_pct": 0,
+          "ret_15m_pct": -0.12587
+        },
+        {
+          "symbol": "BCH-EUR",
+          "bid": 172.092,
+          "ask": 172.411,
+          "spread_bps": 18.52,
+          "quote_volume_24h": 197038.58,
+          "ret_1m_pct": -0.14927,
+          "ret_5m_pct": 0.07437,
+          "ret_15m_pct": -0.23948
+        },
+        {
+          "symbol": "ADA-EUR",
+          "bid": 0.12546,
+          "ask": 0.12564,
+          "spread_bps": 14.34,
+          "quote_volume_24h": 166128.04,
+          "ret_1m_pct": 0.03187,
+          "ret_5m_pct": 0.03187,
+          "ret_15m_pct": 0.00797
+        },
+        {
+          "symbol": "SUI-EUR",
+          "bid": 0.5615,
+          "ask": 0.562,
+          "spread_bps": 8.9,
+          "quote_volume_24h": 157169.29,
+          "ret_1m_pct": -0.08004,
+          "ret_5m_pct": 0.03562,
+          "ret_15m_pct": -0.2486
+        },
+        {
+          "symbol": "NEAR-EUR",
+          "bid": 2.2203,
+          "ask": 2.226,
+          "spread_bps": 25.64,
+          "quote_volume_24h": 117234.48,
+          "ret_1m_pct": 0.00225,
+          "ret_5m_pct": 0.24349,
+          "ret_15m_pct": 0.07427
+        },
+        {
+          "symbol": "DOGE-EUR",
+          "bid": 0.04711,
+          "ask": 0.04713,
+          "spread_bps": 4.24,
+          "quote_volume_24h": 108391.23,
+          "ret_1m_pct": 0.03184,
+          "ret_5m_pct": 0.08496,
+          "ret_15m_pct": 0.05308
+        },
+        {
+          "symbol": "VVV-EUR",
+          "bid": 26.335,
+          "ask": 26.369,
+          "spread_bps": 12.9,
+          "quote_volume_24h": 108179.9,
+          "ret_1m_pct": 0.01518,
+          "ret_5m_pct": 0.06265,
+          "ret_15m_pct": -0.00759
+        }
+      ]
     }
   ]
 }
