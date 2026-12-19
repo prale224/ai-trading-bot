@@ -7,10 +7,10 @@ class Cycle:
     def __init__(self):
         self.radar = Radar()
 
-    def scan(self, pairs, tickers, now_ms):
+    def scan(self, pairs, tickers, now_ms, candles=None, books=None):
         candidate = deepcopy(self.radar)
         try:
-            report = candidate.scan(pairs, tickers, now_ms)
+            report = candidate.scan(pairs, tickers, now_ms, candles=candles, books=books)
         except Exception as exc:
             # Never publish partial state or allow execution after a failed scan.
             return dict(mode='RESEARCH_ONLY', execution_allowed=False,
@@ -18,8 +18,9 @@ class Cycle:
                         error_type=type(exc).__name__, inventory=None,
                         radar={}, coverage=None, analytical_coverage=None)
 
-        failure = report.get('error') or report.get('radar_error')
-        if not failure:
+        failure = report.get('error') or report.get('radar_error') or (
+            'STALE_SNAPSHOT' if report.get('continuity_reset') == 'STALE_SNAPSHOT' else None)
+        if not failure or report.get('continuity_reset') in ('INVALID_SNAPSHOT', 'STALE_SNAPSHOT'):
             self.radar = candidate
         for s in report.get('inventory', []):
             row = report.setdefault('radar', {}).setdefault(s, {})
@@ -47,6 +48,17 @@ class Tests(unittest.TestCase):
         self.assertFalse(result['execution_allowed'])
         self.assertIsNone(result['coverage'])
         self.assertEqual(result['error'], 'SCAN_EXCEPTION')
+
+    def test_stale_cycle_breaks_continuity(self):
+        cycle = Cycle()
+        pairs = {'A/EUR': dict(base='A', quote='EUR', status='active')}
+        def scan(t, now, price):
+            row = dict(symbol='A/EUR', region='EEA', bid=price, ask=price,
+                       last_price=price, quote_volume_24h=100)
+            return cycle.scan(pairs, dict(metadata=dict(timestamp=t), data=[row]), now)
+        scan(0, 0, 100)
+        self.assertFalse(scan(0, 20000, 100)['cycle_valid'])
+        self.assertEqual(scan(60000, 60000, 106)['radar']['A-EUR']['alarms'], [])
 
     def test_recovery_and_inventory(self):
         pairs = {f'A{i}/EUR':dict(base=f'A{i}',quote='EUR',status='active') for i in range(600)}
