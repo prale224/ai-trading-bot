@@ -573,9 +573,48 @@ class BreakoutTrials:
             print("YARVIS_BREAKOUT_PAPER: "+json.dumps(event),flush=True)
 
 
+def audit_signals(trials, alarms, previous_pending, quotes, stamp):
+    """Explain actual paper decisions without feeding the results back into trading."""
+    import json
+    if trials.last != stamp:
+        return
+    for symbol in sorted(set(alarms) | set(previous_pending)):
+        q = quotes.get(symbol)
+        prior = previous_pending.get(symbol)
+        position = trials.data["open"].get(symbol)
+        spread = 10000*(q["ask"]/q["bid"]-1) if q else None
+        if not q:
+            reason = "MISSING_QUOTE"
+        elif any(x in ("XRP","XPR") for x in symbol.split("-")):
+            reason = "PROTECTED"
+        elif position:
+            reason = "OPENED" if position["entry"] == stamp else "ALREADY_OPEN"
+        elif stamp < trials.data["cool"].get(symbol, 0):
+            reason = "COOLDOWN"
+        elif q["ask"]/q["bid"] > 1.01:
+            reason = "SPREAD_ABOVE_1PCT"
+        elif prior:
+            reason = ("CONFIRM_EXPIRED" if stamp-prior[0] > 15000 else
+                      "BID_FELL" if q["bid"] < prior[1] else "JUMP_ABOVE_3PCT")
+        elif symbol in trials.pending:
+            reason = "WAIT_CONFIRMATION"
+        else:
+            history = trials.history.get(symbol, [])
+            available = any(w <= stamp-t <= w+8000 for t,_ in history for w in (20000,60000))
+            reason = "OUTSIDE_ENTRY_THRESHOLDS" if available else "NO_REFERENCE"
+        print("YARVIS_SIGNAL_AUDIT: "+json.dumps(dict(
+            mode="PAPER_ONLY", symbol=symbol, stamp=stamp, reason=reason,
+            signal_ms=prior[0] if prior else None, next_pending=symbol in trials.pending,
+            crossings=alarms.get(symbol, []), spread_bps=spread,
+            ask=q["ask"] if q else None, bid=q["bid"] if q else None
+        ), allow_nan=False), flush=True)
+
+
 def log_radar_moves(report, previous, stamp):
     """Emit new threshold crossings immediately, before narrower PAPER filters."""
     import json
+    import json
+    alarms = {}
     for symbol, row in report.get("rows", {}).items():
         if not row.get("new_sample"):
             continue
@@ -583,9 +622,11 @@ def log_radar_moves(report, previous, stamp):
         new = active - previous.get(symbol, set())
         previous[symbol] = active
         if new:
+            alarms[symbol] = sorted(new)
             print("YARVIS_MOVE: "+json.dumps(dict(symbol=symbol, source_ms=stamp,
                   crossings=sorted(new), changes_pct=row["changes"],
                   spread_bps=row["spread_bps"], mode="RESEARCH_ONLY")), flush=True)
+    return alarms
 
 def register_lab(app, require_token, get, ReadError):
     register_archive(app)
@@ -990,11 +1031,18 @@ def register_lab(app, require_token, get, ReadError):
                         else:
                             radar_report.update(inventory_scope="EEA_PUBLIC_CONFIGURATION",exchange_inventory_verified=True)
                         radar_report["execution_allowed"]=False
-                        log_radar_moves(radar_report,previous_moves,stamp)
+                        alarms=log_radar_moves(radar_report,previous_moves,stamp)
                         try:
                             if trials is None:
                                 trials=BreakoutTrials()
+                            previous_pending=trials.pending
+                            old_stamp=trials.last
                             trials.tick(quotes,stamp,now_ms)
+                            if trials.last>old_stamp:
+                                try:
+                                    audit_signals(trials,alarms,previous_pending,quotes,stamp)
+                                except Exception as audit_error:
+                                    print("YARVIS_AUDIT_ERROR: "+type(audit_error).__name__,flush=True)
                             trial_summary=trials.summary()
                             trial_summary["learning"]=trials.learner.report()
                         except Exception as exc:
