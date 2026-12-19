@@ -9,7 +9,15 @@ class Cycle:
 
     def scan(self, pairs, tickers, now_ms):
         candidate = deepcopy(self.radar)
-        report = candidate.scan(pairs, tickers, now_ms)
+        try:
+            report = candidate.scan(pairs, tickers, now_ms)
+        except Exception as exc:
+            # Never publish partial state or allow execution after a failed scan.
+            return dict(mode='RESEARCH_ONLY', execution_allowed=False,
+                        cycle_valid=False, error='SCAN_EXCEPTION',
+                        error_type=type(exc).__name__, inventory=None,
+                        radar={}, coverage=None, analytical_coverage=None)
+
         failure = report.get('error') or report.get('radar_error')
         if not failure:
             self.radar = candidate
@@ -28,6 +36,18 @@ class Cycle:
         return report
 
 class Tests(unittest.TestCase):
+    def test_exception_preserves_state_and_fails_closed(self):
+        from unittest.mock import patch
+        cycle = Cycle()
+        original = cycle.radar
+        with patch.object(Radar, 'scan', side_effect=ValueError('bad batch')):
+            result = cycle.scan({}, {}, 100000)
+        self.assertIs(cycle.radar, original)
+        self.assertFalse(result['cycle_valid'])
+        self.assertFalse(result['execution_allowed'])
+        self.assertIsNone(result['coverage'])
+        self.assertEqual(result['error'], 'SCAN_EXCEPTION')
+
     def test_recovery_and_inventory(self):
         pairs = {f'A{i}/EUR':dict(base=f'A{i}',quote='EUR',status='active') for i in range(600)}
         pairs['XPR/USDC'] = dict(base='XPR',quote='USDC',status='active')
