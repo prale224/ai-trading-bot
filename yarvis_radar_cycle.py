@@ -36,9 +36,26 @@ class Cycle:
         if failure:
             report['analytical_coverage'] = 0
             report['coverage'] = 0
+            report['radar_coverage'] = 0
+            report['window_coverage'] = {1: 0, 5: 0, 15: 0}
+            report['enrichment_coverage'] = {'relative_volume': 0, 'depth': 0}
         return report
 
 class Tests(unittest.TestCase):
+    def test_invalid_cycle_zeroes_all_coverage(self):
+        from unittest.mock import patch
+        cycle = Cycle()
+        fake = dict(error='INVALID', inventory=['XRP-EUR'], radar={},
+                    radar_coverage=1, window_coverage={1: 1, 5: 1, 15: 1},
+                    enrichment_coverage={'relative_volume': 1, 'depth': 1})
+        with patch.object(Radar, 'scan', return_value=fake):
+            result = cycle.scan({}, {}, 100)
+        self.assertEqual(result['radar_coverage'], 0)
+        self.assertEqual(result['window_coverage'], {1: 0, 5: 0, 15: 0})
+        self.assertEqual(result['enrichment_coverage'], {'relative_volume': 0, 'depth': 0})
+        self.assertTrue(result['radar']['XRP-EUR']['protected'])
+        self.assertFalse(result['execution_allowed'])
+
     def test_exception_preserves_state_and_fails_closed(self):
         from unittest.mock import patch
         cycle = Cycle()
