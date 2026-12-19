@@ -21,6 +21,8 @@ class EarlyStudy:
         self.priority = {}
         self.path = path
         self.last_exit = {}
+        self.unpriced = {}
+        self.recovery = {}
         self.saved = None
         self.counts = Counter()
         if path and os.path.isfile(path):
@@ -29,6 +31,8 @@ class EarlyStudy:
             self.groups = {k:Counter(v) for k,v in snapshot['groups'].items()}
             self.last_exit = snapshot['last_exit']
             self.counts.update(snapshot['counts'])
+            self.unpriced.update(snapshot.get('unpriced',{}))
+            self.recovery.update(snapshot.get('recovery',{}))
             self.open.update(snapshot['open'])
             self.pending.update(snapshot['pending'])
             self.cool.update(snapshot['cool'])
@@ -43,6 +47,7 @@ class EarlyStudy:
         try:
             with open(self.path+'.tmp','w',encoding='utf8') as out:
                 json.dump(dict(groups=self.groups, counts=self.counts, last_exit=self.last_exit,
+                               unpriced=self.unpriced, recovery=self.recovery,
                                open=self.open, pending=self.pending, cool=self.cool,
                                last=self.last, next_probe=self.next_probe, rotation=list(self.rotation)),
                           out,allow_nan=False)
@@ -99,6 +104,7 @@ class EarlyStudy:
                 self.invalidate(record)
             self.history.clear()
             self.turnover.clear()
+            self.unpriced.update(self.open)
             self.open.clear()
             self.pending.clear()
         self.last = stamp
@@ -106,6 +112,8 @@ class EarlyStudy:
             for s in pool.keys()-quotes.keys():
                 if pool is not self.history:
                     self.invalidate(pool[s])
+                if pool is self.open:
+                    self.unpriced[s] = pool[s]
                 del pool[s]
                 if pool is not self.history:
                     self.stats['gaps'] += 1
@@ -117,6 +125,21 @@ class EarlyStudy:
             base, currency = s.split('-')
             if base in STABLE | PROTECTED or currency not in ('USD','EUR') or q.get('excluded_from_strategy'):
                 continue
+            if s in self.unpriced:
+                # The path during the outage is unknown. Price a separate forced exit.
+                start, ask, group = self.unpriced[s]
+                bid = q['bid']
+                if not 0 < bid <= q['ask'] < float('inf'):
+                    continue
+                net = 100*(bid*.9986/(ask*1.0014)-1)
+                row = self.recovery.setdefault(group,dict(n=0,total_pct=0.))
+                row['n'] += 1
+                row['total_pct'] += net
+                row['last'] = dict(symbol=s,entry_ms=start,exit_ms=stamp,net_pct=round(net,5),
+                                   entry_ask=ask,exit_bid=bid)
+                print('YARVIS_GAP_EXIT',group,json.dumps(row['last']),flush=True)
+                self.cool[s] = stamp+300000
+                del self.unpriced[s]
             if s in self.open:
                 start, ask, group = self.open[s]
                 net = 100*(q['bid']*.9986/(ask*1.0014)-1)
@@ -211,6 +234,7 @@ class EarlyStudy:
 
     def report(self):
         return dict(mode='PAPER_ONLY', execution_allowed=False, as_of_ms=self.last,
+                    gap_exit_only=self.recovery, awaiting_quote=len(self.unpriced),
                     selection=self.priority,version=3,checkpoint_ok=self.saved, counts=dict(self.counts), last_exit=self.last_exit,
                     open_by_group={key:sum(rec[-1]==key for rec in self.open.values())
                                    for key in ('pressure_v3','control_v3','thin','pressure','control')},

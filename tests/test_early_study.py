@@ -129,3 +129,18 @@ class TestEarly(unittest.TestCase):
         self.advance(14)
         self.assertEqual(self.study.report()['open_by_group']['thin'],1)
         self.assertEqual(self.study.report()['open_by_group']['pressure_v3'],0)
+
+    def test_gap_exit_is_separate_and_priced_once(self):
+        self.advance(14)
+        q=self.q
+        self.q={}
+        self.advance(2)
+        self.assertEqual(self.study.report()['awaiting_quote'],1)
+        self.q=q
+        q['ETH-USD'].update(bid=95,ask=96,spread_bps=105)
+        self.advance(2)
+        self.assertFalse(self.study.groups)
+        row=self.study.report()['gap_exit_only']['pressure_v3']
+        self.assertEqual(row['n'],1)
+        self.assertLess(row['total_pct'],-5)
+        self.assertFalse(self.study.unpriced)
