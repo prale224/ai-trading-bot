@@ -152,6 +152,11 @@ def report(rows, now_ms):
     rows = list(rows)
     if len(rows)>=100:
         import json
+        try:
+            from yarvis_grid import replay_grid
+            print("YARVIS_GRID_V1: "+json.dumps(replay_grid(rows,now_ms),allow_nan=False),flush=True)
+        except Exception as exc:
+            print("GRID_REPLAY_ERROR",type(exc).__name__,flush=True)
         print("YARVIS_SWING_V1: "+json.dumps(swing_study(rows,now_ms),separators=(",",":"),allow_nan=False),flush=True)
     start = rows[0]["stamp"] if rows else now_ms
     historical = {p: replay(rows, p, start, min(FORWARD_START_MS, now_ms+1)) for p in PROFILES}
