@@ -24,6 +24,9 @@ class Cycle:
             'STALE_SNAPSHOT' if report.get('continuity_reset') == 'STALE_SNAPSHOT' else None)
         if not failure or report.get('continuity_reset') in ('INVALID_SNAPSHOT', 'STALE_SNAPSHOT'):
             self.radar = candidate
+        if failure and failure != 'NON_MONOTONIC_SNAPSHOT':
+            self.radar.history.clear()
+            self.radar.volume_history = {}
         for s in report.get('inventory', []):
             row = report.setdefault('radar', {}).setdefault(s, {})
             if failure:
@@ -54,6 +57,23 @@ class Tests(unittest.TestCase):
         self.assertEqual(result['window_coverage'], {1: 0, 5: 0, 15: 0})
         self.assertEqual(result['enrichment_coverage'], {'relative_volume': 0, 'depth': 0})
         self.assertTrue(result['radar']['XRP-EUR']['protected'])
+        self.assertFalse(result['execution_allowed'])
+
+    def test_unclassified_failure_breaks_continuity(self):
+        from unittest.mock import patch
+        cycle = Cycle()
+        pairs = {'A/EUR': dict(base='A', quote='EUR', status='active'),
+                 'B/USDC': dict(base='B', quote='USDC', status='active')}
+        def scan(t, price):
+            rows = [dict(symbol=s, region='EEA', bid=price, ask=price,
+                         last_price=price, quote_volume_24h=100) for s in pairs]
+            return cycle.scan(pairs, dict(metadata=dict(timestamp=t), data=rows), t)
+        scan(0, 100)
+        with patch.object(Radar, 'scan', return_value=dict(error='UNKNOWN', inventory=[])):
+            self.assertFalse(scan(30000, 100)['cycle_valid'])
+        self.assertEqual(cycle.radar.last_ts, 0)
+        result = scan(60000, 106)
+        self.assertTrue(all(not row['alarms'] for row in result['radar'].values()))
         self.assertFalse(result['execution_allowed'])
 
     def test_exception_preserves_state_and_fails_closed(self):
