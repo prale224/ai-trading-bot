@@ -2423,6 +2423,16 @@
       "horizon_minutes": 60,
       "id": "gpt-20261219T053006Z",
       "rationale": "No independently validated forward advantage after costs across available quotes; past returns alone do not predict continuation. BEA calendar is future context, not a directional catalyst."
+    },
+    {
+      "type": "forecast_commit",
+      "forecast_id": "gpt-20261219T053006Z",
+      "mode": "RESEARCH_ONLY",
+      "forecast_commit_sha": "28584c3304d916f09f2d849f5c37b620701b598e",
+      "forecast_commit_timestamp": "2026-12-19T05:30:07Z",
+      "timestamp_source": "fetch_commit.created_at",
+      "snapshot_age_at_commit_seconds": 212.136,
+      "source_url": "https://github.com/prale224/ai-trading-bot/commit/28584c3304d916f09f2d849f5c37b620701b598e"
     }
   ]
 }
