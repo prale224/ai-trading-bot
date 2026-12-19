@@ -34,6 +34,20 @@ class TestEarly(unittest.TestCase):
         self.assertEqual(self.study.groups['pressure']['wins'],1)
         self.assertFalse(self.study.report()['execution_allowed'])
 
+    def test_public_book(self):
+        def compact(path, params, fast):
+            result = self.fetch(path, params, fast)
+            if path.startswith('order-book/'):
+                from datetime import datetime, timezone
+                result['metadata']['timestamp'] = datetime.fromtimestamp(self.t/1000,timezone.utc).isoformat()
+                for levels in result['data'].values():
+                    for row in levels:
+                        row.update(p=row.pop('price'), q=row.pop('quantity'))
+            return result
+        with patch('yarvis_early_study.time.time',return_value=self.t/1000):
+            data = self.study.probe('ETH-USD',self.t,compact)
+        self.assertEqual(data['order-book_value']['bid_quote'],200)
+
     def test_gap(self):
         self.advance(14)
         self.t += 16000

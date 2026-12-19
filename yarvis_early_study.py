@@ -19,10 +19,10 @@ class EarlyStudy:
 
     def probe(self, symbol, stamp, fetch):
         end = stamp // 300000 * 300000
-        result = {'symbol': symbol}
+        result = {'symbol': symbol, 'stamp': stamp}
         for kind, params, parser in [
             ('candles', dict(interval=5, since=end-3900000, until=end), relative_volume),
-            ('order-book', dict(limit=20), book_depth)
+            ('order-book', {}, book_depth)
         ]:
             try:
                 raw = fetch(kind+'/'+symbol, dict(params, region='EEA'), True)
@@ -30,6 +30,17 @@ class EarlyStudy:
                 if not matches_symbol(meta.get('symbol', symbol), symbol):
                     result[kind] = 'WRONG_SYMBOL'
                     continue
+                if kind == 'order-book':
+                    from datetime import datetime
+                    ts = meta.get('timestamp')
+                    if isinstance(ts, str):
+                        parsed = datetime.fromisoformat(ts.replace('Z','+00:00'))
+                        if parsed.tzinfo is not None:
+                            meta['timestamp'] = int(parsed.timestamp()*1000)
+                    for side in ('bids','asks'):
+                        for row in raw.get('data',{}).get(side,[]):
+                            row.setdefault('price', row.get('p'))
+                            row.setdefault('quantity', row.get('q'))
                 value, status = parser(raw, int(time.time()*1000))
                 result[kind] = status
                 if value is not None:
