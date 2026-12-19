@@ -941,6 +941,7 @@ def register_lab(app, require_token, get, ReadError):
         last_summary=0.
         all_count=0
         fallback_state={}
+        early=None
         trials=None
         trial_summary={"mode":"PAPER_ONLY","status":"WARMUP"}
         previous_moves={}
@@ -992,6 +993,15 @@ def register_lab(app, require_token, get, ReadError):
                             print("YARVIS_BREAKOUT_ERROR: "+type(exc).__name__,flush=True)
                         tape.select(market)
                         tape.ingest(market)
+                        try:
+                            if early is None:
+                                from yarvis_early_study import EarlyStudy
+                                early=EarlyStudy()
+                            if radar_report.get("exchange_inventory_verified"):
+                                early.tick(quotes,stamp,int(time.time()*1000),get_public_json)
+                            trial_summary["early_study"]=early.report()
+                        except Exception as exc:
+                            trial_summary["early_study"]={"status":"UNAVAILABLE","error":type(exc).__name__}
                     else:tape.fail(quick.get("reason","DATA_UNAVAILABLE"))
                     if started_at-last_summary>=60:
                         fast_report={**tape.summary(),"source_pairs":all_count,"breakout_trials":trial_summary,
