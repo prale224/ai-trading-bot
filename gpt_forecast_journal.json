@@ -3102,6 +3102,50 @@
       "horizon_minutes": 60,
       "id": "gpt-20261220T202617Z",
       "rationale": "All 11 observed pairs have absolute 15m moves below modeled round-trip friction; no demonstrated forward edge. Regulatory news not a directional 60m catalyst."
+    },
+    {
+      "type": "forecast_commit",
+      "forecast_id": "gpt-20261220T202617Z",
+      "commit_sha": "db31984974c8e3fdebdd27639bc86fec7d368a81",
+      "commit_timestamp": "2026-12-20T20:26:36Z",
+      "timestamp_source": "fetch_commit.result.commit.created_at",
+      "snapshot_age_at_commit_seconds": 51.47,
+      "commit_url": "https://github.com/prale224/ai-trading-bot/commit/db31984974c8e3fdebdd27639bc86fec7d368a81"
+    },
+    {
+      "type": "result",
+      "forecast_id": "gpt-20261220T202617Z",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "horizon_minutes": 60,
+      "status": "VALID",
+      "reason": null,
+      "forecast_commit_sha": "db31984974c8e3fdebdd27639bc86fec7d368a81",
+      "forecast_commit_timestamp": "2026-12-20T20:26:36Z",
+      "baseline_symbol": "BTC-EUR",
+      "cash_baseline_pct": 0,
+      "net_theoretical_return_pct": 0,
+      "baseline_status": "VALID",
+      "baseline_net_return_pct": -0.6542658533274848,
+      "entry": {
+        "snapshot_at": "2026-12-20T20:30:44.547Z",
+        "log_id": "7d725b98-f56d-4427-b961-fbba7285fbff",
+        "bid": 43814.13,
+        "ask": 43842.58
+      },
+      "exit": {
+        "snapshot_at": "2026-12-20T21:30:44.624Z",
+        "log_id": "aef5ab0e-9d11-4c75-a77d-d530ac068693",
+        "bid": 43677.86,
+        "ask": 43698.37
+      },
+      "continuity": {
+        "snapshots": 13,
+        "max_gap_seconds": 301.227,
+        "pagination_complete": true,
+        "all_matching": true
+      },
+      "evaluated_at": "2026-12-20T22:20:14Z"
     }
   ]
 }
