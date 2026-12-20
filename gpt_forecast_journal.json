@@ -2867,6 +2867,156 @@
         "pagination_complete": true
       },
       "evaluated_at": "2026-12-19T23:20:52Z"
+    },
+    {
+      "type": "forecast",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-20T07:26:45.905Z",
+      "forecast_time_basis": "original GitHub commit timestamp to be fetched and appended separately",
+      "snapshot_at": "2026-12-20T07:26:28.334Z",
+      "snapshot_log_at": "2026-12-20T07:26:32.413978874Z",
+      "snapshot_log_id": "6f496841-7908-4bbd-b651-6472133af797",
+      "snapshot_age_seconds": 17.571,
+      "regime": "RANGE",
+      "eligible_count": 10,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 43541.67,
+        "ask": 43554.91,
+        "spread_bps": 3.04,
+        "quote_volume_24h": 5301125.03,
+        "ret_1m_pct": 0.03145,
+        "ret_5m_pct": -0.0106,
+        "ret_15m_pct": -0.01892
+      },
+      "baseline_selection": "highest reported 24h quote volume among eligible snapshot pairs",
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "horizon_minutes": 60,
+      "status": "PENDING",
+      "observed_quotes": [
+        {
+          "symbol": "BTC-EUR",
+          "bid": 43541.67,
+          "ask": 43554.91,
+          "spread_bps": 3.04,
+          "quote_volume_24h": 5301125.03,
+          "ret_1m_pct": 0.03145,
+          "ret_5m_pct": -0.0106,
+          "ret_15m_pct": -0.01892
+        },
+        {
+          "symbol": "ETH-EUR",
+          "bid": 1446,
+          "ask": 1447.68,
+          "spread_bps": 11.61,
+          "quote_volume_24h": 1919032.28,
+          "ret_1m_pct": 0.01348,
+          "ret_5m_pct": -0.01417,
+          "ret_15m_pct": -0.06182
+        },
+        {
+          "symbol": "SOL-EUR",
+          "bid": 55.761,
+          "ask": 55.828,
+          "spread_bps": 12.01,
+          "quote_volume_24h": 754581.68,
+          "ret_1m_pct": 0.02241,
+          "ret_5m_pct": -0.01523,
+          "ret_15m_pct": 0.07623
+        },
+        {
+          "symbol": "PEPE-EUR",
+          "bid": 0.0000038436,
+          "ask": 0.0000038514,
+          "spread_bps": 20.27,
+          "quote_volume_24h": 348858.8,
+          "ret_1m_pct": 0.07803,
+          "ret_5m_pct": 0.0195,
+          "ret_15m_pct": -0.13238
+        },
+        {
+          "symbol": "AAVE-EUR",
+          "bid": 89.212,
+          "ask": 89.476,
+          "spread_bps": 29.55,
+          "quote_volume_24h": 320992.75,
+          "ret_1m_pct": 0.02239,
+          "ret_5m_pct": 0.00056,
+          "ret_15m_pct": 0.00616
+        },
+        {
+          "symbol": "HYPE-EUR",
+          "bid": 61.7148,
+          "ask": 61.7937,
+          "spread_bps": 12.78,
+          "quote_volume_24h": 251524.29,
+          "ret_1m_pct": -0.25818,
+          "ret_5m_pct": -0.26382,
+          "ret_15m_pct": -0.32588
+        },
+        {
+          "symbol": "ADA-EUR",
+          "bid": 0.12331,
+          "ask": 0.12348,
+          "spread_bps": 13.78,
+          "quote_volume_24h": 216383.57,
+          "ret_1m_pct": -0.01215,
+          "ret_5m_pct": -0.07693,
+          "ret_15m_pct": 0.11765
+        },
+        {
+          "symbol": "VVV-EUR",
+          "bid": 27.587,
+          "ask": 27.626,
+          "spread_bps": 14.13,
+          "quote_volume_24h": 132173.21,
+          "ret_1m_pct": 0,
+          "ret_5m_pct": -0.03983,
+          "ret_15m_pct": -0.37531
+        },
+        {
+          "symbol": "SUI-EUR",
+          "bid": 0.5557,
+          "ask": 0.5561,
+          "spread_bps": 7.2,
+          "quote_volume_24h": 118297.78,
+          "ret_1m_pct": -0.05394,
+          "ret_5m_pct": -0.1437,
+          "ret_15m_pct": -0.33169
+        },
+        {
+          "symbol": "LTC-EUR",
+          "bid": 39.941,
+          "ask": 40.045,
+          "spread_bps": 26,
+          "quote_volume_24h": 103475.63,
+          "ret_1m_pct": -0.03874,
+          "ret_5m_pct": -0.0275,
+          "ret_15m_pct": -0.02375
+        }
+      ],
+      "references": [
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-20T07:26:32.413978874Z"
+        },
+        {
+          "url": "https://coinmarketcap.com/top-stories/6b276f940ca6b465ff027c60/",
+          "published_at": "2026-12-20T06:03:00Z"
+        }
+      ],
+      "invalidation": "Missing verified commit time, freshness, matching quotes or continuity invalidates evaluation; no retroactive changes.",
+      "id": "gpt-20261220T072645Z",
+      "rationale": "RANGE; no validated forward edge after costs. CMC index weight change is context, not a directional trigger."
     }
   ]
 }
