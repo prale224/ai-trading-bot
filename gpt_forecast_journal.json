@@ -3017,6 +3017,15 @@
       "invalidation": "Missing verified commit time, freshness, matching quotes or continuity invalidates evaluation; no retroactive changes.",
       "id": "gpt-20261220T072645Z",
       "rationale": "RANGE; no validated forward edge after costs. CMC index weight change is context, not a directional trigger."
+    },
+    {
+      "type": "forecast_commit",
+      "forecast_id": "gpt-20261220T072645Z",
+      "commit_sha": "fdfd636600450fa494fdb39cf2c5b641f0e71b7f",
+      "commit_timestamp": "2026-12-20T07:26:47Z",
+      "timestamp_source": "fetch_commit",
+      "snapshot_age_at_commit_seconds": 18.666,
+      "commit_url": "https://github.com/prale224/ai-trading-bot/commit/fdfd636600450fa494fdb39cf2c5b641f0e71b7f"
     }
   ]
 }
