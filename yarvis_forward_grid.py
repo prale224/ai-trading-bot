@@ -33,13 +33,24 @@ class PaperGrid:
             if net is not None:
                 run["peak"] = max(run["peak"], net)
                 run["max_drawdown"] = max(run["max_drawdown"], run["peak"]-net)
+        # Separate matched cohorts, preserving all earlier observations.
+        allowed = range_candidates(data, quotes, stamp)
+        for name in ("baseline", "filtered"):
+            run = data.setdefault("range_v1", {}).setdefault(name, dict(
+                start=None, stamp=0, pairs={}, peak=0., max_drawdown=0.))
+            self._advance(run, quotes, stamp, True,
+                          allowed if name == "filtered" else None)
+            net = self._summary(run, now)["net_eur"]
+            if net is not None:
+                run["peak"] = max(run["peak"], net)
+                run["max_drawdown"] = max(run["max_drawdown"], run["peak"]-net)
         with open(self.path+".tmp", "w") as f:
             json.dump(data, f, allow_nan=False)
         os.replace(self.path+".tmp", self.path)
         return self.report(now)
 
     @staticmethod
-    def _advance(data, quotes, stamp, rebound=False):
+    def _advance(data, quotes, stamp, rebound=False, allowed=None):
         data["start"] = data["start"] or stamp
         data["stamp"] = stamp
         for symbol in PAIRS:
@@ -55,6 +66,7 @@ class PaperGrid:
             prev = p.get("ask", a)
             p.update(last=stamp, bid=b, ask=a)
             if rebound and (gap or a/b-1 > .0015):
+                p.pop("qualified_until", None)
                 p["lows"] = {}
             if gap:
                 p["gaps"] += 1
@@ -74,12 +86,20 @@ class PaperGrid:
                     p["stops" if stop else "cycles"] += 1
             if stop or gap or (not p["held"] and b >= ref*(1+STEP)):
                 if not p["held"]:
+                    p.pop("qualified_until", None)
                     if rebound:
                         p["lows"] = {}
                     p.update(anchor=0, pause=stamp+(900000 if stop else 0))
                     p["resets"] += 1
                 continue
             if not tight or p["realized"] <= -1.25:
+                continue
+            if allowed is not None and symbol in allowed:
+                p["qualified_until"] = stamp+60000
+            if allowed is not None and (gap or stamp > p.get("qualified_until", -1)
+                                        or a < prev*.992 or a < ref*.99):
+                p.pop("qualified_until", None)
+                p["lows"] = {}
                 continue
             # One new lot at most per observation. Never borrow or average
             # through several skipped levels in one snapshot.
@@ -148,4 +168,55 @@ class PaperGrid:
         out["comparison_v1"] = {
             k: self._summary(v, now)
             for k, v in self.state.get("comparison_v1", {}).items()}
+        out["range_v1"] = {k: self._summary(v, now)
+                           for k, v in self.state.get("range_v1", {}).items()}
+        out["scanner"] = self.state.get("scanner", {})
         return out
+
+
+def range_candidates(data, quotes, stamp):
+    """Observe EUR quotes only. Ten minutes of contiguous tight prices.
+    Screening outside PAIRS is informational and never allocates capital.
+    """
+    from yarvis_research import STABLE, PROTECTED
+    history = data.setdefault("range_history", {})
+    valid, allowed = set(), set()
+    mature = 0
+    for symbol, q in quotes.items():
+        base, _, currency = symbol.rpartition("-")
+        if not base or currency != "EUR" or base in STABLE or base in PROTECTED:
+            continue
+        if not isinstance(q, dict):
+            continue
+        b, a = q.get("bid"), q.get("ask")
+        if not all(isinstance(v, (int, float)) and math.isfinite(v)
+                   for v in (a, b)) or not 0 < b <= a or a/b-1 > .0015:
+            continue
+        valid.add(symbol)
+        h = history.setdefault(symbol, {"last": stamp, "samples": []})
+        samples = h["samples"]
+        if stamp-h["last"] > 15000:
+            samples.clear()
+        h["last"] = stamp
+        mid = b+(a-b)/2
+        if not samples or stamp-samples[-1][0] >= 30000:
+            samples.append([stamp, mid])
+        while len(samples)>1 and samples[1][0] <= stamp-600000:
+            samples.pop(0)
+        if stamp-samples[0][0] < 600000:
+            continue
+        mature += 1
+        prices = [v for _, v in samples] + [mid]
+        # Require a full grid step of movement, limited drift and
+        # no sharp recent decline. Thresholds are research hypotheses.
+        recent = next(v for t, v in samples if t >= stamp-120000)
+        if (max(prices)/min(prices)-1 >= STEP
+                and abs(mid/prices[0]-1) <= .003
+                and mid/recent >= .998):
+            allowed.add(symbol)
+    for symbol in history.keys() - valid:
+        del history[symbol]
+    data["scanner"] = dict(tight=len(valid), mature=mature, count=len(allowed),
+                           sample=sorted(allowed)[:10],
+                           enabled_pairs=sorted(allowed.intersection(PAIRS)))
+    return allowed
