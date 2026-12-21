@@ -120,6 +120,8 @@ def rank(rows, *, as_of=None):
         if x["eur_status"] != "UNVERIFIED":
             return 0
         scenario = x.get("contest_hourly_scenario_eur")
+        if x.get("contest_scenario_status") == "COMPETITION_UNKNOWN":
+            return 0
         return scenario if scenario is not None else x["estimated_hourly_eur"]
 
     return sorted(results, key=lambda x: (
@@ -188,6 +190,9 @@ if __name__ == "__main__":
         assert rank([dict(base, competition="single_winner", other_entries=6)])[0]["contest_hourly_scenario_eur"] == 2.0
         ranked = rank([dict(base, platform="taskmarket", reward=100, competition="single_winner", other_entries=99), dict(base, platform="gumroad")])
         assert ranked[0]["platform"] == "gumroad"
+        unknown = rank([dict(base, platform="taskmarket", reward=10000, competition="single_winner"), dict(base, platform="gumroad")])
+        assert unknown[0]["platform"] == "gumroad"
+        assert unknown[1]["contest_scenario_status"] == "COMPETITION_UNKNOWN"
         print("PASS")
     else:
         print(json.dumps(rank(json.load(sys.stdin)), ensure_ascii=False, indent=2))
