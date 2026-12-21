@@ -19749,6 +19749,328 @@
         "all_matching": true
       },
       "evaluated_at": "2026-12-20T22:20:14Z"
+    },
+    {
+      "type": "forecast",
+      "id": "gpt-20261221T012704410Z-momentum",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-21T01:27:04.410Z",
+      "snapshot_at": "2026-12-21T01:25:06.242Z",
+      "snapshot_log_at": "2026-12-21T01:25:11.917503397Z",
+      "snapshot_log_id": "d106bec7-b13d-4f63-8a30-a5a359790725",
+      "eligible_count": 11,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 42885.61,
+        "ask": 42911.05,
+        "spread_bps": 5.93,
+        "quote_volume_24h": 6637769.53,
+        "ret_1m_pct": 0.08736,
+        "ret_5m_pct": -0.05835,
+        "ret_15m_pct": -0.20433
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-21T01:25:11.917503397Z"
+        },
+        {
+          "url": "https://crypto.news/bitcoin-price-drops-ai-security-fears-crypto-market/",
+          "published_at": "2026-12-20T11:03:00Z"
+        }
+      ],
+      "invalidation": "Missing matching quotes, verified commit time, freshness or continuity; no retroactive changes.",
+      "status": "PENDING",
+      "horizon_minutes": 60,
+      "family": "momentum",
+      "rationale": "Latest eligible quotes screened for 1/5/15m direction and spread plus 0.28% fees; observed moves alone do not establish forward edge. BTC-EUR: 5m -0.05835%, 15m -0.20433%, spread 5.93 bps; ETH-EUR: 5m -0.06134%, 15m -0.24421%, spread 5.22 bps; SOL-EUR: 5m -0.11192%, 15m -0.19638%, spread 2.55 bps; PEPE-EUR: 5m -0.04782%, 15m 0.56798%, spread 13.29 bps; ADA-EUR: 5m 0.11032%, 15m 0.06126%, spread 7.35 bps; SUI-EUR: 5m -0.04621%, 15m 0.02775%, spread 7.4 bps; DOGE-EUR: 5m 0.01112%, 15m -0.11109%, spread 13.35 bps; HYPE-EUR: 5m -0.31166%, 15m -0.46257%, spread 17.68 bps; AVAX-EUR: 5m -0.0995%, 15m -0.03621%, spread 28.98 bps; ONDO-EUR: 5m 0.32145%, 15m 0.40948%, spread 29.13 bps; NEAR-EUR: 5m 0.06102%, 15m -0.26434%, spread 22.99 bps"
+    },
+    {
+      "type": "forecast",
+      "id": "gpt-20261221T012704410Z-mean_reversion",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-21T01:27:04.410Z",
+      "snapshot_at": "2026-12-21T01:25:06.242Z",
+      "snapshot_log_at": "2026-12-21T01:25:11.917503397Z",
+      "snapshot_log_id": "d106bec7-b13d-4f63-8a30-a5a359790725",
+      "eligible_count": 11,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 42885.61,
+        "ask": 42911.05,
+        "spread_bps": 5.93,
+        "quote_volume_24h": 6637769.53,
+        "ret_1m_pct": 0.08736,
+        "ret_5m_pct": -0.05835,
+        "ret_15m_pct": -0.20433
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-21T01:25:11.917503397Z"
+        },
+        {
+          "url": "https://crypto.news/bitcoin-price-drops-ai-security-fears-crypto-market/",
+          "published_at": "2026-12-20T11:03:00Z"
+        }
+      ],
+      "invalidation": "Missing matching quotes, verified commit time, freshness or continuity; no retroactive changes.",
+      "status": "PENDING",
+      "horizon_minutes": 60,
+      "family": "mean_reversion",
+      "rationale": "Latest eligible quotes screened for 1/5/15m direction and spread plus 0.28% fees; observed moves alone do not establish forward edge. BTC-EUR: 5m -0.05835%, 15m -0.20433%, spread 5.93 bps; ETH-EUR: 5m -0.06134%, 15m -0.24421%, spread 5.22 bps; SOL-EUR: 5m -0.11192%, 15m -0.19638%, spread 2.55 bps; PEPE-EUR: 5m -0.04782%, 15m 0.56798%, spread 13.29 bps; ADA-EUR: 5m 0.11032%, 15m 0.06126%, spread 7.35 bps; SUI-EUR: 5m -0.04621%, 15m 0.02775%, spread 7.4 bps; DOGE-EUR: 5m 0.01112%, 15m -0.11109%, spread 13.35 bps; HYPE-EUR: 5m -0.31166%, 15m -0.46257%, spread 17.68 bps; AVAX-EUR: 5m -0.0995%, 15m -0.03621%, spread 28.98 bps; ONDO-EUR: 5m 0.32145%, 15m 0.40948%, spread 29.13 bps; NEAR-EUR: 5m 0.06102%, 15m -0.26434%, spread 22.99 bps"
+    },
+    {
+      "type": "forecast",
+      "id": "gpt-20261221T012704410Z-breakout",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-21T01:27:04.410Z",
+      "snapshot_at": "2026-12-21T01:25:06.242Z",
+      "snapshot_log_at": "2026-12-21T01:25:11.917503397Z",
+      "snapshot_log_id": "d106bec7-b13d-4f63-8a30-a5a359790725",
+      "eligible_count": 11,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 42885.61,
+        "ask": 42911.05,
+        "spread_bps": 5.93,
+        "quote_volume_24h": 6637769.53,
+        "ret_1m_pct": 0.08736,
+        "ret_5m_pct": -0.05835,
+        "ret_15m_pct": -0.20433
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-21T01:25:11.917503397Z"
+        },
+        {
+          "url": "https://crypto.news/bitcoin-price-drops-ai-security-fears-crypto-market/",
+          "published_at": "2026-12-20T11:03:00Z"
+        }
+      ],
+      "invalidation": "Missing matching quotes, verified commit time, freshness or continuity; no retroactive changes.",
+      "status": "PENDING",
+      "horizon_minutes": 60,
+      "family": "breakout",
+      "rationale": "Latest eligible quotes screened for 1/5/15m direction and spread plus 0.28% fees; observed moves alone do not establish forward edge. BTC-EUR: 5m -0.05835%, 15m -0.20433%, spread 5.93 bps; ETH-EUR: 5m -0.06134%, 15m -0.24421%, spread 5.22 bps; SOL-EUR: 5m -0.11192%, 15m -0.19638%, spread 2.55 bps; PEPE-EUR: 5m -0.04782%, 15m 0.56798%, spread 13.29 bps; ADA-EUR: 5m 0.11032%, 15m 0.06126%, spread 7.35 bps; SUI-EUR: 5m -0.04621%, 15m 0.02775%, spread 7.4 bps; DOGE-EUR: 5m 0.01112%, 15m -0.11109%, spread 13.35 bps; HYPE-EUR: 5m -0.31166%, 15m -0.46257%, spread 17.68 bps; AVAX-EUR: 5m -0.0995%, 15m -0.03621%, spread 28.98 bps; ONDO-EUR: 5m 0.32145%, 15m 0.40948%, spread 29.13 bps; NEAR-EUR: 5m 0.06102%, 15m -0.26434%, spread 22.99 bps"
+    },
+    {
+      "type": "forecast",
+      "id": "gpt-20261221T012704410Z-micro_scalp",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-21T01:27:04.410Z",
+      "snapshot_at": "2026-12-21T01:25:06.242Z",
+      "snapshot_log_at": "2026-12-21T01:25:11.917503397Z",
+      "snapshot_log_id": "d106bec7-b13d-4f63-8a30-a5a359790725",
+      "eligible_count": 11,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 42885.61,
+        "ask": 42911.05,
+        "spread_bps": 5.93,
+        "quote_volume_24h": 6637769.53,
+        "ret_1m_pct": 0.08736,
+        "ret_5m_pct": -0.05835,
+        "ret_15m_pct": -0.20433
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-21T01:25:11.917503397Z"
+        },
+        {
+          "url": "https://crypto.news/bitcoin-price-drops-ai-security-fears-crypto-market/",
+          "published_at": "2026-12-20T11:03:00Z"
+        }
+      ],
+      "invalidation": "Missing matching quotes, verified commit time, freshness or continuity; no retroactive changes.",
+      "status": "PENDING",
+      "horizon_minutes": 60,
+      "family": "micro_scalp",
+      "rationale": "Latest eligible quotes screened for 1/5/15m direction and spread plus 0.28% fees; observed moves alone do not establish forward edge. BTC-EUR: 5m -0.05835%, 15m -0.20433%, spread 5.93 bps; ETH-EUR: 5m -0.06134%, 15m -0.24421%, spread 5.22 bps; SOL-EUR: 5m -0.11192%, 15m -0.19638%, spread 2.55 bps; PEPE-EUR: 5m -0.04782%, 15m 0.56798%, spread 13.29 bps; ADA-EUR: 5m 0.11032%, 15m 0.06126%, spread 7.35 bps; SUI-EUR: 5m -0.04621%, 15m 0.02775%, spread 7.4 bps; DOGE-EUR: 5m 0.01112%, 15m -0.11109%, spread 13.35 bps; HYPE-EUR: 5m -0.31166%, 15m -0.46257%, spread 17.68 bps; AVAX-EUR: 5m -0.0995%, 15m -0.03621%, spread 28.98 bps; ONDO-EUR: 5m 0.32145%, 15m 0.40948%, spread 29.13 bps; NEAR-EUR: 5m 0.06102%, 15m -0.26434%, spread 22.99 bps; five-minute sampling does not support short horizon reliably"
+    },
+    {
+      "type": "forecast",
+      "id": "gpt-20261221T012704410Z-relative_strength",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-21T01:27:04.410Z",
+      "snapshot_at": "2026-12-21T01:25:06.242Z",
+      "snapshot_log_at": "2026-12-21T01:25:11.917503397Z",
+      "snapshot_log_id": "d106bec7-b13d-4f63-8a30-a5a359790725",
+      "eligible_count": 11,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 42885.61,
+        "ask": 42911.05,
+        "spread_bps": 5.93,
+        "quote_volume_24h": 6637769.53,
+        "ret_1m_pct": 0.08736,
+        "ret_5m_pct": -0.05835,
+        "ret_15m_pct": -0.20433
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-21T01:25:11.917503397Z"
+        },
+        {
+          "url": "https://crypto.news/bitcoin-price-drops-ai-security-fears-crypto-market/",
+          "published_at": "2026-12-20T11:03:00Z"
+        }
+      ],
+      "invalidation": "Missing matching quotes, verified commit time, freshness or continuity; no retroactive changes.",
+      "status": "PENDING",
+      "horizon_minutes": 60,
+      "family": "relative_strength",
+      "rationale": "Latest eligible quotes screened for 1/5/15m direction and spread plus 0.28% fees; observed moves alone do not establish forward edge. BTC-EUR: 5m -0.05835%, 15m -0.20433%, spread 5.93 bps; ETH-EUR: 5m -0.06134%, 15m -0.24421%, spread 5.22 bps; SOL-EUR: 5m -0.11192%, 15m -0.19638%, spread 2.55 bps; PEPE-EUR: 5m -0.04782%, 15m 0.56798%, spread 13.29 bps; ADA-EUR: 5m 0.11032%, 15m 0.06126%, spread 7.35 bps; SUI-EUR: 5m -0.04621%, 15m 0.02775%, spread 7.4 bps; DOGE-EUR: 5m 0.01112%, 15m -0.11109%, spread 13.35 bps; HYPE-EUR: 5m -0.31166%, 15m -0.46257%, spread 17.68 bps; AVAX-EUR: 5m -0.0995%, 15m -0.03621%, spread 28.98 bps; ONDO-EUR: 5m 0.32145%, 15m 0.40948%, spread 29.13 bps; NEAR-EUR: 5m 0.06102%, 15m -0.26434%, spread 22.99 bps"
+    },
+    {
+      "type": "forecast",
+      "id": "gpt-20261221T012704410Z-synthetic_short",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-21T01:27:04.410Z",
+      "snapshot_at": "2026-12-21T01:25:06.242Z",
+      "snapshot_log_at": "2026-12-21T01:25:11.917503397Z",
+      "snapshot_log_id": "d106bec7-b13d-4f63-8a30-a5a359790725",
+      "eligible_count": 11,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 42885.61,
+        "ask": 42911.05,
+        "spread_bps": 5.93,
+        "quote_volume_24h": 6637769.53,
+        "ret_1m_pct": 0.08736,
+        "ret_5m_pct": -0.05835,
+        "ret_15m_pct": -0.20433
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-21T01:25:11.917503397Z"
+        },
+        {
+          "url": "https://crypto.news/bitcoin-price-drops-ai-security-fears-crypto-market/",
+          "published_at": "2026-12-20T11:03:00Z"
+        }
+      ],
+      "invalidation": "Missing matching quotes, verified commit time, freshness or continuity; no retroactive changes.",
+      "status": "PENDING",
+      "horizon_minutes": 60,
+      "family": "synthetic_short",
+      "rationale": "Latest eligible quotes screened for 1/5/15m direction and spread plus 0.28% fees; observed moves alone do not establish forward edge. BTC-EUR: 5m -0.05835%, 15m -0.20433%, spread 5.93 bps; ETH-EUR: 5m -0.06134%, 15m -0.24421%, spread 5.22 bps; SOL-EUR: 5m -0.11192%, 15m -0.19638%, spread 2.55 bps; PEPE-EUR: 5m -0.04782%, 15m 0.56798%, spread 13.29 bps; ADA-EUR: 5m 0.11032%, 15m 0.06126%, spread 7.35 bps; SUI-EUR: 5m -0.04621%, 15m 0.02775%, spread 7.4 bps; DOGE-EUR: 5m 0.01112%, 15m -0.11109%, spread 13.35 bps; HYPE-EUR: 5m -0.31166%, 15m -0.46257%, spread 17.68 bps; AVAX-EUR: 5m -0.0995%, 15m -0.03621%, spread 28.98 bps; ONDO-EUR: 5m 0.32145%, 15m 0.40948%, spread 29.13 bps; NEAR-EUR: 5m 0.06102%, 15m -0.26434%, spread 22.99 bps"
+    },
+    {
+      "type": "forecast",
+      "id": "gpt-20261221T012704410Z-arbitrage_observation",
+      "mode": "RESEARCH_ONLY",
+      "decision": "ABSTAIN",
+      "direction": "CASH",
+      "symbol": null,
+      "forecast_created_at": "2026-12-21T01:27:04.410Z",
+      "snapshot_at": "2026-12-21T01:25:06.242Z",
+      "snapshot_log_at": "2026-12-21T01:25:11.917503397Z",
+      "snapshot_log_id": "d106bec7-b13d-4f63-8a30-a5a359790725",
+      "eligible_count": 11,
+      "baseline_symbol": "BTC-EUR",
+      "baseline_reference": {
+        "symbol": "BTC-EUR",
+        "bid": 42885.61,
+        "ask": 42911.05,
+        "spread_bps": 5.93,
+        "quote_volume_24h": 6637769.53,
+        "ret_1m_pct": 0.08736,
+        "ret_5m_pct": -0.05835,
+        "ret_15m_pct": -0.20433
+      },
+      "cash_baseline_pct": 0,
+      "expected_net_return_pct_range": [
+        0,
+        0
+      ],
+      "fee_per_side_pct": 0.14,
+      "regime": "RANGE",
+      "references": [
+        {
+          "url": "https://dashboard.render.com/worker/srv-dbma4h9srm7s73fhh3pg/logs",
+          "observed_at": "2026-12-21T01:25:11.917503397Z"
+        },
+        {
+          "url": "https://crypto.news/bitcoin-price-drops-ai-security-fears-crypto-market/",
+          "published_at": "2026-12-20T11:03:00Z"
+        }
+      ],
+      "invalidation": "Missing matching quotes, verified commit time, freshness or continuity; no retroactive changes.",
+      "status": "PENDING",
+      "horizon_minutes": 60,
+      "family": "arbitrage_observation",
+      "rationale": "Latest eligible quotes screened for 1/5/15m direction and spread plus 0.28% fees; observed moves alone do not establish forward edge. BTC-EUR: 5m -0.05835%, 15m -0.20433%, spread 5.93 bps; ETH-EUR: 5m -0.06134%, 15m -0.24421%, spread 5.22 bps; SOL-EUR: 5m -0.11192%, 15m -0.19638%, spread 2.55 bps; PEPE-EUR: 5m -0.04782%, 15m 0.56798%, spread 13.29 bps; ADA-EUR: 5m 0.11032%, 15m 0.06126%, spread 7.35 bps; SUI-EUR: 5m -0.04621%, 15m 0.02775%, spread 7.4 bps; DOGE-EUR: 5m 0.01112%, 15m -0.11109%, spread 13.35 bps; HYPE-EUR: 5m -0.31166%, 15m -0.46257%, spread 17.68 bps; AVAX-EUR: 5m -0.0995%, 15m -0.03621%, spread 28.98 bps; ONDO-EUR: 5m 0.32145%, 15m 0.40948%, spread 29.13 bps; NEAR-EUR: 5m 0.06102%, 15m -0.26434%, spread 22.99 bps; no synchronized independent venue quotes"
     }
   ]
 }
