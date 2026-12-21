@@ -115,10 +115,16 @@ def rank(rows, *, as_of=None):
                         "currency": currency,
                         "estimated_hourly_net": rate,
                         "status": status, "execution": "DISABLED"})
-    # Only comparable, positive, zero-upfront-cost EUR estimates lead.
+    # Single-winner contests use an illustrative scenario, not the headline rate.
+    def priority(x):
+        if x["eur_status"] != "UNVERIFIED":
+            return 0
+        scenario = x.get("contest_hourly_scenario_eur")
+        return scenario if scenario is not None else x["estimated_hourly_eur"]
+
     return sorted(results, key=lambda x: (
         x["eur_status"] != "UNVERIFIED",
-        -(x["estimated_hourly_eur"] if x["eur_status"] == "UNVERIFIED" else 0),
+        -priority(x),
         x["status"] != "UNVERIFIED", x["currency"],
         -(x["estimated_hourly_net"] if x["estimated_hourly_net"] is not None else -1e99)))
 
@@ -180,6 +186,8 @@ if __name__ == "__main__":
         assert contest_scenario(dict(competition="single_winner", other_entries=True), 20)[0] is None
         assert contest_scenario(dict(competition="multi_winner", other_entries=9), 20)[0] is None
         assert rank([dict(base, competition="single_winner", other_entries=6)])[0]["contest_hourly_scenario_eur"] == 2.0
+        ranked = rank([dict(base, platform="taskmarket", reward=100, competition="single_winner", other_entries=99), dict(base, platform="gumroad")])
+        assert ranked[0]["platform"] == "gumroad"
         print("PASS")
     else:
         print(json.dumps(rank(json.load(sys.stdin)), ensure_ascii=False, indent=2))
