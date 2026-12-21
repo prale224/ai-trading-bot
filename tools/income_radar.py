@@ -54,6 +54,18 @@ def net_eur(row, *, as_of=None):
         return None, "INVALID_ESTIMATE"
 
 
+def contest_scenario(row, hourly_eur):
+    """Illustrative equal-chance scenario, not an estimated win probability."""
+    if row.get("competition") != "single_winner":
+        return None, "NOT_SINGLE_WINNER"
+    n = row.get("other_entries")
+    if type(n) is not int or n < 0:
+        return None, "COMPETITION_UNKNOWN"
+    if hourly_eur is None or hourly_eur <= 0:
+        return None, "NET_UNKNOWN"
+    return round(hourly_eur / (n + 1), 2), "EQUAL_CHANCE_SCENARIO"
+
+
 def rank(rows, *, as_of=None):
     results = []
     for row in rows:
@@ -96,7 +108,9 @@ def rank(rows, *, as_of=None):
             rate = None
             status = "INVALID_ESTIMATE"
         eur_rate, eur_status = net_eur(row, as_of=as_of)
-        results.append({"platform": platform, "mode": mode,
+        scenario, scenario_status = contest_scenario(row, eur_rate if eur_status == "UNVERIFIED" else None)
+        results.append({"contest_hourly_scenario_eur": scenario, "contest_scenario_status": scenario_status,
+                        "platform": platform, "mode": mode,
                         "estimated_hourly_eur": eur_rate, "eur_status": eur_status,
                         "currency": currency,
                         "estimated_hourly_net": rate,
@@ -161,6 +175,11 @@ if __name__ == "__main__":
         assert malformed[0]["currency"] == "EUR"
         assert all(x["currency"] == "UNKNOWN" for x in malformed[1:])
         assert all(x["execution"] == "DISABLED" for x in malformed)
+        assert contest_scenario(dict(competition="single_winner", other_entries=9), 20) == (2.0, "EQUAL_CHANCE_SCENARIO")
+        assert contest_scenario(dict(competition="single_winner", other_entries=-1), 20)[0] is None
+        assert contest_scenario(dict(competition="single_winner", other_entries=True), 20)[0] is None
+        assert contest_scenario(dict(competition="multi_winner", other_entries=9), 20)[0] is None
+        assert rank([dict(base, competition="single_winner", other_entries=6)])[0]["contest_hourly_scenario_eur"] == 2.0
         print("PASS")
     else:
         print(json.dumps(rank(json.load(sys.stdin)), ensure_ascii=False, indent=2))
