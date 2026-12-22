@@ -81,5 +81,49 @@ class Regression(unittest.TestCase):
         self.assertTrue(r["pairs"]["XPR-USD"]["protected"])
         self.assertFalse(any(x["execution_allowed"] for x in r["pairs"].values()))
 
+
+def movement(history, now_ms, tolerance_ms=10000):
+    """History: validated (source_ms, mid) samples for ONE canonical EEA pair.
+    No interpolation, no future samples, no alarms across missing anchors.
+    """
+    valid = {}
+    for stamp, mid in history:
+        if type(stamp) is int and stamp <= now_ms and math.isfinite(mid) and mid > 0:
+            if stamp in valid and valid[stamp] != mid:
+                return dict(status="CONFLICT", changes_pct={}, alarms=[], execution_allowed=False)
+            valid[stamp] = mid
+    changes, alarms = {}, []
+    latest = max(valid, default=None)
+    for minutes in (1, 5, 15):
+        changes[minutes] = None
+        if latest is None or now_ms-latest > tolerance_ms:
+            continue
+        target = latest-minutes*60000
+        anchor = max((t for t in valid if t <= target), default=None)
+        if anchor is None or target-anchor > tolerance_ms:
+            continue
+        pct = 100*(valid[latest]/valid[anchor]-1)
+        if not math.isfinite(pct):
+            continue
+        changes[minutes] = pct
+        for threshold in (1, 3, 5):
+            if abs(pct)+1e-10 >= threshold:
+                alarms.append((minutes, threshold, "UP" if pct > 0 else "DOWN"))
+    return dict(status="RESEARCH_ONLY", changes_pct=changes, alarms=alarms,
+                execution_allowed=False)
+
+class MovementRegression(unittest.TestCase):
+    def test_windows_and_thresholds(self):
+        for price, direction in ((106, "UP"), (94, "DOWN")):
+            r = movement([(0,100),(600000,100),(840000,100),(900000,price)],900000)
+            self.assertEqual(len(r["alarms"]),9)
+            self.assertTrue(all(a[2]==direction for a in r["alarms"]))
+            self.assertFalse(r["execution_allowed"])
+    def test_missing_stale_future_conflict(self):
+        self.assertEqual(movement([(0,100),(900000,106)],900000)["changes_pct"][1],None)
+        self.assertEqual(movement([(0,100),(900000,106)],920000)["alarms"],[])
+        self.assertEqual(movement([(0,100),(900000,106),(900001,200)],900000)["changes_pct"][15],6.000000000000005)
+        self.assertEqual(movement([(0,100),(0,101)],0)["status"],"CONFLICT")
+
 if __name__ == "__main__":
     unittest.main()
