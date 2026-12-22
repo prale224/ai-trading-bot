@@ -2,17 +2,22 @@
 import math
 import unittest
 
+def canonical(symbol):
+    return symbol.strip().upper().replace("/", "-")
+
 def audit(inventory, tickers, now_ms, max_age_ms=15000):
     """Inventory is authoritative EEA symbols; ticker timestamps are source ms.
     Missing volume/depth remain unknown. No execution authorization.
     """
-    symbols = set(inventory)
+    symbols = {canonical(s) for s in inventory}
     rows = {}
     duplicates = set()
     for row in tickers:
         if row.get("region") != "EEA":
             continue
-        symbol = row.get("symbol")
+        symbol = canonical(row["symbol"]) if isinstance(row.get("symbol"), str) else None
+        if symbol is None:
+            continue
         if symbol in rows:
             duplicates.add(symbol)
         rows[symbol] = row
@@ -54,6 +59,14 @@ class Regression(unittest.TestCase):
         r = audit(symbols, rows, 1000)
         self.assertEqual(r["fresh"],450)
         self.assertEqual(r["coverage"],1)
+    def test_regional_symbol_aliases(self):
+        rows = [dict(symbol="XRP/EUR", region="EEA", timestamp_ms=1000, bid=1, ask=1.01)]
+        r = audit(["XRP-EUR", "XRP/EUR", "XPR/USD"], rows, 1000)
+        self.assertEqual(r["expected"], 2)
+        self.assertEqual(r["fresh"], 1)
+        self.assertTrue(r["pairs"]["XRP-EUR"]["protected"])
+        self.assertTrue(r["pairs"]["XPR-USD"]["protected"])
+        self.assertFalse(r["execution_allowed"])
     def test_fail_closed(self):
         def row(s, **kw):
             return dict(dict(symbol=s,region="EEA",timestamp_ms=1000,bid=1,ask=1.01), **kw)
